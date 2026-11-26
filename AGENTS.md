@@ -10,6 +10,7 @@
 - `git` is MinGit (`%LOCALAPPDATA%\Programs\MinGit\cmd`): missing from PATH in already-open shells, available in new ones.
 - Never committed (`.gitignore`): `node_modules/`, `dist/`, `release/`, `build/`, `coverage/`, `*.tsbuildinfo`, `codemap.md`.
 - `codemap.md` is **generated**: after a structural change run `node scripts/generate-codemap.cjs --check` (exit 1 = stale), regenerate — do not commit the map.
+- `pre-commit` hook (`.githooks/`): blocks any commit while `codemap.md` is stale. Regenerate instead of bypassing with `--no-verify`.
 
 ## What it is
 Electron portable app generating 3D print assets (.STL/.3MF) for "bien-être / détente musculaire" accessories; 6 zones (neck, shoulders, lumbar, foot, forearm, legs) x 2 modes (self / partner).
