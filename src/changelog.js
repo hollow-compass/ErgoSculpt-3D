@@ -1,0 +1,474 @@
+import pkg from '../package.json';
+
+export const APP_VERSION = pkg.version;
+
+export const CHANGELOG = [
+  {
+    version: '2.2.0',
+    date: '26 novembre 2026',
+    title: 'Goupilles dégagées et contrôle automatique des alignements',
+    sections: [
+      {
+        heading: 'Moteur 3D — aucune goupille ne peut être bloquée par une autre pièce',
+        items: [
+          'Nuque / par un proche (fourche occipitale) : la 3ᵉ goupille du manche était plantée DANS la matière des 2 embouts de fourche (dont la base, large de 15,5 mm, démarre à y = −0,04) et la 1ʳᵉ goupille de fourche effleurait le capuchon du manche. Ces goupilles étaient impraticables à mettre en place au collage.',
+          'Les 3 logements du manche sont repositionnés (t = 0,64 au lieu de 0,78) et le 1ᵉʳ logement de fourche est remonté (t = 0,36 au lieu de 0,26) : plus aucune goupille n’est dans la matière d’une autre pièce, avec 2 mm de dégagement.',
+          'Les 10 autres variantes (8 outils coplanaires + les 3 outils transversaux) ont été auditées de la même façon : 0 conflit.',
+        ],
+      },
+      {
+        heading: 'Contrôle automatique à l’export',
+        items: [
+          'L’export refuse désormais un modèle dont une goupille d’alignement traverse la matière d’une autre pièce. L’axe de chaque goupille est échantillonné et, pour chaque autre pièce, le nombre de croisements d’un rayon avec sa surface est compté : un nombre impair signifie que le point est dans la matière, donc que la goupille est bloquée.',
+          'Le contrôle travaille sur la pose d’assemblage (pas sur la vue éclatée) et tient compte des réglages d’intensité, de gabarit et de texture : 198 combinaisons vérifiées, aucun faux positif. En cas de blocage, l’export s’interrompt avec le message « Export interrompu — goupille bloquée ».',
+        ],
+      },
+      {
+        heading: 'Vérifications',
+        items: [
+          'Nouveau test de non-régression : le contrôle « goupille bloquée » détecte une goupille qui traverse une autre pièce, et ne déclenche ni sur une pièce creusée (logement) ni sur une pièce éloignée.',
+          'node --test — 18/18 tests passent.',
+          'Export des 48 configurations (6 zones × 2 modes × 2 types d’assemblage × 1 ou 2 moitiés), 248 objets : aucun refusé par le validateur de maillage.',
+        ],
+      },
+    ],
+  },
+  {
+    version: '2.1.1',
+    date: '26 novembre 2026',
+    title: 'Goupilles à longueur exacte et moitiés miroir garanties',
+    sections: [
+      {
+        heading: 'Moteur 3D — la goupille fait exactement le double du logement',
+        items: [
+          'Les logements percés dans les 2 moitiés font 5 mm de profondeur (à l’échelle 100 %) et la goupille qui les traverse faisait 11,52 mm : un plancher de longueur minimum la rendait plus longue que les 2 trous, si bien qu’elle dépassait de 0,36 mm de chaque côté au lieu d’y rester engagée.',
+          'La goupille fait maintenant EXACTEMENT le double de la profondeur du logement : 10 mm pour un logement de 5 mm — une taille paire, vérifiable à la règle sur la pièce imprimée. Les 2 faces planes se plaquent l’une contre l’autre : plus de jour axial entre les moitiés.',
+          'Même règle pour les 3 goupilles transversales : logements de 8, 10 et 11 mm → goupilles de 16, 20 et 22 mm.',
+          'La profondeur des logements est désormais exprimée en millimètres entiers (5 mm pour les goupilles Ø 6 mm, 8 / 10 / 11 mm pour les goupilles transversales). Tout suit le réglage « gabarit » : ces valeurs sont celles de l’échelle 100 %.',
+        ],
+      },
+      {
+        heading: 'Les 2 moitiés sont le miroir exact l’une de l’autre',
+        items: [
+          'Les 2 moitiés des 8 outils coupés en longueur sont produites par un seul algorithme : la seconde est le miroir analytique de la première, nervure dorsale, texture et bossages compris. Contrôle sur le modèle réel : 0 sommet non apparié sur les 8 outils (de 11 494 à 24 808 sommets par moitié).',
+          'Cette garantie est désormais verrouillée par un test de non-régression (J-Hook, options réelles : nervure, collier, texture et 3 logements de goupille).',
+        ],
+      },
+      {
+        heading: 'Vérifications',
+        items: [
+          'Nouveau test de non-régression : la goupille fait exactement 2 fois la profondeur du logement (aux 4 gabarits testés) et la profondeur est un nombre entier de millimètres.',
+          'Nouveau test de non-régression : les 2 moitiés d’un outil coupé en longueur sont le miroir exact l’une de l’autre, dans les 2 sens.',
+          'node --test — 17/17 tests passent.',
+          'Export des 48 configurations (6 zones × 2 modes × 2 types d’assemblage × 1 ou 2 moitiés), 248 objets : aucun refusé par le validateur de maillage.',
+        ],
+      },
+    ],
+  },
+  {
+    version: '2.1.0',
+    date: '25 novembre 2026',
+    title: 'Clé anti-rotation sur les goupilles des coupes transversales',
+    sections: [
+      {
+        heading: 'Moteur 3D — clé anti-rotation en D',
+        items: [
+          'Les 3 outils coupés en travers (bas du dos / auto-massage, voûte plantaire / auto-massage, trapèzes & épaules / par un proche) sont assemblés par 1 goupille centrale parfaitement ronde : les 2 moitiés pouvaient donc être collées légèrement de travers. Invisible sur les 2 rouleaux (de révolution), le vrillage se voyait sur le dôme tri-lobe « thumb-saver ».',
+          'La goupille porte maintenant un PLAT (section en D) et le logement un boss plat de même forme : les 2 moitiés n’ont plus qu’une seule position d’assemblage possible, le vrillage est impossible. Le plat est un plan vertical (paroi verticale = 0 support) et la goupille s’imprime toujours debout sur son plateau.',
+          'Le plat fait 22 % du rayon du logement (1,4 mm sur le rouleau « peanut », 1,7 mm sur le dôme tri-lobe et le rouleau plantaire) et son plan est à un jeu radial de 0,22 mm du boss du logement : la goupille s’emboîte avec exactement le même jeu que sa partie ronde.',
+          'Le fond conique du logement est raccourci (44,5° → 32°) pour que le plan du boss plat reste à moins de 45° de l’horizontale (38,7°) : le logement reste imprimable sans support, même ouvert vers le bas.',
+          'Sur les 2 rouleaux, les moitiés sont pivotées de ∓90° autour de l’axe : le plat est donc miroir sur la moitié gauche, pour que les 2 boss plats restent alignés une fois les moitiés assemblées (écart mesuré : 0,000°).',
+        ],
+      },
+      {
+        heading: 'Interface & exports',
+        items: [
+          'Textes de l’interface, des recommandations d’impression et des fichiers exportés mis à jour : « goupille centrale à clé anti-rotation », avec la consigne d’engager le plat de la goupille dans le boss plat du logement, dans le bon sens.',
+          'La ligne « Aucun support » des réglages d’impression affiche désormais « 2 moitiés à plat + goupille centrale à clé » (elle indiquait « goupille centrale »), et la recommandation de découpe précise « coupe transversale + goupille à clé anti-rotation ».',
+        ],
+      },
+      {
+        heading: 'Vérifications',
+        items: [
+          'Nouveau test de non-régression : la goupille à clé est étanche, sans triangle dégénéré, son plat est un plan vertical au bon jeu radial (0,22 mm) et la goupille sans clé reste parfaitement ronde (les 3 goupilles Ø 6 mm des outils coplanaires ne sont pas modifiées).',
+          'Nouveau test de non-régression : le boss plat du logement est un plan vertical et le fond conique reste auto-supportant (plan du boss à 38,7°, cône à 32°, tous deux sous 45°).',
+          'Nouveau test de non-régression : les 2 moitiés transversales pivotées de ∓90° partagent le même boss plat.',
+          'node --test — 15/15 tests passent.',
+          'Export des 48 configurations (6 zones × 2 modes × 2 types d’assemblage × 1 ou 2 moitiés), 248 objets : aucun refusé par le validateur de maillage.',
+        ],
+      },
+    ],
+  },
+  {
+    version: '2.0.0',
+    date: '25 novembre 2026',
+    title: 'Goupilles d’alignement Ø 6 mm, formes géométriques et perçages ronds',
+    sections: [
+      {
+        heading: 'Moteur 3D — alignement des 2 moitiés',
+        items: [
+          'Les 6 outils coplanaires en coupe longitudinale s’alignent désormais par 3 goupilles cylindriques Ø 6 mm (2 aux extrémités + 1 au milieu) au lieu de la clavette. Les deux moitiés sont percées de 3 logements cylindriques coaxiaux dans leur plan de joint.',
+          'Un cylindre n’a aucun sens de montage : les deux moitiés ne peuvent plus être assemblées à l’envers. Les goupilles sont des pièces séparées, imprimées debout sur leur plateau (0 support).',
+          'Perçage des logements dans le tube balayé : la section de chaque anneau rencontre le cylindre du logement sous forme de bande de demi-largeur racine(R² − d²), et la morphologie du percement est continue entre « plan plein » et « logement complet ». Les anneaux sont affinés localement autour de chaque logement pour que le bord du trou reste rond.',
+          'Fond de logement plat avec amorce conique : la goupille s’assoie sur une face plane (auto-centrage) et l’impression reste sans support.',
+          'Correction du bug graphique sur les courbes fermées (crochet du J-Hook, pince en C, avant-bras) : une section éloignée pouvait avoir sa tangente quasi perpendiculaire à une goupille et reporter le percement hors du plan de joint, ce qui créait des lames dans le modèle.',
+          'Bord des logements visuellement rond : les anneaux de la section sont replacés sur des angles réguliers du cercle du percement, au lieu d’un pas constant le long de la courbe (qui tassait les points aux extrémités du trou et le faisait lire comme un polygone à une trentaine de facettes). Le pas angulaire du bord passe de 28° à 4,7° : le percement est au bon rayon sur toute sa circonférence. Le maillage reste étanche, sans triangle dégénéré.',
+        ],
+      },
+      {
+        heading: 'J-Hook — pilote « formes géométriques »',
+        items: [
+          'La Canne de Levier Scapulaire (J-Hook) est redessinée en primitives : manche droit Ø 29 mm, crochet en demi-tour d’arc de rayon 29 mm, pointe conique, galet sphérique de préhension, repose-doigts en barre droite. Section simplifiée (plus d’empreintes digitales, plus de pommel). La nervure dorsale de 1,8 mm est conservée : la coupe longitudinale la duplique par symétrie (une nervure sur chaque face).',
+          'Encombrement ramené à 119 × 36 × 153 mm (contre 125 × 77 × 158 mm pour la version organique), poids estimé 105 g, temps d’impression ~195 min : moins de matière, moins de porte-à-faux, impression plus rapide, toujours sans support.',
+          'C’est le premier modèle de la série à adopter la ligne géométrique ; les 5 autres outils coplanaires restent inchangés (validation en cours sur ce pilote).',
+        ],
+      },
+      {
+        heading: 'Correction — embouts TPU « peanut » et « lame bi-manuelle »',
+        items: [
+          'Bas du dos / auto-massage / embouts vissés : le « disque » très fin sous le galbe de l’embout TPU est supprimé. La bague de base de l’embout reprenait le rayon MAXIMAL du galbe (33,5 mm) au lieu de son rayon de base (21,6 mm), ce qui créait une bride de 1,8 mm d’épaisseur sous l’œuf.',
+          'Base du galbe élargie (rayon 21,6 mm au lieu de 16,6 mm) et paroi portée de 4,8 à 9,8 mm : l’embout ne fléchit plus sous le poids du rouleau et retrouve le galbe de la version monobloc.',
+          'La bague de base est désormais calculée depuis le profil réel de l’embout (createThreadedCapGeometry) : le défaut ne concerne plus aucun autre embout TPU.',
+          'Bas du dos / par un proche / embouts vissés : les 2 pastilles TPU n’étaient plus noyées dans la lame. Leur ancrage était figé à une ordonnée fixe alors que la face inférieure de la lame est courbe : l’ancrage est maintenant calculé sur la surface réelle, les pastilles reposent sur la lame et dépassent franchement (hauteur 83 → 90 mm), pour que la lame ne touche pas le dos de la personne.',
+          'Bas du dos / par un proche / version monobloc : les 2 points d’appui galbés vers le bas sont ajoutés dans la lame elle-même. La version monobloc et la version à embouts vissés ont désormais la même silhouette (hauteur 90 mm dans les deux cas) : la lame est élargie côté extérieur aux 2 emplacements des pastilles (x = ± 32 mm), sur une longueur calculée avec la formule exacte de hauteur de l’embout TPU. Les flancs restent verticaux (flancs d’empreinte, aucun porte-à-faux) : la pièce s’imprime toujours à plat, sans support.',
+        ],
+      },
+      {
+        heading: 'Interface & exports',
+        items: [
+          'Textes de l’interface, des recommandations d’impression et des fichiers exportés mis à jour : « 3 goupilles d’alignement Ø 6 mm », avec la consigne « glisser les 3 goupilles dans les logements avant de coller ».',
+          'Objets .3MF renommés Goupille_Alignement_1/2/3 ; suffixe de fichier 2_Moities_Longitudinal_Goupilles_Alignement.',
+          'Rubrique « Fabrication / Découpe » retirée de l’interface : la découpe en 2 moitiés est désormais imposée pour les modèles qui le permettent (les modèles non sécables — berceau sous-occipital et variantes à embouts vissés — restent en 1 pièce). Seules les instructions de découpe et de collage sont conservées, sous le bloc « Points d’appui ».',
+          'Badge de zone redondant retiré de l’en-tête « Zone de tension musculaire » (il faisait doublon avec la grille de sélection juste en dessous).',
+        ],
+      },
+      {
+        heading: 'Vérifications',
+        items: [
+          'Nouveau test de non-régression : demi-pièce percée validée sans triangle dégénéré ni arête ouverte, axe du logement creux jusqu’au fond, goupille plus fine que le logement et assez longue pour traverser les deux moitiés.',
+          'Nouveau test de non-régression : bord du logement de goupille réparti régulièrement (plus de 60 points de bord, pas angulaire inférieur à 8°).',
+          'node --test — 12/12 tests passent.',
+          'Export .3MF des 24 configurations (6 zones × 2 modes × 2 types d’assemblage) : aucune refusée par le validateur.',
+        ],
+      },
+    ],
+  },
+  {
+    version: '1.9.0',
+    date: '25 novembre 2026',
+    title: 'Clavettes triangulaires : montage à l’envers impossible',
+    sections: [
+      {
+        heading: 'Moteur 3D — clavettes',
+        items: [
+          'La clavette d’alignement des 6 outils coplanaires passe d’une section « losange tronqué » à une crête triangulaire 90° : pointe vers le haut (2,75 mm), base plate de 2,4 mm. Imprimée pointe en haut sur son plateau, sans support (parois à 45° exactes).',
+          'La rainure en V 45° est usinée dans la moitié du haut (elle reçoit la pointe de la crête) et la moitié du bas reçoit un logement à fond plat (parois 45°, fond de 1,8 mm) qui porte la base plate de la clavette : les deux moitiés gardent un logement, comme avant.',
+          'Le fond plat est ce qui bloque l’inversion : à l’envers, la base plate de la clavette ne peut plus passer la gorge de la rainure. Vérifié numériquement : aucune position depose valide n’existe pour une clavette inversée.',
+          'La section de la clavette est recalée sur la demi-largeur réelle de la rainure (limitée par la largeur locale du corps) et son emprise est déduite de la zone à pleine profondeur de la rainure : plus aucune interpenétration entre la clavette et les deux moitiés.',
+          'Les extrémités de la clavette se ferment sur un cône (au lieu d’une arête vive) : aucun triangle dégénéré, maille fermée et orientée.',
+        ],
+      },
+      {
+        heading: 'Interface & exports',
+        items: [
+          'Textes de l’interface, des recommandations d’impression et des fichiers exportés mis à jour : « clavette triangulaire 45° », avec la consigne de montage « pointe vers le haut ».',
+          'Le suffixe de nom des exports 3MF devient 2_Moities_Longitudinal_Clavette_Triangulaire.',
+        ],
+      },
+      {
+        heading: 'Vérifications',
+        items: [
+          'Nouveau test de non-régression : maillage de la clavette sans triangle dégénéré ni arête ouverte, base de la clavette dans le plan de joint et pointe vers le haut, moitié du bas strictement plane sous le plan de joint.',
+          'node --test — 11/11 tests passent.',
+        ],
+      },
+    ],
+  },
+  {
+    version: '1.8.1',
+    date: '25 novembre 2026',
+    title: 'Correctifs d’export : triangles dégénérés aux jonctions de vis mâles',
+    sections: [
+      {
+        heading: 'Moteur 3D & Exports',
+        items: [
+          'Les demi-pièces et les boss rigides vissés ne produisent plus de triangles d’aire nulle : la bague d’assise de vis est décalée de 0,004 unité du plan de découpe et la bague de racine de filetage du boss rigide de 0,006.',
+          'Les exports .STL et .3MF des outils coplanaires en mode « Embouts vissés (TPU) » ne sont plus refusés par le validateur topologique.',
+          'Le validateur ne compte plus deux fois un triangle à sommets confondus.',
+        ],
+      },
+      {
+        heading: 'Vérifications',
+        items: [
+          'Nouveau test de non-régression : demi-pièce vissée et boss rigide validés sans triangle dégénéré, sans arête ouverte et sans arête non-manifold.',
+          'node --test — 10/10 tests passent.',
+        ],
+      },
+    ],
+  },
+  {
+    version: '1.8.0',
+    date: '24 novembre 2026',
+    title: 'Maintenance moteur & pipeline de build portable',
+    sections: [
+      {
+        heading: 'Moteur 3D',
+        items: [
+          'Suppression du code mort non référencé dans src/app.js : createClosedLatheGeometry, createErgonomicTube, updateParam, updateClearance, toggleWireframe, forEachExportTriangle.',
+          'Renommage de buildStlAscii en buildStlExport (le nom reflait le fait que l’export produit un STL binaire).',
+        ],
+      },
+      {
+        heading: 'Pipeline de build',
+        items: [
+          'Correction du script scripts/clean-release.cjs : fs.statSync(fs.readdirSync(...)) -> fs.statSync(src).isFile() (ERR_INVALID_ARG_TYPE dès que docs/ existe).',
+          'Version passée à 1.8.0 dans package.json et src/changelog.js.',
+        ],
+      },
+      {
+        heading: 'Vérifications',
+        items: [
+          'node --check sur src/app.js et scripts/clean-release.cjs — OK.',
+          'node --test — 7/7 tests passent.',
+          'vite build réussi sur les sources modifiées.',
+        ],
+      },
+    ],
+  },
+  {
+    version: '1.7.0',
+    date: '24 novembre 2026',
+    title: 'Nouvelle zone Jambes — cuisses et mollets',
+    sections: [
+      {
+        heading: 'Deux formes paramétriques dédiées',
+        items: [
+          'Auto-usage : bâton manuel à deux poignées, avec surface centrale fixe et arrondie.',
+          'Par un proche : outil à manche avec deux têtes arrondies reliées par un contour unique coplanaire.',
+          'Les deux formes suivent les réglages de taille, d’arrondi, de texture, les embouts TPU vissés et la coupe longitudinale à clavette.',
+        ],
+      },
+      {
+        heading: 'Préférences et exports',
+        items: [
+          'La zone jambes est enregistrée avec les préférences de l’application et prise en charge dans les exports STL/3MF multi-pièces.',
+          'Les consignes ciblent les muscles des cuisses et des mollets, excluent les genoux et restent des indications de bien-être non médicales.',
+        ],
+      },
+    ],
+  },
+  {
+    version: '1.6.0',
+    date: '24 novembre 2026',
+    title: 'Cotes 3D, contrôles d’export et recommandations clarifiées',
+    sections: [
+      {
+        heading: 'Cotes autour du modèle',
+        items: [
+          'Affichage des dimensions hors tout largeur × profondeur × hauteur en millimètres, mis à jour selon la géométrie paramétrique.',
+          'Les cotes sont masquables et se cachent en vue éclatée ou quand le viewport est trop petit.',
+        ],
+      },
+      {
+        heading: 'Exports plus contrôlés et plus légers',
+        items: [
+          'Les exports contrôlent les coordonnées, triangles dégénérés, arêtes ouvertes/non-manifold et l’orientation des arêtes; les maillages signalés sont bloqués.',
+          'Le STL binaire, la déduplication des sommets 3MF et l’écriture ZIP dans un buffer contigu réduisent les allocations mémoire.',
+          'Le 3MF transporte la géométrie et un mémo indicatif. Il ne configure pas automatiquement le slicer; les réglages doivent être contrôlés et saisis par l’utilisateur.',
+          'Les contrôles topologiques ne certifient pas l’absence d’auto-intersections, la résistance mécanique ou l’imprimabilité sans support.',
+        ],
+      },
+      {
+        heading: 'Maintenance',
+        items: [
+          'Le moteur applicatif et les modules d’export sont séparés; cinq tests Node couvrent la topologie de base et les encodeurs.',
+        ],
+      },
+    ],
+  },
+  {
+    version: '1.5.1',
+    date: '24 novembre 2026',
+    title: 'Vue 3D plein cadre adaptative & objets 100 % séparés à l’export (.3MF / .STL)',
+    sections: [
+      {
+        heading: 'Visualisation 3D Agrandie & Adaptative',
+        items: [
+          'Suppression du plafond de largeur (max-w-7xl) et de la hauteur figée (430 px) : la zone 3D exploite désormais toute la largeur et la hauteur disponibles de la fenêtre et de l’écran (1366×768, 1080p, 1440p, 4K).',
+          'Nouveau bouton « Agrandir / Réduire » dans la barre 3D (raccourci Échap) pour afficher le viewport 3D sur la quasi-totalité de la fenêtre.',
+          'Redimensionnement WebGL instantané via ResizeObserver, grille plateau élargie, disposition 2D compacte et cadrage caméra adaptatif au ratio de la fenêtre.',
+        ],
+      },
+      {
+        heading: 'Exports en Objets 100 % Séparés (Réorganisation Libre sur le Plateau)',
+        items: [
+          'Export .3MF : chaque pièce physique (Moitié A, Moitié B, chaque Clavette/Goupille, Écrou rigide, chaque Appui TPU) est désormais un objet indépendant centré en (0, 0, Z = 0 mm) positionné par matrice 3MF transform en grille 2D compacte, directement déplaçable et réorganisable dans Bambu Studio, OrcaSlicer, PrusaSlicer et Cura.',
+          'Export .STL : lorsqu’un modèle comporte plusieurs pièces, la modale propose le téléchargement en 1 clic d’une archive .ZIP contenant 1 fichier .STL indépendant par pièce (+ téléchargement direct à l’unité pièce par pièce).',
+        ],
+      },
+      {
+        heading: 'Contrôles et limites des exports',
+        items: [
+          'Les exports vérifient maintenant les coordonnées, triangles dégénérés, arêtes ouvertes/non-manifold et l’orientation des arêtes avant création du fichier.',
+          'Les réglages du mémo 3MF sont indicatifs et ne sont pas appliqués automatiquement dans le slicer. La validation du maillage ne détecte pas toutes les auto-intersections et ne certifie pas la résistance ni l’imprimabilité.',
+        ],
+      },
+    ],
+  },
+  {
+    version: '1.5.0',
+    date: '24 novembre 2026',
+    title: 'Mode « 2 moitiés à coller » (impression 100 % à plat & arrondi 360°) + clavettes et goupilles 45°',
+    sections: [
+      {
+        heading: 'Découpe 2 Moitiés à Coller & Alignement 45°',
+        items: [
+          'Nouveau sélecteur « 1 pièce (direct) | 2 moitiés à coller » dans l’étape 3 : permet d’imprimer chaque moitié 100 % à plat sur son plan de coupe (Z = 0 mm, 0 support) tout en obtenant un objet parfaitement arrondi sur les deux faces après collage.',
+          '6 outils coplanaires (Fourche Occipitale, Canne J-Hook, Lame Bi-Manuelle, Stylet Plantaire, Pince en C, Selle Avant-Bras) : coupe longitudinale symétrique avec rainure en V à 45° intégrée + clavette courbe d’alignement imprimée à plat (et demi-vis mâles droites compatibles avec les embouts vissés TPU).',
+          '3 modèles de révolution (Dôme Thumb-Saver, Double Rouleau Peanut Monobloc, Rouleau Plantaire Monobloc) : coupe transversale centrale avec cavités coniques 45° auto-portantes + goupille cylindrique cannelée (évacuation de colle) imprimée debout.',
+          'Détection automatique « Déjà optimal en 1 pièce » sur les modèles qui n’ont pas besoin de collage (Berceau Sous-Occipital à semelle plate et rouleaux déjà modulaires en 3 pièces vissées TPU).',
+        ],
+      },
+      {
+        heading: 'Visualisation 3D & Exports Multi-Objets (.STL / .3MF)',
+        items: [
+          'Vue « Assemblé | Éclaté » désormais active en mode 2 moitiés pour écarter Moitié A et Moitié B et inspecter la clavette ou la goupille interne.',
+          'Vue « Plateau » et exports .STL / .3MF mis à jour : disposition côte à côte sur Z = 0 mm sans chevauchement avec objets nommés distincts dans le .3MF (Moitie_A, Moitie_B, Clavette_Alignement / Goupille_Centrage, et Appuis_TPU en bi-matière).',
+        ],
+      },
+    ],
+  },
+  {
+    version: '1.4.0',
+    date: '24 novembre 2026',
+    title: 'Modèles 3D sculptés haute définition & bases de pose',
+    sections: [
+      {
+        heading: 'Modèles Sculptés Haute Définition',
+        items: [
+          'Refonte complète des 10 géométries 3D avec résolution doublée (48–72 segments radiaux) et détails ergonomiques fonctionnels : empreintes digitales sur les manches, nervures dorsales de rigidité, collerettes d’épaulement, calotte tri-lobe, cannelures plantaires et collerettes striées anti-glisse.',
+          'Berceau Sous-Occipital (posé au sol) équipé d’une véritable semelle anatomique 100 % plate à chanfrein 45°, gorge vertébrale sculptée et pont de renfort intégré.',
+          'Embouts souples TPU enrichis d’une bague moletée de vissage à la main et d’un plafond interne conique à 45° auto-portant.',
+        ],
+      },
+      {
+        heading: 'Géométries conçues pour la pose sur plateau',
+        items: [
+          'Élimination des porte-à-faux critiques sur l’ensemble des 10 modèles (Canne J-Hook 100 % coplanaire, Dôme Thumb-Saver à cône ≤ 40°, Fourche et Lame à dos plat chanfreiné 45°, Peanut et Rouleau Plantaire cylindriques roulants à embouts plats 45°).',
+          'Orientation plateau automatique à l’export .STL et .3MF : chaque pièce arrive déjà posée sur sa large face plate à Z = 0 mm dans votre slicer.',
+          'Nouveau sélecteur 3D « Usage | Plateau » dans la barre d’outils pour inspecter la pose réelle sur le plateau d’impression avant export.',
+        ],
+      },
+    ],
+  },
+  {
+    version: '1.3.1',
+    date: '24 novembre 2026',
+    title: 'Curseurs à 3 crans centrés, interface épurée & dossier portable complet',
+    sections: [
+      {
+        heading: 'Ergonomie & Interface',
+        items: [
+          'Les 4 curseurs de « Morphologie & Intensité » (Arrondi des points de contact, Gabarit anatomique, Texture de surface et Jeu de filetage) sont désormais verrouillés sur 3 crans stricts avec repères visuels sur la piste.',
+          'Centrage mathématique exact à 50 % sur le choix du milieu (bille, cran central et libellé alignés au pixel), avec clic direct sur chaque libellé.',
+          'Suppression du menu déroulant de choix du filament dans « Prêt pour l’impression 3D » pour une fiche plus claire centrée sur les recommandations dynamiques.',
+        ],
+      },
+      {
+        heading: 'Dossier Portable & Persistance',
+        items: [
+          'Le dossier release/ regroupe désormais l’exécutable portable, son icône dédiée (ErgoSculpt-3D.ico), README.md, CHANGELOG.md, le dossier documentation/ et settings/settings.json.',
+          'Sauvegarde automatique des préférences (thème, zone, mode, réglages 3 crans, couleur, vue, slicer) dans settings/settings.json à côté de l’exécutable (les 3 cases de sécurité restent volontairement décochées au démarrage).',
+        ],
+      },
+    ],
+  },
+  {
+    version: '1.3.0',
+    date: '24 novembre 2026',
+    title: 'Embouts & Manchons Souples TPU à Visser (Bi-Matière)',
+    sections: [
+      {
+        heading: 'Bi-Matière & Vissage 3D Imprimable',
+        items: [
+          'Nouveau mode « Embouts vissés (TPU) » disponible sur les 10 modèles : remplace les zones d’appui en plastique dur par des embouts ou manchons souples en TPU (95A / 85A) vissés sur le corps rigide.',
+          'Règle mécanique respectée sur 100 % des modèles : la vis mâle hélicoïdale (gros pas 2,4 mm à 45°, sans supports) est toujours imprimée dans le corps rigide (PLA+ / PETG), jamais dans l’embout souple TPU (qui porte le taraudage femelle).',
+          'Jeu de filetage réglable en direct (0,15 mm à 0,40 mm, défaut 0,25 mm) pour s’adapter à la tolérance de chaque imprimante 3D.',
+          'Mode d’aperçu « Assemblé | Éclaté » dans la barre 3D + contraste visuel Corps rigide / Appuis TPU pour inspecter les filetages avant l’impression.',
+        ],
+      },
+      {
+        heading: 'Exports Bi-Matière Prêts à Imprimer',
+        items: [
+          'Export .STL séparé en 2 fichiers dédiés : Corps rigide (avec vis mâles) et Appuis TPU (posés à plat côte à côte sur Z = 0 mm, sans supports).',
+          'Export .3MF multi-objets générant deux objets nommés distincts (Corps_Rigide et Appuis_TPU) côte à côte sur le plateau sans chevauchement.',
+        ],
+      },
+    ],
+  },
+  {
+    version: '1.2.0',
+    date: '24 novembre 2026',
+    title: 'Génération des maillages, Mode Jour/Nuit & Sécurité intégrée',
+    sections: [
+      {
+        heading: 'Moteur 3D & Qualité d’impression',
+        items: [
+          'Le contrôle de fermeture et d’orientation des maillages est maintenant exécuté avant chaque export; il ne certifie ni l’absence d’auto-intersection ni la fabricabilité mécanique.',
+          'Réécriture de createErgonomicTube() avec calottes hémisphériques soudées et couture radiale continue, et ajout d’un générateur de révolution fermé pour les rouleaux et dômes.',
+        ],
+      },
+      {
+        heading: 'Interface & Ergonomie',
+        items: [
+          'Nouveau bouton Mode Jour / Mode Nuit dans l’en-tête (thème complet de l’interface, éclairage et grille 3D adaptés, mémorisé automatiquement).',
+          'Sélecteur explicite Plein | Filaire dans la barre du viewport 3D.',
+          'Intégration directe de « 4. Mentions & Sécurité » juste au-dessus de « 5. Prêt pour l’impression 3D » (suppression du bouton/menu séparé), avec blocage immédiat des téléchargements .STL et .3MF dès qu’une case est décochée.',
+          'Suppression du badge « Bien-être » à côté du numéro de version dans l’en-tête.',
+        ],
+      },
+    ],
+  },
+  {
+    version: '1.1.0',
+    date: '24 novembre 2026',
+    title: 'Interface simplifiée, Changelog intégré & Fenêtre maximisée',
+    sections: [
+      {
+        heading: 'Nouveautés & Application Bureau',
+        items: [
+          'Ouverture automatique de la fenêtre en mode maximisé dès le démarrage.',
+          'Exécutable portable versionné : ErgoSculpt-3D-v1.1.0-Portable.exe (numéro de version dans le nom du fichier et la barre de titre).',
+          'Fenêtre Notes de version intégrée, accessible d’un clic sur le badge de version dans l’en-tête.',
+          'Ajout du fichier CHANGELOG.md (historique des notes de version) à la racine du projet.',
+        ],
+      },
+      {
+        heading: 'Simplifications & Ergonomie',
+        items: [
+          'Onglet « À propos & Sécurité » (anciennement « Vision & Cadre Légal ») réécrit en langage clair pour le grand public, avec suppression du bloc « Pistes d’évolution ».',
+          'Mode d’emploi pratique intégré directement dans « 2. Qui va manipuler l’objet ? » (suppression de l’encart redondant sous la vue 3D).',
+          'Remplacement de « Détente à deux » par « Utilisé par une autre personne » et « Mode Par un proche ».',
+        ],
+      },
+    ],
+  },
+  {
+    version: '1.0.0',
+    date: '24 novembre 2026',
+    title: 'Première édition Windows portable 100 % hors-ligne',
+    sections: [
+      {
+        heading: 'Fonctionnalités principales',
+        items: [
+          'Moteur 3D paramétrique temps réel : 5 zones musculaires × 2 modes (Auto-massage et Par un proche), soit 10 géométries distinctes.',
+          'Réglages morphologiques en direct : arrondi des points de contact (15–95 %), gabarit anatomique (S / M / L), texture de surface et aperçu couleur du filament.',
+          'Recommandation dynamique de matériau(x) (singulier/pluriel automatique) avec libre choix du filament.',
+          'Exports .STL (réglages manuels + copie en 1 clic) et .3MF multi-slicers (Bambu Studio, OrcaSlicer, PrusaSlicer, Cura, Creality Print, 3MF Universel) orientés Z-up et posés à Z = 0 mm.',
+          'Packaging Windows portable autonome 100 % hors-ligne (Three.js r128, Tailwind CSS et police Inter embarqués, icône multi-résolutions et dialogue natif Enregistrer sous).',
+          'Cadre bien-être non médical et validation obligatoire des 3 engagements de sécurité avant téléchargement.',
+        ],
+      },
+    ],
+  },
+];

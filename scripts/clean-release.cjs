@@ -1,0 +1,93 @@
+const fs = require('fs');
+const path = require('path');
+
+const rootDir = path.join(__dirname, '..');
+const pkg = JSON.parse(fs.readFileSync(path.join(rootDir, 'package.json'), 'utf8'));
+const version = pkg.version || '1.0.0';
+const rawName = pkg?.build?.portable?.artifactName || 'ErgoSculpt-3D-v${version}-Portable.exe';
+const keepExe = rawName.replace('${version}', version);
+const releaseDir = path.join(rootDir, 'release');
+
+fs.mkdirSync(releaseDir, { recursive: true });
+
+// 1. Clean temporary electron-builder artifacts & outdated executables (preserve settings/)
+const keepEntries = new Set([
+  keepExe,
+  'ErgoSculpt-3D.ico',
+  'README.md',
+  'CHANGELOG.md',
+  'documentation',
+  'settings',
+]);
+
+for (const entry of fs.readdirSync(releaseDir)) {
+  if (keepEntries.has(entry)) continue;
+  fs.rmSync(path.join(releaseDir, entry), { recursive: true, force: true });
+}
+
+// 2. Copy Windows .ico right next to the portable .exe
+const iconSrc = path.join(rootDir, 'build', 'icon.ico');
+const iconDst = path.join(releaseDir, 'ErgoSculpt-3D.ico');
+if (fs.existsSync(iconSrc)) {
+  fs.copyFileSync(iconSrc, iconDst);
+}
+
+// 3. Copy root README.md and CHANGELOG.md into release/
+for (const fileName of ['README.md', 'CHANGELOG.md']) {
+  const src = path.join(rootDir, fileName);
+  const dst = path.join(releaseDir, fileName);
+  if (fs.existsSync(src)) {
+    fs.copyFileSync(src, dst);
+  }
+}
+
+// 4. Populate release/documentation/ with the single CHANGELOG.md + release notes + docs/
+const docDir = path.join(releaseDir, 'documentation');
+fs.rmSync(docDir, { recursive: true, force: true });
+fs.mkdirSync(docDir, { recursive: true });
+
+// Changelog (single source of truth, updated on every compilation)
+fs.copyFileSync(path.join(rootDir, 'CHANGELOG.md'), path.join(docDir, 'CHANGELOG.md'));
+
+// Release notes of the current version (single file, updated on every compilation)
+const notesFile = path.join(rootDir, `RELEASE_NOTES_v${version}.md`);
+if (fs.existsSync(notesFile)) {
+  fs.copyFileSync(notesFile, path.join(docDir, `RELEASE_NOTES_v${version}.md`));
+}
+
+const projectDocsDir = path.join(rootDir, 'docs');
+if (fs.existsSync(projectDocsDir)) {
+  for (const entry of fs.readdirSync(projectDocsDir)) {
+    const src = path.join(projectDocsDir, entry);
+    if (fs.statSync(src).isFile()) {
+      fs.copyFileSync(src, path.join(docDir, entry));
+    }
+  }
+}
+
+// 5. Ensure release/settings/settings.json exists (without overwriting existing user settings)
+const settingsDir = path.join(releaseDir, 'settings');
+const settingsFile = path.join(settingsDir, 'settings.json');
+fs.mkdirSync(settingsDir, { recursive: true });
+if (!fs.existsSync(settingsFile)) {
+  const defaultSettings = {
+    version,
+    theme: 'light',
+    zoneId: 'neck',
+    mode: 'self',
+    intensity: 55,
+    scale: 100,
+    texture: 0,
+    assemblyMode: 'monobloc',
+    splitMode: 'single',
+    threadClearance: 0.25,
+    color: '#517c6a',
+    wireframe: false,
+    autoRotate: true,
+    selectedSlicer: 'bambu',
+  };
+  fs.writeFileSync(settingsFile, `${JSON.stringify(defaultSettings, null, 2)}\n`, 'utf8');
+}
+
+console.log('Release directory prepared:', releaseDir);
+console.log('Executable:', path.join(releaseDir, keepExe));

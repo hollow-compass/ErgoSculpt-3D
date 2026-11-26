@@ -1,0 +1,102 @@
+# Roadmap Produit & Cadre Réglementaire — ErgoSculpt 3D
+
+Ce document suit les évolutions d'**ErgoSculpt 3D** jusqu'à la version **v1.7.0**, dans le respect du positionnement bien-être et des précautions de fabrication.
+
+---
+
+## 0. Socle Réglementaire Non Négociable
+
+* **Marque neutre (`ErgoSculpt 3D`) :** Exclusion stricte des termes protégés (*« kiné »*, *« kinésithérapie »* — Code de la santé publique, art. L. 4321-1).
+* **Positionnement « Bien-être & Récupération sportive » :** Aucune allégation médicale, diagnostique ou curative afin de rester hors du champ des dispositifs médicaux (Règlement UE MDR 2017/745).
+* **Rôle des professionnels de santé :** Rappel explicite que les soins thérapeutiques relèvent exclusivement de professionnels qualifiés (masseurs-kinésithérapeutes, médecins) et que les fichiers/objets générés ne constituent pas du matériel médical.
+* **Transfert de responsabilité 3D :** L'utilisateur télécharge un fichier numérique et assume la responsabilité de la fabrication (solidité, remplissage, matériau, hygiène).
+
+---
+
+## 1. Déjà Implémenté (v1.0 — MVP Actuel)
+
+- [x] **Identité & Sécurité juridique :** Nom `ErgoSculpt 3D`, bandeau permanent bien-être, encart de précautions et modale de validation obligatoire (3 engagements) avant tout téléchargement.
+- [x] **Moteur 3D paramétrique temps réel :** 12 morphologies distinctes (6 zones × 2 modes : *Auto-massage* vs *Par un proche / Détente à deux*).
+- [x] **Personnalisation en direct :** Arrondi des points de contact, gabarit anatomique (S / M / L), texture de surface (lisse, ondulée, texturée) et aperçu couleur de filament.
+- [x] **Recommandation dynamique de matériaux :** Bascule automatique singulier/pluriel (*« Matériau recommandé »* vs *« Matériaux recommandés »*) après génération + libre choix du filament par l'utilisateur.
+- [x] **Export `.STL` universel :** Convention de nommage `ErgoSculpt_3D_<Zone>.stl` + modale récapitulative des paramètres manuels à saisir dans le slicer (taux/motif de remplissage, nombre de périmètres, hauteur de couche, supports) avec bouton de copie en 1 clic.
+- [x] **Export `.3MF` :** Modale de sélection et archive avec géométrie millimétrique et mémo indicatif. Aucun réglage de slicer n’est annoncé comme appliqué automatiquement.
+
+## 1.1 Contrôles qualité ajoutés
+
+- [x] Contrôle à l’export des triangles invalides/dégénérés, des arêtes ouvertes, non-manifold et de l’orientation des arêtes.
+- [x] Tests Node.js pour maillage fermé/ouvert, STL binaire, déduplication de sommets 3MF et structure ZIP.
+- [x] Modules d’export séparés dans `src/export/`; moteur et interactions dans `src/app.js`.
+- [ ] Vérification des modèles générés avec un analyseur de maillages indépendant, incluant l’auto-intersection.
+- [ ] Import et vérification manuels dans chaque slicer nommé; les recommandations restent à recopier.
+- [ ] Essais mécaniques et validation des matériaux / consignes selon l’imprimante, le filament et l’usage visé.
+
+## 1.2 Zone Jambes (v1.7.0)
+
+- [x] Ajout du choix **Jambes (cuisses & mollets)** avec deux variantes paramétriques : bâton manuel à deux poignées et contact central fixe arrondi; outil à manche avec tête double arrondie pour un proche.
+- [x] Compatibilité des deux formes avec les réglages de gabarit, d’arrondi, de texture, les embouts TPU vissés et la coupe longitudinale à clavette.
+- [x] Instructions limitées aux muscles des cuisses et mollets, avec genoux exclus et recommandations de fabrication non certifiées.
+
+---
+
+## 1.3 Alignement des 2 moitiés (v1.9.0 → v2.2.0)
+
+- [x] v1.9.0 — section des clavettes en crête triangulaire 90° (pointe 2,75 mm, base plate 2,4 mm) au lieu du losange tronqué, avec rainure en V en haut et logement à fond plat en bas : montage à l’envers impossible.
+- [x] v2.0.0 — **goupilles d’alignement Ø 6 mm** à la place de la clavette : 3 logements cylindriques coaxiaux percés dans le plan de joint de chaque moitié (2 extrémités + milieu), traversés par 3 goupilles libres imprimées debout. Un cylindre n’a aucun sens de montage.
+- [x] v2.0.0 — percement des logements dans le tube balayé : morphologie continue entre plan plein et logement complet, anneaux replacés sur des angles réguliers du cercle du percement (bord de trou rond, pas angulaire 28° → 4,7°), fond plat avec amorce conique (auto-centrage, 0 support).
+- [x] v2.0.0 — correction du bug graphique sur les courbes fermées (J-Hook, pince en C, avant-bras) : le percement pouvait être reporté hors du plan de joint.
+- [x] v2.1.0 — **clé anti-rotation en D sur la goupille centrale des 3 outils en coupe transversale** (bas du dos / auto-massage, voûte plantaire / auto-massage, trapèzes & épaules / par un proche) : plat sur la goupille + boss plat dans le logement, une seule position d’assemblage possible (vrillage impossible). Plat vertical (0 support), plan du boss à 38,7° et cône de fond raccourci à 32° (auto-supportant).
+- [x] Test de non-régression : demi-pièce percée validée sans triangle dégénéré ni arête ouverte, axe du logement creux, goupille conforme, bord du logement réparti régulièrement.
+- [x] Test de non-régression : goupille à clé étanche et au bon jeu radial (0,22 mm), boss plat vertical, fond conique sous 45°, 2 moitiés pivotées de ∓90° alignées sur le même boss plat.
+- [x] v2.1.1 — **longueur de goupille = exactement 2 × la profondeur du logement** : logement de 5 mm (Ø 6 mm) → goupille de 10 mm, profondeurs exprimées en millimètres entiers ; logements transversaux de 8 / 10 / 11 mm → goupilles de 16 / 20 / 22 mm.
+- [x] v2.1.1 — **garantie « 2 moitiés = miroir exact »** vérifiée sur le modèle réel des 8 outils coplanaires (0 sommet non apparié) et verrouillée par un test de non-régression (J-Hook, options réelles).
+- [x] v2.2.0 — **aucune goupille bloquée par une autre pièce** : les 2 goupilles incriminées de la fourche occipitale (nuque / par un proche) repositionnées (manche t = 0,64, fourche t = 0,36) ; audit des 11 variantes : 0 conflit.
+- [x] v2.2.0 — **contrôle automatique à l’export** : l’axe de chaque goupille est échantillonné et testé par rayon contre la matière de chaque autre pièce (parité des croisements) ; l’export refuse un modèle dont une goupille est bloquée. 198 combinaisons de réglages vérifiées, aucun faux positif.
+
+---
+
+## 2. Phase 2 — Architecture & Expérience Utilisateur (Court terme)
+
+### 2.1 Refactorisation modulaire (Antigravity / Vite)
+- [x] Extraire le moteur d’interaction, les modules d’export et le catalogue de profils (`src/app.js`, `src/export/`, `src/data/zones.js`) avec Vite et Three.js local.
+- [x] Ajouter des tests unitaires pour le validateur topologique et les exportateurs STL / 3MF / ZIP.
+- [ ] Vérifier toutes les géométries avec un analyseur indépendant et dans chaque slicer cible.
+
+### 2.2 Carte anatomique interactive (Body Map)
+- [ ] Remplacer ou compléter la liste des boutons par une silhouette humaine cliquable (vue de face, de dos et de profil).
+- [ ] Mettre en évidence visuellement les **zones anatomiques à éviter** (colonne vertébrale, avant du cou, saillies osseuses).
+
+### 2.3 Assistant de confort guidé (3 questions)
+- [ ] Proposer un parcours rapide avant la génération :
+  1. *Sensibilité souhaitée* (détente douce vs pression ferme post-sport).
+  2. *Usage avec huile de massage ou à sec* (ajuste automatiquement la texture et conseille le PETG lavable).
+  3. *Gabarit utilisateur* (ajuste l'échelle et les rayons de courbure minimaux).
+
+---
+
+## 3. Phase 3 — Impression 3D Avancée (Moyen terme)
+
+### 3.1 Export Bi-Matière emboîtable (Rigide + Souple)
+- [x] Générer deux maillages distincts (ou multi-corps dans un même `.3MF`) avec jeu d'assemblage réglable :
+  * **Corps structurel** en `PLA+` ou `PETG` pour la rigidité et l'effet de levier.
+  * **Embouts de contact** en `TPU 85A/95A` pour un contact cutané doux et amorti.
+
+### 3.2 Gravure de sécurité & d'entretien dans le maillage
+- [ ] Intégrer automatiquement un texte discret en creux sous la base de l'objet (ex. *« ErgoSculpt 3D — Usage bien-être »*) pour garantir la traçabilité de l'usage même une fois imprimé.
+
+### 3.3 Cavités fonctionnelles (Lestage & Thermothérapie)
+- [ ] **Option Lestage :** Logement interne avec bouchon fileté permettant de remplir la base de sable fin pour stabiliser les outils utilisés au sol (berceau nuque, rouleau plantaire).
+- [ ] **Option Chaud / Froid :** Cavité calibrée pour insérer une mini-poche de gel réfrigérant ou une bille chauffante.
+
+---
+
+## 4. Phase 4 — Morphologie & Écosystème (Long terme)
+
+### 4.1 Calibrage morphologique par photo
+- [ ] Utiliser la caméra du smartphone avec une référence d'échelle standard (carte bancaire ou feuille A4) :
+  * *Mode Détente à deux :* mesure de la largeur de paume pour ajuster la poignée.
+  * *Mode Auto-massage :* estimation de la courbe de la nuque ou de la voûte plantaire.
+
+### 4.2 Écosystème Sport, Bien-être & Fabrication à la demande
+- [ ] **Passerelle Click & Print :** Permettre aux utilisateurs sans imprimante 3D de commander l'impression auprès d'un réseau de makers locaux ou de services d'impression à la demande.
+- [ ] **Partenariats B2B hors secteur médical :** Salles de sport, clubs de course à pied, coachs sportifs, spas et centres de bien-être.

@@ -1,0 +1,59 @@
+{
+  "name": "ergosculpt-3d",
+  "productName": "ErgoSculpt 3D",
+  "version": "2.2.0",
+  "private": true,
+  "description": "ErgoSculpt 3D — Générateur paramétrique d'accessoires de bien-être et détente musculaire imprimables en 3D (.STL / .3MF)",
+  "author": "ErgoSculpt 3D",
+  "type": "module",
+  "main": "electron/main.cjs",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "test": "node --test",
+    "preview": "vite preview",
+    "build:icon": "node scripts/generate-icon.cjs",
+    "codemap": "node scripts/generate-codemap.cjs",
+    "electron:preview": "vite build && electron .",
+    "build:exe": "node scripts/generate-icon.cjs && vite build && electron-builder --win portable && node scripts/clean-release.cjs"
+  },
+  "build": {
+    "appId": "com.ergosculpt3d.app",
+    "productName": "ErgoSculpt 3D",
+    "copyright": "ErgoSculpt 3D — Usage bien-être non médical",
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "dist/**/*",
+      "electron/**/*"
+    ],
+    "win": {
+      "icon": "build/icon.ico",
+      "target": [
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "signExecutable": false
+    },
+    "portable": {
+      "artifactName": "ErgoSculpt-3D-v${version}-Portable.exe"
+    }
+  },
+  "dependencies": {
+    "@fontsource/inter": "^5.1.0",
+    "three": "0.128.0"
+  },
+  "devDependencies": {
+    "autoprefixer": "^10.4.20",
+    "electron": "34.5.8",
+    "electron-builder": "^26.18.0",
+    "postcss": "^8.4.49",
+    "tailwindcss": "^3.4.17",
+    "vite": "^6.2.0"
+  }
+}

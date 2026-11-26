@@ -1,0 +1,163 @@
+{
+  "title": "Code map — ErgoSculpt 3D",
+  "subtitle": "> Générateur paramétrique d'accessoires de bien-être / détente musculaire imprimables en 3D (.STL/.3MF) — app Electron portable, 100 % hors-ligne. 6 zones × 2 modes, 12 variantes de géométrie.",
+  "exclude": ["release/**", "build/**", "public/**"],
+  "entryPoints": ["electron/main.cjs", "src/bootstrap.js", "src/app.js"],
+  "domScan": ["src", "electron"],
+  "roles": {
+    "src/app.js": "Application complète : état, thème, sécurité, moteur 3D, exports STL/3MF. Tout le produit.",
+    "src/data/zones.js": "6 zones × 2 modes : libellés FR, instructions, matériaux, poids/minutes de base.",
+    "src/export/mesh-validation.js": "Validation maillage : ouvert / non-manifold / dégénéré (tolérance 1e-5 mm).",
+    "src/export/stl.js": "Encodeur STL binaire.",
+    "src/export/zip.js": "Encodeur ZIP maison (sans dépendance).",
+    "src/export/three-mf.js": "Fragment XML 3MF `<object>` + échappement XML (les `<model>`/`<build>` sont assemblés dans `src/app.js`).",
+    "src/changelog.js": "Historique des versions affiché dans le modal changelog.",
+    "src/bootstrap.js": "Point d’entrée ESM : injecte `window.ERGO_APP_VERSION` et `window.ERGO_CHANGELOG`.",
+    "src/style.css": "Styles : utilitaires Tailwind + CSS custom.",
+    "index.html": "DOM complet : 1 id par contrôle UI (contrat avec `src/app.js`).",
+    "electron/main.cjs": "Fenêtre Electron : menu, sauvegarde portable, dialogues natifs.",
+    "electron/preload.cjs": "Pont contexteIsolation (`ergoSculptStorage`).",
+    "tests/export.test.js": "Tests `node:test` : exports, zones, géométrie, regex electron.",
+    "scripts/generate-icon.cjs": "Génération `build/icon.png`, `public/icon.png`, `build/icon.ico`.",
+    "scripts/clean-release.cjs": "Finalisation du dossier `release/` (copie docs, préserve `settings/`).",
+    "scripts/generate-codemap.cjs": "Générateur de cette carte (copie du moteur partagé `I:\\IA Apps\\.codemap`)."
+  },
+  "jumpTable": [
+    { "task": "Modifier la géométrie d’une variante de zone", "file": "src/app.js", "token": "function rebuild3DModel()" },
+    { "task": "Branche d’une variante précise (12 variantes)", "file": "src/app.js", "token": "state.zoneId === 'neck' && state.mode === 'self'" },
+    { "task": "Moteur géométrique : tube sculpté (corps principal)", "file": "src/app.js", "token": "function createSculptedTube(" },
+    { "task": "Moteur géométrique : révolution / plateau de base", "file": "src/app.js", "token": "function createSculptedRevolutionGeometry(" },
+    { "task": "Moteur géométrique : base vissée rigide", "file": "src/app.js", "token": "function createSculptedBasePlate(" },
+    { "task": "Filetage : dents, enveloppe, jeu réglable", "file": "src/app.js", "token": "function getThreadSpecs(" },
+    { "task": "Filetage : boss taraudé mâle rigide", "file": "src/app.js", "token": "function createRigidThreadedBossGeometry(" },
+    { "task": "Filetage : embout taraudé femelle", "file": "src/app.js", "token": "function createThreadedSleeveGeometry(" },
+    { "task": "Goupilles d’alignement Ø6 + plat anti-rotation", "file": "src/app.js", "token": "function createAlignmentDowelMesh(" },
+    { "task": "Coupe : choix 1 pièce / 2 moitiés à coller", "file": "src/app.js", "token": "function getEffectiveSplitKind(" },
+    { "task": "Scène Three.js : caméra, lumières, viewport", "file": "src/app.js", "token": "function initThree(" },
+    { "task": "Cotes (dimensions L×P×H)", "file": "src/app.js", "token": "function updateDimensionsOverlay(" },
+    { "task": "Vues assemblé / éclaté, pose usage / plateau", "file": "src/app.js", "token": "function setExplodedView(" },
+    { "task": "Thème jour / nuit", "file": "src/app.js", "token": "function applyTheme(" },
+    { "task": "Persistance des réglages (settings/settings.json)", "file": "src/app.js", "token": "function applyLoadedSettings(" },
+    { "task": "Verrou de sécurité (3 cases à cocher)", "file": "src/app.js", "token": "function isSafetyValid(" },
+    { "task": "Export STL : flux complet", "file": "src/app.js", "token": "function exportSTL(" },
+    { "task": "Export STL : un fichier par pièce + ZIP", "file": "src/app.js", "token": "function exportSeparatedStlZip(" },
+    { "task": "Validation avant export (unités + maillage)", "file": "src/app.js", "token": "function validateExportUnits(" },
+    { "task": "Export 3MF : construction de l’archive", "file": "src/app.js", "token": "function build3MFArchiveData(" },
+    { "task": "Export 3MF : placement en grille sur le plateau", "file": "src/app.js", "token": "function packPlateUnits2D(" },
+    { "task": "Liste des unités exportables (rôles, orientations)", "file": "src/app.js", "token": "function collectExportUnits(" },
+    { "task": "Modal paramètres d’impression STL", "file": "src/app.js", "token": "function openStlParamsModal(" },
+    { "task": "Catalogue des slicers (3MF)", "file": "src/app.js", "token": "const SLICERS = [" },
+    { "task": "Textes FR, matériaux, poids d’une zone", "file": "src/data/zones.js", "token": "export const ZONES = [" },
+    { "task": "Validation du maillage (tolérance 1e-5 mm)", "file": "src/export/mesh-validation.js", "token": "validateTriangleMesh" },
+    { "task": "Encodeur STL binaire", "file": "src/export/stl.js", "token": "buildBinaryStl" },
+    { "task": "Historique des versions (changelog in-app)", "file": "src/changelog.js", "token": "export const CHANGELOG = [" },
+    { "task": "Fenêtre Electron / menu / dialogues", "file": "electron/main.cjs", "token": "function createMainWindow(" },
+    { "task": "Sauvegarde portable des réglages (côté Node)", "file": "electron/main.cjs", "token": "function setupSettingsHandlers(" },
+    { "task": "Tests (node:test)", "file": "tests/export.test.js", "token": "import test from 'node:test'" }
+  ],
+  "symbols": {
+    "src/app.js": [
+      "ensureOutwardWinding",
+      "buildClosedRingMeshGeometry",
+      "buildClosedTorusMeshGeometry",
+      "getThreadSpecs",
+      "threadWave",
+      "threadEnvelope",
+      "createSculptedRevolutionGeometry",
+      "createSculptedBasePlate",
+      "createThreadedCapGeometry",
+      "createRigidThreadedBossGeometry",
+      "createThreadedSleeveGeometry",
+      "createSculptedTube",
+      "flatKeyProfileFn",
+      "createAlignmentDowelMesh",
+      "appendSocketRings",
+      "getEffectiveSplitKind",
+      "createScrewedTpuCapMesh",
+      "createPeanutRigidCoreGeometry",
+      "createFootRigidCoreGeometry",
+      "buildPeanutHalfGeo",
+      "buildFootHalfGeo",
+      "collectExportUnits",
+      "packPlateUnits2D",
+      "validateExportUnits",
+      "build3MFArchiveData",
+      "exportSTL",
+      "exportSeparatedStlZip"
+    ]
+  },
+  "symbolRoles": {
+    "src/app.js": {
+      "ensureOutwardWinding": "Réoriente les faces vers l’extérieur (winding).",
+      "buildClosedRingMeshGeometry": "Maillage fermé à partir d’anneaux de révolution.",
+      "buildClosedTorusMeshGeometry": "Maillage fermé tore (rouleaux).",
+      "getThreadSpecs": "Jeu de filetage réglable (3 crans 0,15 / 0,25 / 0,40 mm).",
+      "threadWave": "Profil hélicoïdal du filetage.",
+      "threadEnvelope": "Enveloppe conique du filetage (tip conique 45°).",
+      "createSculptedRevolutionGeometry": "Révolution générique (point polaire → anneaux).",
+      "createSculptedBasePlate": "Plateau / semelle plate (Z = 0 mm).",
+      "createThreadedCapGeometry": "Capuchon vissé avec taraudage femelle.",
+      "createRigidThreadedBossGeometry": "Boss mâle vissé dans un corps rigide PLA+/PETG.",
+      "createThreadedSleeveGeometry": "Manchon taraudé pour embout TPU.",
+      "createSculptedTube": "Tube sculpté : corps principal, goupilles, sockets, caps.",
+      "flatKeyProfileFn": "Profil de plat anti-rotation (section en D).",
+      "createAlignmentDowelMesh": "Goupille d’alignement Ø6 mm + boss plat.",
+      "appendSocketRings": "Anneaux de logement (perçage + fond conique).",
+      "getEffectiveSplitKind": "Décide du type de coupe effectif (none / longitudinal / transverse).",
+      "createScrewedTpuCapMesh": "Assemblage embout TPU vissé sur le boss.",
+      "createPeanutRigidCoreGeometry": "Noyau rigide « peanut » (rouleaux bas du dos).",
+      "createFootRigidCoreGeometry": "Noyau rigide « foot » (voûte plantaire).",
+      "buildPeanutHalfGeo": "Helper local : demi-peanut avec plat anti-rotation.",
+      "buildFootHalfGeo": "Helper local : demi-rouleau plantaire avec plat anti-rotation.",
+      "collectExportUnits": "Collecte les unités exportables (rôles + orientations).",
+      "packPlateUnits2D": "Placement en grille compacte sur le plateau (3MF).",
+      "validateExportUnits": "Blocage export si unités ou maillage invalides.",
+      "build3MFArchiveData": "Archive 3MF multi-objets (1 object par pièce).",
+      "exportSTL": "Point d’entrée export STL (pièce unique / ZIP).",
+      "exportSeparatedStlZip": "ZIP de fichiers STL séparés (1 fichier par pièce)."
+    }
+  },
+  "invariants": [
+    {
+      "title": "UI en français (1 exception connue)",
+      "detail": "Libellés FR dans `index.html` + `src/app.js`. Exception : badge `Open Source` de la carte OrcaSlicer (`src/app.js:4572`)."
+    },
+    {
+      "title": "Jamais `alert()` / `confirm()`",
+      "detail": "Utiliser les modales (`openStlParamsModal`, `openSlicerModal`) et `showToast()`."
+    },
+    {
+      "title": "3 cases de sécurité obligatoires",
+      "detail": "`chk-medical`, `chk-anatomy`, `chk-print` → `isSafetyValid()` avant tout .STL/.3MF (re-vérifié à chaque point d’export)."
+    },
+    {
+      "title": "Validation export",
+      "detail": "`validateExportUnits()` → `validateTriangleMesh()` : ouvert / non-manifold / dégénéré (tolérance 1e-5 mm)."
+    },
+    {
+      "title": "src/app.js est importable en Node",
+      "detail": "Les usages de `window` sont gardés : importable pour les tests de régression géométrique (`node --test`)."
+    },
+    {
+      "title": "Bump de version en lockstep",
+      "detail": "package.json → src/changelog.js → CHANGELOG.md → RELEASE_NOTES_v<x>.md → `<title>` de index.html."
+    },
+    {
+      "title": "Titre de fenêtre = 3 sources",
+      "detail": "`index.html` `<title>` (secours), `document.title` (runtime, `renderChangelog()`), `BrowserWindow.title` (main.cjs, version réelle)."
+    },
+    {
+      "title": "Le dépôt n’est pas versionné (git)",
+      "detail": "Pas de rollback automatique : toute modif de `src/app.js` doit passer `node --test`."
+    }
+  ],
+  "flows": [
+    "Flux : `index.html` (ids) + `src/data/zones.js` (ZONES) → `state` (`src/app.js:80`) → `rebuild3DModel()` (rendu viewport) ou `collectExportUnits()` → `validateExportUnits()` → `validateTriangleMesh()` → exports.",
+    "Chaîne d’export réelle : `exportSTL()` → `buildStlExport()` → `buildBinaryStl()` · `exportSeparatedStlZip()` → `buildZipArchive()` → `buildZip()` · `export3MF()` → `build3MFArchiveData()` → `buildZipArchive()` → `buildZip()`.",
+    "Garde-fou sécurité : `handleExportClick()` appelle **2 fonctions sœurs** — `validateSafetyCheckboxes()` (erreur + scroll) et `isSafetyValid()` (test des 3 cases) — avant toute écriture de fichier. `validateSafetyCheckboxes()` ne rappelle pas `isSafetyValid()`.",
+    "Les 12 variantes de `rebuild3DModel()` sont des blocs `if / else if` sur `state.zoneId` + `state.mode` — voir §6 de cette carte pour les plages de lignes exactes."
+  ],
+  "notes": [
+    "Les 12 titres produits de §6 sont lus dans `src/data/zones.js` (source unique) : ne pas les recopier dans la config."
+  ]
+}

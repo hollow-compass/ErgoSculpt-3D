@@ -1,0 +1,165 @@
+/** Zone profiles used by the UI, model generator and export recommendations. */
+export const ZONES = [
+      {
+        id: 'neck',
+        name: 'Nuque & Cervicales',
+        icon: `<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4a4 4 0 100 8 4 4 0 000-8zm-3 9h6l1 7H8l1-7z"/>`,
+        self: {
+          title: 'Berceau Sous-Occipital Autonome',
+          subtitle: 'Semelle 100 % plate au sol • Piliers collerettes & gorge vertébrale',
+          instructions: 'Allongez-vous sur le dos sur un tapis et placez la semelle plate du berceau sous la base du crâne (jamais sur les vertèbres). Laissez le poids de la tête relâcher les tensions pendant 2 minutes sans forcer.',
+          materials: ['PLA+', 'TPU 95A'],
+          infill: '30% Gyroïde',
+          perimeters: 4,
+          supports: 'Aucun support requis (semelle plate à Z = 0 mm)',
+          baseWeight: 76,
+          baseMinutes: 145
+        },
+        partner: {
+          title: 'Fourche Occipitale Ergonomique',
+          subtitle: 'Manche à 3 empreintes digitales • Nervure dorsale & dos plat',
+          instructions: 'La personne est allongée sur le dos. Placez les deux embouts de part et d’autre de la nuque (hors colonne) et effectuez des mouvements lents et très doux.',
+          materials: ['PETG'],
+          infill: '35% Gyroïde',
+          perimeters: 4,
+          supports: 'Aucun support requis (orientée à plat sur dos plat)',
+          baseWeight: 52,
+          baseMinutes: 100
+        }
+      },
+      {
+        id: 'shoulders',
+        name: 'Trapèzes & Épaules',
+        icon: `<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 17c2-5 5-7 8-7s6 2 8 7M12 10V6"/>`,
+        self: {
+          title: 'Canne de Levier Scapulaire (J-Hook)',
+          subtitle: 'Manche cylindrique Ø 29 mm • Galet de préhension & crochet 180°',
+          instructions: 'Passez le crochet par-dessus votre épaule, posez l’embout arrondi sur le muscle trapèze (jamais sur l’os de l’omoplate) et tirez doucement la poignée vers le bas.',
+          materials: ['PETG'],
+          infill: '45% Cubic',
+          perimeters: 5,
+          supports: 'Aucun support requis (orientée à plat sur flanc plat)',
+          baseWeight: 105,
+          baseMinutes: 195
+        },
+        partner: {
+          title: 'Dôme « Thumb-Saver » Tripode',
+          subtitle: 'Calotte palmaire tri-lobe • Cône 40° sans support',
+          instructions: 'Placez la large calotte supérieure au creux de votre paume, doigts calés dans les 3 empreintes, et exercez des pressions circulaires progressives sur le muscle.',
+          materials: ['PLA+', 'TPU 95A'],
+          infill: '40% Gyroïde',
+          perimeters: 4,
+          supports: 'Aucun support requis (inversé à plat sur sa calotte)',
+          baseWeight: 64,
+          baseMinutes: 115
+        }
+      },
+      {
+        id: 'lumbar',
+        name: 'Bas du dos / Lombaires',
+        icon: `<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 4v16m6-16v16M7 9h10M7 15h10"/>`,
+        self: {
+          title: 'Double Rouleau « Peanut » Déchargé',
+          subtitle: 'Cylindrique roulant • Cannelures & embouts plats 45°',
+          instructions: 'Placez l’outil entre le bas de votre dos et un mur, colonne bien centrée dans la gorge de dégagement, puis fléchissez légèrement les jambes en douceur.',
+          materials: ['TPU 95A'],
+          infill: '35% Gyroïde',
+          perimeters: 4,
+          supports: 'Aucun support requis (orienté debout sur face plate 45°)',
+          baseWeight: 98,
+          baseMinutes: 185
+        },
+        partner: {
+          title: 'Lame de Massage Ailée Bi-Manuelle',
+          subtitle: 'Double poignée sculptée • Nervure dorsale & face plate',
+          instructions: 'Avec une huile de massage, tenez les deux extrémités et faites glisser l’arête courbe de bas en haut sur les muscles lombaires (jamais sur la colonne).',
+          materials: ['PETG'],
+          infill: '30% Gyroïde',
+          perimeters: 4,
+          supports: 'Aucun support requis (orientée à plat sur face dorsale)',
+          baseWeight: 78,
+          baseMinutes: 145
+        }
+      },
+      {
+        id: 'foot',
+        name: 'Voûte plantaire',
+        icon: `<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16c0-4 2-9 5-9s4 4 4 8c0 2-1.5 3-4.5 3S7 18 7 16z"/>`,
+        self: {
+          title: 'Rouleau Plantaire Concave Stabilisé',
+          subtitle: 'Voûte cannelée • Collerettes striées anti-glisse plates 45°',
+          instructions: 'En position assise, posez le rouleau au sol, placez l’arche du pied au centre et faites rouler doucement d’avant en arrière pendant 2 minutes.',
+          materials: ['PLA+', 'TPU 95A'],
+          infill: '30% Gyroïde',
+          perimeters: 4,
+          supports: 'Aucun support requis (orienté debout sur collerette plate)',
+          baseWeight: 82,
+          baseMinutes: 155
+        },
+        partner: {
+          title: 'Stylet Bien-être Plantaire Double Embout',
+          subtitle: 'Bagues de prise • Méplat longitudinal anti-roulement',
+          instructions: 'Maintenez le pied d’une main et utilisez l’embout large pour masser le talon, puis l’embout arrondi par pressions douces sous la voûte plantaire.',
+          materials: ['PLA+'],
+          infill: '35% Gyroïde',
+          perimeters: 4,
+          supports: 'Aucun support requis (orienté à plat sur son méplat)',
+          baseWeight: 46,
+          baseMinutes: 88
+        }
+      },
+      {
+        id: 'forearm',
+        name: 'Avant-bras & Poignets',
+        icon: `<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 15l7-7 7 7"/>`,
+        self: {
+          title: 'Pince de Détente Unilatérale en C',
+          subtitle: 'Nervure dorsale • Patin d’appui externe & flanc plat',
+          instructions: 'Glissez votre avant-bras à l’intérieur de l’anneau en C et appuyez doucement le patin dorsal sur votre cuisse ou votre bureau tout en tournant le poignet.',
+          materials: ['PETG', 'TPU 95A'],
+          infill: '35% Gyroïde',
+          perimeters: 4,
+          supports: 'Aucun support requis (orientée à plat sur flanc plat)',
+          baseWeight: 58,
+          baseMinutes: 110
+        },
+        partner: {
+          title: 'Selle de Massage Avant-Bras',
+          subtitle: 'Poignée supérieure sculptée • Collerettes & flanc plat',
+          instructions: 'Posez la gorge courbe sur l’avant-bras du receveur et glissez lentement du poignet vers le coude avec une pression légère.',
+          materials: ['PETG'],
+          infill: '30% Gyroïde',
+          perimeters: 4,
+          supports: 'Aucun support requis (orientée à plat sur flanc plat)',
+          baseWeight: 62,
+          baseMinutes: 118
+        }
+      },
+      {
+        id: 'legs',
+        name: 'Jambes (cuisses & mollets)',
+        icon: `<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 3h8l-1 7 3 11h-4l-2-7-2 7H6l3-11-1-7z"/>`,
+        self: {
+          title: 'Bâton de Massage à Double Poignée',
+          subtitle: 'Deux poignées latérales • Zone centrale fixe et arrondie',
+          instructions: 'Tenez les deux poignées et faites glisser doucement la zone centrale arrondie sur les muscles des cuisses ou des mollets. Évitez les genoux.',
+          materials: ['PETG', 'TPU 95A'],
+          infill: '35% Gyroïde',
+          perimeters: 4,
+          supports: 'Pose à plat suggérée; supports à vérifier dans le slicer',
+          baseWeight: 96,
+          baseMinutes: 180
+        },
+        partner: {
+          title: 'Outil à Manche et Tête Double Arrondie',
+          subtitle: 'Prise centrale sculptée • Deux embouts arrondis',
+          instructions: 'Tenez la prise centrale et déplacez lentement les deux embouts arrondis sur les muscles des cuisses ou des mollets. Évitez les genoux et adaptez la pression au confort de la personne.',
+          materials: ['PETG', 'TPU 95A'],
+          infill: '35% Gyroïde',
+          perimeters: 4,
+          supports: 'Pose à plat suggérée; supports à vérifier dans le slicer',
+          baseWeight: 88,
+          baseMinutes: 165
+        }
+      }
+    ];

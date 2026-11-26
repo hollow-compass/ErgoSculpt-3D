@@ -1,0 +1,74 @@
+# ErgoSculpt 3D v2.2.0
+
+**ErgoSculpt 3D** est un générateur paramétrique 3D d'accessoires de **bien-être, détente musculaire et récupération sportive** imprimables en 3D (`.STL` et `.3MF`), livré sous forme d'exécutable Windows portable **100 % hors-ligne**.
+
+> **Usage bien-être non médical :** Les objets générés ne sont pas des dispositifs médicaux. Ils ne remplacent pas un avis ou un soin dispensé par un professionnel de santé qualifié.
+
+---
+
+## Fonctionnalités clés
+
+- **12 variantes paramétriques** : 6 zones (*Nuque & Cervicales*, *Trapèzes & Épaules*, *Bas du dos / Lombaires*, *Voûte plantaire*, *Avant-bras & Poignets*, *Jambes — cuisses & mollets*) × 2 modes (*Auto-massage* et *Par un proche*). Les exports vérifient les triangles dégénérés, les arêtes ouvertes et l’orientation des arêtes; ce contrôle ne constitue pas une certification d’imprimabilité ni un contrôle des auto-intersections.
+- **Mode `1 pièce (direct) | 2 moitiés à coller` (coupe et pose à plat proposées; à vérifier dans le slicer)** :
+  - **Coupe longitudinale + 3 goupilles d’alignement Ø 6 mm** proposée sur les outils manuels coplanaires (2 extrémités + milieu, logements percés dans les deux plans de joint : aucun sens de montage possible).
+  - **Coupe transversale + goupille cannelée 45°** proposée sur certains modèles de révolution.
+  - Conservation automatique en 1 pièce sur les modèles déjà optimaux (*Berceau Sous-Occipital* et rouleaux vissés TPU).
+- **Réglages rapides sur 3 crans exacts** :
+  - *Arrondi des points de contact* (`Large & Doux` · `Équilibré` · `Ciblé & Ferme`)
+  - *Gabarit anatomique* (`Compact (S)` · `Standard (M)` · `Large (L)`)
+  - *Texture de surface* (`Lisse` · `Ondulée` · `Texturée`)
+- **Mode bi-matière `Monobloc | Embouts vissés (TPU)`** :
+  - Vis mâle générée dans le corps rigide (PLA+ / PETG, pas hélicoïdal `2,4 mm` à 45°); supports et tolérances doivent être vérifiés avec le slicer et l’imprimante utilisés.
+  - **Taraudage femelle dans les embouts / manchons souples TPU** (95A / 85A, bague moletée de serrage à la main, plafond interne conique 45°).
+  - Jeu de filetage réglable sur 3 crans (`Serré 0,15 mm` · `Standard 0,25 mm` · `Large 0,40 mm`) et vue 3D `Assemblé | Éclaté`.
+- **Visualisation 3D plein cadre adaptative & exports en objets séparés (pose suggérée, `Z = 0 mm`)** :
+  - Fenêtre 3D fluide s'adaptant automatiquement à la taille de l'écran et de la fenêtre + bouton **`Agrandir`** plein cadre (`Échap`) et bascule **`Usage | Plateau`**.
+  - **`.STL`** : pièce unique ou **archive `.ZIP` de fichiers `.STL` séparés** (1 fichier `.STL` indépendant par pièce + téléchargement direct pièce par pièce) pour réorganiser librement votre plateau.
+  - **`.3MF`** multi-objets : **1 `<object>` par pièce physique**, centré et positionné en grille compacte avec les transformations 3MF. La possibilité de déplacer et réorienter séparément les pièces dépend du slicer et reste à vérifier dans le logiciel choisi.
+- **Interface confort & sécurité intégrée** : Mode Jour / Nuit, bascule `Plein | Filaire`, validation obligatoire des 3 engagements *Mentions & Sécurité* avant tout téléchargement, et sauvegarde portable automatique dans `settings/settings.json`.
+- **Cotes 3D** : affichage autour du modèle de la largeur, profondeur et hauteur en millimètres, recalculées selon les paramètres; bouton pour masquer les cotes, automatiquement masquées en vue éclatée ou dans une petite fenêtre.
+- **Zone Jambes** : bâton manuel à deux poignées avec contact central fixe et arrondi en auto-usage; outil à manche avec tête double arrondie pour un proche. Les deux formes suivent les réglages TPU vissé et découpe longitudinale.
+
+Les réglages et matériaux affichés sont des recommandations indicatives. La géométrie doit être inspectée dans le slicer et la pièce imprimée doit être validée pour l’usage et la machine envisagés. Les fichiers `.3MF` contiennent la géométrie et un mémo; ils ne configurent pas automatiquement le slicer.
+
+---
+
+## Utilisation rapide (Windows Portable)
+
+1. Ouvrez le dossier `release/` et double-cliquez sur **`ErgoSculpt-3D-v1.7.0-Portable.exe`**.
+2. Aucune installation ni connexion Internet n'est nécessaire.
+3. Vos préférences d'interface et de configuration sont enregistrées automatiquement dans `settings/settings.json` (les 3 cases de sécurité restent toujours à confirmer avant téléchargement).
+
+### Contenu du dossier portable (`release/`)
+
+```text
+release/
+├── ErgoSculpt-3D-v1.7.0-Portable.exe   # Application portable Windows (x64)
+├── ErgoSculpt-3D.ico                   # Icône Windows dédiée
+├── README.md                           # Ce guide rapide
+├── CHANGELOG.md                        # Historique complet des versions
+├── documentation/                      # Notes de version détaillées & feuille de route
+└── settings/
+    └── settings.json                   # Préférences utilisateur sauvegardées localement
+```
+
+---
+
+## Développement & Compilation
+
+```bash
+npm install
+npm run dev              # Serveur de développement Vite
+npm run build            # Build de production hors-ligne (dist/)
+npm test                 # Tests des validateurs et des encodeurs d’export
+npm run electron:preview # Aperçu bureau Electron
+npm run build:exe        # Génère l'icône, le bundle, l'exe portable et prépare release/
+```
+
+---
+
+## Documentation
+
+- [CHANGELOG.md](./CHANGELOG.md) — historique complet (`v1.0.0` → `v2.2.0`).
+- [RELEASE_NOTES_v2.2.0.md](./RELEASE_NOTES_v2.2.0.md) (ou `./RELEASE_NOTES_v2.2.0.md` à la racine du dépôt) — détail des nouveautés de la version `2.2.0`.
+- [codemap.md](./codemap.md) — index de navigation du code (ancres `fichier:ligne`, sections de `src/app.js`, 12 variantes zone × mode, contrat DOM). Généré par `node scripts/generate-codemap.cjs`.
