@@ -4,6 +4,13 @@
 `codemap.md` is the navigation index for audits: task → `file:line` anchors, `src/app.js` section map, the 12 zone×mode geometry branches, the DOM id contract and the export validation chain. **Read it instead of grepping/exploring the repo.** Regenerate it after any structural change to `src/app.js`:
 - `node scripts/generate-codemap.cjs` — rewrites `codemap.md` from the sources (fast, deterministic, no dependency). Line numbers and anchors are re-located on every run, so the map cannot silently drift.
 
+## Git
+
+- **Local** repo, branch `main`, **no remote**. Identity lives in the repo's **local** config (`git config user.name` / `user.email`), not globally.
+- `git` is MinGit (`%LOCALAPPDATA%\Programs\MinGit\cmd`): missing from PATH in already-open shells, available in new ones.
+- Never committed (`.gitignore`): `node_modules/`, `dist/`, `release/`, `build/`, `coverage/`, `*.tsbuildinfo`, `codemap.md`.
+- `codemap.md` is **generated**: after a structural change run `node scripts/generate-codemap.cjs --check` (exit 1 = stale), regenerate — do not commit the map.
+
 ## What it is
 Electron portable app generating 3D print assets (.STL/.3MF) for "bien-être / détente musculaire" accessories; 6 zones (neck, shoulders, lumbar, foot, forearm, legs) x 2 modes (self / partner).
 
