@@ -62,46 +62,92 @@ src/data/zones.i18n.js   # traductions structurées du catalogue
 - `showToast()` traduit titre et message : les 14 notifications sont couvertes sans être réécrites.
 
 ### 2.3 Locale et persistance
-- Ordre : `settings.locale` → `navigator.languages` ∩ langues supportées → `fr`.
-- `document.documentElement.lang` mis à jour ; `<title>` et meta description par locale.
-- Sélecteur discret dans l'en-tête (`data-action="setLocale" data-value="en"`), persistant.
+- Ordre : choix explicite (`localStorage` / réglages) → `navigator.languages` ∩ langues supportées → `fr`.
+- `document.documentElement.lang` mis à jour ; `<title>` traduit par locale.
 - Aucun paramètre d'URL lu sans liste blanche (garde-fou `release-check --i18n`).
+
+### 2.4 Sélecteur de langue manuel (exigence)
+
+**Contrôle retenu : `<select>` natif compact dans l'en-tête**, pas un menu maison.
+
+```html
+<label for="locale-select" class="sr-only">Langue</label>
+<select id="locale-select" data-action="setLocale" data-event="change" data-with-value
+        class="…" aria-label="Langue de l'interface">
+  <option value="fr">FR</option>
+  <option value="en">EN</option>
+  <option value="es">ES</option>
+  <option value="de">DE</option>
+</select>
+```
+
+| Point | Décision | Raison |
+| --- | --- | --- |
+| Contrôle | `<select>` natif, libellés `FR / EN / ES / DE` | accessible au clavier, sélecteur système sur mobile (iOS/Android), zéro JS de popup, zéro piège de focus |
+| Drapeaux | **non** | une langue n'est pas un pays (EN ≠ UK/US, ES ≠ ES-only) |
+| Comportement | `setLocale(valeur)` puis **rechargement** (`location.reload()`) | le DOM courant est déjà dans la langue précédente ; recharger garantit une traduction propre (le texte FR est la clé) plutôt qu'un mélange |
+| Persistance | `localStorage` (`ergosculpt.locale`) **et** `settings.locale` | survit au redémarrage de l'application de bureau, et le réglage est exportable |
+| Première visite | `navigator.languages`, repli `fr` | un anglophone arrive directement en anglais |
+| Place | en-tête, à gauche du thème | visible sur les deux onglets, ne dépend pas du panneau sécurité |
+| Visibilité | masqué tant qu'**une seule** langue est disponible | pas de sélecteur à une entrée pendant les lots intermédiaires |
+| Titre du document | `document.title = t(base)` après changement | sinon l'onglet reste en français |
+| A11y | `<label class="sr-only">`, `aria-label`, focus visible | conforme AA |
+
+**Recette du sélecteur** : présent/absent selon les dictionnaires disponibles ; changement FR→EN→DE→ES→FR ; après rechargement, langue conservée et `<html lang>` correct ; titre d'onglet traduit ; aucun débordement d'en-tête (vérifié à 1 500 px et 1 024 px) ; clavier (Tab + flèches + Entrée).
+
+### 2.5 Le cas des phrases découpées par le balisage
+
+31 fragments dans l'inventaire (phrases contenant `<strong>`/`<code>`), par exemple les 3 cases de sécurité,
+la bannière « Usage bien-être », la carte de don, les avertissements d'export.
+→ Poser `data-t` sur le conteneur (≈ 12 éléments) : le texte complet devient **une** clé.
+→ Effet assumé : en langue traduite, la phrase est remplacée d'un bloc (la mise en gras interne est perdue) ;
+en français, le balisage d'origine est conservé puisque rien n'est remplacé.
+
 
 ## 3. Lots et versions
 
 | Lot | Version | Contenu | Effort |
 | --- | --- | --- | --- |
 | I1 — socle | **v2.9.0** ✅ | module `src/i18n/`, traduction automatique du DOM, `fmtNum`, `--i18n` | livré |
-| I2 — anglais | **v2.10.0** | `en.js` complet (530 chaînes), sélecteur, persistance, `<html lang>`, recette | 1 j |
-| I3 — ES / DE | **v2.11.0** | deux dictionnaires + recette de longueur (DE plus long) | 1,5 j |
+| I2 — anglais | **v2.10.0** | `en.js` (~190 clés), **sélecteur manuel**, `data-t` des 12 conteneurs, persistance, recette | 1–1,5 j |
+| I3 — ES / DE | **v2.11.0** | deux dictionnaires + recette de longueur (l'allemand est ~15 % plus long) | 1,5 j |
 | I4 — SEO (option) | — | `/en/`, `/de/` pré-générés, `hreflang`, titres/descriptions | 1 j |
 | I5 — IT / PT / NL | — | à la demande, même mécanique | 0,5 j/langue |
 
 ## 4. Détail des tâches
 
 ### T1. Infrastructure `src/i18n/index.js` — ✅ v2.9.0
-- `SUPPORTED_LOCALES = ['fr', 'en', 'es', 'de']`, `LOCALE_META` (libellé, `Intl` locale).
-- `t(key, params)`, `hasKey`, `fmtNum`, `setLocale(locale, { persist })`.
-- `applyStaticTranslations(root = document)` : parcourt `[data-t]`, remplace texte/attributs.
-- **Recette** : `t('inconnu')` renvoie la clé ; `setLocale('fr')` restaure l'identique ; aucune exception si `localStorage` refuse.
+- `LOCALES` (libellé, locale `Intl`, dictionnaire), `DEFAULT_LOCALE`, `LOCALE_STORAGE_KEY`.
+- `t(texte, params)`, `normalizeKey`, `setLocale`, `initLocale`, `translateTree`, `watchTranslations`, `fmtNum`, `collectTranslatableStrings`.
+- **Recette** : `t('inconnu')` renvoie la clé ; `setLocale('fr')` restaure l'identique ; aucune exception si `localStorage` refuse. ✅ (6 tests dédiés)
 
-### T2. Extraction du HTML (168 textes + 36 attributs) — ✅ v2.9.0, automatique
-- Ajout de `data-t` (+ `data-t="title"` etc.) sur les nœuds concernés, **sans toucher au texte FR**.
-- Fichiers : `index.html`.
-- **Recette** : en FR, comparaison du DOM rendu avant/après (aucun écart) ; `--i18n` liste les clés.
+### T2. Extraction du HTML — ✅ v2.9.0, automatique
+- Aucun marquage : parcours des nœuds texte et des attributs `title` / `aria-label` / `placeholder` / `alt`.
+- **Exception** : 31 fragments issus du balisage → `data-t` sur ≈ 12 conteneurs (§2.5), **à faire en I2**.
+- **Recette** : en FR, DOM rendu identique ; en EN, aucune phrase restée en français dans les panneaux.
 
 ### T3. Extraction de `src/app.js` — ✅ v2.9.0 (observateur DOM + `showToast`)
-- Envelopper chaque libellé dans `t(...)` ; convertir les `innerHTML` en interpolations `t()`.
-- Zones : `tZone` + `src/data/zones.i18n.js`.
-- **Recette** : en FR, 0 changement visuel ; les 14 toasts, 6 cartes de zones, 6 cartes de slicers, rapports plateau et modals vérifiés.
+- Rendu dynamique couvert par `watchTranslations` ; toasts par `showToast`.
+- Restent à traiter en I2 : les libellés **composés** (nombres + unités dans une phrase) — repli FR assumé tant qu'ils ne sont pas passés par `t(..., {params})`.
 
 ### T4. Nombres et unités — ✅ v2.9.0
-- `fmtNum` sur dimensions, poids, durées, jeu de filetage, rapports de plateau.
-- **Recette** : FR → `1,4 mm` ; EN → `1.4 mm` ; aucune régression sur les valeurs entières.
+- `fmtNum` sur épaisseur de paroi et jeu de filetage (4 sites) ; garde-fou `--i18n` contre tout `replace('.', ',')`.
 
-### T5. Sélecteur de langue + persistance
-- `data-action="setLocale" data-value="xx"` ; `settings.locale` ajouté au schéma existant (settings.json **et** localStorage) ; rechargement à chaud sans `reload()` (le modèle 3D n'est pas reconstruit pour un simple changement de texte).
-- **Recette** : choix conservé après rechargement ; `navigator.language` respecté à la première visite ; `document.documentElement.lang` correct.
+### T5. Sélecteur de langue manuel + persistance — **I2**
+- **Contrôle** : `<select id="locale-select">` natif, options `FR / EN / ES / DE`, `data-action="setLocale" data-event="change" data-with-value` (§2.4).
+- **Comportement** : `setLocale(valeur)` → `localStorage` + réglages → `location.reload()` (le DOM courant est dans une autre langue, le texte FR est la clé) → `document.title = t(base)` au boot.
+- **Visibilité** : masqué tant qu'une seule langue a un dictionnaire non vide.
+- **Persistance** : `settings.locale` ajouté au schéma (`settings.json` **et** `localStorage`), restauré par `initLocale()`.
+- **Recette** : changement FR→EN→DE→ES→FR, langue conservée après redémarrage, `<html lang>` et titre d'onglet corrects, **aucun débordement d'en-tête** à 1 500 px et 1 024 px, navigation clavier complète.
+
+### T5bis. Inventaires et couverture — **I2**
+- `window.__i18nMissing()` : liste les textes FR encore affichés qui ne sont pas dans le dictionnaire actif (boucle de traduction).
+- Cible : **0 fragment FR** dans les panneaux et modals en EN/ES/DE ; l'historique (`#changelog-content`) reste hors périmètre et affiche une mention.
+
+### T5ter. Contenu des dictionnaires — **I2 / I3**
+- **157 textes complets + 34 attributs** (hors historique) + **31 phrases à conteneur `data-t`** ≈ **190 clés**.
+- EN (I2) puis ES + DE (I3) ; l'allemand sert de test de longueur (±15 %).
+- Méthode : dictionnaire de départ → build → `__i18nMissing()` → compléter → revalider, jusqu'à 0 manquant.
 
 ### T6. `release-check --i18n` — ✅ v2.9.0
 - **Couverture** : toute clé utilisée (`t('...')`, `data-t`, `tZone`) existe dans chaque langue (hors FR) ;

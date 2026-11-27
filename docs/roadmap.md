@@ -164,8 +164,10 @@ Ce document suit les évolutions d'**ErgoSculpt 3D** jusqu'à la version **v2.5.
 - [x] v2.9.0 — `release-check --i18n` : dictionnaires valides, `<html lang>` supporté, locale jamais lue depuis l’URL, aucun séparateur décimal codé en dur.
 
 ### 6.2 Anglais (v2.10.0)
-- [ ] `en.js` complet, sélecteur de langue dans l’en-tête, `document.documentElement.lang`, titres et descriptions par locale.
-- [ ] Recette FR/EN : 12 variantes, 4 modals, 3 exports, thèmes, 0 violation CSP.
+- [ ] **Sélecteur de langue manuel** dans l’en-tête (`<select>` natif FR/EN/ES/DE), masqué tant qu’une seule langue est disponible ; changement = persistance + rechargement propre.
+- [ ] `en.js` : ≈ 190 clés (157 textes complets + 34 attributs + 12 phrases à conteneur `data-t`), historique exclu.
+- [ ] Boucle de couverture `window.__i18nMissing()` jusqu’à **0 fragment français** dans les panneaux et modals.
+- [ ] Recette FR/EN : 12 variantes, 4 modals, 3 exports, thèmes, 0 violation CSP, aucun débordement d’en-tête.
 
 ### 6.3 Espagnol & allemand (v2.11.0)
 - [ ] `es.js` et `de.js` + recette de longueur (l’allemand est ~15 % plus long) : aucun débordement de bouton ni de badge.
