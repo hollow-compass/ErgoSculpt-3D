@@ -4,6 +4,29 @@ export const APP_VERSION = pkg.version;
 
 export const CHANGELOG = [
   {
+    version: '2.7.1',
+    date: '27 novembre 2026',
+    title: 'Bundle allégé de moitié : polices latines uniquement',
+    sections: [
+      {
+        heading: 'Polices',
+        items: [
+          'Les polices Inter étaient livrées avec **tous leurs sous-ensembles** (cyrillique, grec, vietnamien, latin-ext) pour 5 graisses, en `woff` **et** `woff2` : environ **1,1 Mo** de fichiers pour ~24 Ko réellement utiles par graisse.',
+          'Seul le sous-ensemble **latin** est désormais embarqué (400 / 500 / 600 / 700 / 800) : il couvre le français et les langues cibles (accents, umlauts, ñ, ç, ã, €). **5 fichiers, ~118 Ko téléchargés** au lieu de 68 fichiers.',
+          'Résultat mesuré : `dist/` passe de **1,95 Mo à 0,98 Mo** (−50 %) ; le transfert initial tombe à **≈ 855 Ko** (≈ 250 Ko compressé).',
+        ],
+      },
+      {
+        heading: 'Vérifications',
+        items: [
+          '`node --test` — 37/37 ; `release-check --release --web` — vert.',
+          'Bundle servi : les 5 graisses se chargent (`document.fonts` : 400 → 800 « loaded »), la police Inter est bien appliquée, les glyphes accentués (É à ç œ ü ß ñ €) sont rendus, **0 requête en échec**, 0 erreur console.',
+          'Aucun changement de géométrie, de mise en page ni de comportement.',
+        ],
+      },
+    ],
+  },
+  {
     version: '2.7.0',
     date: '27 novembre 2026',
     title: 'Version web : la même application, servie en HTTPS',

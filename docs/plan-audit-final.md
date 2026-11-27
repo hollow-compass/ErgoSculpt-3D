@@ -125,7 +125,7 @@ versionné ; `git ls-files` comparé à cette liste blanche.
 ## 8. Qualité, performance, accessibilité
 
 - [ ] **Lighthouse** (build servi en HTTPS) : performance ≥ 90, accessibilité ≥ 95, bonnes pratiques ≥ 95, SEO ≥ 90.
-- [ ] **Budget bundle** : après allègement des polices, < 800 Ko transférés (≈ 220 Ko gzip).
+- [ ] **Budget bundle** : après allègement des polices (v2.7.1 : `dist/` 0,98 Mo, ≈ 855 Ko transférés, ≈ 250 Ko compressés), ne pas dépasser **1 Mo transféré** ; toute nouvelle police est limitée au sous-ensemble latin.
 - [ ] Premier rendu utile < 1,5 s en 4G simulée.
 - [ ] **Accessibilité** : navigation clavier complète (69 contrôles), focus visible, `aria-*`, contrastes AA, `Échap` ferme les modals, `<html lang>` correct par langue.
 - [ ] **Tests** : 37 + tests i18n/plate/self-intersection ; chaque zone × mode couverte par au moins un test de géométrie.

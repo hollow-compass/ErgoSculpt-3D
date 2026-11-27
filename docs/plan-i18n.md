@@ -125,7 +125,7 @@ src/data/zones.i18n.js   # traductions structurées du catalogue
 | Textes légaux | FR fait foi, mention explicite dans les traductions |
 | Invariant `AGENTS.md` « UI text must stay in French » | à remplacer, dans le même commit que I1, par « FR = locale source ; toute chaîne visible passe par `t()` / `data-t` » |
 | `src/changelog.js` (191 entrées) | historique non traduit, mention dans le modal |
-| Polices | sous-ensemble **latin + latin-ext** seulement (≈ 300 Ko au lieu de 1,1 Mo) ; aucune langue non latine au périmètre |
+| Polices | sous-ensemble **latin** seulement (v2.7.1 : ~118 Ko téléchargés, `dist/` 0,98 Mo) ; toute langue hors Latin-1 exigera `latin-ext` en plus |
 | SEO | une seule URL = pas de référencement multilingue ; I4 si nécessaire |
 | CSP | dictionnaires embarqués (modules), aucun `eval`, aucun script tiers → politique inchangée |
 

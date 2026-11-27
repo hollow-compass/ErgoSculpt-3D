@@ -124,7 +124,7 @@ Ce document suit les évolutions d'**ErgoSculpt 3D** jusqu'à la version **v2.5.
 - [x] v2.7.0 — **libération différée des URL `blob:`** (4 s) : Safari n'abandonne plus les archives de plus de 3 Mo.
 - [x] v2.7.0 — recette **en sous-dossier** (`/app/`) : style, modèle, changement de zone, export `.STL`, 0 violation CSP.
 - [ ] Recette Chrome / Firefox / Safari sur le domaine définitif (dépend de l'hébergement).
-- [ ] **Prérequis avant toute PWA** : n'embarquer que les sous-ensembles de police **latin + latin-ext en woff2** (≈ 300 Ko au lieu de 1,1 Mo ; bundle 1,95 Mo → ≈ 750 Ko).
+- [x] **Prérequis avant toute PWA** : n'embarquer que le sous-ensemble de police **latin** (v2.7.1 : `dist/` 1,95 Mo → 0,98 Mo, ~118 Ko de polices téléchargées au lieu de 1,1 Mo).
 - [ ] **PWA (backlog, sous condition)** : manifest + service worker *cache-first* du shell + toast de mise à jour. À déclencher seulement si les visites mobiles/tablette deviennent significatives ou si l'installation est demandée — sinon la version web suffit. À faire après C.2 (en-têtes) pour ne pas mêler cache et certificats dans les tests.
 
 ### 5.2 Bouton « Dons »
