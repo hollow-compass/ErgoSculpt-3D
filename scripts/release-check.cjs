@@ -1,0 +1,215 @@
+#!/usr/bin/env node
+/**
+ * release-check.cjs — vérification de recompilation d'ErgoSculpt 3D.
+ *
+ * À lancer avant ET après chaque build :
+ *   node scripts/release-check.cjs                 # docs + scripts + fichiers temporaires + tests
+ *   node scripts/release-check.cjs --release       # + contrôle du dossier release/ (exe, documentation)
+ *   node scripts/release-check.cjs --no-tests      # saute la suite node --test (2e passage)
+ *   node scripts/release-check.cjs --fix           # supprime les fichiers temporaires détectés
+ *
+ * Code de sortie : 0 = tout est cohérent, 1 = au moins une vérification a échoué.
+ */
+const fs = require('fs');
+const path = require('path');
+const { spawnSync } = require('child_process');
+
+const root = path.join(__dirname, '..');
+const argv = new Set(process.argv.slice(2));
+const wantRelease = argv.has('--release');
+const skipTests = argv.has('--no-tests');
+const fixTemp = argv.has('--fix');
+
+const rel = (p) => path.join(root, p);
+const read = (p) => fs.readFileSync(rel(p), 'utf8');
+const exists = (p) => fs.existsSync(rel(p));
+
+const results = [];
+const pass = (label, detail = '') => results.push({ level: 'ok', label, detail });
+const warn = (label, detail = '') => results.push({ level: 'warn', label, detail });
+const fail = (label, detail = '') => results.push({ level: 'fail', label, detail });
+
+const SKIP_DIRS = new Set(['node_modules', '.git', '.githooks', 'dist', 'build', 'release']);
+const TEMP_FILE = /(\.tmp|\.temp|\.log|\.bak|\.orig|\.rej)$|~$|^(Thumbs\.db|desktop\.ini|\.DS_Store)$/i;
+
+// --- 1. Version en lockstep -------------------------------------------------
+const version = JSON.parse(read('package.json')).version;
+const changelogApp = (read('src/changelog.js').match(/version:\s*'([^']+)'/) || [])[1];
+const changelogMd = (read('CHANGELOG.md').match(/^##\s*\[([^\]]+)\]/m) || [])[1];
+const htmlTitle = (read('index.html').match(/ErgoSculpt 3D v([0-9]+\.[0-9]+\.[0-9]+)/) || [])[1];
+const readmeTitle = (read('README.md').match(/^#\s*ErgoSculpt 3D v([0-9]+\.[0-9]+\.[0-9]+)/m) || [])[1];
+const notesFile = `RELEASE_NOTES_v${version}.md`;
+
+const lockstep = [
+  ['package.json', version],
+  ['src/changelog.js', changelogApp],
+  ['CHANGELOG.md', changelogMd],
+  ['index.html', htmlTitle],
+  ['README.md', readmeTitle],
+];
+const divergent = lockstep.filter(([, v]) => v !== version);
+if (divergent.length) {
+  fail('Version en lockstep', divergent.map(([f, v]) => `${f} = ${v || 'introuvable'}`).join(', ') + ` (attendu ${version})`);
+} else {
+  pass(`Version ${version} en lockstep`, 'package.json, src/changelog.js, CHANGELOG.md, index.html, README.md');
+}
+
+// Notes de version de la version courante
+if (!exists(notesFile)) {
+  fail('Notes de version', `${notesFile} manquant (créer le fichier à la racine)`);
+} else {
+  const notes = read(notesFile);
+  if (notes.includes(`v${version}`)) pass(`Notes de version ${notesFile}`);
+  else fail('Notes de version', `${notesFile} ne mentionne pas v${version}`);
+}
+
+// Le README doit pointer vers les notes de la version courante
+const readme = read('README.md');
+if (!readme.includes(notesFile)) {
+  fail('Liens du README', `le README ne référence pas ${notesFile}`);
+} else if (!readme.includes(`${version}-Portable.exe`)) {
+  fail('Liens du README', `le README ne cite pas ErgoSculpt-3D-v${version}-Portable.exe`);
+} else {
+  pass('Liens du README', 'notes de version + exe de la version courante');
+}
+
+// --- 2. Syntaxe des scripts et modules --------------------------------------
+const syntaxTargets = [
+  ...fs.readdirSync(rel('scripts')).filter((n) => n.endsWith('.cjs')).map((n) => `scripts/${n}`),
+  ...fs.readdirSync(rel('electron')).filter((n) => n.endsWith('.cjs')).map((n) => `electron/${n}`),
+  'src/app.js',
+  'src/bootstrap.js',
+  'src/changelog.js',
+  'src/data/zones.js',
+  'tests/export.test.js',
+  'vite.config.js',
+  'tailwind.config.js',
+  'postcss.config.js',
+].filter(exists);
+
+const syntaxErrors = [];
+for (const file of syntaxTargets) {
+  const res = spawnSync(process.execPath, ['--check', file], { cwd: root, encoding: 'utf8' });
+  if (res.status !== 0) {
+    syntaxErrors.push(`${file}: ${(res.stderr || '').trim().split('\n')[0]}`);
+  }
+}
+if (syntaxErrors.length) fail('Syntaxe des scripts', syntaxErrors.join(' ; '));
+else pass('Syntaxe des scripts', `${syntaxTargets.length} fichiers`);
+
+// --- 3. codemap.md à jour ---------------------------------------------------
+if (!exists('codemap.md')) {
+  fail('codemap.md', 'absent — lancer : node scripts/generate-codemap.cjs');
+} else {
+  const res = spawnSync(process.execPath, ['scripts/generate-codemap.cjs', '--check'], { cwd: root, encoding: 'utf8' });
+  if (res.status === 0) pass('codemap.md à jour', 'ancres re-localisées');
+  else fail('codemap.md périmé', 'lancer : node scripts/generate-codemap.cjs');
+}
+
+// --- 4. Fichiers temporaires ------------------------------------------------
+const junk = [];
+const walk = (dir) => {
+  for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+    if (entry.isDirectory()) {
+      if (SKIP_DIRS.has(entry.name)) continue;
+      walk(path.join(dir, entry.name));
+    } else if (TEMP_FILE.test(entry.name)) {
+      junk.push(path.relative(root, path.join(dir, entry.name)));
+    }
+  }
+};
+walk(root);
+
+// release/ : artefacts electron-builder résiduels (le dossier release/ n'est pas parcouru ci-dessus)
+if (exists('release')) {
+  for (const entry of fs.readdirSync(rel('release'))) {
+    if (/^win-unpacked|^builder-|\.tmp$|\.blockmap$/.test(entry)) junk.push(`release/${entry}`);
+  }
+}
+
+if (junk.length) {
+  if (fixTemp) {
+    for (const file of junk) fs.rmSync(rel(file), { recursive: true, force: true });
+    pass('Fichiers temporaires supprimés', junk.join(', '));
+  } else {
+    fail('Fichiers temporaires', `${junk.join(', ')} — relancer avec --fix pour les supprimer`);
+  }
+} else {
+  pass('Aucun fichier temporaire');
+}
+
+// --- 5. dist/ postérieur aux sources ---------------------------------------
+if (exists('dist/assets')) {
+  const assets = fs.readdirSync(rel('dist/assets')).filter((n) => n.endsWith('.js'));
+  const newestSource = Math.max(
+    ...['src/app.js', 'src/changelog.js', 'index.html', 'src/style.css'].filter(exists).map((f) => fs.statSync(rel(f)).mtimeMs)
+  );
+  const oldestAsset = Math.min(...assets.map((n) => fs.statSync(rel(`dist/assets/${n}`)).mtimeMs));
+  if (!assets.length) {
+    warn('dist/ vide', 'lancer : node node_modules/vite/bin/vite.js build');
+  } else if (oldestAsset < newestSource) {
+    (wantRelease ? fail : warn)('dist/ obsolète', 'un bundle est plus ancien qu’une source — relancer le build');
+  } else {
+    pass('dist/ postérieur aux sources', `${assets.length} bundle(s)`);
+  }
+}
+
+// --- 6. Dossier release/ (uniquement après packaging) ----------------------
+if (wantRelease) {
+  if (!exists('release')) {
+    fail('Dossier release/', 'absent — lancer electron-builder puis scripts/clean-release.cjs');
+  } else {
+    const exe = `release/ErgoSculpt-3D-v${version}-Portable.exe`;
+    const exes = fs.readdirSync(rel('release')).filter((n) => /^ErgoSculpt-3D-v.+\.exe$/i.test(n));
+    if (!exists(exe)) {
+      fail('Exécutable portable', `${exe} manquant`);
+    } else if (fs.statSync(rel(exe)).size < 10 * 1024 * 1024) {
+      fail('Exécutable portable', `${exe} suspect (${fs.statSync(rel(exe)).size} octets)`);
+    } else if (exes.length > 1) {
+      fail('Exécutable portable', `plusieurs exe dans release/ : ${exes.join(', ')}`);
+    } else {
+      pass('Exécutable portable', `v${version} — ${(fs.statSync(rel(exe)).size / 1048576).toFixed(1)} Mo`);
+    }
+
+    const docDir = 'release/documentation';
+    const expected = ['CHANGELOG.md', `RELEASE_NOTES_v${version}.md`, 'roadmap.md'];
+    if (!exists(docDir)) {
+      fail('release/documentation/', 'absent — lancer scripts/clean-release.cjs');
+    } else {
+      const present = fs.readdirSync(rel(docDir));
+      const missing = expected.filter((n) => !present.includes(n));
+      const staleNotes = present.filter((n) => /^RELEASE_NOTES_v.+\.md$/.test(n) && n !== `RELEASE_NOTES_v${version}.md`);
+      if (missing.length) fail('release/documentation/', `manquant : ${missing.join(', ')}`);
+      else if (staleNotes.length) fail('release/documentation/', `notes d’une autre version : ${staleNotes.join(', ')}`);
+      else pass('release/documentation/', expected.join(', '));
+    }
+
+    for (const copy of ['CHANGELOG.md', 'README.md']) {
+      if (!exists(`release/${copy}`)) fail('Copies dans release/', `${copy} manquant`);
+    }
+  }
+}
+
+// --- 7. Tests ---------------------------------------------------------------
+if (!skipTests) {
+  const res = spawnSync(process.execPath, ['--test'], { cwd: root, encoding: 'utf8' });
+  const out = `${res.stdout || ''}\n${res.stderr || ''}`;
+  const passed = (out.match(/^# pass (\d+)/m) || [])[1];
+  const failed = (out.match(/^# fail (\d+)/m) || [])[1];
+  if (res.status === 0 && failed === '0') pass(`Tests node --test (${passed}/${Number(passed) + Number(failed)})`);
+  else fail('Tests node --test', `${failed || '?'} échec(s) — relancer : node --test`);
+}
+
+// --- Rapport ----------------------------------------------------------------
+const icon = { ok: '✓', warn: '!', fail: '✗' };
+console.log(`\nErgoSculpt 3D — vérification de recompilation${wantRelease ? ' (release)' : ''}\n`);
+for (const r of results) {
+  console.log(`  ${icon[r.level]} ${r.label}${r.detail ? ` — ${r.detail}` : ''}`);
+}
+const failures = results.filter((r) => r.level === 'fail').length;
+const warnings = results.filter((r) => r.level === 'warn').length;
+console.log(
+  `\nRésultat : ${failures ? `${failures} problème(s)` : 'OK'} (${results.length - failures - warnings} vérification(s) OK` +
+  `${warnings ? `, ${warnings} avertissement(s)` : ''})${failures ? ' — recompilation à corriger' : ''}\n`
+);
+process.exit(failures ? 1 : 0);

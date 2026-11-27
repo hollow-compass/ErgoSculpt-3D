@@ -20,6 +20,7 @@
     "tests/export.test.js": "Tests `node:test` : exports, zones, géométrie, regex electron.",
     "scripts/generate-icon.cjs": "Génération `build/icon.png`, `public/icon.png`, `build/icon.ico`.",
     "scripts/clean-release.cjs": "Finalisation du dossier `release/` (copie docs, préserve `settings/`).",
+    "scripts/release-check.cjs": "Contrôle avant / après recompilation : version en lockstep, syntaxe des scripts, `codemap.md`, fichiers temporaires, `dist/`, tests, `release/`.",
     "scripts/generate-codemap.cjs": "Générateur de cette carte (copie du moteur partagé `I:\\IA Apps\\.codemap`)."
   },
   "jumpTable": [
@@ -53,6 +54,7 @@
     { "task": "Historique des versions (changelog in-app)", "file": "src/changelog.js", "token": "export const CHANGELOG = [" },
     { "task": "Fenêtre Electron / menu / dialogues", "file": "electron/main.cjs", "token": "function createMainWindow(" },
     { "task": "Sauvegarde portable des réglages (côté Node)", "file": "electron/main.cjs", "token": "function setupSettingsHandlers(" },
+    { "task": "Vérifier doc + scripts + fichiers temp avant / après build", "file": "scripts/release-check.cjs", "token": "const TEMP_FILE = " },
     { "task": "Tests (node:test)", "file": "tests/export.test.js", "token": "import test from 'node:test'" }
   ],
   "symbols": {

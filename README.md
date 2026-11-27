@@ -63,6 +63,7 @@ npm run build            # Build de production hors-ligne (dist/)
 npm test                 # Tests des validateurs et des encodeurs d’export
 npm run electron:preview # Aperçu bureau Electron
 npm run build:exe        # Génère l'icône, le bundle, l'exe portable et prépare release/
+npm run verify           # Vérifie doc, scripts, fichiers temporaires et tests (avant/après build)
 ```
 
 ---
