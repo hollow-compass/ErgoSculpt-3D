@@ -1,7 +1,7 @@
 # Plan détaillé — version web, bouton « Dons » et durcissement sécurité
 
-> Plan d'exécution de la phase 5 (`docs/roadmap.md` §5). État de référence : **v2.5.1**, 37 tests,
-> `release-check` vert. Chaque lot se termine par un commit et une version (règle de lockstep du dépôt).
+> Plan d'exécution de la phase 5 (`docs/roadmap.md` §5). État de référence : **v2.7.0**, 37 tests,
+> `release-check --web` vert. Chaque lot se termine par un commit et une version (règle de lockstep du dépôt).
 
 ## 0. Constat : une seule base de code, deux cibles
 
@@ -45,7 +45,7 @@ calculés dans le navigateur, sans backend, sans compte, sans upload.
 
 
 
-## 2. Lot A — Version web (v2.6.0, ≈ 1 j)
+## 2. Lot A — Version web (v2.7.0, ≈ 1 j) — ✅ livré
 
 ### T1. Détection de cible à un seul endroit — ✅ v2.7.0
 - **Objectif** : une seule vérité `desktop` / `web`, jamais re-testée dans le code.
@@ -76,7 +76,7 @@ calculés dans le navigateur, sans backend, sans compte, sans upload.
 ### T6. PWA — **hors périmètre** de ce lot
 - Noté au backlog : manifest + service worker pour un usage hors ligne, sans inscription.
 
-## 3. Lot B — Bouton « Dons » (v2.7.0, ≈ 0,5–1 j)
+## 3. Lot B — Bouton « Dons » (v2.8.0, ≈ 0,5–1 j)
 
 ### T7. Lien statique, zéro SDK
 - **Objectif** : encaisser un don sans introduire un script tiers (CSP intacte, aucun cookie).
@@ -98,19 +98,19 @@ calculés dans le navigateur, sans backend, sans compte, sans upload.
 ### T10. Sécurité du lien
 - **Contrôles** : aucun paramètre lu depuis l'URL (`location.search`) dans les liens, domaine en dur, pas de `javascript:` possible ; `release-check --web` vérifie qu'aucune URL de don n'est injectée par `location`.
 
-## 4. Lot C — Durcissement, statistiques & RGPD (v2.8.0, ≈ 2,5–3 j)
+## 4. Lot C — Durcissement, statistiques & RGPD (C.1 ✅ v2.6.0 · C.2 v2.9.0, ≈ 2 j)
 
 ### T11. CSP réelle : supprimer les 71 gestionnaires inline — ✅ v2.6.0
 - **Problème mesuré** : `index.html` contient **71 attributs `on*=`** (31 fonctions distinctes, dont les fermetures de modals par clic sur le fond). Avec `script-src 'self'`, **tous les boutons cessent de fonctionner**.
 - **Solution** : un écouteur délégué unique.
-  - `index.html` : `onclick="toggleTheme()"` → `data-action="toggleTheme"` ; avec argument → `data-action="setUsageMode" data-value="self"` ; fonds de modals → `data-close="changelog-modal"`.
+  - `index.html` : `onclick="toggleTheme()"` → `data-action="toggleTheme"` ; avec argument → `data-action="setUsageMode" data-value="self"` ; fonds de modals → `data-action="closeX" data-backdrop` ; `oninput` → `data-event="input"` ; `this.value` → `data-with-value` ; touche Entrée → `data-enter-action`.
   - `src/app.js` : table `const UI_ACTIONS = { toggleTheme, toggleDimensions, setUsageMode, … }` + `document.addEventListener('click', …)` qui lit `dataset.action`, appelle l'action avec `dataset.value`, et **refuse tout nom inconnu** (console.warn).
   - Conserver les `addEventListener` déjà posés (sliders, cases) : seuls les attributs `on*` disparaissent.
 - **Recette** : les 71 contrôles testés un par un (zone, mode, découpe, assemblage, plateau, exports, thème, cimaises, cotes, modals) ; `release-check --web` échoue si `dist/index.html` contient encore `on[a-z]+=`.
 
 ### T12. CSP injectée au build — ✅ v2.6.0
 - **Fichiers** : `vite.config.js` (plugin maison `apply: 'build'`, `transformIndexHtml` → `<meta http-equiv="Content-Security-Policy">`), ou `public/_headers` seul si hébergement avec en-têtes.
-- **Politique cible** : `default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'`.
+- **Politique cible** (meta, sans `frame-ancestors` qui n'y est pas honoré) : `default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'`.
 - **Nuances** : `style-src 'self'` doit être **testé** (aucun attribut `style=` dans le HTML ; si une bibliothèque injecte un `<style>`, repli sur `'unsafe-inline'` documenté) ; `blob:` reste nécessaire pour les téléchargements ; le meta ne porte pas `frame-ancestors` (en-tête serveur).
 - **Recette** : console sans violation sur les 12 variantes, les 3 exports et les modals ; `dist/index.html` contient la meta ; le dev (HMR) reste inchangé.
 
@@ -121,7 +121,7 @@ calculés dans le navigateur, sans backend, sans compte, sans upload.
 | En-tête | Valeur |
 | --- | --- |
 | `Strict-Transport-Security` | `max-age=31536000; includeSubDomains; preload` |
-| `Content-Security-Policy` | politique de T12 (identique au meta) |
+| `Content-Security-Policy` | politique de T12 **+ `frame-ancestors 'none'`** (uniquement côté en-tête) |
 | `X-Content-Type-Options` | `nosniff` |
 | `Referrer-Policy` | `no-referrer` |
 | `Permissions-Policy` | `camera=(), microphone=(), geolocation=(), payment=()` |
@@ -185,7 +185,7 @@ calculés dans le navigateur, sans backend, sans compte, sans upload.
 - **Contrôles** : aucun script analytics référencé en dur dans `dist/index.html` ; bannière présente si `ANALYTICS_SRC` est renseigné, absente sinon ; `ANALYTICS_SRC` cohérent avec la CSP (`script-src` doit autoriser l'origine) ; aucune occurrence de `google-analytics`, `gtag`, `fbq`.
 - **Recette** : les contrôles échouent si l'on réintroduit un traceur en dur, puis passent une fois retiré.
 
-## 5. Lot D — Dépendances (v2.9.0, ≈ 1–2 j)
+## 5. Lot D — Dépendances (v2.10.0, ≈ 1–2 j)
 
 ### T23. `three` 0.128 → 0.16x (le seul vrai écart)
 - **Pourquoi** : version de 2021 ; Electron 45.5 et Vite 6.2 sont déjà à jour.
