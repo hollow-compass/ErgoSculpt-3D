@@ -30,7 +30,11 @@ export const LOCALE_STORAGE_KEY = 'ergosculpt.locale';
 
 // Balises dont le contenu ne doit jamais être traduit (code, styles, saisies libres).
 const SKIP_TAGS = new Set(['SCRIPT', 'STYLE', 'NOSCRIPT', 'TEXTAREA', 'CODE', 'PRE']);
+// Sous-arbre explicitement exclu (historique des versions : décision de le laisser en français).
+const IGNORE_SELECTOR = '[data-i18n-ignore]';
 const TRANSLATED_ATTRS = ['title', 'aria-label', 'placeholder', 'alt'];
+
+const isIgnored = (element) => Boolean(element && element.closest && element.closest(IGNORE_SELECTOR));
 
 let activeLocale = DEFAULT_LOCALE;
 
@@ -141,7 +145,7 @@ export function translateTree(root) {
     const walker = document.createTreeWalker(root, 4 /* NodeFilter.SHOW_TEXT */, {
       acceptNode(node) {
         const parent = node.parentElement;
-        if (!parent || SKIP_TAGS.has(parent.tagName)) return 2; /* REJECT */
+        if (!parent || SKIP_TAGS.has(parent.tagName) || isIgnored(parent)) return 2; /* REJECT */
         return Object.prototype.hasOwnProperty.call(dict, normalizeKey(node.nodeValue)) ? 1 : 2;
       },
     });
@@ -159,6 +163,7 @@ export function translateTree(root) {
   if (typeof root.querySelectorAll === 'function') {
     const selector = TRANSLATED_ATTRS.map((a) => `[${a}]`).join(',');
     for (const el of root.querySelectorAll(selector)) {
+      if (isIgnored(el)) continue;
       for (const attr of TRANSLATED_ATTRS) {
         if (!el.hasAttribute(attr)) continue;
         const key = normalizeKey(el.getAttribute(attr));
@@ -216,7 +221,8 @@ export function watchTranslations(root) {
 /**
  * Inventaire des chaînes traduisibles d'une page — sert à générer les dictionnaires
  * (outil de développement, exposé sur `window` sous `__i18nStrings`).
- */export function collectTranslatableStrings(root) {
+ */
+export function collectTranslatableStrings(root) {
   if (typeof document === 'undefined' || !root) return [];
   const out = new Set();
   const add = (raw) => {
@@ -227,7 +233,7 @@ export function watchTranslations(root) {
     const walker = document.createTreeWalker(root, 4, {
       acceptNode(node) {
         const parent = node.parentElement;
-        if (!parent || SKIP_TAGS.has(parent.tagName)) return 2;
+        if (!parent || SKIP_TAGS.has(parent.tagName) || isIgnored(parent)) return 2;
         return 1;
       },
     });
@@ -235,10 +241,22 @@ export function watchTranslations(root) {
   }
   if (typeof root.querySelectorAll === 'function') {
     for (const el of root.querySelectorAll(TRANSLATED_ATTRS.map((a) => `[${a}]`).join(','))) {
+      if (isIgnored(el)) continue;
       for (const attr of TRANSLATED_ATTRS) {
         if (el.hasAttribute(attr)) add(el.getAttribute(attr));
       }
     }
   }
   return [...out].sort((a, b) => a.localeCompare(b, 'fr'));
+}
+
+/**
+ * Chaînes encore affichées en français alors que la langue active n'est pas le français :
+ * c'est la boucle de travail des dictionnaires (exposée sous `window.__i18nMissing`).
+ */
+export function findMissingTranslations(root) {
+  const dict = dictFor();
+  if (!dict) return [];
+  return collectTranslatableStrings(root)
+    .filter((key) => !Object.prototype.hasOwnProperty.call(dict, key));
 }

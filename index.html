@@ -205,7 +205,7 @@
       </div>
 
       <!-- Modal Body -->
-      <div id="changelog-content" class="p-6 space-y-5 max-h-[70vh] overflow-y-auto text-xs sm:text-sm text-slate-700 dark:text-slate-200">
+      <div id="changelog-content" data-i18n-ignore class="p-6 space-y-5 max-h-[70vh] overflow-y-auto text-xs sm:text-sm text-slate-700 dark:text-slate-200">
         <!-- Populated dynamically from src/changelog.js -->
       </div>
 
@@ -371,6 +371,14 @@
             <span class="hidden xl:inline">Version web · réglages locaux</span>
             <button type="button" data-action="dismissWebPill" class="ml-0.5 -mr-1 px-1 rounded hover:bg-emerald-100 dark:hover:bg-emerald-900/60 focus:outline-none focus:ring-2 focus:ring-emerald-400/40" aria-label="Masquer l'indication version web" title="Masquer">×</button>
           </div>
+
+          <label for="locale-select" class="sr-only">Langue de l'interface</label>
+          <select id="locale-select" data-action="changeLocale" data-event="change" data-with-value class="hidden items-center px-2.5 py-1.5 rounded-xl text-xs font-bold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200/80 dark:border-slate-700 hover:bg-slate-200/70 dark:hover:bg-slate-700 transition-colors cursor-pointer" aria-label="Langue de l'interface" title="Changer la langue de l'interface">
+            <option value="fr" lang="fr">FR</option>
+            <option value="en" lang="en">EN</option>
+            <option value="es" lang="es">ES</option>
+            <option value="de" lang="de">DE</option>
+          </select>
 
           <button id="btn-theme-toggle" type="button" data-action="toggleTheme" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200/80 dark:border-slate-700 hover:bg-slate-200/70 dark:hover:bg-slate-700 transition-colors cursor-pointer" title="Basculer entre le mode Jour et le mode Nuit" aria-pressed="false">
             <svg id="theme-icon-moon" class="w-4 h-4 text-slate-600 dark:text-amber-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">

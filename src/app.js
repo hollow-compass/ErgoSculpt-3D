@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { initLocale, translateTree, watchTranslations, collectTranslatableStrings, t, fmtNum } from './i18n/index.js';
+import { initLocale, translateTree, watchTranslations, collectTranslatableStrings, findMissingTranslations, getLocale, isSupportedLocale, LOCALES, setLocale, t, fmtNum } from './i18n/index.js';
 import { ZONES } from './data/zones.js';
 import { validateTriangleMesh } from './export/mesh-validation.js';
 import { buildBinaryStl } from './export/stl.js';
@@ -89,6 +89,7 @@ import { setGeometryMaterial } from './geometry/material.js';
     const state = {
       zoneId: 'neck',
       mode: 'self', // 'self' | 'partner'
+      locale: 'fr', // langue de l'interface (fr | en | es | de)
       intensity: 55, // 15 | 55 | 95 (3 crans)
       scale: 100,    // 80 | 100 | 120 (3 crans)
       texture: 0,    // 0 | 50 | 100 (3 crans)
@@ -126,6 +127,7 @@ import { setGeometryMaterial } from './geometry/material.js';
     function getSerializableSettings() {
       return {
         theme: state.theme,
+        locale: state.locale,
         zoneId: state.zoneId,
         mode: state.mode,
         intensity: state.intensity,
@@ -148,6 +150,9 @@ import { setGeometryMaterial } from './geometry/material.js';
       if (!raw || typeof raw !== 'object') return;
       if (raw.theme === 'dark' || raw.theme === 'light') {
         state.theme = raw.theme;
+      }
+      if (isSupportedLocale(raw.locale)) {
+        state.locale = raw.locale;
       }
       if (typeof raw.zoneId === 'string' && ZONES.some((z) => z.id === raw.zoneId)) {
         state.zoneId = raw.zoneId;
@@ -334,6 +339,39 @@ import { setGeometryMaterial } from './geometry/material.js';
     function closeDonateModal() {
       const modal = document.getElementById('donate-modal');
       if (modal) modal.classList.add('hidden');
+    }
+
+    /**
+     * Changement de langue manuel : on persiste le choix (localStorage + réglages) puis
+     * on recharge. Le DOM courant est déjà dans l'ancienne langue et le texte français
+     * sert de clé : recharger repart d'une page propre, sans mélange de langues.
+     */
+    function changeLocale(locale) {
+      const next = isSupportedLocale(locale) ? locale : 'fr';
+      setLocale(next, { persist: true });
+      state.locale = next;
+      try { flushSaveSettings(); } catch { /* pas encore chargé : localStorage suffit */ }
+      if (typeof location !== 'undefined' && typeof location.reload === 'function') {
+        location.reload();
+      }
+    }
+
+    /**
+     * Le sélecteur n'apparaît qu'à partir de DEUX langues réellement disponibles.
+     * Ajouter un dictionnaire (en/es/de) l'affiche sans autre modification.
+     */
+    function updateLocaleSelector() {
+      const select = document.getElementById('locale-select');
+      if (!select) return;
+      const available = Object.entries(LOCALES)
+        .filter(([code, meta]) => code === 'fr' || (meta.dict && Object.keys(meta.dict).length > 0))
+        .map(([code]) => code);
+      select.value = getLocale();
+      select.classList.toggle('hidden', available.length < 2);
+      select.classList.toggle('inline-flex', available.length >= 2);
+      for (const option of select.options) {
+        option.hidden = !available.includes(option.value);
+      }
     }
 
     /**
@@ -4291,7 +4329,7 @@ ${buildItemsXml.join('\n')}
 
       if (badge) badge.textContent = `v${version}`;
       if (subtitle) subtitle.textContent = `Version actuelle : v${version}`;
-      document.title = `ErgoSculpt 3D v${version} — Générateur d'Accessoires de Bien-être & Massage 3D`;
+      document.title = `ErgoSculpt 3D v${version} — ${t("Générateur d'Accessoires de Bien-être & Massage 3D")}`;
 
       if (!container) return;
       const entries = Array.isArray(window.ERGO_CHANGELOG) ? window.ERGO_CHANGELOG : [];
@@ -4363,10 +4401,11 @@ ${buildItemsXml.join('\n')}
     if (typeof window !== 'undefined') {
       window.addEventListener('DOMContentLoaded', async () => {
         initRuntimeChrome();
-        initLocale();
+        await loadPersistedSettings();
+        initLocale(state.locale);
         watchTranslations();
         initDonation();
-        await loadPersistedSettings();
+        updateLocaleSelector();
         initTheme();
         renderChangelog();
         validateSafetyCheckboxes();
@@ -4400,6 +4439,7 @@ ${buildItemsXml.join('\n')}
 //   data-enter-action="applyPlateSize"                 -> touche Entrée
 const UI_ACTIONS = {
   applyPlateSize,
+  changeLocale,
   closeChangelogModal,
   closeDonateModal,
   closePlateModal,
@@ -4490,8 +4530,9 @@ if (typeof document !== 'undefined') {
 // table que celle du dispatcher, donc aucun nom ne peut manquer d'un côté.
 if (typeof window !== 'undefined') {
   Object.assign(window, UI_ACTIONS, {
-    // Outil de développement : inventaire des chaînes traduisibles de la page.
+    // Outils de développement : inventaire et manques de traduction de la page.
     __i18nStrings: () => collectTranslatableStrings(document.body),
+    __i18nMissing: () => findMissingTranslations(document.body),
   });
 }
 
