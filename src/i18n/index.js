@@ -155,8 +155,13 @@ export function translateTree(root) {
       const raw = node.nodeValue || '';
       const lead = raw.match(/^\s*/)[0];
       const trail = raw.match(/\s*$/)[0];
-      node.nodeValue = `${lead}${dict[normalizeKey(raw)]}${trail}`;
-      changed++;
+      const next = `${lead}${dict[normalizeKey(raw)]}${trail}`;
+      // Ne réécrire que si la valeur change : sinon l'observateur DOM se réveille pour
+      // rien et une traduction identique au français (ex. « Usage ») boucle sans fin.
+      if (next !== raw) {
+        node.nodeValue = next;
+        changed++;
+      }
     }
   }
 
@@ -167,7 +172,7 @@ export function translateTree(root) {
       for (const attr of TRANSLATED_ATTRS) {
         if (!el.hasAttribute(attr)) continue;
         const key = normalizeKey(el.getAttribute(attr));
-        if (Object.prototype.hasOwnProperty.call(dict, key)) {
+        if (Object.prototype.hasOwnProperty.call(dict, key) && el.getAttribute(attr) !== dict[key]) {
           el.setAttribute(attr, dict[key]);
           changed++;
         }
