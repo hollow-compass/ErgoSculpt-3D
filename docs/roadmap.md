@@ -124,7 +124,8 @@ Ce document suit les évolutions d'**ErgoSculpt 3D** jusqu'à la version **v2.5.
 - [x] v2.7.0 — **libération différée des URL `blob:`** (4 s) : Safari n'abandonne plus les archives de plus de 3 Mo.
 - [x] v2.7.0 — recette **en sous-dossier** (`/app/`) : style, modèle, changement de zone, export `.STL`, 0 violation CSP.
 - [ ] Recette Chrome / Firefox / Safari sur le domaine définitif (dépend de l'hébergement).
-- [ ] Option ultérieure : PWA (manifest + service worker) pour un usage hors ligne.
+- [ ] **Prérequis avant toute PWA** : n'embarquer que les sous-ensembles de police **latin + latin-ext en woff2** (≈ 300 Ko au lieu de 1,1 Mo ; bundle 1,95 Mo → ≈ 750 Ko).
+- [ ] **PWA (backlog, sous condition)** : manifest + service worker *cache-first* du shell + toast de mise à jour. À déclencher seulement si les visites mobiles/tablette deviennent significatives ou si l'installation est demandée — sinon la version web suffit. À faire après C.2 (en-têtes) pour ne pas mêler cache et certificats dans les tests.
 
 ### 5.2 Bouton « Dons »
 - [ ] Lien **statique** PayPal hébergé (aucun SDK, aucun cookie, aucun script tiers), masqué si l’URL n’est pas configurée — **statut particulier, PayPal seul dans un premier temps**.
@@ -149,3 +150,26 @@ Ce document suit les évolutions d'**ErgoSculpt 3D** jusqu'à la version **v2.5.
 - [ ] Durées conformes : choix conservé 6 mois, cookie analytics ≤ 13 mois, données ≤ 25 mois, IP tronquée, pas de cross-site, aucun transfert hors UE.
 - [ ] Politique de confidentialité alignée (finalité, base légale, durées, destinataires, droits, tableau des cookies).
 - [ ] Aucune mesure dans l’application Electron (hors-ligne, sans traceur).
+
+---
+
+## 6. Phase 6 — Internationalisation (v2.10.0 → v2.12.0)
+
+> Plan détaillé, décisions et pièges : [`docs/plan-i18n.md`](./plan-i18n.md).
+
+### 6.1 Socle i18n (v2.10.0)
+- [ ] `src/i18n/` sans dépendance : `t()`, `data-t` (texte **et** attributs), `fmtNum`, `setLocale`, persistance dans les réglages.
+- [ ] Extraction des **~450 chaînes** (168 textes + 36 attributs du HTML, ~200 dans `src/app.js`, ~55 dans `src/data/zones.js`) **sans modifier le français** : comparaison DOM avant/après.
+- [ ] Nouveau contrôle `release-check --i18n` : couverture des clés, clés orphelines, `<html lang>` cohérent, aucune lecture d’URL non filtrée.
+
+### 6.2 Anglais (v2.11.0)
+- [ ] `en.js` complet, sélecteur de langue dans l’en-tête, `document.documentElement.lang`, titres et descriptions par locale.
+- [ ] Recette FR/EN : 12 variantes, 4 modals, 3 exports, thèmes, 0 violation CSP.
+
+### 6.3 Espagnol & allemand (v2.12.0)
+- [ ] `es.js` et `de.js` + recette de longueur (l’allemand est ~15 % plus long) : aucun débordement de bouton ni de badge.
+
+### 6.4 Hors périmètre
+- [ ] Historique des versions (`src/changelog.js`) conservé en français, avec mention explicite dans le modal.
+- [ ] Textes légaux : version française **faisant foi**, traductions informatives.
+- [ ] Langues RTL, unités impériales, documentation produit (README / notes / roadmap), SEO multilingue (`/en/`, `hreflang` — lot optionnel I4).
