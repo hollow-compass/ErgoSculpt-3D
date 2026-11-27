@@ -1,7 +1,7 @@
 {
   "name": "ergosculpt-3d",
   "productName": "ErgoSculpt 3D",
-  "version": "2.5.1",
+  "version": "2.6.0",
   "private": true,
   "description": "ErgoSculpt 3D — Générateur paramétrique d'accessoires de bien-être et détente musculaire imprimables en 3D (.STL / .3MF)",
   "author": "ErgoSculpt 3D",
@@ -15,7 +15,7 @@
     "build:icon": "node scripts/generate-icon.cjs",
     "codemap": "node scripts/generate-codemap.cjs",
     "electron:preview": "vite build && electron .",
-    "build:exe": "node scripts/generate-icon.cjs && node scripts/release-check.cjs && vite build && electron-builder --win portable && node scripts/clean-release.cjs && node scripts/release-check.cjs --release --no-tests",
+    "build:exe": "node scripts/generate-icon.cjs && node scripts/release-check.cjs && vite build && electron-builder --win portable && node scripts/clean-release.cjs && node scripts/release-check.cjs --release --web --no-tests",
     "verify": "node scripts/release-check.cjs"
   },
   "build": {

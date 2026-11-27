@@ -4,6 +4,31 @@ Toutes les évolutions notables d'**ErgoSculpt 3D** sont documentées dans ce fi
 
 ---
 
+## [2.6.0] — 2026-11-27 — Sécurité : CSP stricte, contrôles délégués et application verrouillée
+
+### Plus aucun gestionnaire inline
+- Les **71 attributs `onclick` / `oninput` / `onchange` / `onkeydown`** du HTML ont été remplacés par un **dispatcher unique** (`data-action`, `data-value`, `data-event`) : **32 actions** déclaratives, aucun script inline.
+- C'est la condition technique d'une politique de sécurité **sans `'unsafe-inline'`** : un attribut `on*=` est du script inline, donc bloqué — et donc silencieusement inopérant — dès qu'une CSP stricte est active.
+
+### Politique de sécurité (CSP) à la compilation
+- Le build injecte une balise `Content-Security-Policy` stricte : `default-src 'self'`, `script-src 'self'`, `style-src 'self'`, `connect-src 'self'`, `object-src 'none'`, `base-uri 'none'`, `form-action 'none'` (seuls `img-src` et les téléchargements autorisent `blob:` / `data:`).
+- **Aucun script, style, police ou requête d'origine externe** ne peut plus être chargé — le bundle reste 100 % local, y compris dans l'application Electron où aucun en-tête HTTP n'existe.
+- Le serveur de développement conserve son HMR : la politique n'est appliquée qu'au build.
+
+### Application Electron verrouillée
+- **Sandbox globale** (`app.enableSandbox()`), **permissions navigateur refusées par défaut** (caméra, micro, géolocalisation, notifications), `webview` désactivée, contenu mixte interdit.
+- Les liens sortants sont **limités à `https:`** (ouverture dans le navigateur système) ; `http:`, `file:` et `javascript:` sont refusés.
+- **Aucune requête réseau possible** : tout ce qui n'est pas `file:` / `blob:` / `data:` est bloqué au niveau de la session — l'application est réellement hors-ligne, sans dépendre de l'absence de code réseau.
+
+### Vérifications
+- `node --test` — **37/37 tests passent**.
+- Recette navigateur sur le **bundle de production** : 12 variantes, 6 zones, thème, cote, 4 modals, **0 violation CSP** et **0 erreur console**.
+- **Exports sous CSP** : `.STL` pièce unique (1,6 Mo), archive `.ZIP` de `.STL` séparés (3,6 Mo) et `.3MF` multi-objets (6,0 Mo) — les téléchargements `blob:` restent autorisés.
+- Application **Electron chargée en `file://`** : modèle affiché, zones et thème réactifs, 0 violation CSP.
+- Nouveau mode `node scripts/release-check.cjs --web` : CSP stricte, zéro `on*=`, chemins relatifs (sous-dossier), aucun `eval` / `new Function`, aucune URL externe.
+
+---
+
 ## [2.5.1] — 2026-11-27 — Moteur géométrique modulaire et contrôle d'auto-intersection
 
 ### Moteur — `src/app.js` découpé

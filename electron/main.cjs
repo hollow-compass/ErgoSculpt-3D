@@ -3,6 +3,10 @@ const fs = require('fs');
 const path = require('path');
 const pkg = require('../package.json');
 
+// Sandbox global : chaque renderer tourne sans accès Node, même si une future
+// fenêtre oubliait `sandbox: true`. À appeler avant `app.whenReady()`.
+app.enableSandbox();
+
 const VALID_ZONES = new Set(['neck', 'shoulders', 'lumbar', 'foot', 'forearm', 'legs']);
 const VALID_SLICERS = new Set(['bambu', 'orca', 'prusa', 'cura', 'creality', 'generic']);
 const INTENSITY_STEPS = [15, 55, 95];
@@ -196,6 +200,10 @@ function createMainWindow() {
       contextIsolation: true,
       nodeIntegration: false,
       sandbox: true,
+      webSecurity: true,
+      webviewTag: false,
+      allowRunningInsecureContent: false,
+      spellcheck: false,
     },
   });
 
@@ -207,7 +215,9 @@ function createMainWindow() {
   });
 
   win.webContents.setWindowOpenHandler(({ url }) => {
-    if (/^https?:\/\//i.test(url)) {
+    // Seuls les liens https sortent de l'application, vers le navigateur système
+    // (bouton « Dons »). Tout le reste est refusé : http, file, javascript, data…
+    if (/^https:\/\//i.test(url)) {
       shell.openExternal(url);
     }
     return { action: 'deny' };
@@ -216,7 +226,7 @@ function createMainWindow() {
   win.webContents.on('will-navigate', (event, url) => {
     if (!url.startsWith('file://')) {
       event.preventDefault();
-      if (/^https?:\/\//i.test(url)) {
+      if (/^https:\/\//i.test(url)) {
         shell.openExternal(url);
       }
     }
@@ -228,6 +238,19 @@ function createMainWindow() {
 app.whenReady().then(() => {
   setupSettingsHandlers();
   setupDownloadHandler();
+
+  // L'application est 100 % hors-ligne : aucune permission navigateur n'est utile
+  // (ni caméra, ni micro, ni géolocalisation, ni notifications).
+  session.defaultSession.setPermissionRequestHandler((_webContents, _permission, callback) => callback(false));
+  session.defaultSession.setPermissionCheckHandler(() => false);
+
+  // Aucune requête réseau n'a de raison d'être : on la refuse au niveau session
+  // plutôt que de compter sur l'absence de code réseau. Les ressources locales
+  // (file://), les aperçus (blob:) et les images embarquées (data:) restent permis.
+  session.defaultSession.webRequest.onBeforeRequest((details, callback) => {
+    callback({ cancel: !/^(file|blob|data|devtools|chrome-extension):/i.test(details.url) });
+  });
+
   createMainWindow();
 
   app.on('activate', () => {

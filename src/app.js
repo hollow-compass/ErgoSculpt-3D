@@ -443,7 +443,7 @@ import { setGeometryMaterial } from './geometry/material.js';
             ? '<span class="px-1.5 py-0.5 rounded text-[10px] font-bold bg-clay-400/20 text-clay-600 dark:text-clay-400 shrink-0">TPU 95A</span>'
             : `<span class="px-1.5 py-0.5 rounded text-[10px] font-bold bg-slate-200/80 dark:bg-slate-700 text-slate-700 dark:text-slate-200 shrink-0">${escapeXml(rigidMatLabel)}</span>`;
           return `
-            <button type="button" onclick="confirmSingleUnitStlExport(${idx})" class="flex items-center justify-between gap-2 px-3 py-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-700 hover:border-brand-400 dark:hover:border-brand-500 text-left transition-colors cursor-pointer group">
+            <button type="button" data-action="confirmSingleUnitStlExport" data-value="${idx}" class="flex items-center justify-between gap-2 px-3 py-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-700 hover:border-brand-400 dark:hover:border-brand-500 text-left transition-colors cursor-pointer group">
               <div class="min-w-0">
                 <div class="text-xs font-bold text-slate-900 dark:text-white truncate group-hover:text-brand-700 dark:group-hover:text-brand-300">${escapeXml(u.label)}</div>
                 <div class="text-[10px] font-mono text-slate-500 dark:text-slate-400">${dims}</div>
@@ -2758,7 +2758,7 @@ import { setGeometryMaterial } from './geometry/material.js';
         zoneGrid.innerHTML = ZONES.map((z) => {
           const active = z.id === state.zoneId;
           return `
-            <button type="button" onclick="selectZone('${z.id}')" class="flex items-center gap-2.5 p-2.5 rounded-xl border text-left transition-all cursor-pointer ${
+            <button type="button" data-action="selectZone" data-value="${z.id}" class="flex items-center gap-2.5 p-2.5 rounded-xl border text-left transition-all cursor-pointer ${
               active
                 ? 'bg-brand-50 dark:bg-brand-900/50 border-brand-500 text-brand-900 dark:text-brand-100 shadow-sm'
                 : 'bg-white dark:bg-slate-800/80 border-slate-200/80 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:border-slate-300 dark:hover:border-slate-600 hover:bg-slate-50 dark:hover:bg-slate-800'
@@ -3210,7 +3210,7 @@ import { setGeometryMaterial } from './geometry/material.js';
       grid.innerHTML = SLICERS.map((s) => {
         const active = s.id === state.selectedSlicer;
         return `
-          <button type="button" onclick="selectSlicer('${s.id}')" class="flex items-center gap-3 p-3 rounded-2xl border text-left transition-all cursor-pointer ${
+          <button type="button" data-action="selectSlicer" data-value="${s.id}" class="flex items-center gap-3 p-3 rounded-2xl border text-left transition-all cursor-pointer ${
             active
               ? 'bg-brand-50/90 dark:bg-brand-900/40 border-brand-500 ring-1 ring-brand-500/30 shadow-sm'
               : 'bg-white dark:bg-slate-800/80 border-slate-200/90 dark:border-slate-700 hover:border-slate-300 dark:hover:border-slate-600 hover:bg-slate-50 dark:hover:bg-slate-800'
@@ -4284,9 +4284,104 @@ ${buildItemsXml.join('\n')}
       });
     }
 
-// HTML controls call these explicitly exposed UI actions.
+// --- Actions UI déléguées ---------------------------------------------------
+// Chaque contrôle déclare son action dans le HTML (`data-action`), jamais dans un
+// attribut `on*=` : un attribut inline est du script inline, donc incompatible avec
+// une CSP `script-src 'self'` (sans `'unsafe-inline'`).
+//   data-action="setUsageMode" data-value="self"      -> setUsageMode('self')
+//   data-action="setStepParam" data-value="scale" data-value2="2"
+//   data-action="setStepParam" data-value="scale" data-event="input" data-with-value
+//   data-action="closeChangelogModal" data-backdrop    -> ferme au clic sur le fond
+//   data-enter-action="applyPlateSize"                 -> touche Entrée
+const UI_ACTIONS = {
+  applyPlateSize,
+  closeChangelogModal,
+  closePlateModal,
+  closeSlicerModal,
+  closeStlParamsModal,
+  confirmSingleUnitStlExport,
+  confirmSlicerExport,
+  confirmStlExport,
+  confirmStlZipExport,
+  copyStlSettingsToClipboard,
+  handleExportClick,
+  openChangelogModal,
+  openPlateModal,
+  refreshPlateReportFromInputs,
+  resetCamera,
+  resetPlateSize,
+  scrollToSafetySection,
+  selectSlicer,
+  selectZone,
+  setAssemblyMode,
+  setExplodedView,
+  setFilamentColor,
+  setStepParam,
+  setUsageMode,
+  setViewPose,
+  setWireframe,
+  switchTab,
+  toggleAutoRotate,
+  toggleDimensions,
+  toggleTheme,
+  toggleViewportExpand,
+  validateSafetyCheckboxes
+};
+
+// `data-value` est une chaîne : on rétablit le type des littéraux d'origine
+// (nombres, booléens) pour ne pas modifier les signatures des actions.
+const coerceUiArg = (raw) => {
+  if (raw === 'true') return true;
+  if (raw === 'false') return false;
+  if (raw !== '' && /^-?\d+(?:\.\d+)?$/.test(raw)) return Number(raw);
+  return raw;
+};
+
+const findUiActionElement = (target, eventName) => {
+  if (!target || typeof target.closest !== 'function') return null;
+  if (eventName === 'keydown') return target.closest('[data-enter-action]');
+  const el = target.closest('[data-action]');
+  if (!el) return null;
+  return (el.dataset.event || 'click') === eventName ? el : null;
+};
+
+const runUiAction = (el, eventName, event) => {
+  if (el.hasAttribute('data-backdrop') && event.target !== el) return;
+  const name = eventName === 'keydown' ? el.dataset.enterAction : el.dataset.action;
+  const fn = UI_ACTIONS[name];
+  if (typeof fn !== 'function') {
+    console.warn(`[UI] action inconnue : ${name}`);
+    return;
+  }
+  const args = [];
+  if (el.dataset.value !== undefined) args.push(coerceUiArg(el.dataset.value));
+  if (el.dataset.value2 !== undefined) args.push(coerceUiArg(el.dataset.value2));
+  if (el.hasAttribute('data-with-value')) args.push(el.value);
+  fn(...args);
+};
+
+function installUiActions() {
+  // Capture : les contrôles restent réactifs même si un gestionnaire local
+  // interrompt la propagation (glisser-déposer du viewport, modals...).
+  for (const eventName of ['click', 'input', 'change', 'keydown']) {
+    document.addEventListener(eventName, (event) => {
+      if (eventName === 'keydown' && event.key !== 'Enter') return;
+      const el = findUiActionElement(event.target, eventName);
+      if (!el) return;
+      if (eventName === 'keydown') event.preventDefault();
+      runUiAction(el, eventName, event);
+    }, true);
+  }
+}
+
+if (typeof document !== 'undefined') {
+  installUiActions();
+}
+
+// API conservée sur `window` pour l'outillage de recette navigateur : c'est la même
+// table que celle du dispatcher, donc aucun nom ne peut manquer d'un côté.
 if (typeof window !== 'undefined') {
-  Object.assign(window, { applyPlateSize, closeChangelogModal, closePlateModal, closeSlicerModal, closeStlParamsModal, confirmSingleUnitStlExport, confirmSlicerExport, confirmStlExport, confirmStlZipExport, copyStlSettingsToClipboard, handleExportClick, openChangelogModal, openPlateModal, refreshPlateReportFromInputs, resetCamera, resetPlateSize, scrollToSafetySection, selectSlicer, selectZone, setAssemblyMode, setExplodedView, setFilamentColor, setStepParam, setUsageMode, setViewPose, setWireframe, switchTab, toggleAutoRotate, toggleDimensions, toggleTheme, toggleViewportExpand, validateSafetyCheckboxes });
+  Object.assign(window, UI_ACTIONS);
 }
 
 // Geometry generators exported for the Node regression tests (tests/export.test.js).

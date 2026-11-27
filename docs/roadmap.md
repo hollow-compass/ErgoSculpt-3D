@@ -130,9 +130,11 @@ Ce document suit les évolutions d'**ErgoSculpt 3D** jusqu'à la version **v2.5.
 - [ ] Backlog : Liberapay / Stripe (mise en page prévue pour plusieurs liens).
 
 ### 5.3 Durcissement sécurité
-- [ ] En-têtes HTTP : HSTS, CSP stricte (`script-src 'self'`), `nosniff`, `no-referrer`, `Permissions-Policy`, `frame-ancestors 'none'`.
+- [x] v2.6.0 — **CSP stricte** injectée au build (`script-src 'self'`, `connect-src 'self'`, `object-src 'none'`) : les 71 gestionnaires inline remplacés par un dispatcher `data-action` (32 actions), condition d'une politique sans `'unsafe-inline'`.
+- [x] v2.6.0 — **Electron verrouillé** : sandbox globale, permissions refusées par défaut, `webview` désactivée, contenu mixte interdit, liens sortants limités à `https:`, aucune requête réseau hors `file:`/`blob:`/`data:`.
+- [x] v2.6.0 — contrôle `release-check --web` (CSP, zéro `on*=`, chemins relatifs, aucun `eval`, aucune URL externe).
+- [ ] En-têtes HTTP : HSTS, CSP côté serveur, `nosniff`, `no-referrer`, `Permissions-Policy`, `frame-ancestors 'none'`.
 - [ ] TLS : Let's Encrypt (ou TLS managé), redirection 301 http → https, renouvellement surveillé, objectif A+ SSL Labs.
-- [ ] Electron : CSP du document injectée par `onHeadersReceived`, refus des permissions par défaut, `app.enableSandbox()`, `webviewTag: false`, `openExternal` limité à `https:`.
 - [ ] Dépendances : migration `three` 0.128 → 0.16x (isolée, captures avant/après), montée `vite`, veille trimestrielle avec `release-check --deps`.
 - [ ] Publication : `npm ci`, SHA-256 de l’exe, tag Git par version, monitoring disponibilité + certificat.
 

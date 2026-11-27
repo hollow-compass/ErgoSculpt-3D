@@ -32,6 +32,18 @@ calculés dans le navigateur, sans backend, sans compte, sans upload.
 > **Aucune décision d'hébergement ne bloque le code** : les lots A, B et C.1–C.4 se font en local ; seuls
 > T13 (choix du jeu d'en-têtes), T17 (procédure) et T18 (surveillance) attendent l'hébergeur et le domaine.
 
+### État d'avancement
+
+| Lot | Tâches | Version | État |
+| --- | --- | --- | --- |
+| C.1 — CSP + Electron | T11, T12, T14, T15 (`--web`) | **v2.6.0** | ✅ livré |
+| C.2 — en-têtes, consentement, légal | T13, T16, T18–T22 | v2.9.0 | en attente hébergeur / domaine |
+| A — version web | T1–T5 | v2.7.0 | à faire |
+| B — dons | T7–T10 | v2.8.0 | à faire |
+| D — socle | T23, T24 | v2.10.0 | à faire |
+| T15 (`--deps`) | reste de T15 | — | à faire avec le lot D |
+
+
 
 ## 2. Lot A — Version web (v2.6.0, ≈ 1 j)
 
@@ -88,7 +100,7 @@ calculés dans le navigateur, sans backend, sans compte, sans upload.
 
 ## 4. Lot C — Durcissement, statistiques & RGPD (v2.8.0, ≈ 2,5–3 j)
 
-### T11. CSP réelle : supprimer les 71 gestionnaires inline
+### T11. CSP réelle : supprimer les 71 gestionnaires inline — ✅ v2.6.0
 - **Problème mesuré** : `index.html` contient **71 attributs `on*=`** (31 fonctions distinctes, dont les fermetures de modals par clic sur le fond). Avec `script-src 'self'`, **tous les boutons cessent de fonctionner**.
 - **Solution** : un écouteur délégué unique.
   - `index.html` : `onclick="toggleTheme()"` → `data-action="toggleTheme"` ; avec argument → `data-action="setUsageMode" data-value="self"` ; fonds de modals → `data-close="changelog-modal"`.
@@ -96,7 +108,7 @@ calculés dans le navigateur, sans backend, sans compte, sans upload.
   - Conserver les `addEventListener` déjà posés (sliders, cases) : seuls les attributs `on*` disparaissent.
 - **Recette** : les 71 contrôles testés un par un (zone, mode, découpe, assemblage, plateau, exports, thème, cimaises, cotes, modals) ; `release-check --web` échoue si `dist/index.html` contient encore `on[a-z]+=`.
 
-### T12. CSP injectée au build
+### T12. CSP injectée au build — ✅ v2.6.0
 - **Fichiers** : `vite.config.js` (plugin maison `apply: 'build'`, `transformIndexHtml` → `<meta http-equiv="Content-Security-Policy">`), ou `public/_headers` seul si hébergement avec en-têtes.
 - **Politique cible** : `default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'`.
 - **Nuances** : `style-src 'self'` doit être **testé** (aucun attribut `style=` dans le HTML ; si une bibliothèque injecte un `<style>`, repli sur `'unsafe-inline'` documenté) ; `blob:` reste nécessaire pour les téléchargements ; le meta ne porte pas `frame-ancestors` (en-tête serveur).
@@ -118,7 +130,7 @@ calculés dans le navigateur, sans backend, sans compte, sans upload.
 
 - **Recette** : `curl -I https://<domaine>` → 6 en-têtes présents ; `http://` → 301 ; SSL Labs **A+**.
 
-### T14. Electron : fermeture des surfaces restantes
+### T14. Electron : fermeture des surfaces restantes — ✅ v2.6.0
 - **Fichiers** : `electron/main.cjs`.
 - `app.enableSandbox()` avant `app.whenReady()`.
 - `session.defaultSession.setPermissionRequestHandler(() => false)` + `setPermissionCheckHandler(() => false)`.
@@ -127,7 +139,7 @@ calculés dans le navigateur, sans backend, sans compte, sans upload.
 - `webRequest.onBeforeRequest` : bloquer toute requête hors `file://` (garantit « 100 % hors-ligne »).
 - **Recette** : app démarre, exports et `settings.json` OK, clic sur le lien Dons → navigateur système, onglet Réseau des DevTools vide.
 
-### T15. `release-check` : deux nouveaux modes
+### T15. `release-check` : deux nouveaux modes — `--web` ✅ v2.6.0, `--deps` à faire
 - `--web` : meta CSP présente, `_headers`, `security.txt`, zéro `on*=` inline, zéro `http://` dans les bundles, zéro `eval(`/`new Function`.
 - `--deps` : `npm.cmd outdated --json` + `npm.cmd audit --omit=dev --json` (npm bloqué en direct sous PowerShell, mais `npm.cmd` fonctionne via `spawnSync`), avec liste d'exceptions justifiées.
 - **Recette** : les deux modes échouent volontairement quand on retire un artefact, puis passent une fois rétabli.

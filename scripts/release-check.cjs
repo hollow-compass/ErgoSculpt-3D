@@ -4,6 +4,7 @@
  *
  * À lancer avant ET après chaque build :
  *   node scripts/release-check.cjs                 # docs + scripts + fichiers temporaires + tests
+ *   node scripts/release-check.cjs --web           # + bundle web (CSP, zéro inline, chemins relatifs)
  *   node scripts/release-check.cjs --release       # + contrôle du dossier release/ (exe, documentation)
  *   node scripts/release-check.cjs --no-tests      # saute la suite node --test (2e passage)
  *   node scripts/release-check.cjs --fix           # supprime les fichiers temporaires détectés
@@ -17,6 +18,7 @@ const { spawnSync } = require('child_process');
 const root = path.join(__dirname, '..');
 const argv = new Set(process.argv.slice(2));
 const wantRelease = argv.has('--release');
+const wantWeb = argv.has('--web');
 const skipTests = argv.has('--no-tests');
 const fixTemp = argv.has('--fix');
 
@@ -258,6 +260,77 @@ if (exists('dist/assets')) {
       (wantRelease ? fail : warn)('dist/ obsolète', 'un bundle est plus ancien qu’une source — relancer le build');
     } else {
       pass('dist/ postérieur aux sources', `${assets.length} bundle(s), ${sourceFiles.length} source(s)`);
+    }
+  }
+}
+
+// --- 5bis. Bundle web (--web) ----------------------------------------------
+// Vérifie que `dist/` est servable tel quel par un hébergeur statique, avec une
+// CSP stricte : c'est la recette « version web » (phase 5, lot A/C.1).
+if (wantWeb) {
+  const distIndex = 'dist/index.html';
+  if (!exists(distIndex)) {
+    fail('Bundle web', 'dist/index.html absent — lancer le build');
+  } else {
+    const html = read(distIndex);
+
+    const metaMatch = html.match(/<meta http-equiv="Content-Security-Policy"[^>]*content="([^"]*)"/);
+    const csp = metaMatch ? metaMatch[1].replace(/&#39;/g, "'").replace(/&quot;/g, '"') : '';
+    if (!csp) {
+      fail('CSP', 'meta Content-Security-Policy absente de dist/index.html');
+    } else if (!/script-src 'self'/.test(csp)) {
+      fail('CSP', `script-src 'self' absent : ${csp}`);
+    } else if (/unsafe-inline|unsafe-eval/.test(csp)) {
+      fail('CSP', `politique permissive (unsafe-*) : ${csp}`);
+    } else {
+      pass('CSP', "script-src 'self' + style-src 'self', sans unsafe-*");
+    }
+
+    const inlineHandlers = (html.match(/\son[a-z]+=/g) || []).length;
+    if (inlineHandlers) {
+      fail('Gestionnaires inline', `${inlineHandlers} attribut(s) on*= dans dist/index.html (dispatcher data-action attendu)`);
+    } else {
+      pass('Gestionnaires inline', 'aucun — dispatcher data-action');
+    }
+
+    const absolute = (html.match(/"\/assets\//g) || []).length;
+    if (absolute) {
+      fail('Chemins du bundle', 'références /assets/ absolues : cassé dans un sous-dossier');
+    } else {
+      pass('Chemins du bundle', 'relatifs (base: ./)');
+    }
+
+    const jsAssets = fs.readdirSync(rel('dist/assets')).filter((n) => n.endsWith('.js'));
+    const bundleSource = jsAssets.map((n) => ({ n, s: fs.readFileSync(rel(`dist/assets/${n}`), 'utf8') }));
+
+    const dynamicCode = bundleSource.filter(({ n, s }) => /\beval\(|new Function\(/.test(s)).map(({ n }) => n);
+    if (dynamicCode.length) fail('Code dynamique', `eval / new Function dans ${dynamicCode.join(', ')}`);
+    else pass('Code dynamique', 'aucun eval / new Function');
+
+    // Seuls les espaces de noms XML sont autorisés : toute autre URL serait une
+    // dépendance réseau (contraire au « 100 % hors-ligne » et à connect-src 'self').
+    const NAMESPACE_OK = /^https?:\/\/(www\.w3\.org|schemas\.(microsoft|openxmlformats|xmlsoap)\.(com|org))\//;
+    const external = new Set();
+    for (const { s } of bundleSource) {
+      for (const m of s.matchAll(/https?:\/\/[^\s"'`)<]+/g)) {
+        if (!NAMESPACE_OK.test(m[0])) external.add(m[0]);
+      }
+    }
+    if (external.size) fail('Dépendances externes', [...external].slice(0, 4).join(', '));
+    else pass('Aucune URL externe', 'seuls les espaces de noms XML');
+
+    // Fichiers de serveur facultatifs (lot C.2) : vérifiés seulement s'ils existent.
+    if (exists('public/_headers')) {
+      const headers = read('public/_headers');
+      const missing = ['Strict-Transport-Security', 'Content-Security-Policy', 'X-Content-Type-Options', 'Referrer-Policy', 'Permissions-Policy']
+        .filter((h) => !headers.includes(h));
+      if (missing.length) fail('public/_headers', `en-tête(s) manquant(s) : ${missing.join(', ')}`);
+      else pass('public/_headers', 'en-têtes de sécurité présents');
+    }
+    if (exists('public/.well-known/security.txt')) {
+      const sec = read('public/.well-known/security.txt');
+      if (/^Contact:/m.test(sec)) pass('security.txt', 'Contact renseigné');
+      else fail('security.txt', 'champ Contact absent');
     }
   }
 }
