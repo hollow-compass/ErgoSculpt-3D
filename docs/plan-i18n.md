@@ -96,12 +96,43 @@ src/data/zones.i18n.js   # traductions structurées du catalogue
 **Recette du sélecteur** : présent/absent selon les dictionnaires disponibles ; changement FR→EN→DE→ES→FR ; après rechargement, langue conservée et `<html lang>` correct ; titre d'onglet traduit ; aucun débordement d'en-tête (vérifié à 1 500 px et 1 024 px) ; clavier (Tab + flèches + Entrée).
 
 ### 2.5 Le cas des phrases découpées par le balisage
-
 31 fragments dans l'inventaire (phrases contenant `<strong>`/`<code>`), par exemple les 3 cases de sécurité,
 la bannière « Usage bien-être », la carte de don, les avertissements d'export.
 → Poser `data-t` sur le conteneur (≈ 12 éléments) : le texte complet devient **une** clé.
 → Effet assumé : en langue traduite, la phrase est remplacée d'un bloc (la mise en gras interne est perdue) ;
 en français, le balisage d'origine est conservé puisque rien n'est remplacé.
+
+### 2.6 Unités de mesure (pays sans système métrique)
+
+**Règle fondatrice : les unités d'affichage ne touchent JAMAIS la géométrie ni les exports.**
+Les fichiers `.STL` / `.3MF` restent en millimètres — c'est le standard de tous les slicers, y compris
+américains, et une conversion dans le maillage casserait l'échelle.
+
+| Élément | Décision | Raison |
+| --- | --- | --- |
+| Cotes du modèle (L × P × H) | **converties** (mm → in) | c'est la seule mesure que l'utilisateur compare à un objet réel |
+| Taille du plateau (saisie, affichage, alertes) | **converties**, saisie en pouces | les plateaux US sont annoncés en pouces (220 mm ≈ 8,66 in) |
+| Rapport « ça rentre / ça déborde » | converti | cohérent avec la saisie |
+| Géométrie exportée (`.STL`, `.3MF`, ZIP) | **toujours en mm** | standard slicer, aucune conversion |
+| Buse, couche, parois, remplissage | **mm** | réglages machines normalisés partout |
+| Filetage, goupilles (Ø 6 mm), jeux (0,25 mm) | **mm** | spécifications de fabrication, jamais converties |
+| Poids (g) et durée | inchangés | universels |
+
+**Deux systèmes, choisis explicitement** : `metric` (mm) par défaut, `imperial` (pouces décimaux).
+Pas de fraction `1/16"` : l'impression 3D utilise le pouce décimal ; les fractions relèvent de la menuiserie.
+Pas de bascule automatique d'après `navigator.language` : même un utilisateur américain imprime des
+modèles en millimètres — le choix reste **opt-in**.
+
+| Élément d'interface | Comportement |
+| --- | --- |
+| Sélecteur | `mm` / `in`, à côté du sélecteur de langue, persistant (`settings.unitSystem`) |
+| Bandeau d'information | en impérial, une ligne discrète : « les fichiers exportés restent en millimètres » |
+| Saisie du plateau | champ en pouces (`step 0.1`), **conversion en mm à la validation** (état interne toujours en mm) |
+| Précision | pouces à 2 décimales (0,01 in ≈ 0,25 mm) ; millimètres à 1 décimale comme aujourd'hui |
+
+**Module dédié** : `src/i18n/units.js` — `fmtLength(mm)`, `parseLengthToMm(texte)`, `fmtPlate(mm)`,
+`UNIT_SYSTEMS`. Aucun `mm` codé en dur dans le code d'affichage (garde-fou de recette, comme `fmtNum`).
+
 
 
 ## 3. Lots et versions
@@ -111,8 +142,9 @@ en français, le balisage d'origine est conservé puisque rien n'est remplacé.
 | I1 — socle | **v2.9.0** ✅ | module `src/i18n/`, traduction automatique du DOM, `fmtNum`, `--i18n` | livré |
 | I2 — anglais | **v2.10.0** | `en.js` (~190 clés), **sélecteur manuel**, `data-t` des 12 conteneurs, persistance, recette | 1–1,5 j |
 | I3 — ES / DE | **v2.11.0** | deux dictionnaires + recette de longueur (l'allemand est ~15 % plus long) | 1,5 j |
-| I4 — SEO (option) | — | `/en/`, `/de/` pré-générés, `hreflang`, titres/descriptions | 1 j |
-| I5 — IT / PT / NL | — | à la demande, même mécanique | 0,5 j/langue |
+| I4 — unités | **v2.12.0** | `src/i18n/units.js`, sélecteur mm/in, cotes et plateau convertis, exports inchangés (mm) | 0,5–1 j |
+| I5 — SEO (option) | — | `/en/`, `/de/` pré-générés, `hreflang`, titres/descriptions | 1 j |
+| I6 — IT / PT / NL | — | à la demande, même mécanique | 0,5 j/langue |
 
 ## 4. Détail des tâches
 
@@ -159,6 +191,17 @@ en français, le balisage d'origine est conservé puisque rien n'est remplacé.
 - 12 variantes, 4 modals, 3 exports, 2 thèmes, en FR/EN/ES/DE.
 - **Contrôle de longueur** : boutons et badges ne débordent pas (DE ~+15 %, FR ~+20 % par rapport à EN) ; `title`/`aria-label` traduits.
 - **Recette** : capture d'écran par langue + 0 violation CSP + 0 erreur console.
+
+### T8. Unités de mesure — **I4**
+- **Fichiers** : `src/i18n/units.js` (nouveau), `src/app.js` (`updateDimensionsOverlay`, modal plateau, rapport), `index.html` (sélecteur `mm`/`in`, champs avec `step` dynamique), réglages (`unitSystem`).
+- **Périmètre de conversion** : cotes L×P×H, taille de plateau (saisie + affichage + alerte), rapport de fit.
+- **Hors conversion** : exports, buse/couche/parois, filetage, goupilles, jeux, poids.
+- **Recette** :
+  - `fmtLength(166)` → `166 mm` / `6.54 in` ; `parseLengthToMm('8.66')` → `220` ;
+  - aller-retour mm → in → mm : écart ≤ 1 mm sur la taille de plateau ;
+  - **export identique** (même taille de fichier `.STL`) avant et après bascule d'unité ;
+  - saisie invalide (`abc`, vide, négatif) → message, aucune modification d'état ;
+  - bascule persistée après redémarrage ; bandeau « exports en mm » visible en impérial.
 
 ## 5. Pièges identifiés
 

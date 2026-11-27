@@ -175,7 +175,13 @@ Ce document suit les évolutions d'**ErgoSculpt 3D** jusqu'à la version **v2.5.
 ### 6.4 Hors périmètre
 - [ ] Historique des versions (`src/changelog.js`) conservé en français, avec mention explicite dans le modal.
 - [ ] Textes légaux : version française **faisant foi**, traductions informatives.
-- [ ] Langues RTL, unités impériales, documentation produit (README / notes / roadmap), SEO multilingue (`/en/`, `hreflang` — lot optionnel I4).
+- [ ] Langues RTL, unités impériales dans les fichiers exportés, documentation produit (README / notes / roadmap), SEO multilingue (`/en/`, `hreflang` — lot optionnel).
+
+### 6.5 Unités de mesure (v2.12.0)
+- [ ] `src/i18n/units.js` : `fmtLength`, `parseLengthToMm`, `UNIT_SYSTEMS` ; sélecteur `mm` / `in` à côté des langues, persistant (`settings.unitSystem`).
+- [ ] **Cotes du modèle et taille de plateau** converties (saisie du plateau en pouces, conversion en mm à la validation ; état interne toujours en mm).
+- [ ] **Exports, buse/couche/parois, filetage, goupilles, jeux : inchangés en mm** — les unités d’affichage ne touchent jamais la géométrie.
+- [ ] Bandeau « les fichiers exportés restent en millimètres » en impérial ; recette : export identique (octets) après bascule d’unité.
 
 ---
 
