@@ -56,6 +56,7 @@ Ce document suit les évolutions d'**ErgoSculpt 3D** jusqu'à la version **v2.5.
 - [x] v2.3.0 — **goupilles sans jour** : les goupilles Ø 6 mm font 2 × la profondeur du logement − 1 mm (9 mm pour un logement de 5 mm, jeu axial physique indépendant du gabarit) ; les faces de collage se plaquent enfin (plus de jour constaté à l’impression). Goupilles transversales à clé inchangées.
 - [x] v2.3.0 — **Canne J-Hook : 4ᵉ goupille dans la base du manche** (t = 0,10), en plus des 3 existantes ; le panneau « 2 moitiés » affiche le nombre réel de goupilles du modèle.
 - [x] v2.3.0 — **vue éclatée** : l’embout TPU du dôme tri-lobe (trapèzes & épaules / par un proche) est solidaire de sa moitié dans l’éclaté puis écarté assez loin pour sortir complètement de la pièce.
+- [x] Impression test (27/11) — **Canne J-Hook** : les 2 moitiés se collent **parfaitement, aucun jour** entre elles (goupilles de 9 mm, 4 points d’alignement). *Dôme tri-lobe* : alignement correct, léger jeu dans le logement, sans conséquence sur l’usage.
 
 ---
 
@@ -110,3 +111,30 @@ Ce document suit les évolutions d'**ErgoSculpt 3D** jusqu'à la version **v2.5.
 ### 4.2 Écosystème Sport, Bien-être & Fabrication à la demande
 - [ ] **Passerelle Click & Print :** Permettre aux utilisateurs sans imprimante 3D de commander l'impression auprès d'un réseau de makers locaux ou de services d'impression à la demande.
 - [ ] **Partenariats B2B hors secteur médical :** Salles de sport, clubs de course à pied, coachs sportifs, spas et centres de bien-être.
+
+---
+
+## 5. Phase 5 — Version web, dons & sécurité (prochaine étape)
+
+> Plan détaillé, décisions à prendre et séquence : [`docs/plan-web-dons-securite.md`](./plan-web-dons-securite.md).
+
+### 5.1 Version web hébergeable
+- [ ] Servir le **même `dist/`** en HTTPS (une seule base de code, aucun fork) : la géométrie, les exports `.STL` / `.3MF` / `.ZIP` et les réglages (`localStorage`) fonctionnent déjà sans Electron.
+- [ ] Recette navigateurs (Chrome / Firefox / Safari) : exports pièce unique, `.3MF`, archive `.ZIP`, changements de zone et de découpe.
+- [ ] Textes adaptés au mode web (plus de `settings/settings.json`, réglages conservés dans le navigateur) et bandeau discret.
+- [ ] Option ultérieure : PWA (manifest + service worker) pour un usage hors ligne.
+
+### 5.2 Bouton « Dons »
+- [ ] Lien **statique** PayPal hébergé (aucun SDK, aucun cookie, aucun script tiers), masqué si l’URL n’est pas configurée.
+- [ ] Encart « Soutenir le projet » dans l’en-tête et « À propos & Sécurité » : don libre, sans contrepartie, projet non médical.
+- [ ] Alternatives évaluées : Stripe Payment Link, Liberapay (0 %), GitHub Sponsors.
+
+### 5.3 Durcissement sécurité
+- [ ] En-têtes HTTP : HSTS, CSP stricte (`script-src 'self'`), `nosniff`, `no-referrer`, `Permissions-Policy`, `frame-ancestors 'none'`.
+- [ ] TLS : Let's Encrypt (ou TLS managé), redirection 301 http → https, renouvellement surveillé, objectif A+ SSL Labs.
+- [ ] Electron : CSP du document injectée par `onHeadersReceived`, refus des permissions par défaut, `app.enableSandbox()`, `webviewTag: false`, `openExternal` limité à `https:`.
+- [ ] Dépendances : migration `three` 0.128 → 0.16x (isolée, captures avant/après), montée `vite`, veille trimestrielle avec `release-check --deps`.
+- [ ] Publication : `npm ci`, SHA-256 de l’exe, tag Git par version, monitoring disponibilité + certificat.
+
+### 5.4 Légal
+- [ ] Mentions légales, politique de confidentialité (aucune donnée, aucun cookie), CGU courte, page « Soutenir le projet ».
