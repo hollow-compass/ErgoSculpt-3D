@@ -1,6 +1,6 @@
 # Roadmap Produit & Cadre Réglementaire — ErgoSculpt 3D
 
-Ce document suit les évolutions d'**ErgoSculpt 3D** jusqu'à la version **v2.5.0**, dans le respect du positionnement bien-être et des précautions de fabrication.
+Ce document suit les évolutions d'**ErgoSculpt 3D** jusqu'à la version **v2.14.1**, dans le respect du positionnement bien-être et des précautions de fabrication.
 
 ---
 
@@ -114,9 +114,11 @@ Ce document suit les évolutions d'**ErgoSculpt 3D** jusqu'à la version **v2.5.
 
 ---
 
-## 5. Phase 5 — Version web, dons & sécurité (prochaine étape)
+## 5. Phase 5 — Version web, dons & sécurité ✅ (hors hébergement)
 
 > Plan détaillé, décisions à prendre et séquence : [`docs/plan-web-dons-securite.md`](./plan-web-dons-securite.md).
+> Livré en v2.6.0 → v2.8.0 ; restent les en-têtes TLS, le bandeau RGPD et les mentions légales,
+> qui dépendent de l'hébergeur, du domaine et du nom de l'éditeur.
 
 ### 5.1 Version web hébergeable
 - [x] v2.7.0 — le **même `dist/`** est servable en HTTPS (racine ou sous-dossier) : exports `.STL` / `.3MF` / `.ZIP` et réglages (`localStorage`) fonctionnent sans Electron.
@@ -154,7 +156,7 @@ Ce document suit les évolutions d'**ErgoSculpt 3D** jusqu'à la version **v2.5.
 
 ---
 
-## 6. Phase 6 — Internationalisation (v2.10.0 → v2.12.0)
+## 6. Phase 6 — Internationalisation (v2.9.0 → v2.13.2) ✅
 
 > Plan détaillé, décisions et pièges : [`docs/plan-i18n.md`](./plan-i18n.md).
 
@@ -187,7 +189,7 @@ Ce document suit les évolutions d'**ErgoSculpt 3D** jusqu'à la version **v2.5.
 
 ---
 
-## 7. Phase 7 — Audit final complet (v3.0.0 « stabilisation »)
+## 7. Phase 7 — Audit final complet (v3.0.0 « stabilisation ») 🟡 en cours
 
 > Plan détaillé, arborescence cible et runbook : [`docs/plan-audit-final.md`](./plan-audit-final.md).
 > À lancer **après** la phase 5, la phase 6 et le lot D.
@@ -230,8 +232,9 @@ Ce document suit les évolutions d'**ErgoSculpt 3D** jusqu'à la version **v2.5.
 > Plan détaillé : [`docs/plan-nuque-antiderapant.md`](./plan-nuque-antiderapant.md).
 
 - [x] **Avertissement (immédiat)** — zone *Nuque / Auto-massage* : « poser sur une surface non glissante (tapis, serviette) », dans les quatre langues (v2.12.0).
-- [ ] **Empreintes (v2.11.0)** — 4 logements sous la semelle (Ø 12,6 × 1,8 mm, chanfrein d’entrée 0,45°) pour patins adhésifs Ø 12 mm ; face inférieure reconstruite en grille (heightfield) pour rester imprimable sans support.
-- [ ] Repli si le pont de 12,6 mm n’est pas fiable : 4 pattes rapportées à coller, sans toucher la semelle.
+- [x] **Empreintes (v2.14.0)** — interrupteur propre au berceau, **désactivé par défaut** : 4 logements Ø 12,6 × 1,8 mm sous la semelle pour patins adhésifs Ø 12 mm. Fond triangulé avec trous (pas de heightfield), maillage fermé, +534 triangles.
+- [x] **Dégagement des piliers (v2.14.1)** — quand l'option est active, le pied des deux piliers est remonté de 4,5 mm dans la semelle pour ne pas traverser les logements.
+- [ ] Repli si le pont de 12,6 mm n'est pas fiable à l'impression : 4 pattes rapportées à coller, sans toucher la semelle.
 
 ### 8.2 Libellé ambigu : « Par un proche → utilisé par une autre personne » ✅
 Le sous-titre décrivait **qui tient l'objet**, pas **sur qui il est appliqué** — d'où la confusion.

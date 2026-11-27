@@ -1,6 +1,11 @@
+> **État : livré hors hébergement.** Web v2.7.0, dons v2.8.0 (dormants sans URL), durcissement
+> sécurité/Electron v2.6.0, bundle web et CSP vérifiés par `release-check --web`. Reste **C.2** :
+> en-têtes TLS/HSTS, bandeau RGPD, mentions légales — bloqué par l'hébergeur, le domaine et le
+> nom de l'éditeur. Le bouton de don devient visible dès que `DONATION_URL` est renseignée.
+
 # Plan détaillé — version web, bouton « Dons » et durcissement sécurité
 
-> Plan d'exécution de la phase 5 (`docs/roadmap.md` §5). État de référence : **v2.7.0**, 37 tests,
+> Plan d'exécution de la phase 5 (`docs/roadmap.md` §5). État de référence initial : **v2.7.0**, 37 tests,
 > `release-check --web` vert. Chaque lot se termine par un commit et une version (règle de lockstep du dépôt).
 
 ## 0. Constat : une seule base de code, deux cibles

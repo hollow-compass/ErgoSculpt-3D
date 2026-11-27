@@ -17,20 +17,24 @@
 Electron portable app generating 3D print assets (.STL/.3MF) for "bien-être / détente musculaire" accessories; 6 zones (neck, shoulders, lumbar, foot, forearm, legs) x 2 modes (self / partner).
 
 ## Run commands (invoke `node` directly — `npm` is blocked by the PowerShell execution policy here)
-- `node --test` — tests (37 tests; covers `src/export/*` dont le planificateur de plateau et l'analyseur d'auto-intersection, `src/data/zones.js`, geometry generators from `src/geometry/*` re-exported by `src/app.js`, and a regex on `electron/main.cjs`).
+- `node --test` — tests (**56** ; `src/export/*` dont le planificateur de plateau et l'analyseur d'auto-intersection, `src/data/zones.js`, les générateurs de `src/geometry/*` ré-exportés par `src/app.js`, les unités mm/in, les slugs de fichiers, les empreintes du berceau, et une regex sur `electron/main.cjs`).
+- `node scripts/audit-final.cjs` — **rapport d'audit en lecture seule** : écrit `docs/audit-final-<version>.md` (versions en lockstep, arborescence, liens `.md`, encodage, restes de debug, bundle, tags Git, livrable). Sort en erreur s'il reste un point rouge.
 - `node scripts/generate-codemap.cjs` — regenerate `codemap.md` (navigation index; run after structural edits).
 - Curated overrides live in `codemap.config.json` (roles, anchor table, invariants) — the engine re-locates every anchor on each run, so the map cannot silently drift.
 - `node node_modules/vite/bin/vite.js` — dev server (port 5173).
 - `node node_modules/vite/bin/vite.js build` — production build into `dist/` (chunks: `index-*.js`, `index-*.css`, `three-*.js`).
 - `node scripts/generate-icon.cjs` — regenerate `build/icon.png`, `public/icon.png`, `build/icon.ico`.
 - `node node_modules/electron-builder/out/cli/cli.js --win portable` — build `release/ErgoSculpt-3D-v<version>-Portable.exe` (needs fresh `dist/`).
-- `node scripts/clean-release.cjs` — finalize `release/` (copies `CHANGELOG.md` at the root of `release/`, and `RELEASE_NOTES_v<version>.md` + `docs/*` — dont `roadmap.md` — into `release/documentation/`, which never receives a second copy of the changelog; preserves existing `settings/`).
+- `node scripts/clean-release.cjs` — finalize `release/` (copies `CHANGELOG.md` at the root of `release/`, writes `SHA256SUMS.txt`, and `RELEASE_NOTES_v<version>.md` + `docs/*` — dont `roadmap.md` — into `release/documentation/`, which never receives a second copy of the changelog; preserves existing `settings/`).
 - `node scripts/release-check.cjs` — **run before and after every rebuild**: version lockstep (package.json / changelog / index.html / README / notes), `package-lock.json` + cohérence de la version d'Electron, script syntax, `codemap.md` freshness, stray temp files (`--fix` deletes them), `dist/` freshness (toutes les sources de `src/`), and the test suite (`--no-tests` to skip). Add `--release` after packaging to also verify the exe name/size and `release/documentation/`; add `--web` to verify the web bundle (strict CSP, zero inline `on*=`, relative asset paths, no `eval`, no external URL); add `--i18n` to validate the dictionaries (`src/i18n/en|es|de.js`), the `<html lang>`, the absence of locale read from the URL and of hard-coded decimal separators. Wired into `build:exe` on both sides of the build.
 
 ## Version bumps (per release, in lockstep)
 `package.json` → `src/changelog.js` → `CHANGELOG.md` → new `RELEASE_NOTES_v<version>.md` at root → `<title>` of `index.html` (fallback title; the runtime title is set by `renderChangelog()` and `BrowserWindow.title`). Then run the build pipeline; `dist/` should be regenerated (hashes change when version changes).
 
 `node scripts/release-check.cjs` must be green **before** the build (docs, scripts, temp files, tests) and again with `--release --no-tests` after `scripts/clean-release.cjs` (exe + `release/documentation/`). It fails on any divergence, so a forgotten doc is caught at build time instead of at release time.
+
+- **Tag** : après le commit de release, poser un tag annoté `git tag -a v<version> -m "v<version>"` (créé pour toutes les versions ≥ 2.6.0). `node scripts/audit-final.cjs` signale tout tag manquant.
+- **Empreinte** : `scripts/clean-release.cjs` écrit `release/SHA256SUMS.txt` ; la procédure de vérification est dans le README (section « Utilisation rapide »).
 
 - **Numérotation** : `2.4.0` n'a jamais été utilisé (saut volontaire `2.3.0` → `2.5.0`), déclaré dans `ALLOWED_SKIPS` (`scripts/release-check.cjs`). Tout autre numéro manquant dans la suite des versions du `CHANGELOG.md` fait échouer le contrôle.
 
@@ -39,5 +43,6 @@ Electron portable app generating 3D print assets (.STL/.3MF) for "bien-être / d
 - `src/app.js` runs in the browser (`window`, `document`, `localStorage`); its `window` usages are guarded, so it can be imported by Node for geometry regression tests (it re-exports the geometry generators: `createSculptedTube`, `createAlignmentDowelMesh`, `appendSocketRings`, `findBlockedDowelsInPieces`… — see codemap §7 for the full list).
 - `src/geometry/*` must stay free of `state` / `document` / `window`: the rigid-body material is injected at runtime through `setGeometryMaterial()` (`src/geometry/material.js`), which is what keeps `node --test` able to build real meshes.
 - Exports are blocked by `validateExportUnits()` → `validateTriangleMesh()` (tolerance 1e-5 mm; open / non-manifold / degenerate triangles). `findSelfIntersections()` (`src/export/self-intersection.js`) is the independent self-intersection check used by the tests, not an export gate.
+- **Empreintes antidérapantes** (`state.padPockets`) : option propre au berceau `neck`/`self`. Le fond de semelle est triangulé avec quatre trous (`buildPocketedBottomCap`, `src/geometry/shells.js`) et, quand l'option est active, le pied des piliers est remonté à `baseYMin + 0.35` — sinon leur rayon de ~23 mm traverse les logements. Ne pas retirer ce décalage.
 - UI text must stay in French; avoid `alert()`/`confirm()` (use modals + `showToast`).
 - 3 safety checkboxes (`chk-medical`, `chk-anatomy`, `chk-print`) required before any .STL/.3MF download (`isSafetyValid()`).

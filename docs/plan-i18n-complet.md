@@ -1,3 +1,8 @@
+> **État : terminé — livré en v2.13.2.** Noms de fichiers traduits (v2.13.0), rapport de plateau,
+> métadonnées `.3MF`, modales d'export, mémo des archives et noms des fichiers de mémo
+> (`LISEZMOI` / `README` / `LEEME` / `LIESMICH`). Le contrôle `--i18n --strict` (v2.13.1) vérifie
+> chaque littéral `t()` contre les trois dictionnaires.
+
 # Plan — internationalisation complète : noms de fichiers et 100 % des textes
 
 > Suite de la phase 6. Objectif : plus **aucun** texte français visible dans les langues

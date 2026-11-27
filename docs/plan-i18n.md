@@ -1,8 +1,13 @@
+> **État : terminé — livré jusqu'en v2.13.2.** Socle v2.9.0, anglais v2.10.0, espagnol et
+> allemand v2.11.0, unités v2.12.0, noms de fichiers v2.13.0, `--i18n --strict` et historique
+> v2.13.1, modales d'export et archives v2.13.2. Restent en français, par décision : les notes
+> de version antérieures à la 2.13.1 (mention affichée dans l'application).
+
 # Plan détaillé — internationalisation (i18n)
 
 > Phase 6. Prérequis recommandés : **B (dons)** et **C.2 (en-têtes, bandeau RGPD, légal)** terminés,
 > car ils ajoutent de l'interface — on extrait les chaînes **une seule fois**, après la dernière
-> fonctionnalité d'interface. État de référence : **v2.7.0**, 37 tests.
+> fonctionnalité d'interface. État de référence initial : **v2.7.0**, 37 tests.
 
 ## 0. Constat chiffré : où est le texte
 

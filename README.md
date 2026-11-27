@@ -91,4 +91,6 @@ node scripts/generate-codemap.cjs                # Régénère codemap.md
 - [CHANGELOG.md](./CHANGELOG.md) — historique complet (`v1.0.0` → `v2.14.1`).
 - `RELEASE_NOTES_v2.14.1.md` — détail des nouveautés de la version `2.14.1` : à la racine du dépôt, ou dans `documentation/` du dossier portable.
 - `documentation/roadmap.md` — feuille de route produit (livrée dans le dossier portable ; source `docs/roadmap.md` dans le dépôt).
+- [`docs/architecture.md`](./docs/architecture.md) — vue d'ensemble en une page : modules, flux d'export, invariants, ajouter une zone.
+- `docs/audit-final-2.14.1.md` — dernier rapport d'audit (versions, liens, encodage, bundle, tags, livrable), généré par `node scripts/audit-final.cjs`.
 - `codemap.md` — index de navigation du code (ancres `fichier:ligne`, sections de `src/app.js` et `src/geometry/`, 12 variantes zone × mode, contrat DOM). Généré par `node scripts/generate-codemap.cjs` ; présent dans le dépôt uniquement, non livré avec l'exe.
