@@ -147,8 +147,8 @@
       "detail": "`index.html` `<title>` (secours), `document.title` (runtime, `renderChangelog()`), `BrowserWindow.title` (main.cjs, version réelle)."
     },
     {
-      "title": "Le dépôt n’est pas versionné (git)",
-      "detail": "Pas de rollback automatique : toute modif de `src/app.js` doit passer `node --test`."
+      "title": "Dépôt Git local (branche `main`, sans remote)",
+      "detail": "Toute modification doit passer `node --test` et laisser `codemap.md` à jour (`node scripts/generate-codemap.cjs --check`) : le hook `pre-commit` refuse un commit dont la carte est périmée."
     }
   ],
   "flows": [

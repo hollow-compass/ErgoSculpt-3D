@@ -10,7 +10,7 @@
 
 - **12 variantes paramétriques** : 6 zones (*Nuque & Cervicales*, *Trapèzes & Épaules*, *Bas du dos / Lombaires*, *Voûte plantaire*, *Avant-bras & Poignets*, *Jambes — cuisses & mollets*) × 2 modes (*Auto-massage* et *Par un proche*). Les exports vérifient les triangles dégénérés, les arêtes ouvertes et l’orientation des arêtes; ce contrôle ne constitue pas une certification d’imprimabilité ni un contrôle des auto-intersections.
 - **Mode `1 pièce (direct) | 2 moitiés à coller` (coupe et pose à plat proposées; à vérifier dans le slicer)** :
-  - **Coupe longitudinale + 3 goupilles d’alignement Ø 6 mm** proposée sur les outils manuels coplanaires (2 extrémités + milieu, logements percés dans les deux plans de joint : aucun sens de montage possible).
+  - **Coupe longitudinale + goupilles d’alignement Ø 6 mm** proposée sur les outils manuels coplanaires (2 extrémités + milieu, **4ᵉ goupille dans la base de la Canne J-Hook** ; logements percés dans les deux plans de joint : aucun sens de montage possible). Les goupilles font **2 × la profondeur du logement − 1 mm** (9 mm pour un logement de 5 mm) : ce jeu axial laisse les 2 faces de collage se plaquer, sans jour visible.
   - **Coupe transversale + goupille cannelée 45°** proposée sur certains modèles de révolution.
   - Conservation automatique en 1 pièce sur les modèles déjà optimaux (*Berceau Sous-Occipital* et rouleaux vissés TPU).
 - **Réglages rapides sur 3 crans exacts** :
@@ -35,7 +35,7 @@ Les réglages et matériaux affichés sont des recommandations indicatives. La g
 
 ## Utilisation rapide (Windows Portable)
 
-1. Ouvrez le dossier `release/` et double-cliquez sur **`ErgoSculpt-3D-v1.7.0-Portable.exe`**.
+1. Ouvrez le dossier `release/` et double-cliquez sur **`ErgoSculpt-3D-v2.3.0-Portable.exe`**.
 2. Aucune installation ni connexion Internet n'est nécessaire.
 3. Vos préférences d'interface et de configuration sont enregistrées automatiquement dans `settings/settings.json` (les 3 cases de sécurité restent toujours à confirmer avant téléchargement).
 
@@ -43,7 +43,7 @@ Les réglages et matériaux affichés sont des recommandations indicatives. La g
 
 ```text
 release/
-├── ErgoSculpt-3D-v1.7.0-Portable.exe   # Application portable Windows (x64)
+├── ErgoSculpt-3D-v2.3.0-Portable.exe   # Application portable Windows (x64)
 ├── ErgoSculpt-3D.ico                   # Icône Windows dédiée
 ├── README.md                           # Ce guide rapide
 ├── CHANGELOG.md                        # Historique complet des versions

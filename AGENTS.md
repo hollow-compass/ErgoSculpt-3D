@@ -16,7 +16,7 @@
 Electron portable app generating 3D print assets (.STL/.3MF) for "bien-être / détente musculaire" accessories; 6 zones (neck, shoulders, lumbar, foot, forearm, legs) x 2 modes (self / partner).
 
 ## Run commands (invoke `node` directly — `npm` is blocked by the PowerShell execution policy here)
-- `node --test` — tests (15 tests; covers `src/export/*`, `src/data/zones.js`, geometry generators from `src/app.js`, and a regex on `electron/main.cjs`).
+- `node --test` — tests (18 tests; covers `src/export/*`, `src/data/zones.js`, geometry generators from `src/app.js`, and a regex on `electron/main.cjs`).
 - `node scripts/generate-codemap.cjs` — regenerate `codemap.md` (navigation index; run after structural edits).
 - Curated overrides live in `codemap.config.json` (roles, anchor table, invariants) — the engine re-locates every anchor on each run, so the map cannot silently drift.
 - `node node_modules/vite/bin/vite.js` — dev server (port 5173).
@@ -29,8 +29,8 @@ Electron portable app generating 3D print assets (.STL/.3MF) for "bien-être / d
 `package.json` → `src/changelog.js` → `CHANGELOG.md` → new `RELEASE_NOTES_v<version>.md` at root → `<title>` of `index.html` (fallback title; the runtime title is set by `renderChangelog()` and `BrowserWindow.title`). Then run the build pipeline; `dist/` should be regenerated (hashes change when version changes).
 
 ## Gotchas
-- `src/app.js` is 5 453 lines: everything (state, theme, safety, Three.js scene, geometry engine, exports) lives in that one file. Use `codemap.md` §3/§4/§5 instead of scrolling it.
-- `src/app.js` runs in the browser (`window`, `document`, `localStorage`); its `window` usages are guarded, so it can be imported by Node for geometry regression tests (it exports `createSculptedTube`, `createRigidThreadedBossGeometry`, `getThreadSpecs`).
+- `src/app.js` is ~5 630 lines: everything (state, theme, safety, Three.js scene, geometry engine, exports) lives in that one file. Use `codemap.md` §3/§4/§5 instead of scrolling it.
+- `src/app.js` runs in the browser (`window`, `document`, `localStorage`); its `window` usages are guarded, so it can be imported by Node for geometry regression tests (it exports its geometry generators: `createSculptedTube`, `createAlignmentDowelMesh`, `appendSocketRings`, `findBlockedDowelsInPieces`… — see codemap §7 for the full list).
 - Exports are blocked by `validateExportUnits()` → `validateTriangleMesh()` (tolerance 1e-5 mm; open / non-manifold / degenerate triangles).
 - UI text must stay in French; avoid `alert()`/`confirm()` (use modals + `showToast`).
 - 3 safety checkboxes (`chk-medical`, `chk-anatomy`, `chk-print`) required before any .STL/.3MF download (`isSafetyValid()`).
