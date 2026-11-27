@@ -61,7 +61,7 @@ release/
 npm install
 npm run dev              # Serveur de développement Vite
 npm run build            # Build de production hors-ligne (dist/)
-npm test                 # Tests des validateurs et des encodeurs d’export
+npm test                 # Tests unitaires : exports, géométrie, plateau, auto-intersection
 npm run electron:preview # Aperçu bureau Electron
 npm run build:exe        # Génère l'icône, le bundle, l'exe portable et prépare release/
 npm run verify           # Vérifie doc, scripts, fichiers temporaires et tests (avant/après build)
@@ -74,4 +74,4 @@ npm run verify           # Vérifie doc, scripts, fichiers temporaires et tests 
 - [CHANGELOG.md](./CHANGELOG.md) — historique complet (`v1.0.0` → `v2.5.1`).
 - `RELEASE_NOTES_v2.5.1.md` — détail des nouveautés de la version `2.5.1` : à la racine du dépôt, ou dans `documentation/` du dossier portable.
 - `documentation/roadmap.md` — feuille de route produit (livrée dans le dossier portable ; source `docs/roadmap.md` dans le dépôt).
-- `codemap.md` — index de navigation du code (ancres `fichier:ligne`, sections de `src/app.js`, 12 variantes zone × mode, contrat DOM). Généré par `node scripts/generate-codemap.cjs` ; présent dans le dépôt uniquement, non livré avec l'exe.
+- `codemap.md` — index de navigation du code (ancres `fichier:ligne`, sections de `src/app.js` et `src/geometry/`, 12 variantes zone × mode, contrat DOM). Généré par `node scripts/generate-codemap.cjs` ; présent dans le dépôt uniquement, non livré avec l'exe.

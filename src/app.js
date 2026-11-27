@@ -5,7 +5,6 @@ import { buildBinaryStl } from './export/stl.js';
 import { buildZip } from './export/zip.js';
 import { build3mfObjectXml as build3mfMeshObjectXml, escapeXml as escapeXmlValue } from './export/three-mf.js';
 import { DEFAULT_PLATE_MARGIN_MM, DEFAULT_ROW_WIDTH_MM, evaluatePlateFit, getUsablePlateArea, packUnitsOnPlate } from './export/plate.js';
-import { ensureOutwardWinding, buildClosedRingMeshGeometry, buildClosedTorusMeshGeometry } from './geometry/mesh-builders.js';
 import { threadWave, threadEnvelope, getThreadSpecs as buildThreadSpecs } from './geometry/threads.js';
 import { createSculptedRevolutionGeometry, createSculptedBasePlate, createThreadedCapGeometry, createRigidThreadedBossGeometry, createThreadedSleeveGeometry } from './geometry/shells.js';
 import { createSculptedTube } from './geometry/tube.js';
@@ -2836,20 +2835,6 @@ import { setGeometryMaterial } from './geometry/material.js';
       scheduleSaveSettings();
     }
 
-    function setSplitMode(mode) {
-      // L'option « 1 pièce (direct) » a été retirée : la découpe en 2 moitiés est imposée
-      // (les modèles non sécables restent en 1 pièce via getEffectiveSplitKind).
-      state.splitMode = 'split';
-      const canExplode = state.assemblyMode === 'screw' || (state.splitMode === 'split' && getEffectiveSplitKind() !== 'none');
-      if (!canExplode) {
-        state.explodedView = false;
-      }
-      syncAssemblyUI();
-      syncUI();
-      rebuild3DModel();
-      scheduleSaveSettings();
-    }
-
     function setViewPose(pose) {
       state.viewPose = pose === 'print' ? 'print' : 'usage';
       if (state.viewPose === 'print') {
@@ -2896,35 +2881,6 @@ import { setGeometryMaterial } from './geometry/material.js';
         modeBadge.className = isScrewed
           ? 'text-[10px] font-semibold px-2 py-0.5 rounded-full bg-clay-400/15 text-clay-600 dark:text-clay-400'
           : 'text-[10px] font-semibold px-2 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300';
-      }
-
-      // Split Mode (toujours 2 moitiés à coller quand le modèle le permet)
-      const btnSplitHalves = document.getElementById('btn-split-halves');
-      const canSplit = getEffectiveSplitKind() !== 'none';
-      if (btnSplitHalves) {
-        btnSplitHalves.className = isSplitRequested && canSplit ? activeCls : inactiveCls;
-        btnSplitHalves.setAttribute('aria-pressed', isSplitRequested && canSplit ? 'true' : 'false');
-        btnSplitHalves.disabled = !canSplit;
-        btnSplitHalves.classList.toggle('opacity-50', !canSplit);
-        btnSplitHalves.classList.toggle('cursor-not-allowed', !canSplit);
-      }
-
-      const splitBadge = document.getElementById('split-mode-badge');
-      if (splitBadge) {
-        if (!isSplitRequested) {
-          splitBadge.textContent = 'Direct (sans colle)';
-          splitBadge.className = 'text-[10px] font-semibold px-2 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300';
-        } else if (splitKind === 'longitudinal') {
-          const dowelCount = getLongitudinalDowelCount();
-          splitBadge.textContent = `2 moitiés + ${dowelCount} goupilles`;
-          splitBadge.className = 'text-[10px] font-semibold px-2 py-0.5 rounded-full bg-brand-100 dark:bg-brand-900/60 text-brand-800 dark:text-brand-200';
-        } else if (splitKind === 'transverse') {
-          splitBadge.textContent = '2 moitiés + goupille à clé';
-          splitBadge.className = 'text-[10px] font-semibold px-2 py-0.5 rounded-full bg-brand-100 dark:bg-brand-900/60 text-brand-800 dark:text-brand-200';
-        } else {
-          splitBadge.textContent = 'Déjà optimal en 1 pièce';
-          splitBadge.className = 'text-[10px] font-semibold px-2 py-0.5 rounded-full bg-emerald-100 dark:bg-emerald-900/50 text-emerald-800 dark:text-emerald-200';
-        }
       }
 
       const splitPanel = document.getElementById('split-options-panel');
@@ -3610,7 +3566,7 @@ import { setGeometryMaterial } from './geometry/material.js';
       const plate = getPlateConfig();
       const label = document.getElementById('plate-label');
       if (label) {
-        label.textContent = plate ? `Plateau ${formatPlateSize(plate)}` : 'Plateau auto';
+        label.textContent = plate ? `Plateau ${formatPlateSize(plate)}` : 'Taille du plateau';
       }
       const btn = document.getElementById('btn-plate');
       if (btn) {
@@ -4330,7 +4286,7 @@ ${buildItemsXml.join('\n')}
 
 // HTML controls call these explicitly exposed UI actions.
 if (typeof window !== 'undefined') {
-  Object.assign(window, { applyPlateSize, closeChangelogModal, closePlateModal, closeSlicerModal, closeStlParamsModal, confirmSingleUnitStlExport, confirmSlicerExport, confirmStlExport, confirmStlZipExport, copyStlSettingsToClipboard, handleExportClick, openChangelogModal, openPlateModal, refreshPlateReportFromInputs, resetCamera, resetPlateSize, scrollToSafetySection, selectSlicer, selectZone, setAssemblyMode, setExplodedView, setFilamentColor, setSplitMode, setStepParam, setUsageMode, setViewPose, setWireframe, switchTab, toggleAutoRotate, toggleDimensions, toggleTheme, toggleViewportExpand, validateSafetyCheckboxes });
+  Object.assign(window, { applyPlateSize, closeChangelogModal, closePlateModal, closeSlicerModal, closeStlParamsModal, confirmSingleUnitStlExport, confirmSlicerExport, confirmStlExport, confirmStlZipExport, copyStlSettingsToClipboard, handleExportClick, openChangelogModal, openPlateModal, refreshPlateReportFromInputs, resetCamera, resetPlateSize, scrollToSafetySection, selectSlicer, selectZone, setAssemblyMode, setExplodedView, setFilamentColor, setStepParam, setUsageMode, setViewPose, setWireframe, switchTab, toggleAutoRotate, toggleDimensions, toggleTheme, toggleViewportExpand, validateSafetyCheckboxes });
 }
 
 // Geometry generators exported for the Node regression tests (tests/export.test.js).

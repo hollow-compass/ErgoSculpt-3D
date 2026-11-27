@@ -60,6 +60,43 @@ if (divergent.length) {
   pass(`Version ${version} en lockstep`, 'package.json, src/changelog.js, CHANGELOG.md, index.html, README.md');
 }
 
+// package-lock.json : version racine et dépendances doivent refléter package.json
+{
+  const pkg = JSON.parse(read('package.json'));
+  let lock = null;
+  try {
+    lock = JSON.parse(read('package-lock.json'));
+  } catch (_) {
+    fail('package-lock.json', 'illisible — dépendances non reproductibles');
+  }
+  if (lock) {
+    const lockRoot = lock.packages && lock.packages[''] ? lock.packages[''] : {};
+    const lockVersion = lock.version || lockRoot.version;
+    if (lockVersion !== version || lockRoot.version !== version) {
+      fail('package-lock.json', `version ${lockVersion || 'absente'} ≠ ${version} (aligner le lock sur package.json)`);
+    } else {
+      pass('package-lock.json', `version ${lockVersion}`);
+    }
+    // La version verrouillée d'Electron doit satisfaire la plage déclarée : un lock qui
+    // installe 45.x alors que package.json annonce 34.x casse un `npm ci` propre.
+    const declared = (pkg.devDependencies || {}).electron;
+    const locked = (lock.packages && lock.packages['node_modules/electron'] || {}).version;
+    const triple = (v) => String(v).replace(/^[^0-9]*/, '').split('.').map(Number);
+    if (declared && locked) {
+      const [dmaj, dmin, dpatch] = triple(declared);
+      const [lmaj, lmin, lpatch] = triple(locked);
+      const satisfied = lmaj > dmaj
+        || (lmaj === dmaj && lmin > dmin)
+        || (lmaj === dmaj && lmin === dmin && lpatch >= dpatch);
+      if (!satisfied) {
+        fail('Dépendance Electron', `package.json demande ${declared}, le lock installe ${locked}`);
+      } else {
+        pass('Dépendance Electron', `${locked} (déclaré ${declared})`);
+      }
+    }
+  }
+}
+
 // Notes de version de la version courante
 if (!exists(notesFile)) {
   fail('Notes de version', `${notesFile} manquant (créer le fichier à la racine)`);
@@ -203,16 +240,25 @@ if (junk.length) {
 // --- 5. dist/ postérieur aux sources ---------------------------------------
 if (exists('dist/assets')) {
   const assets = fs.readdirSync(rel('dist/assets')).filter((n) => n.endsWith('.js'));
-  const newestSource = Math.max(
-    ...['src/app.js', 'src/changelog.js', 'index.html', 'src/style.css'].filter(exists).map((f) => fs.statSync(rel(f)).mtimeMs)
-  );
-  const oldestAsset = Math.min(...assets.map((n) => fs.statSync(rel(`dist/assets/${n}`)).mtimeMs));
+  // Toutes les sources qui entrent dans le bundle : un module de src/geometry/ ou
+  // src/export/ modifié doit aussi rendre dist/ obsolète.
+  const sourceFiles = [
+    ...collectJs('src'),
+    'index.html',
+    'vite.config.js',
+    'postcss.config.js',
+    'tailwind.config.js',
+  ].filter(exists);
+  const newestSource = Math.max(...sourceFiles.map((f) => fs.statSync(rel(f)).mtimeMs));
   if (!assets.length) {
     warn('dist/ vide', 'lancer : node node_modules/vite/bin/vite.js build');
-  } else if (oldestAsset < newestSource) {
-    (wantRelease ? fail : warn)('dist/ obsolète', 'un bundle est plus ancien qu’une source — relancer le build');
   } else {
-    pass('dist/ postérieur aux sources', `${assets.length} bundle(s)`);
+    const oldestAsset = Math.min(...assets.map((n) => fs.statSync(rel(`dist/assets/${n}`)).mtimeMs));
+    if (oldestAsset < newestSource) {
+      (wantRelease ? fail : warn)('dist/ obsolète', 'un bundle est plus ancien qu’une source — relancer le build');
+    } else {
+      pass('dist/ postérieur aux sources', `${assets.length} bundle(s), ${sourceFiles.length} source(s)`);
+    }
   }
 }
 

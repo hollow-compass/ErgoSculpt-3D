@@ -26,10 +26,25 @@ export const CHANGELOG = [
         ],
       },
       {
+        heading: 'Interface — libellé du bouton plateau',
+        items: [
+          'Le bouton d’en-tête affiche « Taille du plateau » au lieu de « Plateau auto » tant qu’aucune cote n’est enregistrée. Une fois les cotes saisies, il continue d’afficher « Plateau 220 × 220 × 250 mm ».',
+        ],
+      },
+      {
+        heading: 'Nettoyage',
+        items: [
+          'Imports inutilisés retirés et code mort des anciens contrôles « 1 pièce / 2 moitiés » supprimé (les éléments DOM n’existaient plus).',
+          'splitMode forcé à « split » aussi côté Electron (electron/main.cjs) : plus de valeur « single » écrite dans settings.json.',
+          'Dépendance Electron alignée sur la version réellement utilisée (45.5.0) et package-lock.json remis à la version du projet (il annonçait encore 1.8.1).',
+        ],
+      },
+      {
         heading: 'Vérifications',
         items: [
           'node --test : 37/37 tests passent (29 existants + 8 nouveaux).',
-          'Recompilation complète vérifiée : vite build OK, release-check 10/10.',
+          'Audit navigateur (Chromium sur le serveur de dev) : les 12 variantes se reconstruisent en 12 à 51 ms, les 24 exports .3MF (6 zones × 2 modes × 2 assemblages) sont valides en 110 à 558 ms, aucune erreur console, tas stable à 2,4 Mo après 30 reconstructions.',
+          'release-check : 11/11, et il vérifie désormais le lock et la dépendance Electron ainsi que la fraîcheur de dist/ sur toutes les sources de src/.',
         ],
       },
     ],

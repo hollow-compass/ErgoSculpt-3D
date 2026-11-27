@@ -35,7 +35,9 @@ function getDefaultSettings() {
     scale: 100,
     texture: 0,
     assemblyMode: 'monobloc',
-    splitMode: 'single',
+    // L'option « 1 pièce (direct) » a été retirée : les modèles sécables sont toujours
+    // livrés en 2 moitiés à coller (getEffectiveSplitKind décide du type de coupe).
+    splitMode: 'split',
     threadClearance: 0.25,
     color: '#517c6a',
     wireframe: false,
@@ -56,7 +58,7 @@ function sanitizeSettings(raw) {
     scale: snapStep(SCALE_STEPS, raw.scale, defaults.scale),
     texture: snapStep(TEXTURE_STEPS, raw.texture, defaults.texture),
     assemblyMode: raw.assemblyMode === 'screw' ? 'screw' : 'monobloc',
-    splitMode: raw.splitMode === 'split' ? 'split' : 'single',
+    splitMode: 'split',
     threadClearance: snapStep(CLEARANCE_STEPS, raw.threadClearance, defaults.threadClearance),
     color: typeof raw.color === 'string' && /^#[0-9a-fA-F]{6}$/.test(raw.color) ? raw.color : defaults.color,
     wireframe: Boolean(raw.wireframe),

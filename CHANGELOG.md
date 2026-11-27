@@ -17,9 +17,18 @@ Toutes les évolutions notables d'**ErgoSculpt 3D** sont documentées dans ce fi
 - Les lamelles de tessellation du plan de joint (aire < **0,001 mm²**) sont comptées séparément comme négligeables, pour ne pas signaler un défaut là où il n'y en a pas.
 - 8 tests dédiés : boîtes qui s'interpénètrent, recouvrement coplanaire, lamelle sous le seuil, tube coupé haut / bas, tube à plat, boss vissé dans les 3 modes, logement percé.
 
+### Interface — libellé du bouton plateau
+- Le bouton d'en-tête affiche « Taille du plateau » au lieu de « Plateau auto » tant qu'aucune cote n'est enregistrée. Une fois les cotes saisies, il continue d'afficher « Plateau 220 × 220 × 250 mm ».
+
+### Nettoyage
+- Imports inutilisés retirés et code mort des anciens contrôles « 1 pièce / 2 moitiés » supprimé (les éléments DOM n'existaient plus).
+- `splitMode` forcé à « split » aussi côté Electron (`electron/main.cjs`) : plus de valeur « single » écrite dans `settings.json`.
+- Dépendance Electron alignée sur la version réellement utilisée (45.5.0) et `package-lock.json` remis à la version du projet (il annonçait encore 1.8.1).
+
 ### Vérifications
 - `node --test` — **37/37 tests passent** (29 existants + 8 nouveaux).
-- Recompilation complète vérifiée : `vite build` OK, `release-check` **10/10**.
+- Audit navigateur (Chromium sur le serveur de dev) : les 12 variantes se reconstruisent en 12 à 51 ms, les 24 exports .3MF (6 zones × 2 modes × 2 assemblages) sont valides en 110 à 558 ms, aucune erreur console, tas stable à 2,4 Mo après 30 reconstructions.
+- `release-check` : **11/11** ; il vérifie désormais le lock et la dépendance Electron ainsi que la fraîcheur de `dist/` sur toutes les sources de `src/`.
 
 ---
 
