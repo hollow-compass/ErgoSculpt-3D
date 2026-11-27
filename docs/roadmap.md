@@ -245,3 +245,29 @@ renommées en conséquence (« Used on myself » / « Used on me by someone else
 
 **Vérifié** : deux lignes maximum, cartes de 178 × 88 px sans débordement, aucune occurrence restante
 de « une autre personne » dans l'interface.
+
+### 8.3 Anglais : finitions avant livraison (v2.10.0)
+
+Deux défauts constatés sur la version anglaise :
+
+| # | Défaut | Cause | Correction |
+| --- | --- | --- | --- |
+| 1 | « Vis mâle en plastique dur sur le corps **(PLA+/PETG)** » | mention de matériau redondante (déjà affichée dans « Matériaux recommandés ») | **retirer « (PLA+/PETG) »** de la phrase source FR (et de la clé EN) |
+| 2 | « **Taraudage femelle** » en rouge/gras en FR, **sans style** en EN | la traduction de bloc (phrase entière) remplace le contenu de l'élément et **supprime le `<strong class="text-clay-600">`** | **abandonner la traduction de bloc automatique** : traduire les **fragments** (titre en gras + suite), ce qui préserve le balisage |
+
+**Décision** : la traduction de bloc ne reste que pour les cas **explicitement marqués** (`data-t`), là où
+la composition de fragments est grammaticalement impossible. Partout ailleurs, on fournit une clé par
+fragment (titre et phrase), ce qui conserve gras, couleurs et `<code>`.
+
+**Travail**
+- Retirer la passe « bloc » de `translateTree` (garder `data-t`).
+- Remplacer les ~20 clés de phrase complète par des clés de fragments (ex. « Vis mâle en plastique dur »,
+  « Taraudage femelle », « sur le corps »…), pour les 3 cases de sécurité, la bannière, la modal de don,
+  les avertissements d'export, la modal de confidentialité, l'intro de l'onglet *À propos*, la carte 03.
+- Mettre à jour la clé EN de la phrase « vis mâle » sans `(PLA+/PETG)`.
+
+**Recette**
+- FR : rendu **strictement identique** (gras/couleurs inchangés).
+- EN : « Female thread » **en rouge et gras** comme en français ; titres des 3 cases de sécurité en gras ;
+  aucun fragment français restant (scan des mots-outils) ; 0 erreur console.
+- Comparaison visuelle FR/EN du panneau « Points d'appui » et de la section « Mentions & Sécurité ».
