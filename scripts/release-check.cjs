@@ -280,7 +280,7 @@ if (wantRelease) {
     }
 
     const docDir = 'release/documentation';
-    const expected = ['CHANGELOG.md', `RELEASE_NOTES_v${version}.md`, 'roadmap.md'];
+    const expected = [`RELEASE_NOTES_v${version}.md`, 'roadmap.md'];
     if (!exists(docDir)) {
       fail('release/documentation/', 'absent — lancer scripts/clean-release.cjs');
     } else {

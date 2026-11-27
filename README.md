@@ -48,7 +48,7 @@ release/
 ├── ErgoSculpt-3D.ico                   # Icône Windows dédiée
 ├── README.md                           # Ce guide rapide
 ├── CHANGELOG.md                        # Historique complet des versions
-├── documentation/                      # Notes de version détaillées & feuille de route
+├── documentation/                      # Notes de la version courante & feuille de route
 └── settings/
     └── settings.json                   # Préférences utilisateur sauvegardées localement
 ```

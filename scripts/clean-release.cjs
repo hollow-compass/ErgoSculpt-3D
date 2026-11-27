@@ -41,13 +41,11 @@ for (const fileName of ['README.md', 'CHANGELOG.md']) {
   }
 }
 
-// 4. Populate release/documentation/ with the single CHANGELOG.md + release notes + docs/
+// 4. Populate release/documentation/ with the current release notes + docs/
+// (CHANGELOG.md lives at the root of release/ only: no duplicate copy here)
 const docDir = path.join(releaseDir, 'documentation');
 fs.rmSync(docDir, { recursive: true, force: true });
 fs.mkdirSync(docDir, { recursive: true });
-
-// Changelog (single source of truth, updated on every compilation)
-fs.copyFileSync(path.join(rootDir, 'CHANGELOG.md'), path.join(docDir, 'CHANGELOG.md'));
 
 // Release notes of the current version (single file, updated on every compilation)
 const notesFile = path.join(rootDir, `RELEASE_NOTES_v${version}.md`);
