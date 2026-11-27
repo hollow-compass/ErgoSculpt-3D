@@ -24,6 +24,12 @@ const rel = (p) => path.join(root, p);
 const read = (p) => fs.readFileSync(rel(p), 'utf8');
 const exists = (p) => fs.existsSync(rel(p));
 
+// Liens relatifs markdown `](./cible)` d'un fichier, résolus dans un dossier de référence.
+const brokenLinks = (file, baseDir) =>
+  [...read(file).matchAll(/\]\(\.\/([^)#]+)\)/g)]
+    .map((m) => m[1])
+    .filter((target) => !fs.existsSync(path.join(root, baseDir, target)));
+
 const results = [];
 const pass = (label, detail = '') => results.push({ level: 'ok', label, detail });
 const warn = (label, detail = '') => results.push({ level: 'warn', label, detail });
@@ -65,12 +71,15 @@ if (!exists(notesFile)) {
 
 // Le README doit pointer vers les notes de la version courante
 const readme = read('README.md');
+const readmeBrokenLinks = brokenLinks('README.md', '.');
 if (!readme.includes(notesFile)) {
   fail('Liens du README', `le README ne référence pas ${notesFile}`);
 } else if (!readme.includes(`${version}-Portable.exe`)) {
   fail('Liens du README', `le README ne cite pas ErgoSculpt-3D-v${version}-Portable.exe`);
+} else if (readmeBrokenLinks.length) {
+  fail('Liens du README', `cible(s) absente(s) : ${readmeBrokenLinks.join(', ')}`);
 } else {
-  pass('Liens du README', 'notes de version + exe de la version courante');
+  pass('Liens du README', 'notes + exe de la version courante, liens relatifs résolus');
 }
 
 // Chaque notes de version doit avoir son entrée dans le CHANGELOG (pas de note orpheline)
@@ -86,6 +95,33 @@ if (orphanNotes.length) {
   fail('Notes sans entrée de CHANGELOG', orphanNotes.map((v) => `RELEASE_NOTES_v${v}.md`).join(', '));
 } else {
   pass('Notes de version ↔ CHANGELOG', `${notesVersions.length} version(s) documentée(s)`);
+}
+
+// --- 1b. Suite des versions --------------------------------------------------
+// Numéros volontairement non utilisés (saut documenté dans AGENTS.md, § Version bumps).
+const ALLOWED_SKIPS = new Set(['2.4.0']);
+const semver = (v) => v.split('.').map(Number);
+const ordered = [...changelogVersions]
+  .filter((v) => /^\d+\.\d+\.\d+$/.test(v))
+  .sort((a, b) => {
+    const [amaj, amin, apatch] = semver(a);
+    const [bmaj, bmin, bpatch] = semver(b);
+    return bmaj - amaj || bmin - amin || bpatch - apatch;
+  });
+const skipped = [];
+for (let i = 1; i < ordered.length; i += 1) {
+  const [maj, min] = semver(ordered[i - 1]);
+  const [prevMaj, prevMin] = semver(ordered[i]);
+  if (maj !== prevMaj) continue;
+  for (let m = prevMin + 1; m < min; m += 1) skipped.push(`${maj}.${m}.0`);
+}
+const unexpectedSkips = skipped.filter((v) => !ALLOWED_SKIPS.has(v));
+if (unexpectedSkips.length) {
+  fail('Suite des versions', `numéro(s) sauté(s) sans justification : ${unexpectedSkips.join(', ')}`);
+} else if (skipped.length) {
+  pass('Suite des versions', `saut connu : ${skipped.join(', ')} (${ordered.length} versions)`);
+} else {
+  pass('Suite des versions', `${ordered.length} versions continues`);
 }
 
 // --- 2. Syntaxe des scripts et modules --------------------------------------
@@ -212,6 +248,16 @@ if (wantRelease) {
 
     for (const copy of ['CHANGELOG.md', 'README.md']) {
       if (!exists(`release/${copy}`)) fail('Copies dans release/', `${copy} manquant`);
+    }
+
+    // Le README livré doit résoudre ses liens relatifs dans release/ (notes dans documentation/)
+    if (exists('release/README.md')) {
+      const releaseBrokenLinks = brokenLinks('release/README.md', 'release');
+      if (releaseBrokenLinks.length) {
+        fail('Liens du README livré', `cible(s) absente(s) de release/ : ${releaseBrokenLinks.join(', ')}`);
+      } else {
+        pass('Liens du README livré', 'liens relatifs résolus dans release/');
+      }
     }
   }
 }

@@ -72,5 +72,6 @@ npm run verify           # Vérifie doc, scripts, fichiers temporaires et tests 
 ## Documentation
 
 - [CHANGELOG.md](./CHANGELOG.md) — historique complet (`v1.0.0` → `v2.5.0`).
-- [RELEASE_NOTES_v2.5.0.md](./RELEASE_NOTES_v2.5.0.md) (ou `./RELEASE_NOTES_v2.5.0.md` à la racine du dépôt) — détail des nouveautés de la version `2.5.0`.
-- [codemap.md](./codemap.md) — index de navigation du code (ancres `fichier:ligne`, sections de `src/app.js`, 12 variantes zone × mode, contrat DOM). Généré par `node scripts/generate-codemap.cjs`.
+- `RELEASE_NOTES_v2.5.0.md` — détail des nouveautés de la version `2.5.0` : à la racine du dépôt, ou dans `documentation/` du dossier portable.
+- `documentation/roadmap.md` — feuille de route produit (livrée dans le dossier portable ; source `docs/roadmap.md` dans le dépôt).
+- `codemap.md` — index de navigation du code (ancres `fichier:ligne`, sections de `src/app.js`, 12 variantes zone × mode, contrat DOM). Généré par `node scripts/generate-codemap.cjs` ; présent dans le dépôt uniquement, non livré avec l'exe.

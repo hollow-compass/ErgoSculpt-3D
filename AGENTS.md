@@ -23,13 +23,15 @@ Electron portable app generating 3D print assets (.STL/.3MF) for "bien-être / d
 - `node node_modules/vite/bin/vite.js build` — production build into `dist/` (chunks: `index-*.js`, `index-*.css`, `three-*.js`).
 - `node scripts/generate-icon.cjs` — regenerate `build/icon.png`, `public/icon.png`, `build/icon.ico`.
 - `node node_modules/electron-builder/out/cli/cli.js --win portable` — build `release/ErgoSculpt-3D-v<version>-Portable.exe` (needs fresh `dist/`).
-- `node scripts/clean-release.cjs` — finalize `release/` (copies `CHANGELOG.md` + `RELEASE_NOTES_v<version>.md` + `roadmap.md` into `release/documentation/`; preserves existing `settings/`).
+- `node scripts/clean-release.cjs` — finalize `release/` (copies `CHANGELOG.md` + `RELEASE_NOTES_v<version>.md` + `docs/*` — dont `roadmap.md` — into `release/documentation/`; preserves existing `settings/`).
 - `node scripts/release-check.cjs` — **run before and after every rebuild**: version lockstep (package.json / changelog / index.html / README / notes), script syntax, `codemap.md` freshness, stray temp files (`--fix` deletes them), `dist/` freshness, and the test suite (`--no-tests` to skip). Add `--release` after packaging to also verify the exe name/size and `release/documentation/`. Wired into `build:exe` on both sides of the build.
 
 ## Version bumps (per release, in lockstep)
 `package.json` → `src/changelog.js` → `CHANGELOG.md` → new `RELEASE_NOTES_v<version>.md` at root → `<title>` of `index.html` (fallback title; the runtime title is set by `renderChangelog()` and `BrowserWindow.title`). Then run the build pipeline; `dist/` should be regenerated (hashes change when version changes).
 
 `node scripts/release-check.cjs` must be green **before** the build (docs, scripts, temp files, tests) and again with `--release --no-tests` after `scripts/clean-release.cjs` (exe + `release/documentation/`). It fails on any divergence, so a forgotten doc is caught at build time instead of at release time.
+
+- **Numérotation** : `2.4.0` n'a jamais été utilisé (saut volontaire `2.3.0` → `2.5.0`), déclaré dans `ALLOWED_SKIPS` (`scripts/release-check.cjs`). Tout autre numéro manquant dans la suite des versions du `CHANGELOG.md` fait échouer le contrôle.
 
 ## Gotchas
 - `src/app.js` is ~5 900 lines (exact count in `codemap.md` §2): everything (state, theme, safety, Three.js scene, geometry engine, exports) lives in that one file. Use `codemap.md` §3/§4/§5 instead of scrolling it.

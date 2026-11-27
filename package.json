@@ -16,7 +16,7 @@
     "codemap": "node scripts/generate-codemap.cjs",
     "electron:preview": "vite build && electron .",
     "build:exe": "node scripts/generate-icon.cjs && node scripts/release-check.cjs && vite build && electron-builder --win portable && node scripts/clean-release.cjs && node scripts/release-check.cjs --release --no-tests",
-  "verify": "node scripts/release-check.cjs"
+    "verify": "node scripts/release-check.cjs"
   },
   "build": {
     "appId": "com.ergosculpt3d.app",
