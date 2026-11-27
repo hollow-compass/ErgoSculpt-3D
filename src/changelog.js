@@ -4,6 +4,44 @@ export const APP_VERSION = pkg.version;
 
 export const CHANGELOG = [
   {
+    version: '2.10.0',
+    date: '27 novembre 2026',
+    title: 'Version anglaise complète et sélecteur de langue',
+    sections: [
+      {
+        heading: 'Sélecteur de langue',
+        items: [
+          'Un **sélecteur `FR / EN / ES / DE`** apparaît dans l’en-tête dès que plusieurs langues sont disponibles (ES et DE apparaîtront avec leurs dictionnaires). Libellés en codes, pas de drapeaux : une langue n’est pas un pays.',
+          'Le choix est **mémorisé** (`localStorage` et réglages) et appliqué par un rechargement : le texte français sert de clé de traduction, recharger garantit une page propre, sans mélange.',
+          '`<html lang>` et le **titre d’onglet** suivent la langue ; à la première visite, la langue du navigateur est utilisée si elle est disponible.',
+        ],
+      },
+      {
+        heading: 'Anglais complet',
+        items: [
+          'Environ **230 clés** : navigation, panneaux, curseurs, modales (plateau, changelog, paramètres STL, slicers, don, confidentialité), messages, et **les 12 variantes de zones** (titres, sous-titres, instructions, conseils de support).',
+          'La traduction respecte **le balisage** : les fragments sont traduits séparément, donc les libellés en gras et en couleur (« Taraudage femelle », titres des 3 engagements) **restent stylés** comme en français.',
+          'L’**historique des versions** reste en français (décision documentée) : c’est un journal de publication, pas de l’interface.',
+        ],
+      },
+      {
+        heading: 'Corrections au passage',
+        items: [
+          'Cartes de mode : « Utilisé **sur** moi-même » / « Utilisé **sur moi par un proche** » (l’ancien libellé laissait croire que le proche utilisait l’objet sur lui).',
+          'Panneau « Points d’appui » : mention « (PLA+/PETG) » retirée du texte (le matériau est déjà affiché juste au-dessus).',
+        ],
+      },
+      {
+        heading: 'Vérifications',
+        items: [
+          'Version anglaise : **0 fragment français restant** (scan des mots-outils sur tout le DOM), `<strong>` et couleurs conservés (`Female thread` en gras clay), 0 erreur console.',
+          'Version française : rendu **strictement identique** (aucune régression visuelle, virgule décimale conservée).',
+          '`node --test` 43/43 ; `release-check --i18n` vert (clés normalisées, `<html lang>`, aucun séparateur décimal codé en dur).',
+        ],
+      },
+    ],
+  },
+  {
     version: '2.9.0',
     date: '27 novembre 2026',
     title: 'Socle d’internationalisation : interface traduisible sans toucher au français',

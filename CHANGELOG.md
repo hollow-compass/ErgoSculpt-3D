@@ -4,6 +4,29 @@ Toutes les évolutions notables d'**ErgoSculpt 3D** sont documentées dans ce fi
 
 ---
 
+## [2.10.0] — 2026-11-27 — Version anglaise complète et sélecteur de langue
+
+### Sélecteur de langue
+- Un **sélecteur `FR / EN / ES / DE`** apparaît dans l'en-tête dès que plusieurs langues sont disponibles (ES et DE suivront avec leurs dictionnaires). Codes, pas de drapeaux : une langue n'est pas un pays.
+- Choix **mémorisé** (`localStorage` + réglages) et appliqué par un rechargement : le texte français sert de clé, recharger garantit une page propre sans mélange.
+- `<html lang>` et **titre d'onglet** suivent la langue ; à la première visite, la langue du navigateur est utilisée si elle est disponible.
+
+### Anglais complet
+- Environ **230 clés** : navigation, panneaux, curseurs, modales (plateau, changelog, paramètres STL, slicers, don, confidentialité), messages, et **les 12 variantes de zones** (titres, sous-titres, instructions, conseils de support).
+- La traduction respecte **le balisage** : fragments traduits séparément, donc les libellés en gras et en couleur (« Taraudage femelle », titres des 3 engagements) **restent stylés**.
+- L'**historique des versions** reste en français (décision documentée).
+
+### Corrections au passage
+- Cartes de mode : « Utilisé **sur** moi-même » / « Utilisé **sur moi par un proche** ».
+- Panneau « Points d'appui » : mention « (PLA+/PETG) » retirée (matériau déjà affiché au-dessus).
+
+### Vérifications
+- Anglais : **0 fragment français restant** (scan des mots-outils sur tout le DOM), `<strong>` et couleurs conservés, 0 erreur console.
+- Français : rendu **strictement identique**.
+- `node --test` **43/43** ; `release-check --i18n` vert.
+
+---
+
 ## [2.9.0] — 2026-11-27 — Socle d'internationalisation : interface traduisible sans toucher au français
 
 ### Le français reste la source

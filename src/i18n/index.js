@@ -130,30 +130,7 @@ export function translateTree(root) {
   if (!dict) return 0;
   let changed = 0;
 
-  // 1. Phrase complète d'un bloc : quand une phrase contient du balisage (`<strong>`,
-  //    `<code>`), le texte est découpé en fragments dans le DOM. Si le texte complet de
-  //    l'élément correspond à une clé, on le remplace d'un bloc. Restreint aux éléments
-  //    dont les enfants sont purement typographiques — jamais un <label> avec <input>.
-  const INLINE_TAGS = new Set(['STRONG', 'EM', 'B', 'I', 'CODE', 'SPAN', 'KBD', 'SMALL', 'BR', 'U']);
-  if (typeof root.querySelectorAll === 'function') {
-    for (const el of root.querySelectorAll('*')) {
-      if (!el.children.length || isIgnored(el)) continue;
-      let inlineOnly = true;
-      for (const child of el.children) {
-        if (!INLINE_TAGS.has(child.tagName)) { inlineOnly = false; break; }
-      }
-      if (!inlineOnly) continue;
-      const key = normalizeKey(el.textContent);
-      if (key.length < 8 || key.length > 700) continue;
-      if (!Object.prototype.hasOwnProperty.call(dict, key)) continue;
-      if (el.textContent !== dict[key]) {
-        el.textContent = dict[key];
-        changed++;
-      }
-    }
-  }
-
-  // 2. Clés explicites : `data-t` sur un élément traduit son texte complet d'un bloc.
+  // 1. Clés explicites : `data-t` sur un élément traduit son texte complet d'un bloc.
   if (typeof root.querySelectorAll === 'function') {
     for (const el of root.querySelectorAll('[data-t]')) {
       const key = normalizeKey(el.textContent);
@@ -177,7 +154,9 @@ export function translateTree(root) {
       const raw = node.nodeValue || '';
       const lead = raw.match(/^\s*/)[0];
       const trail = raw.match(/\s*$/)[0];
-      const next = `${lead}${dict[normalizeKey(raw)]}${trail}`;
+      let next = `${lead}${dict[normalizeKey(raw)]}${trail}`;
+      // Typographie : le français met une espace avant « : ; ! ? », l'anglais non.
+      if (activeLocale !== 'fr') next = next.replace(/\s+([:;!?])/g, '$1');
       // Ne réécrire que si la valeur change : sinon l'observateur DOM se réveille pour
       // rien et une traduction identique au français (ex. « Usage ») boucle sans fin.
       if (next !== raw) {
