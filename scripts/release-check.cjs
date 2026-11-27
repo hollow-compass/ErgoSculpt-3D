@@ -389,6 +389,34 @@ if (wantI18n) {
     pass('Dictionnaires i18n', `${totalKeys} clé(s) sur ${codes.length} langues`);
   }
 
+  // `--strict` : chaque littéral passé à `t('…')` doit exister dans les 3 dictionnaires.
+  if (argv.has('--strict')) {
+    const literals = new Set();
+    for (const file of collectJs('src').concat(['electron/main.cjs'])) {
+      const source = read(file);
+      for (const match of source.matchAll(/\bt\(\s*(['"`])((?:(?!\1)[^\\]|\\.)*)\1/g)) {
+        literals.add(match[2].replace(/\\'/g, "'").replace(/\\"/g, '"'));
+      }
+    }
+    const normalize = (s) => String(s == null ? '' : s).replace(/\s+/g, ' ').trim();
+    let checked = 0;
+    for (const code of ['en', 'es', 'de']) {
+      const mod = spawnSync(process.execPath, [
+        '--input-type=module',
+        '-e',
+        `import d from ${JSON.stringify(pathToFileURL(rel(`src/i18n/${code}.js`)).href)}; process.stdout.write(JSON.stringify(d ?? {}));`,
+      ], { cwd: root, encoding: 'utf8' });
+      if (mod.status !== 0) { fail('i18n strict', `${code}.js illisible`); continue; }
+      const dict = JSON.parse(mod.stdout || '{}');
+      const missing = [...literals].filter((key) => !Object.prototype.hasOwnProperty.call(dict, normalize(key)));
+      checked++;
+      if (missing.length) {
+        fail(`i18n strict (${code})`, `${missing.length} clé(s) absente(s) : ${missing.slice(0, 3).map((k) => JSON.stringify(k.slice(0, 40))).join(', ')}`);
+      }
+    }
+    if (checked === 3) pass('i18n strict', `${literals.size} littéraux t() présents dans les 3 dictionnaires`);
+  }
+
   // `<html lang>` doit désigner une langue supportée.
   const langMatch = read('index.html').match(/<html[^>]*\slang="([^"]+)"/i);
   if (!langMatch) {

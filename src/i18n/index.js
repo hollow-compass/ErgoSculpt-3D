@@ -6,7 +6,7 @@
  * manque, le français reste affiché (aucun trou, aucune chaîne technique visible).
  *
  *   t('Soutenir le projet')                     → dictionnaire actif
- *   t('Imprimer en {mat} ?', { mat: 'PETG' })   → substitution de paramètres
+ *   t(texte, { mat: 'PETG' })                   → substitution de paramètres
  *   translateTree(el)                           → traduit le DOM existant (texte + attributs)
  *   fmtNum(1.4, 1)                              → « 1,4 » en FR, « 1.4 » en EN
  *

@@ -4,6 +4,20 @@ Toutes les évolutions notables d'**ErgoSculpt 3D** sont documentées dans ce fi
 
 ---
 
+## [2.13.1] — 2026-11-27 — Contrôle de couverture des traductions
+
+### Garde-fou `--i18n --strict`
+- Chaque texte passé par `t(...)` est **vérifié contre les trois dictionnaires** : une clé manquante fait échouer `release-check` au lieu de retomber sur le français.
+- Deux oublis réels trouvés et corrigés : description `.3MF`, mention de l'historique.
+
+### Historique
+- **Titres des deux dernières versions** traduits + mention « notes antérieures en français ».
+
+### Vérifications
+- `node --test` 52/52 ; `release-check --i18n --strict` vert ; 892 clés.
+
+---
+
 ## [2.13.0] — 2026-11-27 — Noms de fichiers traduits et rapport de plateau localisé
 
 ### Noms de fichiers dans la langue active

@@ -4,6 +4,32 @@ export const APP_VERSION = pkg.version;
 
 export const CHANGELOG = [
   {
+    version: '2.13.1',
+    date: '27 novembre 2026',
+    title: 'Contrôle de couverture des traductions',
+    sections: [
+      {
+        heading: 'Garde-fou `--i18n --strict`',
+        items: [
+          'Chaque texte passé par `t(...)` dans le code est désormais **vérifié contre les trois dictionnaires** : une clé manquante fait échouer `release-check`, au lieu de retomber silencieusement sur le français.',
+          'Le contrôle a immédiatement trouvé deux oublis réels (description `.3MF`, mention de l’historique) — corrigés dans cette version.',
+        ],
+      },
+      {
+        heading: 'Historique des versions',
+        items: [
+          'Les **titres des deux dernières versions** sont traduits et une mention indique que les notes antérieures restent en français (option retenue : journal de publication).',
+        ],
+      },
+      {
+        heading: 'Vérifications',
+        items: [
+          '`node --test` — 52/52 ; `release-check --i18n --strict` vert ; 892 clés sur 3 dictionnaires.',
+        ],
+      },
+    ],
+  },
+  {
     version: '2.13.0',
     date: '27 novembre 2026',
     title: 'Noms de fichiers traduits et rapport de plateau localisé',
