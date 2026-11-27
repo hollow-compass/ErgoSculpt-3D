@@ -1,4 +1,4 @@
-# ErgoSculpt 3D v2.2.0
+# ErgoSculpt 3D v2.3.0
 
 **ErgoSculpt 3D** est un générateur paramétrique 3D d'accessoires de **bien-être, détente musculaire et récupération sportive** imprimables en 3D (`.STL` et `.3MF`), livré sous forme d'exécutable Windows portable **100 % hors-ligne**.
 
@@ -69,6 +69,6 @@ npm run build:exe        # Génère l'icône, le bundle, l'exe portable et prép
 
 ## Documentation
 
-- [CHANGELOG.md](./CHANGELOG.md) — historique complet (`v1.0.0` → `v2.2.0`).
-- [RELEASE_NOTES_v2.2.0.md](./RELEASE_NOTES_v2.2.0.md) (ou `./RELEASE_NOTES_v2.2.0.md` à la racine du dépôt) — détail des nouveautés de la version `2.2.0`.
+- [CHANGELOG.md](./CHANGELOG.md) — historique complet (`v1.0.0` → `v2.3.0`).
+- [RELEASE_NOTES_v2.3.0.md](./RELEASE_NOTES_v2.3.0.md) (ou `./RELEASE_NOTES_v2.3.0.md` à la racine du dépôt) — détail des nouveautés de la version `2.3.0`.
 - [codemap.md](./codemap.md) — index de navigation du code (ancres `fichier:ligne`, sections de `src/app.js`, 12 variantes zone × mode, contrat DOM). Généré par `node scripts/generate-codemap.cjs`.

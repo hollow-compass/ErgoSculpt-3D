@@ -1408,9 +1408,14 @@ import { build3mfObjectXml as build3mfMeshObjectXml, escapeXml as escapeXmlValue
     // la goupille libre qui les traverse verrouille l'assemblage (aucun sens de montage).
     const DOWEL_DIAMETER_MM = 6;
     // Profondeur du logement dans CHAQUE moitié (à l'échelle 100 % ; tout le modèle
-    // suit le réglage « gabarit »). Valeur entière : la goupille fait EXACTEMENT le
-    // double, soit 10 mm — un nombre pair, facile à vérifier sur la pièce imprimée.
+    // suit le réglage « gabarit »). Valeur entière, facile à vérifier au pied à coulisse.
     const DOWEL_BORE_DEPTH_MM = 5;
+    // Jeu axial retiré à la goupille (réparti sur ses 2 extrémités, 0,5 mm par moitié).
+    // Une goupille de longueur EXACTEMENT égale à 2 × la profondeur bute au fond des 2
+    // logements avant que les faces de collage se touchent : il reste alors un jour
+    // visible entre les moitiés (constaté à l'impression). La goupille fait donc
+    // 2 × profondeur − 1 mm (9 mm pour un logement de 5 mm).
+    const DOWEL_END_CLEARANCE_MM = 1;
     const DOWEL_CLEARANCE_MM = 0.12;
     // Nombre de subdivisions du BORD du logement : les anneaux de la section sont
     // replacés sur des angles réguliers du cercle, ce qui rend le trou visuellement
@@ -2079,11 +2084,13 @@ import { build3mfObjectXml as build3mfMeshObjectXml, escapeXml as escapeXmlValue
       const mmUnit = 18 * scaleFactor;
       const clr = clearanceMm / mmUnit;
       const r = Math.max(0.14, socketRadius - clr);
-      // La goupille fait EXACTEMENT 2 fois la profondeur du logement (10 mm pour un
-      // logement de 5 mm) : sa demi-longueur est donc la profondeur du logement. Elle
-      // vient bumper au fond du logement, si bien que les 2 faces planes se plaquent
-      // l'une contre l'autre au lieu de laisser subsister un jour de jeu axial.
-      const h = Math.max(0.08, halfDepth);
+      // La goupille sans clé fait 2 fois la profondeur du logement MOINS le jeu axial
+      // (9 mm pour un logement de 5 mm) : ses 2 faces de collage se plaquent sans que
+      // la goupille ne bute au fond des logements. Les goupilles transversales à clé
+      // restent à la longueur exacte 2 × profondeur (leur logement se referme sur le
+      // boss plat, le centrage est déjà parfait).
+      const endClearance = (key && key.flatFrac > 0 ? 0 : DOWEL_END_CLEARANCE_MM / (2 * mmUnit));
+      const h = Math.max(0.08, halfDepth - endClearance);
       const ch = Math.min(0.10, r * 0.28);
       const rings = [];
 
@@ -2172,13 +2179,22 @@ import { build3mfObjectXml as build3mfMeshObjectXml, escapeXml as escapeXmlValue
       return yCut + dirSign * (socketDepth + coneH);
     }
 
-    function getEffectiveSplitKind(zoneId = state.zoneId, mode = state.mode, assemblyMode = state.assemblyMode) {
-      if (zoneId === 'neck' && mode === 'self') return 'none';
+    function getEffectiveSplitKind(zoneId = state.zoneId, mode = state.mode, assemblyMode = state.assemblyMode) {      if (zoneId === 'neck' && mode === 'self') return 'none';
       if (zoneId === 'lumbar' && mode === 'self') return assemblyMode === 'monobloc' ? 'transverse' : 'none';
       if (zoneId === 'foot' && mode === 'self') return assemblyMode === 'monobloc' ? 'transverse' : 'none';
       if (zoneId === 'shoulders' && mode === 'partner') return 'transverse';
       if (zoneId === 'legs') return 'longitudinal';
       return 'longitudinal';
+    }
+
+    /**
+     * Nombre de goupilles d'alignement des outils coupés en longueur. La Canne J-Hook
+     * en porte une 4ᵉ dans la base (le manche y est long et libre) pour parfaire
+     * l'alignement des 2 moitiés ; les autres outils coplanaires en ont 3.
+     */
+    function getLongitudinalDowelCount(zoneId = state.zoneId, mode = state.mode) {
+      if (zoneId === 'shoulders' && mode === 'self') return 4;
+      return 3;
     }
 
     function createScrewedTpuCapMesh(anchor, studSpecs, capOptions = {}) {
@@ -2208,6 +2224,10 @@ import { build3mfObjectXml as build3mfMeshObjectXml, escapeXml as escapeXmlValue
       const explodeOffset = state.explodedView ? (studSpecs.studLength + 0.68) : 0;
       mesh.position.copy(anchor.point).addScaledVector(axis, explodeOffset);
       mesh.userData.role = 'pad';
+      // Moitié porteuse (outils en coupe transversale) : en vue éclatée, l'embout doit
+      // s'écarter AVEC cette moitié, sinon le décalage axial se contente de suivre la
+      // moitié et l'embout reste visuellement collé au modèle.
+      if (capOptions.attachedTo) mesh.userData.attachedTo = capOptions.attachedTo;
       mesh.userData.assembledPosition = anchor.point.clone();
       mesh.userData.assembledQuaternion = quat.clone();
       mesh.userData.flatLocalUp = new THREE.Vector3(0, 1, 0);
@@ -2699,8 +2719,9 @@ import { build3mfObjectXml as build3mfMeshObjectXml, escapeXml as escapeXmlValue
             radialSegments: 52,
             endStud: stud
           },
-          // 3 goupilles Ø 6 mm : sur le manche, le crochet et la jonction manche/crochet.
-          { tPositions: [0.30, 0.50, 0.78] }
+          // 4 goupilles Ø 6 mm : la base du manche (là où la pièce est la plus longue),
+          // le haut du manche, le crochet et la jonction manche/crochet.
+          { tPositions: [0.10, 0.30, 0.50, 0.78] }
         );
 
         // Repose-doigts : barre droite (section plate) perpendiculaire au manche
@@ -2826,7 +2847,7 @@ import { build3mfObjectXml as build3mfMeshObjectXml, escapeXml as escapeXmlValue
             const tipCap = createScrewedTpuCapMesh(
               { point: new THREE.Vector3(0, ySeat, 0), axis: new THREE.Vector3(0, -1, 0), radius: tipR },
               stud,
-              { outerRadius: tipR * 1.06, capHeight: Math.max(stud.studLength + 0.50, tipR * 1.18), textureAmp: texAmp }
+              { outerRadius: tipR * 1.06, capHeight: Math.max(stud.studLength + 0.50, tipR * 1.18), textureAmp: texAmp, attachedTo: 'halfB' }
             );
             toolGroup.add(tipCap);
           } else {
@@ -3937,6 +3958,14 @@ import { build3mfObjectXml as build3mfMeshObjectXml, escapeXml as escapeXmlValue
             child.position.addScaledVector(splitExplodeAxis, sepDist);
           } else if (child.userData.partGroup === 'halfB') {
             child.position.addScaledVector(splitExplodeAxis, -sepDist);
+          } else if (child.userData.attachedTo === 'halfA') {
+            // Embout TPU vissé sur la moitié A : il s'écarte avec elle (puis son propre
+            // décalage axial, déjà appliqué à la construction, le détache de la vis). Le
+            // double de la distance est nécessaire pour que l'embout (qui recouvre la
+            // vis) sorte complètement de la pièce au lieu de rester « collé » dessus.
+            child.position.addScaledVector(splitExplodeAxis, sepDist * 2);
+          } else if (child.userData.attachedTo === 'halfB') {
+            child.position.addScaledVector(splitExplodeAxis, -sepDist * 2);
           }
         });
       }
@@ -4328,7 +4357,8 @@ import { build3mfObjectXml as build3mfMeshObjectXml, escapeXml as escapeXmlValue
           splitBadge.textContent = 'Direct (sans colle)';
           splitBadge.className = 'text-[10px] font-semibold px-2 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300';
         } else if (splitKind === 'longitudinal') {
-          splitBadge.textContent = '2 moitiés + 3 goupilles';
+          const dowelCount = getLongitudinalDowelCount();
+          splitBadge.textContent = `2 moitiés + ${dowelCount} goupilles`;
           splitBadge.className = 'text-[10px] font-semibold px-2 py-0.5 rounded-full bg-brand-100 dark:bg-brand-900/60 text-brand-800 dark:text-brand-200';
         } else if (splitKind === 'transverse') {
           splitBadge.textContent = '2 moitiés + goupille à clé';
@@ -4345,7 +4375,8 @@ import { build3mfObjectXml as build3mfMeshObjectXml, escapeXml as escapeXmlValue
       if (splitPanel) splitPanel.classList.toggle('hidden', !isSplitRequested);
       if (splitDesc && isSplitRequested) {
         if (splitKind === 'longitudinal') {
-          splitDesc.innerHTML = '<strong class="text-brand-800 dark:text-brand-200">Coupe longitudinale 360° + 3 goupilles d’alignement Ø 6 mm :</strong> Les 2 moitiés reposent à plat sur leur plan de coupe (0 support) et retrouvent une forme parfaitement arrondie des deux côtés après collage. Chaque moitié est percée de 3 logements cylindriques (aux 2 extrémités et au milieu) traversés par une goupille Ø 6 mm : un cylindre n’a aucun sens de montage, impossible de se tromper.';
+          const dowelCount = getLongitudinalDowelCount();
+          splitDesc.innerHTML = `<strong class="text-brand-800 dark:text-brand-200">Coupe longitudinale 360° + ${dowelCount} goupilles d’alignement Ø 6 mm :</strong> Les 2 moitiés reposent à plat sur leur plan de coupe (0 support) et retrouvent une forme parfaitement arrondie des deux côtés après collage. Chaque moitié est percée de ${dowelCount} logements cylindriques répartis sur toute la longueur (base, milieu et extrémités), traversés par une goupille Ø 6 mm : un cylindre n’a aucun sens de montage, impossible de se tromper.`;
           if (splitGlue) splitGlue.classList.remove('hidden');
         } else if (splitKind === 'transverse') {
           splitDesc.innerHTML = '<strong class="text-brand-800 dark:text-brand-200">Coupe transversale + goupille centrale à clé anti-rotation :</strong> 2 moitiés posées sur leur grande section centrale plate (extrémités 100 % sphériques, 0 support) centrées par une goupille cannelée. La goupille et le logement portent un plat (section en D) : les 2 moitiés ne peuvent plus être collées de travers, le vrillage est impossible.';

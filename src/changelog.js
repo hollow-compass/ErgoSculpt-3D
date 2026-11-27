@@ -4,6 +4,43 @@ export const APP_VERSION = pkg.version;
 
 export const CHANGELOG = [
   {
+    version: '2.3.0',
+    date: '27 novembre 2026',
+    title: 'Goupilles sans jour, 4ᵉ goupille du J-Hook et éclaté de l’embout TPU',
+    sections: [
+      {
+        heading: 'Moteur 3D — plus de jour entre les 2 moitiés',
+        items: [
+          'Les goupilles Ø 6 mm des outils coupés en longueur sont raccourcies de 1 mm : elles font 2 × la profondeur du logement MOINS 1 mm (9 mm pour un logement de 5 mm). Elles ne butent plus au fond des 2 logements avant que les faces de collage se touchent, ce qui laissait un léger jour visible entre les moitiés (constaté à l’impression sur la fourche occipitale et le J-Hook).',
+          'Le jeu axial est une cote physique : il ne suit pas le réglage « gabarit » (toujours 1 mm, quel que soit le gabarit choisi).',
+          'Les goupilles transversales à clé anti-rotation ne changent pas (16 / 20 / 22 mm) : leur boss plat centre déjà l’assemblage et le jeu y est nul.',
+        ],
+      },
+      {
+        heading: 'Canne J-Hook — une 4ᵉ goupille dans la base',
+        items: [
+          'Une 4ᵉ goupille Ø 6 mm est ajoutée dans la base du manche (t = 0,10), là où le tube est le plus long et le plus libre : les 2 moitiés ne peuvent plus glisser ni s’ouvrir en bout, l’alignement est parfait sur toute la longueur.',
+          'Le panneau « 2 moitiés » affiche désormais le nombre réel de goupilles du modèle (4 pour le J-Hook, 3 pour les autres outils coplanaires) au lieu d’un « 3 » figé.',
+        ],
+      },
+      {
+        heading: 'Vue éclatée — l’embout TPU du dôme tri-lobe se détache',
+        items: [
+          'Sur « Trapèzes & épaules / par un proche » avec embouts vissés TPU, l’embout restait collé au modèle en vue éclatée : le décalage d’éclaté suivait l’axe de la coupe, donc l’embout bougeait avec la moitié B au lieu de s’en écarter.',
+          'L’embout est maintenant solidaire de la moitié qui porte sa vis dans l’éclaté, puis écarté d’une distance suffisante pour sortir complètement de la pièce (environ 17 mm de dégagement à l’échelle 100 %).',
+        ],
+      },
+      {
+        heading: 'Vérifications',
+        items: [
+          'node --test — 18/18 tests passent, dont le test de longueur des goupilles mis à jour (2 × profondeur − 1 mm, transversales à 2 × profondeur).',
+          '24 configurations (6 zones × 2 modes × 2 types d’assemblage) exportées : 0 refus du validateur de maillage et 0 goupille bloquée, J-Hook à 4 goupilles inclus.',
+          'Vue éclatée vérifiée sur le dôme tri-lobe : l’embout TPU est séparé de la moitié (plus aucun recouvrement avec la vis).',
+        ],
+      },
+    ],
+  },
+  {
     version: '2.2.0',
     date: '26 novembre 2026',
     title: 'Goupilles dégagées et contrôle automatique des alignements',

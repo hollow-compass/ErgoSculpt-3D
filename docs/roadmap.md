@@ -39,7 +39,7 @@ Ce document suit les évolutions d'**ErgoSculpt 3D** jusqu'à la version **v1.7.
 
 ---
 
-## 1.3 Alignement des 2 moitiés (v1.9.0 → v2.2.0)
+## 1.3 Alignement des 2 moitiés (v1.9.0 → v2.3.0)
 
 - [x] v1.9.0 — section des clavettes en crête triangulaire 90° (pointe 2,75 mm, base plate 2,4 mm) au lieu du losange tronqué, avec rainure en V en haut et logement à fond plat en bas : montage à l’envers impossible.
 - [x] v2.0.0 — **goupilles d’alignement Ø 6 mm** à la place de la clavette : 3 logements cylindriques coaxiaux percés dans le plan de joint de chaque moitié (2 extrémités + milieu), traversés par 3 goupilles libres imprimées debout. Un cylindre n’a aucun sens de montage.
@@ -52,6 +52,9 @@ Ce document suit les évolutions d'**ErgoSculpt 3D** jusqu'à la version **v1.7.
 - [x] v2.1.1 — **garantie « 2 moitiés = miroir exact »** vérifiée sur le modèle réel des 8 outils coplanaires (0 sommet non apparié) et verrouillée par un test de non-régression (J-Hook, options réelles).
 - [x] v2.2.0 — **aucune goupille bloquée par une autre pièce** : les 2 goupilles incriminées de la fourche occipitale (nuque / par un proche) repositionnées (manche t = 0,64, fourche t = 0,36) ; audit des 11 variantes : 0 conflit.
 - [x] v2.2.0 — **contrôle automatique à l’export** : l’axe de chaque goupille est échantillonné et testé par rayon contre la matière de chaque autre pièce (parité des croisements) ; l’export refuse un modèle dont une goupille est bloquée. 198 combinaisons de réglages vérifiées, aucun faux positif.
+- [x] v2.3.0 — **goupilles sans jour** : les goupilles Ø 6 mm font 2 × la profondeur du logement − 1 mm (9 mm pour un logement de 5 mm, jeu axial physique indépendant du gabarit) ; les faces de collage se plaquent enfin (plus de jour constaté à l’impression). Goupilles transversales à clé inchangées.
+- [x] v2.3.0 — **Canne J-Hook : 4ᵉ goupille dans la base du manche** (t = 0,10), en plus des 3 existantes ; le panneau « 2 moitiés » affiche le nombre réel de goupilles du modèle.
+- [x] v2.3.0 — **vue éclatée** : l’embout TPU du dôme tri-lobe (trapèzes & épaules / par un proche) est solidaire de sa moitié dans l’éclaté puis écarté assez loin pour sortir complètement de la pièce.
 
 ---
 

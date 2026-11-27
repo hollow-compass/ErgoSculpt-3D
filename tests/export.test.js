@@ -177,10 +177,10 @@ test('split half drilled with a cylindrical dowel socket stays watertight and re
     yMax = Math.max(yMax, p.y);
   }
   assert.ok(rMax < socketRadius, `goupille trop large (${rMax} > ${socketRadius})`);
-  assert.ok((yMax - yMin) * mmUnit > 9, `goupille trop courte (${((yMax - yMin) * mmUnit).toFixed(1)} mm)`);
+  assert.ok((yMax - yMin) * mmUnit > 8.5, `goupille trop courte (${((yMax - yMin) * mmUnit).toFixed(1)} mm)`);
 });
 
-test('la goupille fait exactement le double de la profondeur du logement (taille paire)', () => {
+test('la goupille fait 2 × la profondeur du logement moins 1 mm de jeu axial', () => {
   const mmUnit = 18;                       // échelle 100 % : 1 unité = 18 mm
   const boreDepthMm = 5;                   // profondeur d'un logement dans CHAQUE moitié
   const socketRadius = (3 + 0.12) / mmUnit;
@@ -200,14 +200,18 @@ test('la goupille fait exactement le double de la profondeur du logement (taille
       yMax = Math.max(yMax, y);
     }
     const lengthMm = (yMax - yMin) * 18 * scaleFactor;
-    const expectedMm = 2 * boreDepthMm * scaleFactor;
+    // 2 × profondeur − 1 mm : la goupille ne bute plus au fond des 2 logements, donc
+    // les faces de collage se plaquent (plus de jour visible entre les moitiés).
+    // Le jeu axial est une cote PHYSIQUE : il ne suit pas le réglage « gabarit ».
+    const expectedMm = 2 * boreDepthMm * scaleFactor - 1;
     assert.ok(
       Math.abs(lengthMm - expectedMm) < 1e-6,
       `goupille de ${lengthMm.toFixed(3)} mm au lieu de ${expectedMm.toFixed(3)} mm (échelle ${scaleFactor})`
     );
   }
 
-  // Les goupilles transversales suivent la même règle (logement de 8 / 10 / 11 mm).
+  // Les goupilles transversales à clé gardent la longueur exacte 2 × profondeur
+  // (logement de 8 / 10 / 11 mm) : leur boss plat centre déjà l'assemblage.
   for (const boreMm of [8, 10, 11]) {
     const dowel = createAlignmentDowelMesh(0.44, boreMm / mmUnit, 1, 0.22, { flatFrac: 0.22, keyAzimuth: 0 });
     const pos = dowel.geometry.attributes.position;
