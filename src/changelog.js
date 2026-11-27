@@ -4,6 +4,42 @@ export const APP_VERSION = pkg.version;
 
 export const CHANGELOG = [
   {
+    version: '2.13.0',
+    date: '27 novembre 2026',
+    title: 'Noms de fichiers traduits et rapport de plateau localisé',
+    sections: [
+      {
+        heading: 'Noms de fichiers dans la langue active',
+        items: [
+          'Les fichiers exportés portent désormais le nom de la **langue choisie** : `ErgoSculpt_3D_Neck_Cervical_2_halves_Separate_STL.zip` en anglais, `…_Nacken_Halswirbel_2_Hälften_Einzelne_STL.zip` en allemand, `…_Nuque_Cervicales_2_moities_STL_separes.zip` en français.',
+          'Translittération **ASCII** (accents, `ß`, `Ø`, `œ`), séparateurs propres, longueur bornée : les noms restent sûrs sur tous les systèmes et dans les archives `.ZIP`.',
+          'Couvre **toutes les pièces** : pièce complète, moitiés A/B, goupilles d’alignement et de centrage, écrous rigides, appuis TPU, corps rigide, archives `.STL` séparés et `.3MF`.',
+        ],
+      },
+      {
+        heading: 'Rapport de plateau traduit',
+        items: [
+          'Verdicts (« Tient » / « Dépasse »), dépassement chiffré, pièces trop grandes, zone utile, marge de sécurité et mention du contrôle indicatif s’affichent dans la langue active, **avec les nombres et unités formatés** par `Intl` et `fmtLength`.',
+          'Le message « Calcul du modèle en cours… » est également traduit.',
+        ],
+      },
+      {
+        heading: 'Métadonnées d’export',
+        items: [
+          'Le fichier `.3MF` déclare la **langue active** (`xml:lang`) et sa description est traduite, tout comme le titre de la pièce.',
+        ],
+      },
+      {
+        heading: 'Vérifications',
+        items: [
+          '`node --test` — **52/52** (4 nouveaux tests de translittération : accents, caractères spéciaux, longueur, suffixes indexés).',
+          'Noms vérifiés en conditions réelles dans les trois langues (archives générées par l’application).',
+          'Français inchangé : mêmes noms, même rapport.',
+        ],
+      },
+    ],
+  },
+  {
     version: '2.12.0',
     date: '27 novembre 2026',
     title: 'Unités mm / in et consigne antidérapante',

@@ -4,6 +4,27 @@ Toutes les évolutions notables d'**ErgoSculpt 3D** sont documentées dans ce fi
 
 ---
 
+## [2.13.0] — 2026-11-27 — Noms de fichiers traduits et rapport de plateau localisé
+
+### Noms de fichiers dans la langue active
+- Les fichiers exportés portent le nom de la **langue choisie** : `ErgoSculpt_3D_Neck_Cervical_2_halves_Separate_STL.zip` (EN), `…_Nacken_Halswirbel_2_Hälften_Einzelne_STL.zip` (DE), `…_Nuque_Cervicales_2_moities_STL_separes.zip` (FR).
+- Translittération **ASCII** (accents, `ß`, `Ø`, `œ`), séparateurs propres, longueur bornée — noms sûrs sur tous les systèmes et dans les archives.
+- Couvre **toutes les pièces** : complète, moitiés A/B, goupilles, écrous, appuis TPU, corps rigide, archives `.STL` séparés et `.3MF`.
+
+### Rapport de plateau traduit
+- Verdicts (« Tient » / « Dépasse »), dépassement chiffré, pièces trop grandes, zone utile, marge et mention du contrôle indicatif : dans la langue active, nombres et unités formatés par `Intl`/`fmtLength`.
+- « Calcul du modèle en cours… » traduit.
+
+### Métadonnées d'export
+- Le `.3MF` déclare la **langue active** (`xml:lang`) ; description et titre de pièce traduits.
+
+### Vérifications
+- `node --test` — **52/52** (4 tests de translittération).
+- Noms vérifiés en conditions réelles dans les trois langues.
+- Français inchangé.
+
+---
+
 ## [2.12.0] — 2026-11-27 — Unités mm / in et consigne antidérapante
 
 ### Unités d'affichage

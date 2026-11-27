@@ -3768,11 +3768,13 @@ import { setGeometryMaterial } from './geometry/material.js';
       if (!plate) {
         return `
           <div class="p-3 rounded-xl bg-slate-100/80 dark:bg-slate-800/60 border border-slate-200/80 dark:border-slate-700 text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
-            Aucune cote renseignée : les exports groupent les pièces sur <strong>${DEFAULT_ROW_WIDTH_MM} mm de large</strong>, comme avant.
-            Saisissez les cotes de votre imprimante pour vérifier le modèle en cours.
+            ${t('Aucune cote renseignée : les exports groupent les pièces sur')} <strong>${t('{n} mm de large', { n: Math.round(DEFAULT_ROW_WIDTH_MM) })}</strong>, ${t('comme avant. Saisissez les cotes de votre imprimante pour vérifier le modèle en cours.')}
           </div>`;
       }
-      const usableText = `zone utile ${Math.round(fit.usable.width)} × ${Math.round(fit.usable.depth)} × ${Math.round(fit.usable.height)} mm`;
+      const usableText = t('zone utile {dims} (marge de sécurité de {margin} mm par bord).', {
+        dims: formatUnitSize(fit.usable),
+        margin: DEFAULT_PLATE_MARGIN_MM,
+      });
       const block = (title, detail, fits, extra) => `
         <div class="p-3 rounded-xl border text-xs leading-relaxed ${
           fits
@@ -3781,7 +3783,7 @@ import { setGeometryMaterial } from './geometry/material.js';
         }">
           <div class="flex items-center justify-between gap-2">
             <span class="font-semibold">${title}</span>
-            <span class="font-bold shrink-0">${fits ? '✓ Tient' : '⚠ Dépasse'}</span>
+            <span class="font-bold shrink-0">${fits ? t('✓ Tient') : t('⚠ Dépasse')}</span>
           </div>
           <div class="mt-1 font-mono text-[11px] opacity-80">${detail}</div>
           ${extra ? `<div class="mt-1 text-[11px]">${extra}</div>` : ''}
@@ -3789,17 +3791,17 @@ import { setGeometryMaterial } from './geometry/material.js';
 
       const groupedExtra = fit.packed.fits
         ? ''
-        : `Il manque ${plateOverflowText(fit.packed.overflow)}.`;
+        : t('Il manque {overflow}.', { overflow: plateOverflowText(fit.packed.overflow) });
       const singleExtra = fit.largest.fits
-        ? 'Chaque pièce tient seule sur le plateau.'
-        : `${fit.largest.oversizedCount} pièce(s) trop grande(s) pour le plateau, même isolée(s) et tournée(s).`;
+        ? t('Chaque pièce tient seule sur le plateau.')
+        : t('{n} pièce(s) trop grande(s) pour le plateau, même isolée(s) et tournée(s).', { n: fit.largest.oversizedCount });
 
       return `
-        ${block('Export groupé (.3MF / .STL)', formatUnitSize(fit.packed), fit.packed.fits, groupedExtra)}
-        ${block('Export .STL séparés (.ZIP)', formatUnitSize(fit.largest), fit.largest.fits, singleExtra)}
+        ${block(t('Export groupé (.3MF / .STL)'), formatUnitSize(fit.packed), fit.packed.fits, groupedExtra)}
+        ${block(t('Export .STL séparés (.ZIP)'), formatUnitSize(fit.largest), fit.largest.fits, singleExtra)}
         <p class="text-[11px] text-slate-500 dark:text-slate-400 leading-relaxed">
-          ${usableText} (marge de sécurité de ${DEFAULT_PLATE_MARGIN_MM} mm par bord).
-          Contrôle indicatif sur l’enveloppe des pièces : brim, jupe, ligne de purge et supports ne sont pas comptés.
+          ${usableText}
+          ${t('Contrôle indicatif sur l’enveloppe des pièces : brim, jupe, ligne de purge et supports ne sont pas comptés.')}
         </p>`;
     }
 
@@ -3807,7 +3809,7 @@ import { setGeometryMaterial } from './geometry/material.js';
       const reportEl = document.getElementById('plate-fit-report');
       if (!reportEl) return;
       if (plate && !fit) {
-        reportEl.innerHTML = '<p class="text-xs text-slate-500 dark:text-slate-400">Calcul du modèle en cours…</p>';
+        reportEl.innerHTML = '<p class="text-xs text-slate-500 dark:text-slate-400">' + t('Calcul du modèle en cours…') + '</p>';
         return;
       }
       reportEl.innerHTML = getPlateFitReportHtml(fit, plate);
@@ -4049,10 +4051,10 @@ import { setGeometryMaterial } from './geometry/material.js';
         : '1_Piece_Direct';
 
       const modelXml = `<?xml version="1.0" encoding="UTF-8"?>
-<model unit="millimeter" xml:lang="fr-FR" xmlns="http://schemas.microsoft.com/3dmanufacturing/core/2015/02">
+<model unit="millimeter" xml:lang="${LOCALES[getLocale()].intl}" xmlns="http://schemas.microsoft.com/3dmanufacturing/core/2015/02">
   <metadata name="Title">${escapeXml(baseName)}</metadata>
   <metadata name="Designer">ErgoSculpt 3D</metadata>
-  <metadata name="Description">${escapeXml(profile.title)} - Usage bien-etre non medical</metadata>
+  <metadata name="Description">${escapeXml(t(profile.title))} - ${escapeXml(t('Usage bien-etre non medical'))}</metadata>
   <metadata name="SelectedSlicerLabel">${escapeXml(slicer.name)}</metadata>
   <metadata name="AssemblyMode">${isScrewed ? `Embouts_Visses_TPU_Jeu_${clearText}` : 'Monobloc'}</metadata>
   <metadata name="SplitMode">${splitMetaVal}</metadata>
