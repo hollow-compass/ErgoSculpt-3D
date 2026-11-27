@@ -204,8 +204,11 @@ try {
   if (status) warn('Git', `arbre non propre (${statusLines.length} entrée(s))`);
   else pass('Git', 'arbre propre');
 
+  // Le hash du dernier commit n'est pas écrit dans le rapport : le commit du rapport
+  // le rendrait obsolète à chaque exécution. Il reste visible dans la console.
   const last = git(['log', '-1', '--format=%h %s']).trim();
-  pass('Git', `dernier commit : ${last}`);
+  console.log(`  · dernier commit : ${last}`);
+  pass('Git', 'arbre propre');
 
   const tags = git(['tag', '--list']).split('\n').filter(Boolean);
   const recent = [...read('CHANGELOG.md').matchAll(/^## \[(\d+\.\d+\.\d+)\]/gm)]

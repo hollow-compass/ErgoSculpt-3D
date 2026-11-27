@@ -2,7 +2,11 @@
 
 **Date :** 2026-11-27  
 **Commande :** `node scripts/audit-final.cjs`  
-**Résultat :** 0 erreur(s), 0 avertissement(s), 14 point(s) conforme(s)
+**Résultat :** 0 erreur(s), 1 avertissement(s), 13 point(s) conforme(s)
+
+## Avertissements
+
+- ⚠ **Git** — arbre non propre (1 entrée(s))
 
 ## Conformité
 
@@ -15,9 +19,8 @@
 - ✓ **Débogage** — 26 sources sans console.log, debugger ni marqueur TODO
 - ✓ **Bundle** — 1.20 Mo, 15 fichiers, plus gros : dist/assets/three-DyUT92e9.js (497 Ko), 5 police(s) woff2
 - ✓ **Git** — arbre propre
-- ✓ **Git** — dernier commit : 1815366 chore(audit): ignorer le rapport en cours d'ecriture dans l'etat Git
 - ✓ **Tags Git** — 12 tag(s), versions ≥ 2.6.0 couvertes
-- ✓ **Git** — taille de l'historique : 3.77 MiB (pack 0 bytes)
+- ✓ **Git** — taille de l'historique : 3.78 MiB (pack 0 bytes)
 - ✓ **Git** — plus gros objet : src/app.js (254 Ko)
 - ✓ **Livrable** — ErgoSculpt-3D-v2.14.0-Portable.exe (109.6 Mo)
 
