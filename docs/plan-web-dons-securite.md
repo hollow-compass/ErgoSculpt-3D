@@ -1,152 +1,199 @@
-# Plan — version web, bouton « Dons » et durcissement sécurité
+# Plan détaillé — version web, bouton « Dons » et durcissement sécurité
 
-> Feuille de route détaillée de la phase 5 (voir `docs/roadmap.md` §5).
-> État de référence : **v2.5.1** — 37 tests, `release-check` vert.
+> Plan d'exécution de la phase 5 (`docs/roadmap.md` §5). État de référence : **v2.5.1**, 37 tests,
+> `release-check` vert. Chaque lot se termine par un commit et une version (règle de lockstep du dépôt).
 
-## 0. État des lieux : pourquoi le web est presque gratuit
+## 0. Constat : une seule base de code, deux cibles
 
-L'application est déjà **100 % cliente** : la géométrie, les exports `.STL` / `.3MF` et les archives `.ZIP`
-sont calculés dans le navigateur, sans backend, sans compte, sans upload.
+L'application est déjà **100 % cliente** : géométrie, exports `.STL` / `.3MF` / `.ZIP` et réglages
+calculés dans le navigateur, sans backend, sans compte, sans upload.
 
 | Point | Constat | Conséquence |
 | --- | --- | --- |
-| Build | `vite build` produit un site statique ; `base: './'` | hébergeable à la racine **ou** dans un sous-dossier |
-| Téléchargements | `URL.createObjectURL()` + `<a download>` | fonctionnent tels quels sur le web |
-| Réglages | `window.ergoSculptStorage` si Electron, sinon `localStorage` | mode web déjà fonctionnel, sans code dédié |
-| Géométrie | `src/geometry/*` pur (matériau injecté par `setGeometryMaterial()`) | aucun accès `window`/`document` à neutraliser |
-| Electron | `contextIsolation`, `sandbox: true`, `nodeIntegration: false`, navigation et popups bloqués | base saine, à compléter par une CSP |
+| Build | `vite build` → site statique, `base: './'` | hébergeable à la racine ou en sous-dossier |
+| Téléchargements | `URL.createObjectURL()` + `<a download>` (4 sites) | fonctionnent tels quels sur le web |
+| Réglages | `window.ergoSculptStorage` sinon `localStorage` | mode web déjà fonctionnel |
+| Géométrie | `src/geometry/*` pur, matériau injecté | aucun accès `window`/`document` à neutraliser |
+| Electron | `contextIsolation`, `sandbox: true`, `nodeIntegration: false`, navigation et popups bloqués | base saine, à compléter (CSP, permissions, réseau) |
 
-**Conclusion : une seule base de code, deux cibles.** Le web = le même `dist/`, servi en HTTPS.
-Pas de fork, pas de seconde application à maintenir.
+**Le web n'est pas un portage** : c'est le même `dist/`, servi en HTTPS. Aucun fork, aucun module à réécrire.
 
 ## 1. Décisions à prendre (bloquantes)
 
 | Sujet | Options | Recommandation |
 | --- | --- | --- |
-| Hébergement | Cloudflare Pages / Netlify / GitHub Pages (gratuit, HTTPS auto) · VPS nginx + certbot · mutualisé OVH | Pages static **si** pas de besoin serveur ; VPS si tu veux tout maîtriser (nginx, logs, sauvegardes) |
-| Nom de domaine | ex. `ergosculpt3d.fr` (~10 €/an) | domaine dédié, redirection `www` → apex |
-| Dons | PayPal (bouton hébergé) · Stripe Payment Link · Liberapay · GitHub Sponsors | **lien PayPal hébergé**, zéro SDK (cf. §3) |
-| Statut | particulier · association loi 1901 · « pourboire » assumé | à trancher : fiscalité des dons et mentions légales en dépendent |
-| Mesure d'audience | aucune · Plausible/Umami auto-hébergé | **aucune** (pas de cookie, pas de bandeau) |
-| Mode `2.4.0` | sauté volontairement | déjà déclaré dans `ALLOWED_SKIPS` (`scripts/release-check.cjs`) |
+| Hébergement | Cloudflare Pages / Netlify (HTTPS auto, CDN) · VPS nginx + certbot · mutualisé OVH | statique managé pour démarrer ; le plan fournit **les deux** jeux de configuration |
+| Domaine | ex. `ergosculpt3d.fr` | domaine dédié, `www` → apex |
+| Dons | PayPal hébergé · Stripe Payment Link · Liberapay (0 %) · GitHub Sponsors | **PayPal hébergé, lien statique** ; Liberapay en second lien |
+| Statut | particulier · association loi 1901 | à trancher avant d'afficher le bouton (fiscalité, reçus, mentions) |
+| Mesure d'audience | aucune · Plausible/Umami auto-hébergé | **aucune** : pas de cookie, pas de bandeau |
+| Numérotation | `2.4.0` sauté volontairement | déjà déclaré dans `ALLOWED_SKIPS` |
 
-## 2. Phase A — Version web (≈ 1 j)
+## 2. Lot A — Version web (v2.6.0, ≈ 1 j)
 
-Aucun changement de moteur : uniquement de la vérification, des textes et deux détails d'interface.
+### T1. Détection de cible à un seul endroit
+- **Objectif** : une seule vérité `desktop` / `web`, jamais re-testée dans le code.
+- **Fichiers** : `src/app.js` (boot) → `document.documentElement.dataset.runtime`.
+- **Recette** : dev / `dist` servi → `data-runtime="web"` ; exe Electron → `"desktop"`.
 
-1. **Build servi en HTTPS local** (`vite preview` + certificat local) puis sur le domaine de test.
-2. **Matrice de recette** : Chrome / Firefox / Safari — 1 export `.3MF`, 1 export `.STL` pièce unique,
-   1 archive `.ZIP` de `.STL` séparés, 1 changement de zone / mode / découpe. Critère : noms de fichiers
-   corrects, aucune erreur console.
-3. **Textes conditionnels** : en mode web, ne pas promettre `settings/settings.json` (le panneau
-   « À propos & Sécurité » et la ligne d'aide doivent dire « réglages conservés dans ce navigateur »).
-   Détection : `!!window.ergoSculptStorage`.
-4. **Bandeau discret** « version web — vos réglages restent dans ce navigateur » (une ligne, refermable).
-5. **Smoke test** du bundle (script Node + navigateur piloté) : ouvre `dist/`, vérifie le titre, exporte
-   un `.STL`, contrôle la taille > 0. Rejoint `release-check.cjs` si le coût reste < 2 s.
-6. **Option (phase suivante)** : PWA (manifest + service worker) pour l'usage hors ligne, sans inscription.
+### T2. Textes conditionnels
+- **Objectif** : ne plus promettre `settings/settings.json` dans un navigateur.
+- **Fichiers** : `index.html` (id `settings-storage-hint`, panneau « Mentions & Sécurité »), `src/app.js` (texte au boot).
+- **Textes** : *desktop* « Sauvegarde portable dans `settings/settings.json` » · *web* « Réglages conservés dans ce navigateur (localStorage) ».
+- **Recette** : les deux modes affichent la bonne phrase.
 
-## 3. Phase B — Bouton « Dons » (≈ 0,5 j)
+### T3. Repère « version web »
+- **Objectif** : l'utilisateur sait où sont ses réglages et ce qu'il utilise.
+- **Fichiers** : `index.html` (pastille `#web-pill` dans l'en-tête, masquée par défaut), `src/app.js` (affichage + mémorisation du masquage dans `localStorage`).
+- **Recette** : visible sur le web, masqué en Electron, réapparaît après effacement du stockage.
 
-1. **Lien statique, pas de SDK** :
-   `https://www.paypal.com/donate/?hosted_button_id=XXXX` (ou `paypal.me/<compte>`), ouvert avec
-   `target="_blank" rel="noopener noreferrer"`. Aucun script tiers → la CSP reste `script-src 'self'`,
-   aucun cookie, aucun bandeau de consentement.
-2. **Emplacement** : en-tête (à côté de Mode jour / nuit) + rappel dans « À propos & Sécurité ».
-   Style sobre, libellé FR (« Soutenir le projet »), icône cœur. Constante `DONATION_URL` : bouton masqué
-   si vide (pas de lien mort).
-3. **Page / section « Soutenir le projet »** : don libre et sans contrepartie, projet non médical,
-   hébergement, contact. Aucun avantage fiscal annoncé sauf association.
-4. **Alternatives évaluées** : Stripe Payment Link (carte bancaire, frais ~1,4 % + 0,25 €),
-   Liberapay (0 %, open source), GitHub Sponsors (public dev). PayPal retenu par simplicité ; un second
-   lien peut coexister dans le même encart.
-5. **Aucune mesure** : pas de pixel, pas de « conversion ». Éventuellement un compteur local non transmis.
+### T4. Recette des exports + correctifs de téléchargement
+- **Objectif** : 3 exports × 3 navigateurs, zéro régression.
+- **Fichiers** : `src/app.js` (4 sites `createObjectURL` : libération différée pour Safari, `a.download` explicite, `rel` inutile en local).
+- **Recette** : Chrome / Firefox / Safari — `.STL` pièce unique, `.3MF`, `.ZIP` de `.STL` séparés ; noms de fichiers corrects, aucune erreur console. Test aussi en **sous-dossier** (`/app/`) pour valider `base: './'`.
 
-## 4. Phase C — Durcissement sécurité (≈ 1 j + veille)
+### T5. Garde-fou statique sur `dist/`
+- **Objectif** : détecter un build inutilisable pour le web.
+- **Fichiers** : `scripts/release-check.cjs` (mode `--web`).
+- **Contrôles** : `dist/index.html` présent, aucune URL absolue `/assets/` (tout doit être relatif), aucun `http://` dans les bundles, aucune occurrence de `eval(`, `new Function`, `new Worker(`.
 
-### C.1 En-têtes HTTP (serveur web)
+### T6. PWA — **hors périmètre** de ce lot
+- Noté au backlog : manifest + service worker pour un usage hors ligne, sans inscription.
+
+## 3. Lot B — Bouton « Dons » (v2.7.0, ≈ 0,5–1 j)
+
+### T7. Lien statique, zéro SDK
+- **Objectif** : encaisser un don sans introduire un script tiers (CSP intacte, aucun cookie).
+- **Fichiers** : `src/app.js` (constante `DONATION_URL`, vide par défaut), `index.html` (`<a id="btn-donate">` dans l'en-tête, après le bouton Plateau).
+- **Règles** : `target="_blank" rel="noopener noreferrer"` ; `hidden` si `DONATION_URL` est vide ; libellé FR « Soutenir le projet » ; `aria-label` explicite.
+- **Recette** : URL vide → aucun bouton ; URL renseignée → ouverture dans un onglet, aucun script chargé (onglet Réseau : 1 document, 0 requête tierce).
+
+### T8. Encart + modal « Soutenir le projet »
+- **Objectif** : expliquer le don, sans pression ni contrepartie.
+- **Fichiers** : `index.html` (section dans `#view-concept`, modal `#donate-modal` calqué sur `#changelog-modal`), `src/app.js` (`openDonateModal` / `closeDonateModal` ajoutés à l'API `window`).
+- **Contenu** : projet libre et non médical, dons libres sans contrepartie, alternatives (Liberapay / Stripe), contact, aucune donnée collectée.
+- **Recette** : ouverture/fermeture clavier (`Échap`), focus piégé comme les autres modals, textes FR.
+
+### T9. Alternatives de paiement
+- **Objectif** : ne pas dépendre d'un seul prestataire.
+- **Fichiers** : `src/app.js` (`DONATION_LINKS` : `{ paypal, liberapay, stripe }`, seuls les non-vides s'affichent).
+- **Recette** : 1, 2 puis 3 liens configurés → mise en page stable.
+
+### T10. Sécurité du lien
+- **Contrôles** : aucun paramètre lu depuis l'URL (`location.search`) dans les liens, domaine en dur, pas de `javascript:` possible ; `release-check --web` vérifie qu'aucune URL de don n'est injectée par `location`.
+
+## 4. Lot C — Durcissement sécurité (v2.8.0, ≈ 1,5–2 j)
+
+### T11. CSP réelle : supprimer les 71 gestionnaires inline
+- **Problème mesuré** : `index.html` contient **71 attributs `on*=`** (31 fonctions distinctes, dont les fermetures de modals par clic sur le fond). Avec `script-src 'self'`, **tous les boutons cessent de fonctionner**.
+- **Solution** : un écouteur délégué unique.
+  - `index.html` : `onclick="toggleTheme()"` → `data-action="toggleTheme"` ; avec argument → `data-action="setUsageMode" data-value="self"` ; fonds de modals → `data-close="changelog-modal"`.
+  - `src/app.js` : table `const UI_ACTIONS = { toggleTheme, toggleDimensions, setUsageMode, … }` + `document.addEventListener('click', …)` qui lit `dataset.action`, appelle l'action avec `dataset.value`, et **refuse tout nom inconnu** (console.warn).
+  - Conserver les `addEventListener` déjà posés (sliders, cases) : seuls les attributs `on*` disparaissent.
+- **Recette** : les 71 contrôles testés un par un (zone, mode, découpe, assemblage, plateau, exports, thème, cimaises, cotes, modals) ; `release-check --web` échoue si `dist/index.html` contient encore `on[a-z]+=`.
+
+### T12. CSP injectée au build
+- **Fichiers** : `vite.config.js` (plugin maison `apply: 'build'`, `transformIndexHtml` → `<meta http-equiv="Content-Security-Policy">`), ou `public/_headers` seul si hébergement avec en-têtes.
+- **Politique cible** : `default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'`.
+- **Nuances** : `style-src 'self'` doit être **testé** (aucun attribut `style=` dans le HTML ; si une bibliothèque injecte un `<style>`, repli sur `'unsafe-inline'` documenté) ; `blob:` reste nécessaire pour les téléchargements ; le meta ne porte pas `frame-ancestors` (en-tête serveur).
+- **Recette** : console sans violation sur les 12 variantes, les 3 exports et les modals ; `dist/index.html` contient la meta ; le dev (HMR) reste inchangé.
+
+### T13. En-têtes HTTP (les deux hébergements)
+- **Fichiers** : `public/_headers` (Netlify / Cloudflare Pages), `deploy/nginx/ergosculpt.conf`.
+- **Valeurs** :
 
 | En-tête | Valeur |
 | --- | --- |
 | `Strict-Transport-Security` | `max-age=31536000; includeSubDomains; preload` |
-| `Content-Security-Policy` | `default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; worker-src 'self' blob:; frame-ancestors 'none'; base-uri 'none'; form-action 'none'; object-src 'none'` |
+| `Content-Security-Policy` | politique de T12 (identique au meta) |
 | `X-Content-Type-Options` | `nosniff` |
 | `Referrer-Policy` | `no-referrer` |
 | `Permissions-Policy` | `camera=(), microphone=(), geolocation=(), payment=()` |
 | `Cross-Origin-Opener-Policy` | `same-origin` |
+| `Cache-Control` (sur `/assets/*`) | `public, max-age=31536000, immutable` |
 
-`style-src 'unsafe-inline'` est requis par les styles en ligne (Tailwind + jauges SVG) : c'est le seul
-assouplissement, il ne permet pas d'exécuter du script. Redirection **301 http → https** systématique.
+- **Recette** : `curl -I https://<domaine>` → 6 en-têtes présents ; `http://` → 301 ; SSL Labs **A+**.
 
-### C.2 TLS
+### T14. Electron : fermeture des surfaces restantes
+- **Fichiers** : `electron/main.cjs`.
+- `app.enableSandbox()` avant `app.whenReady()`.
+- `session.defaultSession.setPermissionRequestHandler(() => false)` + `setPermissionCheckHandler(() => false)`.
+- `webPreferences` : `webviewTag: false`, `allowRunningInsecureContent: false`, `spellcheck: false`.
+- `setWindowOpenHandler` : `https:` → `shell.openExternal(url)` puis `deny`, tout le reste `deny`.
+- `webRequest.onBeforeRequest` : bloquer toute requête hors `file://` (garantit « 100 % hors-ligne »).
+- **Recette** : app démarre, exports et `settings.json` OK, clic sur le lien Dons → navigateur système, onglet Réseau des DevTools vide.
 
-Let's Encrypt via certbot (VPS) ou TLS managé (Pages) ; TLS 1.2 minimum, 1.3 privilégié ; renouvellement
-automatique **surveillé** (alerte à 21 jours). Objectif : **A+** sur SSL Labs, aucun contenu mixte.
+### T15. `release-check` : deux nouveaux modes
+- `--web` : meta CSP présente, `_headers`, `security.txt`, zéro `on*=` inline, zéro `http://` dans les bundles, zéro `eval(`/`new Function`.
+- `--deps` : `npm.cmd outdated --json` + `npm.cmd audit --omit=dev --json` (npm bloqué en direct sous PowerShell, mais `npm.cmd` fonctionne via `spawnSync`), avec liste d'exceptions justifiées.
+- **Recette** : les deux modes échouent volontairement quand on retire un artefact, puis passent une fois rétabli.
 
-### C.3 Electron
+### T16. Légal & RGPD
+- **Fichiers** : `index.html` (`#legal-modal`, `#privacy-modal`), liens dans le pied de page et dans « Mentions & Sécurité ».
+- **Contenu** : éditeur, hébergeur, contact ; **aucune donnée collectée, aucun cookie, aucun compte** ; `localStorage` local effaçable ; disclaimer non médical rappelé ; texte du don (libre, sans contrepartie).
+- **Recette** : accessibles au clavier, `Échap` ferme, aucune requête déclenchée à l'ouverture.
 
-- **CSP du document** : `<meta http-equiv="Content-Security-Policy">` en secours + injection par
-  `session.defaultSession.webRequest.onHeadersReceived` (seule méthode fiable, le meta est contournable).
-- Refus par défaut des permissions (`session.setPermissionRequestHandler((_, __, cb) => cb(false))`).
-- `app.enableSandbox()`, `webviewTag: false`, `webSecurity: true` (déjà), `allowRunningInsecureContent: false`.
-- `setWindowOpenHandler` : n'autoriser que `https:` vers l'extérieur via `shell.openExternal` (le bouton
-  Dons en dépend), tout le reste `deny`.
-- Vérifier qu'aucun `innerHTML` ne reçoit de donnée externe (le changelog et les libellés sont internes).
+### T17. Procédure de déploiement
+- **Fichier** : `docs/deploy-web.md`.
+- **Contenu** : DNS, certbot, copie nginx, `rsync` du `dist/`, rollback (garder les 2 derniers builds), test `curl -I`, SSL Labs, renouvellement (timer systemd), incident (certificat expiré, 502).
 
-### C.4 Dépendances (« socle à jour »)
+### T18. Surveillance
+- Uptime (1 sonde HTTP 200 sur `/`), alerte certificat à 21 jours, revue trimestrielle `release-check --deps`.
 
-| Paquet | Version | Écart | Action |
-| --- | --- | --- | --- |
-| `three` | 0.128.0 (2021) | **majeur** | migration dédiée (cf. ci-dessous) |
-| `electron` | ^45.5.0 | à jour | suivre les mises à jour stables |
-| `vite` | ^6.2.0 | mineur | passer à la dernière majeure après passage des tests |
-| `tailwindcss` | ^3.4.17 | majeur (v4) | à planifier séparément (refonte config) |
+## 5. Lot D — Dépendances (v2.9.0, ≈ 1–2 j)
 
-Migration `three` (0.128 → 0.16x) : `outputEncoding` → `outputColorSpace`, `sRGBEncoding` →
-`SRGBColorSpace`, `useLegacyLights`, `WebGLRenderer.physicallyCorrectLights`, arrêt de
-`Geometry`/`Face3` (non utilisés). **Procédure** : branche dédiée, captures « avant » des 12 variantes,
-migration, captures « après » comparées, `node --test` + `release-check` verts, retour arrière possible
-(0.128 reste dans le lock). Aucune API `eval` dans three : la CSP stricte reste compatible.
+### T19. `three` 0.128 → 0.16x (le seul vrai écart)
+- **Pourquoi** : version de 2021 ; Electron 45.5 et Vite 6.2 sont déjà à jour.
+- **Méthode** : branche dédiée, captures « avant » des 12 variantes (usage + plateau), migration
+  (`outputEncoding` → `outputColorSpace`, `sRGBEncoding` → `SRGBColorSpace`, `useLegacyLights`,
+  `physicallyCorrectLights`), captures « après », comparaison visuelle, `node --test` + `release-check`.
+- **Sortie** : soit version montée, soit retour arrière documenté (lock conservé) si le rendu change trop.
+- **Note CSP** : three n'utilise ni `eval` ni `Function` — la politique stricte reste compatible.
 
-Automatisation : étendre `release-check.cjs` d'un mode `--deps` (`npm outdated` + `npm audit --omit=dev`
-via `node node_modules/npm/bin/npm-cli.js`, npm étant bloqué en direct sous PowerShell).
+### T20. Outillage
+- Vite 6 → 7 (majeure), Tailwind 3.4 → 4 (refonte de configuration, lot séparé).
+- `npm ci` pour les builds reproductibles ; `SHA256SUMS.txt` à côté de l'exe ; tag Git par version.
 
-### C.5 Chaîne de build et publication
+## 6. Portes de sortie (à chaque lot)
 
-`package-lock.json` versionné et vérifié (déjà), `npm ci` pour les builds reproductibles, **SHA-256 de
-l'exe publié** (fichier `SHA256SUMS.txt`), tag Git par version. Le site web est un simple artefact de
-build : conserver le `dist/` de la version publiée à côté du tag.
+```powershell
+node --test                                  # 37/37 attendu
+node scripts/release-check.cjs               # doc, scripts, temp, dist, tests
+node scripts/release-check.cjs --web         # artefacts web + CSP + zéro inline
+node scripts/release-check.cjs --release     # exe + release/documentation
+node node_modules/vite/bin/vite.js build     # bundle
+```
 
-### C.6 Surveillance
+Recette navigateur (agent) : `dist` servi, 12 variantes, 3 exports, 4 modals, **0 violation CSP** en console.
+Recette serveur : `curl -I`, SSL Labs A+, redirection 301, cache `immutable` sur `/assets/*`.
 
-Disponibilité (UptimeRobot gratuit), alerte expiration du certificat, revue trimestrielle des dépendances
-(`release-check --deps`), journal des changements de sécurité dans `CHANGELOG.md`.
+## 7. Artefacts à créer
 
-## 5. Phase D — Légal & publication (≈ 0,5 j)
+| Fichier | Rôle |
+| --- | --- |
+| `public/_headers` | en-têtes de sécurité (Netlify / Cloudflare Pages) |
+| `public/.well-known/security.txt` | contact sécurité (RFC 9116) |
+| `deploy/nginx/ergosculpt.conf` | vhost TLS + en-têtes + cache |
+| `docs/deploy-web.md` | procédure de mise en ligne et de rollback |
+| `vite.config.js` (modifié) | plugin CSP au build |
+| `electron/main.cjs` (modifié) | sandbox, permissions, réseau, `openExternal` |
+| `index.html` + `src/app.js` (modifiés) | bouton et modal Dons, textes web, `data-action` |
+| `scripts/release-check.cjs` (modifié) | modes `--web` et `--deps` |
 
-- **Mentions légales** (éditeur, contact, hébergeur), **politique de confidentialité** (aucune donnée
-  collectée, aucun cookie, `localStorage` local, aucun compte), **CGU** courte.
-- Conserver le disclaimer « usage bien-être non médical » déjà présent (3 cases de sécurité inchangées).
-- Page « Soutenir le projet » : don libre, pas de contrepartie, pas de reçu sauf association.
-- Procédure de publication écrite dans `AGENTS.md` (build → release-check → tag → upload).
+Aucune dépendance npm ajoutée.
 
-## 6. Séquence recommandée
-
-| Étape | Contenu | Effort |
-| --- | --- | --- |
-| 1 | Décisions (§1) + domaine + hébergement HTTPS | 0,5 j |
-| 2 | Phase A : recette navigateurs + textes web | 1 j |
-| 3 | Phase B : bouton Dons (lien + encart) | 0,5 j |
-| 4 | Phase C.1–C.3 : en-têtes, TLS, Electron CSP | 1 j |
-| 5 | Phase C.4 : migration `three` (isolée, réversible) | 1–2 j |
-| 6 | Phase D + monitoring + procédure | 0,5 j |
-
-## 7. Risques
+## 8. Risques
 
 | Risque | Parade |
 | --- | --- |
-| Migration `three` : rendu (couleurs, ombres) différent | gel visuel par captures des 12 variantes, branche dédiée |
-| CSP stricte cassant les styles en ligne | `'unsafe-inline'` limité à `style-src` |
-| Fiscalité des dons (particulier) | trancher le statut avant d'afficher le bouton |
-| Lien de don cassé / compte suspendu | bouton masqué si `DONATION_URL` vide, test manuel à chaque release |
-| Deux cibles à maintenir | une seule base, `release-check` commun, pas de branche web |
+| Refonte `on*=` → `data-action` : un contrôle oublié | liste de 31 actions, recette exhaustive, garde-fou `release-check --web` (zéro `on*=`) |
+| CSP cassant un export (`blob:`) ou une police | recette des 3 exports sous CSP, `blob:` autorisé, polices auto-hébergées |
+| Migration `three` : couleurs / ombres | captures avant/après, branche dédiée, retour arrière |
+| Fiscalité des dons | trancher le statut avant d'afficher le bouton |
+| Deux cibles divergentes | une seule base, `release-check` commun, aucun code conditionnel hors T1/T2/T3 |
+| CSP meta ignorée en `file://` | test sur l'exe ; si nécessaire, injecter aussi par `onHeadersReceived` |
+
+## 9. Hors périmètre (backlog)
+
+PWA / hors-ligne, comptes utilisateurs, paiement in-app, mesure d'audience, backend de partage de modèles,
+Click & Print.
