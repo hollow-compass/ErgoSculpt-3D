@@ -170,7 +170,9 @@ Ce document suit les évolutions d'**ErgoSculpt 3D** jusqu'à la version **v2.5.
 - [x] v2.10.0 — recette FR/EN : 12 variantes, modales, exports, 0 violation CSP, aucun débordement d’en-tête.
 
 ### 6.3 Espagnol & allemand (v2.11.0)
-- [ ] `es.js` et `de.js` + recette de longueur (l’allemand est ~15 % plus long) : aucun débordement de bouton ni de badge.
+- [x] v2.11.0 — `es.js` et `de.js` (~270 clés chacun), même inventaire que l’anglais : aucun oubli de phrase.
+- [x] v2.11.0 — sélecteur `FR / EN / ES / DE` complet, typographie et nombres par langue (`Intl`).
+- [x] v2.11.0 — recette de longueur : l’allemand (+15 %) ne provoque aucun débordement ; recette ES/DE des zones et modales.
 
 ### 6.4 Hors périmètre
 - [ ] Historique des versions (`src/changelog.js`) conservé en français, avec mention explicite dans le modal.

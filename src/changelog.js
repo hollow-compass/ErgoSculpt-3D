@@ -4,6 +4,36 @@ export const APP_VERSION = pkg.version;
 
 export const CHANGELOG = [
   {
+    version: '2.11.0',
+    date: '27 novembre 2026',
+    title: 'Espagnol et allemand : l’application parle quatre langues',
+    sections: [
+      {
+        heading: 'Deux nouveaux dictionnaires',
+        items: [
+          '**Espagnol** et **allemand** rejoignent le français et l’anglais : environ **270 clés** chacun, couvrant la navigation, les panneaux, les curseurs, les quatre modales, les messages de sécurité, l’interface de don et **les 12 variantes de zones** (titres, sous-titres, instructions, conseils de support).',
+          'Le sélecteur `FR / EN / ES / DE` propose désormais les quatre langues ; la langue du navigateur est utilisée à la première visite si elle est disponible.',
+          'Les traductions respectent la **typographie de chaque langue** : espace avant les deux-points uniquement en français, nombres formatés par `Intl` (virgule décimale en FR/ES/DE, point en EN).',
+        ],
+      },
+      {
+        heading: 'Contrôles de couverture',
+        items: [
+          'Les trois dictionnaires ont été comparés à l’inventaire réel de l’interface : **mêmes 20 chaînes techniques restantes** que l’anglais (unités, noms de matériaux, codes de langue, marque) — aucun oubli de phrase.',
+          'L’allemand, plus long d’environ 15 %, a servi de test de longueur : aucun débordement de bouton ou de badge.',
+        ],
+      },
+      {
+        heading: 'Vérifications',
+        items: [
+          '`node --test` — 43/43 ; `release-check --i18n` — 802 clés valides sur 3 dictionnaires.',
+          'Recette ES et DE : modèle, panneau sécurité, cartes de zones, modales et sous-titres de mode vérifiés ; `<html lang>` et titre d’onglet corrects.',
+          'Version française inchangée.',
+        ],
+      },
+    ],
+  },
+  {
     version: '2.10.0',
     date: '27 novembre 2026',
     title: 'Version anglaise complète et sélecteur de langue',

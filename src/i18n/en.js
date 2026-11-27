@@ -256,6 +256,7 @@ export default {
   "0 / 3 validés": "0 / 3 accepted",
   "4 périmètres min. (≈ 1,6 mm)": "4 perimeters min. (≈ 1.6 mm)",
   "4 périmètres et 35% Gyroïde": "4 perimeters and 35% Gyroid",
+  "4 périmètres et 30% Gyroïde": "4 perimeters and 30% Gyroid",
   "30% Gyroïde": "30% Gyroid",
   "35% Gyroïde": "35% Gyroid",
   "40% Gyroïde": "40% Gyroid",

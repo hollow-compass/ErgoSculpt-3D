@@ -4,6 +4,24 @@ Toutes les évolutions notables d'**ErgoSculpt 3D** sont documentées dans ce fi
 
 ---
 
+## [2.11.0] — 2026-11-27 — Espagnol et allemand : l'application parle quatre langues
+
+### Deux nouveaux dictionnaires
+- **Espagnol** et **allemand** rejoignent le français et l'anglais : ~**270 clés** chacun — navigation, panneaux, curseurs, quatre modales, messages de sécurité, interface de don et **les 12 variantes de zones**.
+- Le sélecteur `FR / EN / ES / DE` propose les quatre langues ; la langue du navigateur est utilisée à la première visite si elle est disponible.
+- Typographie respectée par langue : espace avant les deux-points uniquement en français ; nombres formatés par `Intl` (virgule en FR/ES/DE, point en EN).
+
+### Contrôles de couverture
+- Les trois dictionnaires ont été comparés à l'inventaire réel : **mêmes 20 chaînes techniques restantes** que l'anglais (unités, matériaux, codes de langue, marque) — aucun oubli de phrase.
+- L'allemand, ~15 % plus long, a servi de test de longueur : aucun débordement.
+
+### Vérifications
+- `node --test` — **43/43** ; `release-check --i18n` — **802 clés** valides sur 3 dictionnaires.
+- Recette ES et DE : modèle, panneau sécurité, cartes de zones, modales, sous-titres de mode ; `<html lang>` et titre d'onglet corrects.
+- Version française inchangée.
+
+---
+
 ## [2.10.0] — 2026-11-27 — Version anglaise complète et sélecteur de langue
 
 ### Sélecteur de langue
