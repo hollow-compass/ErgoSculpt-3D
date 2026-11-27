@@ -1,6 +1,10 @@
 import * as THREE from 'three';
 import { initLocale, translateTree, watchTranslations, collectTranslatableStrings, findMissingTranslations, getLocale, isSupportedLocale, LOCALES, setLocale, t, fmtNum } from './i18n/index.js';
 import { initUnitSystem, setUnitSystem, getUnitSystem, isSupportedUnitSystem, fmtLength, fmtPlateDims, displayFieldValue, parseLengthToMm, toDisplayLength, unitStep, unitLabel } from './i18n/units.js';
+import { slug } from './i18n/slug.js';
+
+/** Nom de fichier exporté : libellé localisé puis translittéré en ASCII. */
+const fileSlug = (frText) => slug(t(frText));
 import { ZONES } from './data/zones.js';
 import { validateTriangleMesh } from './export/mesh-validation.js';
 import { buildBinaryStl } from './export/stl.js';
@@ -3618,7 +3622,7 @@ import { setGeometryMaterial } from './geometry/material.js';
 
       const mainUnit = buildUsageGroupUnit(
         'main',
-        isScrewed ? '_Corps_Rigide' : '',
+        isScrewed ? `_${fileSlug('Corps rigide')}` : '',
         isScrewed ? 'Corps rigide' : 'Pièce complète',
         'rigid',
         groups.main,
@@ -3626,18 +3630,18 @@ import { setGeometryMaterial } from './geometry/material.js';
       );
       if (mainUnit) units.push(mainUnit);
 
-      const halfAUnit = buildUsageGroupUnit('halfA', '_Moitie_A', 'Moitié A', 'rigid', groups.halfA, halfAQuat);
+      const halfAUnit = buildUsageGroupUnit('halfA', `_${fileSlug('Moitié A')}`, 'Moitié A', 'rigid', groups.halfA, halfAQuat);
       if (halfAUnit) units.push(halfAUnit);
 
-      const halfBUnit = buildUsageGroupUnit('halfB', '_Moitie_B', 'Moitié B', 'rigid', groups.halfB, halfBQuat);
+      const halfBUnit = buildUsageGroupUnit('halfB', `_${fileSlug('Moitié B')}`, 'Moitié B', 'rigid', groups.halfB, halfBQuat);
       if (halfBUnit) units.push(halfBUnit);
 
       groups.pins.forEach((pinMesh, idx) => {
         const isDowel = splitKind === 'transverse' || pinMesh.userData.pinKind === 'dowel';
         const multiPin = groups.pins.length > 1;
         const suffix = isDowel
-          ? (multiPin ? `_Goupille_Alignement_${idx + 1}` : '_Goupille_Centrage')
-          : (multiPin ? `_Goupille_${idx + 1}` : '_Goupille_Centrage');
+          ? (multiPin ? `_${fileSlug('Goupille d’alignement')}_${idx + 1}` : `_${fileSlug('Goupille de centrage')}`)
+          : (multiPin ? `_${fileSlug('Goupille')}_${idx + 1}` : `_${fileSlug('Goupille de centrage')}`);
         const label = isDowel
           ? (multiPin ? `Goupille d’alignement ${idx + 1}` : 'Goupille de centrage')
           : (multiPin ? `Goupille ${idx + 1}` : 'Goupille de centrage');
@@ -3647,7 +3651,7 @@ import { setGeometryMaterial } from './geometry/material.js';
 
       groups.detached.forEach((detMesh, idx) => {
         const multiDet = groups.detached.length > 1;
-        const suffix = multiDet ? `_Ecrou_Rigide_${idx + 1}` : '_Ecrou_Rigide';
+        const suffix = multiDet ? `_${fileSlug('Écrou rigide')}_${idx + 1}` : `_${fileSlug('Écrou rigide')}`;
         const label = multiDet ? `Écrou rigide ${idx + 1}` : 'Écrou rigide';
         const u = buildSingleLocalUnit(`detached_${idx + 1}`, suffix, label, 'rigid', detMesh);
         if (u) units.push(u);
@@ -3655,7 +3659,7 @@ import { setGeometryMaterial } from './geometry/material.js';
 
       groups.pads.forEach((padMesh, idx) => {
         const multiPad = groups.pads.length > 1;
-        const suffix = multiPad ? `_Appui_TPU_${idx + 1}` : '_Appui_TPU';
+        const suffix = multiPad ? `_${fileSlug('Appui TPU')}_${idx + 1}` : `_${fileSlug('Appui TPU')}`;
         const label = multiPad ? `Appui TPU ${idx + 1}` : 'Appui TPU';
         const u = buildSingleLocalUnit(`pad_${idx + 1}`, suffix, label, 'tpu', padMesh);
         if (u) units.push(u);
@@ -4079,8 +4083,8 @@ ${buildItemsXml.join('\n')}
         `Supports : à vérifier dans le slicer selon l’orientation et la machine.`
       ].join('\n');
 
-      const splitTag = isSplitActive ? '2Moities_' : '';
-      const biTag = isScrewed ? 'BiMatiere_' : '';
+      const splitTag = isSplitActive ? `${fileSlug('2 moitiés')}_` : '';
+      const biTag = isScrewed ? `${fileSlug('Bi-matière')}_` : '';
 
       return {
         fileName: `${baseName}_${splitTag}${biTag}${slicer.fileTag}.3mf`,
@@ -4210,11 +4214,7 @@ ${buildItemsXml.join('\n')}
 
     function getZoneSlug() {
       const zone = ZONES.find((z) => z.id === state.zoneId) || ZONES[0];
-      return zone.name
-        .normalize('NFD')
-        .replace(/[\u0300-\u036f]/g, '')
-        .replace(/[^a-zA-Z0-9-]+/g, '_')
-        .replace(/^_+|_+$/g, '');
+      return fileSlug(zone.name);
     }
 
     function buildSeparatedStlZipData() {
@@ -4256,10 +4256,10 @@ ${buildItemsXml.join('\n')}
 
       zipEntries.push({ path: 'LISEZMOI_Reglages_Impression.txt', content: readmeLines });
 
-      const splitTag = isSplitActive ? '_2Moities' : '';
-      const biTag = isScrewed ? '_BiMatiere' : '';
+      const splitTag = isSplitActive ? `_${fileSlug('2 moitiés')}` : '';
+      const biTag = isScrewed ? `_${fileSlug('Bi-matière')}` : '';
       return {
-        fileName: `${baseName}${splitTag}${biTag}_STL_Separes.zip`,
+        fileName: `${baseName}${splitTag}${biTag}_${fileSlug('STL séparés')}.zip`,
         unitCount: units.length,
         zipEntries
       };
@@ -4326,11 +4326,11 @@ ${buildItemsXml.join('\n')}
       const isSplitActive = splitKind !== 'none';
       const zoneSlug = getZoneSlug();
 
-      const splitSuffix = (isSplitActive && roleFilter !== 'pad') ? '_2Moities' : '';
+      const splitSuffix = (isSplitActive && roleFilter !== 'pad') ? `_${fileSlug('2 moitiés')}` : '';
       const suffix = roleFilter === 'body'
-        ? `${splitSuffix}_Corps_Rigide`
+        ? `${splitSuffix}_${fileSlug('Corps rigide')}`
         : roleFilter === 'pad'
-          ? '_Appuis_TPU'
+          ? `_${fileSlug('Appuis TPU')}`
           : splitSuffix;
       const solidName = `ErgoSculpt_3D_${zoneSlug}${suffix}`;
       const { triangles } = collectRoleTriangles(roleFilter);
