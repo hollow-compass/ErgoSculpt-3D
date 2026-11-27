@@ -230,3 +230,24 @@ Ce document suit les évolutions d'**ErgoSculpt 3D** jusqu'à la version **v2.5.
 - [ ] **Avertissement (immédiat)** — zone *Nuque / Auto-massage* : « poser sur une surface non glissante (tapis, serviette) », même mention dans les métadonnées `.3MF` et le mémo `.STL`.
 - [ ] **Empreintes (v2.11.0)** — 4 logements sous la semelle (Ø 12,6 × 1,8 mm, chanfrein d’entrée 0,45°) pour patins adhésifs Ø 12 mm ; face inférieure reconstruite en grille (heightfield) pour rester imprimable sans support.
 - [ ] Repli si le pont de 12,6 mm n’est pas fiable : 4 pattes rapportées à coller, sans toucher la semelle.
+
+### 8.2 Libellé ambigu : « Par un proche → utilisé par une autre personne »
+Le sous-titre décrit **qui tient l'objet**, pas **sur qui il est appliqué** — d'où la confusion
+(« utilisé par une autre personne » laisse penser que le proche s'en sert sur lui).
+
+| Emplacement | Texte actuel | Texte proposé |
+| --- | --- | --- |
+| Carte *Auto-massage* | « Utilisé par moi-même » | **« Utilisé sur moi-même »** |
+| Carte *Par un proche* | « Utilisé par une autre personne » | **« Utilisé sur moi par un proche »** |
+
+Variante possible : verbe « appliqué » (« Appliqué par moi-même » / « Appliqué sur moi par un proche »).
+Les titres de mode (*Auto-massage* / *Par un proche*) et la pastille « Mode Par un proche » restent
+inchangés : c'est le sous-titre qui lève l'ambiguïté.
+
+**Points de modification**
+- `index.html` : les deux sous-titres des cartes de mode (lignes des cartes `Auto-massage` / `Par un proche`).
+- `src/i18n/en.js` : clés renommées → « Used on myself » / « Used on me by someone else » (les dictionnaires es/de n'existent pas encore).
+- Aucun impact sur `state.mode`, les exports ni les métadonnées (les identifiants restent `self` / `partner`).
+
+**Recette** : les deux sous-titres tiennent sur 2 lignes maximum à 1 024 px et 1 500 px ; aucune autre
+occurrence de « une autre personne » dans l'interface (`grep`) ; version anglaise cohérente.
