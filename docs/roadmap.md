@@ -137,4 +137,11 @@ Ce document suit les évolutions d'**ErgoSculpt 3D** jusqu'à la version **v2.5.
 - [ ] Publication : `npm ci`, SHA-256 de l’exe, tag Git par version, monitoring disponibilité + certificat.
 
 ### 5.4 Légal
-- [ ] Mentions légales, politique de confidentialité (aucune donnée, aucun cookie), CGU courte, page « Soutenir le projet ».
+- [ ] Mentions légales, politique de confidentialité (seuls cookies : mesure d’audience après consentement), CGU courte, page « Soutenir le projet ».
+
+### 5.5 Mesure d’audience & bandeau RGPD
+- [ ] Statistiques de **visites uniquement** (pages vues, source, appareil), outil **auto-hébergé** (Umami / Matomo) ou service UE ; aucun Google Analytics, aucun tag manager, aucune revente.
+- [ ] **Bandeau de consentement** : « Accepter » et « Refuser » de même poids, aucune case pré-cochée, aucun cookie ni script avant le choix, choix modifiable via le pied de page « Cookies ».
+- [ ] Durées conformes : choix conservé 6 mois, cookie analytics ≤ 13 mois, données ≤ 25 mois, IP tronquée, pas de cross-site, aucun transfert hors UE.
+- [ ] Politique de confidentialité alignée (finalité, base légale, durées, destinataires, droits, tableau des cookies).
+- [ ] Aucune mesure dans l’application Electron (hors-ligne, sans traceur).

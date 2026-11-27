@@ -26,7 +26,7 @@ calculés dans le navigateur, sans backend, sans compte, sans upload.
 | Domaine | **à décider** | idem : rien à coder ; le nom n'apparaît que dans les mentions légales (T16) et la procédure de déploiement (T17) |
 | Dons | **particulier, PayPal seul** dans un premier temps | lien PayPal hébergé unique (`DONATION_URL`) ; Liberapay / Stripe restent au backlog (T9) ; pas de reçu fiscal, pas de TVA |
 | Statut | **particulier** | mentions légales allégées (nom + contact, pas d'adresse professionnelle) ; libellé « don libre, sans contrepartie » obligatoire ; les dons restent un revenu à déclarer le cas échéant |
-| Mesure d'audience | **aucune** | pas de cookie, pas de bandeau de consentement, `connect-src 'self'` inchangé |
+| Mesure d'audience | **statistiques de visites uniquement** (pages vues, source, appareil) | **cookie + bandeau de consentement RGPD** : aucun traceur avant le choix, refus aussi simple que l'acceptation, choix modifiable, aucune donnée revendue, aucun transfert hors UE |
 | Numérotation | `2.4.0` sauté volontairement | déjà déclaré dans `ALLOWED_SKIPS` |
 
 > **Aucune décision d'hébergement ne bloque le code** : les lots A, B et C.1–C.4 se font en local ; seuls
@@ -86,7 +86,7 @@ calculés dans le navigateur, sans backend, sans compte, sans upload.
 ### T10. Sécurité du lien
 - **Contrôles** : aucun paramètre lu depuis l'URL (`location.search`) dans les liens, domaine en dur, pas de `javascript:` possible ; `release-check --web` vérifie qu'aucune URL de don n'est injectée par `location`.
 
-## 4. Lot C — Durcissement sécurité (v2.8.0, ≈ 1,5–2 j)
+## 4. Lot C — Durcissement, statistiques & RGPD (v2.8.0, ≈ 2,5–3 j)
 
 ### T11. CSP réelle : supprimer les 71 gestionnaires inline
 - **Problème mesuré** : `index.html` contient **71 attributs `on*=`** (31 fonctions distinctes, dont les fermetures de modals par clic sur le fond). Avec `script-src 'self'`, **tous les boutons cessent de fonctionner**.
@@ -134,7 +134,7 @@ calculés dans le navigateur, sans backend, sans compte, sans upload.
 
 ### T16. Légal & RGPD — éditeur **particulier**
 - **Fichiers** : `index.html` (`#legal-modal`, `#privacy-modal`), liens dans le pied de page et dans « Mentions & Sécurité ».
-- **Contenu** : nom de l'éditeur particulier + moyen de contact (pas d'adresse professionnelle), hébergeur (complété quand il sera choisi) ; **aucune donnée collectée, aucun cookie, aucun compte** ; `localStorage` local effaçable ; disclaimer non médical rappelé ; texte du don : libre, sans contrepartie, **aucun reçu fiscal**.
+- **Contenu** : nom de l'éditeur particulier + moyen de contact (pas d'adresse professionnelle), hébergeur (complété quand il sera choisi) ; **aucune donnée saisie par l'utilisateur, aucun compte** ; `localStorage` local effaçable ; **seuls cookies = mesure d'audience, après consentement (T19–T21)** ; disclaimer non médical rappelé ; texte du don : libre, sans contrepartie, **aucun reçu fiscal**.
 - **Recette** : accessibles au clavier, `Échap` ferme, aucune requête déclenchée à l'ouverture.
 
 ### T17. Procédure de déploiement
@@ -144,9 +144,38 @@ calculés dans le navigateur, sans backend, sans compte, sans upload.
 ### T18. Surveillance
 - Uptime (1 sonde HTTP 200 sur `/`), alerte certificat à 21 jours, revue trimestrielle `release-check --deps`.
 
+### T19. Mesure d'audience : choix et hébergement
+- **Objectif** : compter les visites (pages vues, source, appareil) **sans** revendre ni croiser de données.
+- **Recommandation** : **Umami** ou **Matomo auto-hébergés** (même serveur, même domaine) ; en hébergement managé, **Plausible Cloud (UE)** ou **GoatCounter**.
+- **Interdits** : Google Analytics (transfert hors UE + consentement lourd), pixels sociaux, tag manager.
+- **Contrainte CSP** : le script doit être servi **depuis le même domaine** (`/stats.js`) pour rester en `script-src 'self'` ; sinon, n'ouvrir que l'origine exacte du service retenu (`script-src 'self' https://stats.exemple.fr` + `connect-src` idem).
+- **Configuration** : constante `ANALYTICS_SRC` **vide par défaut** → aucune bannière, aucun script, comportement actuel inchangé.
+- **Recette** : `ANALYTICS_SRC` vide → zéro requête ; renseignée → une seule requête après acceptation.
+
+### T20. Bandeau de consentement (RGPD / CNIL)
+- **Fichiers** : `index.html` (`#consent-banner`, liens pied de page « Cookies »), `src/app.js` (`CONSENT_KEY`, `hasAnalyticsConsent()`, `loadAnalytics()`, `openConsentBanner()`).
+- **Règles non négociables** :
+  - **aucun cookie ni script analytics avant le choix** (pas de « intérêt légitime » pré-consentement) ;
+  - boutons **« Accepter » et « Refuser » de même poids visuel**, aucune case pré-cochée, pas de cookie wall ;
+  - une seule finalité (mesure d'audience) → pas de « Personnaliser », mais un texte court + lien vers la politique de confidentialité ;
+  - **choix conservé 6 mois** (mémorisé en `localStorage`, exempt de consentement), cookie analytics ≤ 13 mois, données ≤ 25 mois, IP tronquée, pas de cross-site ;
+  - choix **modifiable à tout moment** via « Cookies » dans le pied de page (le bandeau est rouvert, la révocation supprime les cookies) ;
+  - **Electron : ni bandeau ni analytics** (l'app est hors-ligne ; `data-runtime` de T1 fait foi).
+- **Recette** : 1er chargement → 0 requête vers l'analytics ; « Refuser » → 0 requête et plus de bandeau ; « Accepter » → 1 requête ; rechargement → choix conservé ; « Cookies » → bandeau rouvert ; JavaScript désactivé → le site reste utilisable et le bandeau ne bloque rien.
+
+### T21. Politique de confidentialité alignée
+- **Fichiers** : `index.html` (`#privacy-modal`, complète T16).
+- **Contenu** : finalité (mesure d'audience), **base légale = consentement**, données collectées (page vue, référent, type d'appareil, pays — **IP tronquée**), durées (choix 6 mois, cookie 13 mois, données 25 mois), destinataire (hébergeur / outil auto-hébergé), **aucun transfert hors UE**, droits (accès, effacement, opposition) + lien CNIL, tableau des cookies (`nom`, `finalité`, `durée`), contact.
+- **Recette** : le tableau des cookies correspond exactement aux cookies réellement déposés (vérifié dans les DevTools).
+
+### T22. Contrôles automatiques et cohérence
+- **Fichiers** : `scripts/release-check.cjs` (`--web`).
+- **Contrôles** : aucun script analytics référencé en dur dans `dist/index.html` ; bannière présente si `ANALYTICS_SRC` est renseigné, absente sinon ; `ANALYTICS_SRC` cohérent avec la CSP (`script-src` doit autoriser l'origine) ; aucune occurrence de `google-analytics`, `gtag`, `fbq`.
+- **Recette** : les contrôles échouent si l'on réintroduit un traceur en dur, puis passent une fois retiré.
+
 ## 5. Lot D — Dépendances (v2.9.0, ≈ 1–2 j)
 
-### T19. `three` 0.128 → 0.16x (le seul vrai écart)
+### T23. `three` 0.128 → 0.16x (le seul vrai écart)
 - **Pourquoi** : version de 2021 ; Electron 45.5 et Vite 6.2 sont déjà à jour.
 - **Méthode** : branche dédiée, captures « avant » des 12 variantes (usage + plateau), migration
   (`outputEncoding` → `outputColorSpace`, `sRGBEncoding` → `SRGBColorSpace`, `useLegacyLights`,
@@ -154,7 +183,7 @@ calculés dans le navigateur, sans backend, sans compte, sans upload.
 - **Sortie** : soit version montée, soit retour arrière documenté (lock conservé) si le rendu change trop.
 - **Note CSP** : three n'utilise ni `eval` ni `Function` — la politique stricte reste compatible.
 
-### T20. Outillage
+### T24. Outillage
 - Vite 6 → 7 (majeure), Tailwind 3.4 → 4 (refonte de configuration, lot séparé).
 - `npm ci` pour les builds reproductibles ; `SHA256SUMS.txt` à côté de l'exe ; tag Git par version.
 
@@ -169,6 +198,7 @@ node node_modules/vite/bin/vite.js build     # bundle
 ```
 
 Recette navigateur (agent) : `dist` servi, 12 variantes, 3 exports, 4 modals, **0 violation CSP** en console.
+Recette consentement : 0 requête analytics avant le choix, refus = 0 requête, acceptation = 1 requête, choix conservé 6 mois, révocation effective.
 Recette serveur : `curl -I`, SSL Labs A+, redirection 301, cache `immutable` sur `/assets/*`.
 
 ## 7. Artefacts à créer
@@ -181,8 +211,8 @@ Recette serveur : `curl -I`, SSL Labs A+, redirection 301, cache `immutable` sur
 | `docs/deploy-web.md` | procédure de mise en ligne et de rollback *(complétée après choix de l'hébergeur)* |
 | `vite.config.js` (modifié) | plugin CSP au build |
 | `electron/main.cjs` (modifié) | sandbox, permissions, réseau, `openExternal` |
-| `index.html` + `src/app.js` (modifiés) | bouton et modal Dons, textes web, `data-action` |
-| `scripts/release-check.cjs` (modifié) | modes `--web` et `--deps` |
+| `index.html` + `src/app.js` (modifiés) | bouton et modal Dons, textes web, `data-action`, **bandeau de consentement + chargement conditionnel de l'analytics** |
+| `scripts/release-check.cjs` (modifié) | modes `--web` et `--deps`, garde-fous traceurs |
 
 Aucune dépendance npm ajoutée.
 
@@ -195,9 +225,12 @@ Aucune dépendance npm ajoutée.
 | Migration `three` : couleurs / ombres | captures avant/après, branche dédiée, retour arrière |
 | Fiscalité des dons (statut particulier) | pas de reçu fiscal annoncé, libellé « don libre sans contrepartie », montants laissés à l'appréciation de l'utilisateur |
 | Deux cibles divergentes | une seule base, `release-check` commun, aucun code conditionnel hors T1/T2/T3 |
+| Bandeau non conforme (refus moins visible que l'acceptation, traceur avant choix) | boutons de même poids, aucun script avant le choix, recette des 3 scénarios, garde-fou `--web` |
+| Analytics tiers élargissant la CSP `script-src` | script servi depuis le même domaine (auto-hébergé), sinon origine exacte déclarée et documentée |
+| Analytique qui déborde (cross-site, revente) | outil auto-hébergé, IP tronquée, 25 mois max, aucun tag manager |
 | CSP meta ignorée en `file://` | test sur l'exe ; si nécessaire, injecter aussi par `onHeadersReceived` |
 
 ## 9. Hors périmètre (backlog)
 
-PWA / hors-ligne, comptes utilisateurs, paiement in-app, mesure d'audience, backend de partage de modèles,
+PWA / hors-ligne, comptes utilisateurs, paiement in-app, backend de partage de modèles,
 Click & Print, Liberapay / Stripe (T9 — PayPal seul dans un premier temps).
