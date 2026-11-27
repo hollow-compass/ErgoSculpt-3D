@@ -1,0 +1,13 @@
+# Normalisation des fins de ligne et des binaires.
+# Le dépôt est entièrement en LF (contrôlé par scripts/audit-final.cjs).
+* text=auto eol=lf
+
+*.png  binary
+*.ico  binary
+*.exe  binary
+*.woff  binary
+*.woff2 binary
+*.zip  binary
+
+dist/**    -text
+release/** -text

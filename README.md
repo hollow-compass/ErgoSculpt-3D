@@ -47,6 +47,7 @@ Les réglages et matériaux affichés sont des recommandations indicatives. La g
 ```text
 release/
 ├── ErgoSculpt-3D-v2.13.2-Portable.exe   # Application portable Windows (x64)
+├── SHA256SUMS.txt                      # Empreinte SHA-256 de l'exécutable
 ├── ErgoSculpt-3D.ico                   # Icône Windows dédiée
 ├── README.md                           # Ce guide rapide
 ├── CHANGELOG.md                        # Historique complet des versions
@@ -55,18 +56,31 @@ release/
     └── settings.json                   # Préférences utilisateur sauvegardées localement
 ```
 
+**Vérifier l'intégrité du téléchargement** (PowerShell, depuis `release/`) :
+
+```powershell
+Get-FileHash .\ErgoSculpt-3D-v2.13.2-Portable.exe -Algorithm SHA256
+Get-Content .\SHA256SUMS.txt
+```
+
+Les deux empreintes doivent être identiques.
+
 ---
 
 ## Développement & Compilation
 
+`npm` peut être bloqué par la politique d'exécution PowerShell : les commandes
+ci-dessous appellent Node directement.
+
 ```bash
-npm install
-npm run dev              # Serveur de développement Vite
-npm run build            # Build de production hors-ligne (dist/)
-npm test                 # Tests unitaires : exports, géométrie, plateau, auto-intersection
-npm run electron:preview # Aperçu bureau Electron
-npm run build:exe        # Génère l'icône, le bundle, l'exe portable et prépare release/
-npm run verify           # Vérifie doc, scripts, fichiers temporaires et tests (avant/après build)
+node node_modules/vite/bin/vite.js              # Serveur de développement Vite
+node node_modules/vite/bin/vite.js build        # Build de production hors-ligne (dist/)
+node --test                                      # Tests unitaires (52)
+node node_modules/electron-builder/out/cli/cli.js --win portable  # exe portable
+node scripts/clean-release.cjs                   # Prépare release/ (docs, SHA-256, settings/)
+node scripts/release-check.cjs --web --i18n --strict  # Contrôles avant/après build
+node scripts/audit-final.cjs                     # Rapport d'audit (docs/audit-final-<version>.md)
+node scripts/generate-codemap.cjs                # Régénère codemap.md
 ```
 
 ---

@@ -79,6 +79,7 @@ if (!fs.existsSync(settingsFile)) {
     assemblyMode: 'monobloc',
     splitMode: 'single',
     threadClearance: 0.25,
+    padPockets: false,
     color: '#517c6a',
     wireframe: false,
     autoRotate: true,
@@ -88,6 +89,14 @@ if (!fs.existsSync(settingsFile)) {
     plateHeight: 0,
   };
   fs.writeFileSync(settingsFile, `${JSON.stringify(defaultSettings, null, 2)}\n`, 'utf8');
+}
+
+// 6. Empreinte SHA-256 de l'exécutable, à côté de celui-ci (vérification de l'intégrité)
+const exePath = path.join(releaseDir, keepExe);
+if (fs.existsSync(exePath)) {
+  const crypto = require('crypto');
+  const hash = crypto.createHash('sha256').update(fs.readFileSync(exePath)).digest('hex');
+  fs.writeFileSync(path.join(releaseDir, 'SHA256SUMS.txt'), `${hash}  ${keepExe}\n`, 'utf8');
 }
 
 console.log('Release directory prepared:', releaseDir);

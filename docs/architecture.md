@@ -1,0 +1,98 @@
+# Architecture — ErgoSculpt 3D
+
+Vue d'ensemble en une page. Pour les ancres `fichier:ligne`, utiliser **`codemap.md`**
+(généré : `node scripts/generate-codemap.cjs`), jamais ce document.
+
+## Rôle
+
+Application Electron + bundle web statique qui génère des accessoires de bien-être
+imprimables en 3D : **6 zones × 2 modes d'usage** (soi-même / partenaire), export
+`.STL` (pièce, archive `.ZIP` de pièces séparées) et `.3MF` multi-objets.
+Interface en français par défaut, traduite en anglais, espagnol et allemand.
+
+## Modules
+
+```
+index.html            DOM complet (UI, modales, id contractuels)
+src/bootstrap.js      démarrage : monte l'i18n puis importe app.js
+src/app.js            état, thème, sécurité, scène Three.js, rebuild3DModel(),
+                      12 branches de géométrie, exports, modales
+src/changelog.js      historique affiché dans l'application (titres traduits)
+src/data/zones.js     catalogue 6 zones × 2 modes (titres, instructions, cotes)
+src/geometry/*        géométrie pure : tubes, coques, filetages, goupilles, noyaux
+src/export/*          validation de maillage, plateau (packing 2D), STL, 3MF, ZIP,
+                      auto-intersection
+src/i18n/index.js     t(), translateTree(), watchTranslations(), fmtNum(),
+                      findMissingTranslations()
+src/i18n/{en,es,de}.js dictionnaires — la clé EST le texte français exact
+src/i18n/{units,slug}.js unités d'affichage (mm/in) et slug ASCII des fichiers
+electron/main.cjs     fenêtre, CSP, navigation verrouillée, sauvegarde settings
+scripts/*.cjs         icône, codemap, release, nettoyage, audit (Node natif)
+```
+
+## Flux d'un export
+
+1. `state` (zone, mode, morphologie, assemblage, découpe, unités, plateau) pilote
+   `rebuild3DModel()` → un `THREE.Group` (`toolGroup`) avec `userData`
+   (`printQuaternion`, quaternions des moitiés, `splitKind`).
+2. `collectExportUnits()` découpe le groupe en **unités physiques indépendantes**
+   (corps/moitiés, goupilles, écrous, appuis TPU), chacune centrée localement,
+   posée à `Z = 0 mm`, avec dimensions et rôle matière.
+3. `validateExportUnits()` refuse l'export si un maillage est ouvert /
+   non-manifold / dégénéré (`mesh-validation.js`) ou si une goupille traverse
+   une autre pièce (`dowels.js`).
+4. `.STL` : un fichier par unité dans un `.ZIP` (STORE, sans compression) ou
+   pièce seule. `.3MF` : un `<object>` par unité, placement compact
+   (`plate.js`), métadonnées `xml:lang` / description / matériaux.
+5. Le rapport de plateau compare l'enveloppe des pièces à la zone utile
+   (marge de 5 mm par bord) ; c'est indicatif (brim, jupe, purge et supports
+   ne sont pas comptés).
+
+## Invariants
+
+- **Unités** : la géométrie et les fichiers exportés sont **toujours en mm**.
+  `metric`/`imperial` ne change que l'affichage (`fmtLength`, `fmtPlateDims`,
+  `displayFieldValue`) ; la saisie est reconvertie par `parseLengthToMm`.
+- **Géométrie pure** : `src/geometry/*` n'utilise ni `state`, ni `document`, ni
+  `window`. Le matériau Three.js est injecté par `setGeometryMaterial()` : c'est
+  ce qui permet à `node --test` de construire de vrais maillages.
+- **Sécurité** : trois cases (`chk-medical`, `chk-anatomy`, `chk-print`) et
+  `isSafetyValid()` conditionnent tout téléchargement. Pas d'`alert()` ni de
+  `confirm()` : modales + `showToast()`.
+- **Traduction par fragments** : les textes à balises (gras, couleurs) sont
+  passés à `t()` par morceau ; `data-t` reste l'exception. Une clé absente
+  retombe sur le français.
+- **Noms de fichiers** : `fileSlug(texteFR)` = `t()` puis translittération ASCII,
+  ≤ 48 caractères, séparateurs propres.
+
+## Ajouter une zone
+
+1. Ajouter l'entrée dans `src/data/zones.js` (2 modes : titres, instructions,
+   supports, réglages d'impression).
+2. Ajouter la branche de géométrie dans `rebuild3DModel()` (`src/app.js`) et le
+   rendu de vignette de la carte de zone si nécessaire.
+3. Ajouter les textes dans `src/i18n/{en,es,de}.js` (clé = texte FR).
+4. Ajouter un test de géométrie (au moins : maillage fermé, volume > 0) et
+   régénérer `codemap.md`.
+5. `node --test` puis `node scripts/release-check.cjs --web --i18n --strict`.
+
+## Vérifications
+
+| Commande | Rôle |
+| --- | --- |
+| `node --test` | tests unitaires (52) : export, plateau, i18n, unités, slug |
+| `node scripts/release-check.cjs` | syntaxe, versions, codemap, tests, CSP web |
+| `node scripts/release-check.cjs --release` | exe, documentation, notes |
+| `node scripts/release-check.cjs --i18n --strict` | chaque littéral `t()` présent dans les 3 dictionnaires |
+| `node scripts/audit-final.cjs` | rapport d'audit (versions, liens, encodage, tags, bundle) |
+
+## Construction
+
+```
+vite build            → dist/ (index-*.js, index-*.css, three-*.js, polices)
+electron-builder      → release/ErgoSculpt-3D-v<version>-Portable.exe
+clean-release.cjs     → documentation/, SHA256SUMS.txt, settings/ préservé
+```
+
+Le bundle web est relatif (racine ou sous-dossier), sans requête réseau, avec CSP
+stricte et aucun `on*=` inline.
