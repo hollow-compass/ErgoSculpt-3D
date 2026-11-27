@@ -5,7 +5,16 @@
   "entryPoints": ["electron/main.cjs", "src/bootstrap.js", "src/app.js"],
   "domScan": ["src", "electron"],
   "roles": {
-    "src/app.js": "Application complète : état, thème, sécurité, moteur 3D, exports STL/3MF. Tout le produit.",
+    "src/app.js": "Application : état, thème, sécurité, scène Three.js, 12 variantes de `rebuild3DModel()`, exports STL/3MF.",
+    "src/geometry/mesh-builders.js": "Briques de maillage fermé : winding extérieur, anneaux de révolution, tore.",
+    "src/geometry/threads.js": "Filetage hélicoïdal imprimable : profil, enveloppe, jeu réglable.",
+    "src/geometry/shells.js": "Enveloppes de révolution : plaques de base, capuchons vissés, boss mâles, manchons taraudés.",
+    "src/geometry/tube.js": "Tube sculpté balayé : corps principal des outils.",
+    "src/geometry/dowels.js": "Goupilles Ø6, logements percés, clé anti-rotation en D, contrôle « goupille bloquée ».",
+    "src/geometry/dowel-specs.js": "Cotes physiques des goupilles et de la clé anti-rotation (mm réels).",
+    "src/geometry/cores.js": "Noyaux rigides des rouleaux (bas du dos, voûte plantaire).",
+    "src/geometry/material.js": "Matériau partagé injecté par `src/app.js` (les générateurs restent importables hors navigateur).",
+    "src/export/self-intersection.js": "Analyseur d’auto-intersection (grille spatiale + test triangle-triangle), indépendant du validateur topologique.",
     "src/data/zones.js": "6 zones × 2 modes : libellés FR, instructions, matériaux, poids/minutes de base.",
     "src/export/mesh-validation.js": "Validation maillage : ouvert / non-manifold / dégénéré (tolérance 1e-5 mm).",
     "src/export/stl.js": "Encodeur STL binaire.",
@@ -27,13 +36,17 @@
   "jumpTable": [
     { "task": "Modifier la géométrie d’une variante de zone", "file": "src/app.js", "token": "function rebuild3DModel()" },
     { "task": "Branche d’une variante précise (12 variantes)", "file": "src/app.js", "token": "state.zoneId === 'neck' && state.mode === 'self'" },
-    { "task": "Moteur géométrique : tube sculpté (corps principal)", "file": "src/app.js", "token": "function createSculptedTube(" },
-    { "task": "Moteur géométrique : révolution / plateau de base", "file": "src/app.js", "token": "function createSculptedRevolutionGeometry(" },
-    { "task": "Moteur géométrique : base vissée rigide", "file": "src/app.js", "token": "function createSculptedBasePlate(" },
-    { "task": "Filetage : dents, enveloppe, jeu réglable", "file": "src/app.js", "token": "function getThreadSpecs(" },
-    { "task": "Filetage : boss taraudé mâle rigide", "file": "src/app.js", "token": "function createRigidThreadedBossGeometry(" },
-    { "task": "Filetage : embout taraudé femelle", "file": "src/app.js", "token": "function createThreadedSleeveGeometry(" },
-    { "task": "Goupilles d’alignement Ø6 + plat anti-rotation", "file": "src/app.js", "token": "function createAlignmentDowelMesh(" },
+    { "task": "Moteur géométrique : tube sculpté (corps principal)", "file": "src/geometry/tube.js", "token": "export function createSculptedTube(" },
+    { "task": "Moteur géométrique : révolution / plateau de base", "file": "src/geometry/shells.js", "token": "export function createSculptedRevolutionGeometry(" },
+    { "task": "Moteur géométrique : base vissée rigide", "file": "src/geometry/shells.js", "token": "export function createSculptedBasePlate(" },
+    { "task": "Maillage fermé : anneaux de révolution / tore", "file": "src/geometry/mesh-builders.js", "token": "export function buildClosedRingMeshGeometry(" },
+    { "task": "Filetage : dents, enveloppe, jeu réglable", "file": "src/geometry/threads.js", "token": "export function getThreadSpecs(" },
+    { "task": "Filetage : boss taraudé mâle rigide", "file": "src/geometry/shells.js", "token": "export function createRigidThreadedBossGeometry(" },
+    { "task": "Filetage : embout taraudé femelle", "file": "src/geometry/shells.js", "token": "export function createThreadedSleeveGeometry(" },
+    { "task": "Goupilles d’alignement Ø6 + plat anti-rotation", "file": "src/geometry/dowels.js", "token": "export function createAlignmentDowelMesh(" },
+    { "task": "Cotes des goupilles (longueur, profondeur, jeu)", "file": "src/geometry/dowel-specs.js", "token": "DOWEL_DIAMETER_MM" },
+    { "task": "Noyaux rigides des rouleaux (peanut / foot)", "file": "src/geometry/cores.js", "token": "export function createPeanutRigidCoreGeometry(" },
+    { "task": "Auto-intersection du maillage", "file": "src/export/self-intersection.js", "token": "export function findSelfIntersections(" },
     { "task": "Coupe : choix 1 pièce / 2 moitiés à coller", "file": "src/app.js", "token": "function getEffectiveSplitKind(" },
     { "task": "Scène Three.js : caméra, lumières, viewport", "file": "src/app.js", "token": "function initThree(" },
     { "task": "Cotes (dimensions L×P×H)", "file": "src/app.js", "token": "function updateDimensionsOverlay(" },
@@ -61,25 +74,9 @@
   ],
   "symbols": {
     "src/app.js": [
-      "ensureOutwardWinding",
-      "buildClosedRingMeshGeometry",
-      "buildClosedTorusMeshGeometry",
       "getThreadSpecs",
-      "threadWave",
-      "threadEnvelope",
-      "createSculptedRevolutionGeometry",
-      "createSculptedBasePlate",
-      "createThreadedCapGeometry",
-      "createRigidThreadedBossGeometry",
-      "createThreadedSleeveGeometry",
-      "createSculptedTube",
-      "flatKeyProfileFn",
-      "createAlignmentDowelMesh",
-      "appendSocketRings",
       "getEffectiveSplitKind",
       "createScrewedTpuCapMesh",
-      "createPeanutRigidCoreGeometry",
-      "createFootRigidCoreGeometry",
       "buildPeanutHalfGeo",
       "buildFootHalfGeo",
       "collectExportUnits",
@@ -88,29 +85,37 @@
       "build3MFArchiveData",
       "exportSTL",
       "exportSeparatedStlZip"
-    ]
+    ],
+    "src/geometry/mesh-builders.js": [
+      "ensureOutwardWinding",
+      "buildClosedRingMeshGeometry",
+      "buildClosedTorusMeshGeometry"
+    ],
+    "src/geometry/threads.js": ["getThreadSpecs", "threadWave", "threadEnvelope"],
+    "src/geometry/shells.js": [
+      "createSculptedRevolutionGeometry",
+      "createSculptedBasePlate",
+      "createThreadedCapGeometry",
+      "createRigidThreadedBossGeometry",
+      "createThreadedSleeveGeometry"
+    ],
+    "src/geometry/tube.js": ["createSculptedTube"],
+    "src/geometry/dowels.js": [
+      "flatKeyProfileFn",
+      "createAlignmentDowelMesh",
+      "appendSocketRings",
+      "rayHitsSolid",
+      "findBlockedDowelsInPieces"
+    ],
+    "src/geometry/cores.js": ["createPeanutRigidCoreGeometry", "createFootRigidCoreGeometry"],
+    "src/geometry/material.js": ["setGeometryMaterial", "getGeometryMaterial"],
+    "src/export/self-intersection.js": ["findSelfIntersections", "classifyTrianglePair"]
   },
   "symbolRoles": {
     "src/app.js": {
-      "ensureOutwardWinding": "Réoriente les faces vers l’extérieur (winding).",
-      "buildClosedRingMeshGeometry": "Maillage fermé à partir d’anneaux de révolution.",
-      "buildClosedTorusMeshGeometry": "Maillage fermé tore (rouleaux).",
-      "getThreadSpecs": "Jeu de filetage réglable (3 crans 0,15 / 0,25 / 0,40 mm).",
-      "threadWave": "Profil hélicoïdal du filetage.",
-      "threadEnvelope": "Enveloppe conique du filetage (tip conique 45°).",
-      "createSculptedRevolutionGeometry": "Révolution générique (point polaire → anneaux).",
-      "createSculptedBasePlate": "Plateau / semelle plate (Z = 0 mm).",
-      "createThreadedCapGeometry": "Capuchon vissé avec taraudage femelle.",
-      "createRigidThreadedBossGeometry": "Boss mâle vissé dans un corps rigide PLA+/PETG.",
-      "createThreadedSleeveGeometry": "Manchon taraudé pour embout TPU.",
-      "createSculptedTube": "Tube sculpté : corps principal, goupilles, sockets, caps.",
-      "flatKeyProfileFn": "Profil de plat anti-rotation (section en D).",
-      "createAlignmentDowelMesh": "Goupille d’alignement Ø6 mm + boss plat.",
-      "appendSocketRings": "Anneaux de logement (perçage + fond conique).",
+      "getThreadSpecs": "Wrapper : injecte le jeu de filetage choisi dans l’interface.",
       "getEffectiveSplitKind": "Décide du type de coupe effectif (none / longitudinal / transverse).",
       "createScrewedTpuCapMesh": "Assemblage embout TPU vissé sur le boss.",
-      "createPeanutRigidCoreGeometry": "Noyau rigide « peanut » (rouleaux bas du dos).",
-      "createFootRigidCoreGeometry": "Noyau rigide « foot » (voûte plantaire).",
       "buildPeanutHalfGeo": "Helper local : demi-peanut avec plat anti-rotation.",
       "buildFootHalfGeo": "Helper local : demi-rouleau plantaire avec plat anti-rotation.",
       "collectExportUnits": "Collecte les unités exportables (rôles + orientations).",
@@ -119,6 +124,41 @@
       "build3MFArchiveData": "Archive 3MF multi-objets (1 object par pièce).",
       "exportSTL": "Point d’entrée export STL (pièce unique / ZIP).",
       "exportSeparatedStlZip": "ZIP de fichiers STL séparés (1 fichier par pièce)."
+    },
+    "src/geometry/mesh-builders.js": {
+      "ensureOutwardWinding": "Réoriente les faces vers l’extérieur (winding).",
+      "buildClosedRingMeshGeometry": "Maillage fermé à partir d’anneaux de révolution.",
+      "buildClosedTorusMeshGeometry": "Maillage fermé tore (rouleaux)."
+    },
+    "src/geometry/threads.js": {
+      "getThreadSpecs": "Jeu de filetage réglable (3 crans 0,15 / 0,25 / 0,40 mm) — jeu passé en paramètre.",
+      "threadWave": "Profil hélicoïdal du filetage.",
+      "threadEnvelope": "Enveloppe conique du filetage (tip conique 45°)."
+    },
+    "src/geometry/shells.js": {
+      "createSculptedRevolutionGeometry": "Révolution générique (point polaire → anneaux).",
+      "createSculptedBasePlate": "Plateau / semelle plate (Z = 0 mm).",
+      "createThreadedCapGeometry": "Capuchon vissé avec taraudage femelle.",
+      "createRigidThreadedBossGeometry": "Boss mâle vissé dans un corps rigide PLA+/PETG.",
+      "createThreadedSleeveGeometry": "Manchon taraudé pour embout TPU."
+    },
+    "src/geometry/tube.js": {
+      "createSculptedTube": "Tube sculpté : corps principal, goupilles, sockets, caps."
+    },
+    "src/geometry/dowels.js": {
+      "flatKeyProfileFn": "Profil de plat anti-rotation (section en D).",
+      "createAlignmentDowelMesh": "Goupille d’alignement Ø6 mm + boss plat.",
+      "appendSocketRings": "Anneaux de logement (perçage + fond conique).",
+      "rayHitsSolid": "Point dans la matière par parité des croisements (lancer de rayon).",
+      "findBlockedDowelsInPieces": "Goupille traversant la matière d’une autre pièce."
+    },
+    "src/geometry/cores.js": {
+      "createPeanutRigidCoreGeometry": "Noyau rigide « peanut » (rouleaux bas du dos).",
+      "createFootRigidCoreGeometry": "Noyau rigide « foot » (voûte plantaire)."
+    },
+    "src/export/self-intersection.js": {
+      "findSelfIntersections": "Paires de triangles qui se traversent ou se recouvrent (grille spatiale).",
+      "classifyTrianglePair": "Test triangle-triangle : transversal, coplanaire ou disjoint."
     },
     "src/export/plate.js": {
       "packUnitsOnPlate": "Placement 2D compact en rangées sur le plateau (source unique pour l’export et le diagnostic).",
@@ -143,6 +183,10 @@
       "detail": "`validateExportUnits()` → `validateTriangleMesh()` : ouvert / non-manifold / dégénéré (tolérance 1e-5 mm)."
     },
     {
+      "title": "Moteur géométrique sans DOM",
+      "detail": "`src/geometry/*` n’utilise ni `state`, ni `document`, ni `window` : le matériau des corps rigides est injecté par `setGeometryMaterial()` (`src/geometry/material.js`). Les générateurs restent donc importables par `node --test`."
+    },
+    {
       "title": "src/app.js est importable en Node",
       "detail": "Les usages de `window` sont gardés : importable pour les tests de régression géométrique (`node --test`)."
     },
@@ -160,7 +204,8 @@
     }
   ],
   "flows": [
-    "Flux : `index.html` (ids) + `src/data/zones.js` (ZONES) → `state` (`src/app.js:80`) → `rebuild3DModel()` (rendu viewport) ou `collectExportUnits()` → `validateExportUnits()` → `validateTriangleMesh()` → exports.",
+    "Flux : `index.html` (ids) + `src/data/zones.js` (ZONES) → `state` (`src/app.js`) → `rebuild3DModel()` (rendu viewport) ou `collectExportUnits()` → `validateExportUnits()` → `validateTriangleMesh()` → exports.",
+    "Chaîne géométrique : `rebuild3DModel()` (`src/app.js`) → `src/geometry/*` → `buildClosedRingMeshGeometry()` ; aucun module de `src/geometry/` ne lit l’état ni le DOM (matériau injecté via `setGeometryMaterial()`).",
     "Chaîne d’export réelle : `exportSTL()` → `buildStlExport()` → `buildBinaryStl()` · `exportSeparatedStlZip()` → `buildZipArchive()` → `buildZip()` · `export3MF()` → `build3MFArchiveData()` → `buildZipArchive()` → `buildZip()`.",
     "Garde-fou sécurité : `handleExportClick()` appelle **2 fonctions sœurs** — `validateSafetyCheckboxes()` (erreur + scroll) et `isSafetyValid()` (test des 3 cases) — avant toute écriture de fichier. `validateSafetyCheckboxes()` ne rappelle pas `isSafetyValid()`.",
     "Les 12 variantes de `rebuild3DModel()` sont des blocs `if / else if` sur `state.zoneId` + `state.mode` — voir §6 de cette carte pour les plages de lignes exactes."
