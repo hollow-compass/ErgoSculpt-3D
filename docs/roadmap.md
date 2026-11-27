@@ -1,6 +1,6 @@
 # Roadmap Produit & Cadre Réglementaire — ErgoSculpt 3D
 
-Ce document suit les évolutions d'**ErgoSculpt 3D** jusqu'à la version **v1.7.0**, dans le respect du positionnement bien-être et des précautions de fabrication.
+Ce document suit les évolutions d'**ErgoSculpt 3D** jusqu'à la version **v2.5.0**, dans le respect du positionnement bien-être et des précautions de fabrication.
 
 ---
 
@@ -90,6 +90,12 @@ Ce document suit les évolutions d'**ErgoSculpt 3D** jusqu'à la version **v1.7.
 ### 3.3 Cavités fonctionnelles (Lestage & Thermothérapie)
 - [ ] **Option Lestage :** Logement interne avec bouchon fileté permettant de remplir la base de sable fin pour stabiliser les outils utilisés au sol (berceau nuque, rouleau plantaire).
 - [ ] **Option Chaud / Froid :** Cavité calibrée pour insérer une mini-poche de gel réfrigérant ou une bille chauffante.
+
+### 3.4 Contrôle du plateau d'impression (v2.5.0)
+- [x] Bouton **« Plateau »** dans l'en-tête : largeur × profondeur × hauteur en millimètres, retour au mode automatique, cotes persistées dans `settings/settings.json`.
+- [x] Diagnostic en direct séparant l'**export groupé** (`.3MF` / `.STL`) de la **plus grande pièce** (`.ZIP`), marge de sécurité de 5 mm par bord, dépassement chiffré et pastille verte / ambre / rouge.
+- [x] Alerte dans les deux modals d'export et **placement des fichiers réellement contraint** par la zone utile du plateau (planificateur unique dans `src/export/plate.js`, 11 tests dédiés).
+- [ ] Calibration fine par modèle d'imprimante (plateau utile réel, zone d'amorçage et de purge, clips) : dépend du slicer et de la machine, à vérifier dans chaque logiciel cible.
 
 ---
 

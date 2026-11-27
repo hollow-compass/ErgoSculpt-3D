@@ -11,6 +11,7 @@
     "src/export/stl.js": "Encodeur STL binaire.",
     "src/export/zip.js": "Encodeur ZIP maison (sans dépendance).",
     "src/export/three-mf.js": "Fragment XML 3MF `<object>` + échappement XML (les `<model>`/`<build>` sont assemblés dans `src/app.js`).",
+    "src/export/plate.js": "Plateau d’impression : placement 2D compact des pièces et diagnostic « est-ce que ça rentre ? » (marge 5 mm).",
     "src/changelog.js": "Historique des versions affiché dans le modal changelog.",
     "src/bootstrap.js": "Point d’entrée ESM : injecte `window.ERGO_APP_VERSION` et `window.ERGO_CHANGELOG`.",
     "src/style.css": "Styles : utilitaires Tailwind + CSS custom.",
@@ -45,6 +46,7 @@
     { "task": "Validation avant export (unités + maillage)", "file": "src/app.js", "token": "function validateExportUnits(" },
     { "task": "Export 3MF : construction de l’archive", "file": "src/app.js", "token": "function build3MFArchiveData(" },
     { "task": "Export 3MF : placement en grille sur le plateau", "file": "src/app.js", "token": "function packPlateUnits2D(" },
+    { "task": "Plateau : placement des pièces + contrôle de débordement", "file": "src/export/plate.js", "token": "export function evaluatePlateFit(" },
     { "task": "Liste des unités exportables (rôles, orientations)", "file": "src/app.js", "token": "function collectExportUnits(" },
     { "task": "Modal paramètres d’impression STL", "file": "src/app.js", "token": "function openStlParamsModal(" },
     { "task": "Catalogue des slicers (3MF)", "file": "src/app.js", "token": "const SLICERS = [" },
@@ -117,6 +119,10 @@
       "build3MFArchiveData": "Archive 3MF multi-objets (1 object par pièce).",
       "exportSTL": "Point d’entrée export STL (pièce unique / ZIP).",
       "exportSeparatedStlZip": "ZIP de fichiers STL séparés (1 fichier par pièce)."
+    },
+    "src/export/plate.js": {
+      "packUnitsOnPlate": "Placement 2D compact en rangées sur le plateau (source unique pour l’export et le diagnostic).",
+      "evaluatePlateFit": "Occupations « ensemble » et « plus grande pièce » vs zone utile, avec débordement en mm."
     }
   },
   "invariants": [

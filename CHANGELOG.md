@@ -4,6 +4,29 @@ Toutes les évolutions notables d'**ErgoSculpt 3D** sont documentées dans ce fi
 
 ---
 
+## [2.5.0] — 2026-11-27 — Taille de plateau : vérifier que le modèle rentre avant d'exporter
+
+### En-tête — bouton « Plateau »
+- Nouveau bouton dans le bandeau, à côté de Mode Jour / Nuit : **largeur × profondeur × hauteur du plateau** en millimètres, avec retour au mode **Automatique** (comportement antérieur, 225 mm de large).
+- Le choix est **persisté** dans `settings/settings.json` avec les autres réglages et restauré au démarrage.
+
+### Diagnostic avant export
+- Le panneau donne **deux verdicts distincts**, mis à jour à la saisie : **export groupé (.3MF / .STL)** = encombrement de toutes les pièces compactées ; **export .STL séparés (.ZIP)** = la plus grande pièce seule, rotation 90° autorisée.
+- Pastille d'état dans l'en-tête : **verte** (tout rentre), **ambre** (chaque pièce tient seule mais l'export groupé déborde), **rouge** (une pièce dépasse le plateau).
+- Encart d'alerte dans les deux modals d'export (.STL et .3MF) quand le modèle ne rentre pas, avec le **dépassement chiffré** en largeur, profondeur ou hauteur.
+- Contrôle sur l'**enveloppe** des pièces avec une **marge de sécurité de 5 mm par bord** : brim, jupe, ligne de purge et supports ne sont pas comptés ; le slicer reste l'autorité finale.
+
+### Export — placement aligné sur le plateau
+- Le placement des pièces à l'export n'utilise plus une largeur figée à **225 mm** : il suit la **zone utile du plateau** (largeur − 10 mm). Un plateau plus petit **replie les rangées** au lieu de produire un fichier hors volume.
+- Le planificateur de placement est extrait dans **`src/export/plate.js`** (module pur, sans Three.js) : l'affichage et les fichiers exportés utilisent **le même code** et ne peuvent plus se contredire.
+- L'espacement entre pièces de l'export .3MF passe de 12 à 10 mm pour partager ce planificateur unique (aucun impact sur la géométrie des pièces).
+
+### Vérifications
+- `node --test` — **29/29 tests passent**, dont **11 nouveaux** sur le placement (non-chevauchement, repli des rangées, largeur par défaut) et le diagnostic (marges, débordement en largeur / profondeur / hauteur, rotation 90°, pièce trop grande).
+- Test navigateur : pastilles verte / ambre / rouge, persistance après rechargement, alertes dans les modals .STL et .3MF, **aucune erreur console**, export .3MF valide avec un plateau 220 × 220 × 250 mm.
+
+---
+
 ## [2.3.0] — 2026-11-27 — Goupilles sans jour, 4ᵉ goupille du J-Hook et éclaté de l'embout TPU
 
 ### Moteur 3D — plus de jour entre les 2 moitiés

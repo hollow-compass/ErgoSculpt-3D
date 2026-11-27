@@ -1,4 +1,4 @@
-# ErgoSculpt 3D v2.3.0
+# ErgoSculpt 3D v2.5.0
 
 **ErgoSculpt 3D** est un générateur paramétrique 3D d'accessoires de **bien-être, détente musculaire et récupération sportive** imprimables en 3D (`.STL` et `.3MF`), livré sous forme d'exécutable Windows portable **100 % hors-ligne**.
 
@@ -27,6 +27,7 @@
   - **`.3MF`** multi-objets : **1 `<object>` par pièce physique**, centré et positionné en grille compacte avec les transformations 3MF. La possibilité de déplacer et réorienter séparément les pièces dépend du slicer et reste à vérifier dans le logiciel choisi.
 - **Interface confort & sécurité intégrée** : Mode Jour / Nuit, bascule `Plein | Filaire`, validation obligatoire des 3 engagements *Mentions & Sécurité* avant tout téléchargement, et sauvegarde portable automatique dans `settings/settings.json`.
 - **Cotes 3D** : affichage autour du modèle de la largeur, profondeur et hauteur en millimètres, recalculées selon les paramètres; bouton pour masquer les cotes, automatiquement masquées en vue éclatée ou dans une petite fenêtre.
+- **Taille de plateau** : bouton dans l'en-tête pour saisir **largeur × profondeur × hauteur** (ou revenir au mode automatique). Le panneau indique aussitôt si l'**export groupé** et la **plus grande pièce** rentrent, chiffre le dépassement (largeur / profondeur / hauteur, marge 5 mm par bord) et signale l'alerte dans les modals d'export. Le placement des fichiers `.STL` / `.3MF` suit la zone utile du plateau déclaré. Contrôle indicatif sur l'enveloppe des pièces : le slicer reste l'autorité (brim, purge et supports non comptés).
 - **Zone Jambes** : bâton manuel à deux poignées avec contact central fixe et arrondi en auto-usage; outil à manche avec tête double arrondie pour un proche. Les deux formes suivent les réglages TPU vissé et découpe longitudinale.
 
 Les réglages et matériaux affichés sont des recommandations indicatives. La géométrie doit être inspectée dans le slicer et la pièce imprimée doit être validée pour l’usage et la machine envisagés. Les fichiers `.3MF` contiennent la géométrie et un mémo; ils ne configurent pas automatiquement le slicer.
@@ -35,7 +36,7 @@ Les réglages et matériaux affichés sont des recommandations indicatives. La g
 
 ## Utilisation rapide (Windows Portable)
 
-1. Ouvrez le dossier `release/` et double-cliquez sur **`ErgoSculpt-3D-v2.3.0-Portable.exe`**.
+1. Ouvrez le dossier `release/` et double-cliquez sur **`ErgoSculpt-3D-v2.5.0-Portable.exe`**.
 2. Aucune installation ni connexion Internet n'est nécessaire.
 3. Vos préférences d'interface et de configuration sont enregistrées automatiquement dans `settings/settings.json` (les 3 cases de sécurité restent toujours à confirmer avant téléchargement).
 
@@ -43,7 +44,7 @@ Les réglages et matériaux affichés sont des recommandations indicatives. La g
 
 ```text
 release/
-├── ErgoSculpt-3D-v2.3.0-Portable.exe   # Application portable Windows (x64)
+├── ErgoSculpt-3D-v2.5.0-Portable.exe   # Application portable Windows (x64)
 ├── ErgoSculpt-3D.ico                   # Icône Windows dédiée
 ├── README.md                           # Ce guide rapide
 ├── CHANGELOG.md                        # Historique complet des versions
@@ -70,6 +71,6 @@ npm run verify           # Vérifie doc, scripts, fichiers temporaires et tests 
 
 ## Documentation
 
-- [CHANGELOG.md](./CHANGELOG.md) — historique complet (`v1.0.0` → `v2.3.0`).
-- [RELEASE_NOTES_v2.3.0.md](./RELEASE_NOTES_v2.3.0.md) (ou `./RELEASE_NOTES_v2.3.0.md` à la racine du dépôt) — détail des nouveautés de la version `2.3.0`.
+- [CHANGELOG.md](./CHANGELOG.md) — historique complet (`v1.0.0` → `v2.5.0`).
+- [RELEASE_NOTES_v2.5.0.md](./RELEASE_NOTES_v2.5.0.md) (ou `./RELEASE_NOTES_v2.5.0.md` à la racine du dépôt) — détail des nouveautés de la version `2.5.0`.
 - [codemap.md](./codemap.md) — index de navigation du code (ancres `fichier:ligne`, sections de `src/app.js`, 12 variantes zone × mode, contrat DOM). Généré par `node scripts/generate-codemap.cjs`.

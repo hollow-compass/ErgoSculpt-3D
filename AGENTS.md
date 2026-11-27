@@ -16,7 +16,7 @@
 Electron portable app generating 3D print assets (.STL/.3MF) for "bien-être / détente musculaire" accessories; 6 zones (neck, shoulders, lumbar, foot, forearm, legs) x 2 modes (self / partner).
 
 ## Run commands (invoke `node` directly — `npm` is blocked by the PowerShell execution policy here)
-- `node --test` — tests (18 tests; covers `src/export/*`, `src/data/zones.js`, geometry generators from `src/app.js`, and a regex on `electron/main.cjs`).
+- `node --test` — tests (29 tests; covers `src/export/*` dont le planificateur de plateau, `src/data/zones.js`, geometry generators from `src/app.js`, and a regex on `electron/main.cjs`).
 - `node scripts/generate-codemap.cjs` — regenerate `codemap.md` (navigation index; run after structural edits).
 - Curated overrides live in `codemap.config.json` (roles, anchor table, invariants) — the engine re-locates every anchor on each run, so the map cannot silently drift.
 - `node node_modules/vite/bin/vite.js` — dev server (port 5173).
