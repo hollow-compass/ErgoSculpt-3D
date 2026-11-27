@@ -1,5 +1,12 @@
 # Plan — Berceau sous-occipital (nuque / auto-massage) : antidérapant
 
+> **État : livré en v2.14.0.** Option A (consigne) livrée en v2.12.0. Option B livrée
+> sous forme d'un **interrupteur propre au berceau**, désactivé par défaut : quatre
+> logements Ø 12,6 × 1,8 mm sont triangulés dans le fond de semelle. Les positions
+> retenues sont ± 49,5 mm / ± 9,9 mm (2,75 / 0,55 unité) pour rester à ≥ 4 mm du bord,
+> et la mise en œuvre est une **triangulation du fond avec trous** plutôt qu'un
+> heightfield : le maillage reste fermé et le coût est de +534 triangles.
+
 > Modèle concerné : *Nuque & Cervicales / Auto-massage* → **Berceau Sous-Occipital Autonome**
 > (`state.zoneId === 'neck' && state.mode === 'self'`, `src/geometry/shells.js` → `createSculptedBasePlate`).
 > Pièce unique, pas de découpe : aucune contrainte de miroir ni de goupille.

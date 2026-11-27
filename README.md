@@ -1,4 +1,4 @@
-# ErgoSculpt 3D v2.13.2
+# ErgoSculpt 3D v2.14.0
 
 **ErgoSculpt 3D** est un générateur paramétrique 3D d'accessoires de **bien-être, détente musculaire et récupération sportive** imprimables en 3D (`.STL` et `.3MF`), livré sous forme d'exécutable Windows portable **100 % hors-ligne**.
 
@@ -21,6 +21,7 @@
   - Vis mâle générée dans le corps rigide (PLA+ / PETG, pas hélicoïdal `2,4 mm` à 45°); supports et tolérances doivent être vérifiés avec le slicer et l’imprimante utilisés.
   - **Taraudage femelle dans les embouts / manchons souples TPU** (95A / 85A, bague moletée de serrage à la main, plafond interne conique 45°).
   - Jeu de filetage réglable sur 3 crans (`Serré 0,15 mm` · `Standard 0,25 mm` · `Large 0,40 mm`) et vue 3D `Assemblé | Éclaté`.
+- **Berceau sous-occipital** : option **« Empreintes pour patins antidérapants »** (4 logements Ø 12,6 mm sous la semelle, désactivée par défaut) pour des patins adhésifs Ø 12 mm.
 - **Visualisation 3D plein cadre adaptative & exports en objets séparés (pose suggérée, `Z = 0 mm`)** :
   - Fenêtre 3D fluide s'adaptant automatiquement à la taille de l'écran et de la fenêtre + bouton **`Agrandir`** plein cadre (`Échap`) et bascule **`Usage | Plateau`**.
   - **`.STL`** : pièce unique ou **archive `.ZIP` de fichiers `.STL` séparés** (1 fichier `.STL` indépendant par pièce + téléchargement direct pièce par pièce) pour réorganiser librement votre plateau.
@@ -38,7 +39,7 @@ Les réglages et matériaux affichés sont des recommandations indicatives. La g
 
 ## Utilisation rapide (Windows Portable)
 
-1. Ouvrez le dossier `release/` et double-cliquez sur **`ErgoSculpt-3D-v2.13.2-Portable.exe`**.
+1. Ouvrez le dossier `release/` et double-cliquez sur **`ErgoSculpt-3D-v2.14.0-Portable.exe`**.
 2. Aucune installation ni connexion Internet n'est nécessaire.
 3. Vos préférences d'interface et de configuration sont enregistrées automatiquement dans `settings/settings.json` (les 3 cases de sécurité restent toujours à confirmer avant téléchargement).
 
@@ -46,7 +47,7 @@ Les réglages et matériaux affichés sont des recommandations indicatives. La g
 
 ```text
 release/
-├── ErgoSculpt-3D-v2.13.2-Portable.exe   # Application portable Windows (x64)
+├── ErgoSculpt-3D-v2.14.0-Portable.exe   # Application portable Windows (x64)
 ├── SHA256SUMS.txt                      # Empreinte SHA-256 de l'exécutable
 ├── ErgoSculpt-3D.ico                   # Icône Windows dédiée
 ├── README.md                           # Ce guide rapide
@@ -59,7 +60,7 @@ release/
 **Vérifier l'intégrité du téléchargement** (PowerShell, depuis `release/`) :
 
 ```powershell
-Get-FileHash .\ErgoSculpt-3D-v2.13.2-Portable.exe -Algorithm SHA256
+Get-FileHash .\ErgoSculpt-3D-v2.14.0-Portable.exe -Algorithm SHA256
 Get-Content .\SHA256SUMS.txt
 ```
 
@@ -87,7 +88,7 @@ node scripts/generate-codemap.cjs                # Régénère codemap.md
 
 ## Documentation
 
-- [CHANGELOG.md](./CHANGELOG.md) — historique complet (`v1.0.0` → `v2.13.2`).
-- `RELEASE_NOTES_v2.13.2.md` — détail des nouveautés de la version `2.13.2` : à la racine du dépôt, ou dans `documentation/` du dossier portable.
+- [CHANGELOG.md](./CHANGELOG.md) — historique complet (`v1.0.0` → `v2.14.0`).
+- `RELEASE_NOTES_v2.14.0.md` — détail des nouveautés de la version `2.14.0` : à la racine du dépôt, ou dans `documentation/` du dossier portable.
 - `documentation/roadmap.md` — feuille de route produit (livrée dans le dossier portable ; source `docs/roadmap.md` dans le dépôt).
 - `codemap.md` — index de navigation du code (ancres `fichier:ligne`, sections de `src/app.js` et `src/geometry/`, 12 variantes zone × mode, contrat DOM). Généré par `node scripts/generate-codemap.cjs` ; présent dans le dépôt uniquement, non livré avec l'exe.

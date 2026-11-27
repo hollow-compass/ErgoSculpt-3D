@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { buildClosedRingMeshGeometry, buildClosedTorusMeshGeometry } from './mesh-builders.js';
+import { buildClosedRingMeshGeometry, buildClosedTorusMeshGeometry, buildRingBodyWithCap } from './mesh-builders.js';
 import { threadEnvelope, threadWave } from './threads.js';
 
 /**
@@ -41,7 +41,8 @@ export function createSculptedBasePlate(opts) {
     bottomChamfer = 0.16,
     topBevel = 0.22,
     centerDip = 0.22,
-    radialSegments = 72
+    radialSegments = 72,
+    padPockets = null
   } = opts;
 
   // Smooth organic hourglass/horseshoe contour in XZ strictly star-shaped around (0, 0)
@@ -77,8 +78,10 @@ export function createSculptedBasePlate(opts) {
     rings.push(ring);
   };
 
-  // 1. Dead-flat bottom contact face at y = yMin
-  pushLayer(yMin, halfD * 0.62);
+  // 1. Dead-flat bottom contact face at y = yMin (the inner fan layer is skipped
+  //    when anti-slip pockets are requested: the bottom is then a triangulated face).
+  const hasPockets = !!(padPockets && padPockets.radius > 0);
+  if (!hasPockets) pushLayer(yMin, halfD * 0.62);
   pushLayer(yMin, bottomChamfer);
 
   // 2. Exact 45° bottom perimeter chamfer (zero elephant's foot, zero overhang)
@@ -124,7 +127,122 @@ export function createSculptedBasePlate(opts) {
     }, inset);
   }
 
+  if (hasPockets) {
+    const cap = buildPocketedBottomCap(rings[0], {
+      radius: padPockets.radius,
+      depth: padPockets.depth,
+      chamfer: padPockets.chamfer ?? 0,
+      offsetX: padPockets.offsetX ?? halfW * 0.632,
+      offsetZ: padPockets.offsetZ ?? halfD * 0.293,
+    }, radialSegments);
+    return buildRingBodyWithCap(rings, endPole, radialSegments, cap);
+  }
+
   return buildClosedRingMeshGeometry(startPole, rings, endPole, radialSegments);
+}
+
+/**
+ * Fond de semelle triangulé avec quatre logements borgnes pour patins adhésifs.
+ * Le bord extérieur réutilise les sommets de l'anneau `boundaryRing` (partagés avec
+ * le chanfrein), ce qui garantit un maillage fermé sans arête ouverte.
+ */
+function buildPocketedBottomCap(boundaryRing, { radius, depth, chamfer, offsetX, offsetZ }, radialSegments) {
+  const segments = 28;
+  const yMin = boundaryRing[0].y;
+  const rOpen = radius + chamfer;
+
+  const contour = boundaryRing.map((p) => new THREE.Vector2(p.x, p.z));
+  const holes = [];
+  for (const sx of [-1, 1]) {
+    for (const sz of [-1, 1]) {
+      const cx = sx * offsetX;
+      const cz = sz * offsetZ;
+      const pts = [];
+      for (let i = 0; i < segments; i++) {
+        const a = (i / segments) * Math.PI * 2;
+        pts.push(new THREE.Vector2(cx + rOpen * Math.cos(a), cz + rOpen * Math.sin(a)));
+      }
+      if (!pts.every((p) => pointInPolygon(p, contour))) {
+        throw new Error('Empreinte de patin hors de la semelle');
+      }
+      holes.push({ cx, cz, pts });
+    }
+  }
+
+  const faces = THREE.ShapeUtils.triangulateShape(contour, holes.map((h) => h.pts));
+
+  const extra = [];
+  // 1. Ouvertures (partagées avec le fond triangulé)
+  for (const hole of holes) {
+    for (const p of hole.pts) extra.push(new THREE.Vector3(p.x, yMin, p.y));
+  }
+  // 2. Parois, fonds de logement et centre de chaque fond
+  const wellBase = holes.length * segments;
+  for (const { cx, cz } of holes) {
+    for (let i = 0; i < segments; i++) {
+      const a = (i / segments) * Math.PI * 2;
+      extra.push(new THREE.Vector3(cx + radius * Math.cos(a), yMin + chamfer, cz + radius * Math.sin(a)));
+    }
+    for (let i = 0; i < segments; i++) {
+      const a = (i / segments) * Math.PI * 2;
+      extra.push(new THREE.Vector3(cx + radius * Math.cos(a), yMin + depth, cz + radius * Math.sin(a)));
+    }
+    extra.push(new THREE.Vector3(cx, yMin + depth, cz));
+  }
+
+  const localOfExtra = (index) => radialSegments + index;
+  const triangles = [];
+
+  // Fond : faces d'earcut ramenées à l'orientation -Y (normale vers le bas).
+  for (const [ia, ib, ic] of faces) {
+    const flat = [ia, ib, ic];
+    const mapped = flat.map((idx) => {
+      if (idx < contour.length) return idx;
+      const holeIdx = Math.floor((idx - contour.length) / segments);
+      const rimIdx = (idx - contour.length) % segments;
+      return localOfExtra(holeIdx * segments + rimIdx);
+    });
+    const pa = flat[0] < contour.length ? boundaryRing[flat[0]] : extra[flat[0] - contour.length];
+    const pb = flat[1] < contour.length ? boundaryRing[flat[1]] : extra[flat[1] - contour.length];
+    const pc = flat[2] < contour.length ? boundaryRing[flat[2]] : extra[flat[2] - contour.length];
+    const ccw = (pb.x - pa.x) * (pc.z - pa.z) - (pb.z - pa.z) * (pc.x - pa.x) > 0;
+    if (ccw) triangles.push(mapped);
+    else triangles.push([mapped[0], mapped[2], mapped[1]]);
+  }
+
+  // Parois des logements (normales tournées vers l'intérieur de la cavité).
+  holes.forEach((hole, h) => {
+    const openBase = localOfExtra(h * segments);
+    const midBase = localOfExtra(wellBase + h * (segments * 2 + 1));
+    const floorBase = midBase + segments;
+    const center = floorBase + segments;
+    for (let j = 0; j < segments; j++) {
+      const jNext = (j + 1) % segments;
+      const o = [openBase + j, openBase + jNext];
+      const m = [midBase + j, midBase + jNext];
+      const f = [floorBase + j, floorBase + jNext];
+      triangles.push([o[0], o[1], m[0]]);
+      triangles.push([o[1], m[1], m[0]]);
+      triangles.push([m[0], m[1], f[0]]);
+      triangles.push([m[1], f[1], f[0]]);
+      triangles.push([center, f[0], f[1]]);
+    }
+  });
+
+  return { extra, triangles };
+}
+
+function pointInPolygon(point, polygon) {
+  let inside = false;
+  for (let i = 0, j = polygon.length - 1; i < polygon.length; j = i++) {
+    const a = polygon[i];
+    const b = polygon[j];
+    if ((a.y > point.y) !== (b.y > point.y)
+      && point.x < ((b.x - a.x) * (point.y - a.y)) / (b.y - a.y) + a.x) {
+      inside = !inside;
+    }
+  }
+  return inside;
 }
 
 /**

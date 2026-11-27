@@ -100,6 +100,7 @@ import { setGeometryMaterial } from './geometry/material.js';
       assemblyMode: 'monobloc', // 'monobloc' | 'screw'
       splitMode: 'split',      // toujours 2 moitiés à coller (l'option 1 pièce a été retirée)
       threadClearance: 0.25,    // 0.15 | 0.25 | 0.40 mm (3 crans)
+      padPockets: false,        // empreintes antidérapantes (berceau sous-occipital uniquement)
       viewPose: 'usage',        // 'usage' | 'print'
       explodedView: false,
       color: '#517c6a',
@@ -141,6 +142,7 @@ import { setGeometryMaterial } from './geometry/material.js';
         assemblyMode: state.assemblyMode,
         splitMode: state.splitMode,
         threadClearance: state.threadClearance,
+        padPockets: state.padPockets,
         color: state.color,
         wireframe: state.wireframe,
         autoRotate: state.autoRotate,
@@ -186,9 +188,12 @@ import { setGeometryMaterial } from './geometry/material.js';
       // Le mode 1 pièce n'existe plus : on restaure toujours la découpe en 2 moitiés
       // (les modèles qui ne peuvent pas être coupés restent en 1 pièce d'eux-mêmes).
       state.splitMode = 'split';
-      if (raw.threadClearance !== undefined) {
+      if (typeof raw.threadClearance !== 'undefined') {
         const idx = nearestStepIndex(STEP_CONFIG.clearance.values, raw.threadClearance);
         state.threadClearance = STEP_CONFIG.clearance.values[idx];
+      }
+      if (typeof raw.padPockets === 'boolean') {
+        state.padPockets = raw.padPockets;
       }
       if (typeof raw.color === 'string' && /^#[0-9a-fA-F]{6}$/.test(raw.color)) {
         state.color = raw.color;
@@ -1208,6 +1213,17 @@ import { setGeometryMaterial } from './geometry/material.js';
         // 1. BERCEAU SOUS-OCCIPITAL AUTONOME — Déjà optimal en 1 pièce grâce à sa large semelle 100 % plate au sol
         printQuaternion = qIdentity.clone();
         const baseYMin = -2.85;
+        // 1 unité = 18 mm au gabarit 100 % : les logements restent à Ø 12,6 mm réels.
+        const mmPerUnit = 18 * (state.scale / 100);
+        const padPockets = state.padPockets
+          ? {
+            radius: 6.3 / mmPerUnit,
+            depth: 1.8 / mmPerUnit,
+            chamfer: 0.4 / mmPerUnit,
+            offsetX: 2.75,
+            offsetZ: 0.55
+          }
+          : null;
 
         const baseGeo = createSculptedBasePlate({
           yMin: baseYMin,
@@ -1219,7 +1235,8 @@ import { setGeometryMaterial } from './geometry/material.js';
           bottomChamfer: 0.16,
           topBevel: 0.22,
           centerDip: 0.24,
-          radialSegments: 72
+          radialSegments: 72,
+          padPockets
         });
         const baseMesh = new THREE.Mesh(baseGeo, filamentMaterial);
         baseMesh.castShadow = true;
@@ -2997,6 +3014,39 @@ import { setGeometryMaterial } from './geometry/material.js';
       syncAllStepSlidersUI();
       updateRecommendedMaterialDisplay();
       syncAssemblyUI();
+      syncPadPocketsUI();
+    }
+
+    /**
+     * Empreintes antidérapantes : le berceau sous-occipital est le seul modèle posé
+     * au sol, et donc le seul à proposer des logements pour patins adhésifs.
+     */
+    function syncPadPocketsUI() {
+      const row = document.getElementById('pad-pockets-row');
+      const btn = document.getElementById('btn-pad-pockets');
+      const knob = document.getElementById('pad-pockets-knob');
+      if (!row || !btn) return;
+      const available = state.zoneId === 'neck' && state.mode === 'self';
+      row.classList.toggle('hidden', !available);
+      const on = available && state.padPockets;
+      btn.setAttribute('aria-checked', on ? 'true' : 'false');
+      btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+      btn.className = `relative inline-flex h-6 w-11 shrink-0 items-center rounded-full transition-colors cursor-pointer ${
+        on ? 'bg-brand-600 dark:bg-brand-500' : 'bg-slate-300 dark:bg-slate-700'
+      }`;
+      if (knob) {
+        knob.className = `inline-block h-5 w-5 rounded-full bg-white shadow transition-transform ${
+          on ? 'translate-x-5' : 'translate-x-0.5'
+        }`;
+      }
+    }
+
+    function setPadPockets() {
+      if (!(state.zoneId === 'neck' && state.mode === 'self')) return;
+      state.padPockets = !state.padPockets;
+      syncPadPocketsUI();
+      rebuild3DModel();
+      scheduleSaveSettings();
     }
 
     function setUsageMode(mode) {
@@ -4578,6 +4628,7 @@ const UI_ACTIONS = {
   selectSlicer,
   selectZone,
   setAssemblyMode,
+  setPadPockets,
   setExplodedView,
   setFilamentColor,
   setStepParam,

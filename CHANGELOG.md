@@ -4,6 +4,22 @@ Toutes les évolutions notables d'**ErgoSculpt 3D** sont documentées dans ce fi
 
 ---
 
+## [2.14.0] — 2026-11-27 — Empreintes antidérapantes pour le berceau sous-occipital
+
+### Option d'impression
+- Interrupteur **« Empreintes pour patins antidérapants »**, visible uniquement sur *Nuque & Cervicales / Auto-massage* (seul modèle posé au sol).
+- **Désactivé par défaut** ; une fois activé : **4 logements Ø 12,6 × 1,8 mm** sous la semelle pour patins adhésifs Ø 12 mm. Choix mémorisé.
+
+### Géométrie
+- Fond de semelle triangulé avec quatre logements borgnes : entrée chanfreinée 0,4 mm, paroi verticale, fond plat, sommets partagés avec l'anneau de chanfrein (aucune arête ouverte).
+- Ø 12,6 mm réels quel que soit le gabarit ; au moins 4 mm du bord.
+- Option désactivée : 4 032 triangles, identique à la v2.13.2. Activée : +534 triangles, maillage validé.
+
+### Vérifications
+- `node --test` 56/56 (4 nouveaux tests : fermeture, volume, positions, normales) ; export `.STL` contrôlé avec l'option active ; traductions EN/ES/DE.
+
+---
+
 ## [2.13.2] — 2026-11-27 — Modales d'export traduites et réglages simplifiés
 
 ### Derniers textes traduits (FR / EN / ES / DE)

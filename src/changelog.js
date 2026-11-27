@@ -4,6 +4,35 @@ export const APP_VERSION = pkg.version;
 
 export const CHANGELOG = [
   {
+    version: '2.14.0',
+    date: '27 novembre 2026',
+    title: 'Empreintes antidérapantes pour le berceau sous-occipital',
+    sections: [
+      {
+        heading: 'Option d’impression',
+        items: [
+          'Nouvel interrupteur **« Empreintes pour patins antidérapants »**, affiché uniquement sur *Nuque & Cervicales / Auto-massage* : le berceau est le seul modèle posé au sol, les onze autres variantes sont tenues en main.',
+          '**Désactivé par défaut** : la semelle reste pleine comme avant. Une fois activé, il ajoute **4 logements Ø 12,6 mm × 1,8 mm** sous la semelle pour des patins adhésifs Ø 12 mm, et le choix est mémorisé avec les autres réglages.',
+        ],
+      },
+      {
+        heading: 'Géométrie',
+        items: [
+          'Le fond de semelle est triangulé avec ses quatre logements borgnes : entrée chanfreinée à 0,4 mm, paroi verticale, fond plat. La face extérieure réutilise les sommets de l’anneau de chanfrein, donc **aucune arête ouverte**.',
+          'Les logements restent à **Ø 12,6 mm réels** quel que soit le gabarit (conversion mm → unités au moment de la construction), et restent à au moins 4 mm du bord de la semelle.',
+          'Option désactivée : géométrie **strictement identique** (4 032 triangles). Activée : +534 triangles, maillage validé (fermé, 0 non-manifold, 0 dégénéré).',
+        ],
+      },
+      {
+        heading: 'Vérifications',
+        items: [
+          '`node --test` — **56/56**, dont 4 nouveaux tests : maillage fermé, volume retiré conforme (≈ 4 × π r² h), fonds à 1,8 mm aux positions attendues, normales tournées vers l’extérieur du solide.',
+          'Export `.STL` contrôlé avec l’option active ; libellé, aide et attributs traduits en EN / ES / DE.',
+        ],
+      },
+    ],
+  },
+  {
     version: '2.13.2',
     date: '27 novembre 2026',
     title: 'Modales d’export traduites et réglages simplifiés',

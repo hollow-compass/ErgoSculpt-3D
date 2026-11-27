@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ErgoSculpt 3D v2.13.2 — Générateur d'Accessoires de Bien-être & Massage 3D</title>
+  <title>ErgoSculpt 3D v2.14.0 — Générateur d'Accessoires de Bien-être & Massage 3D</title>
   <link rel="icon" type="image/png" href="./icon.png" />
   <script type="module" src="/src/bootstrap.js"></script>
 </head>
@@ -598,6 +598,19 @@
                     <button type="button" data-step-idx="2" data-action="setStepParam" data-value="clearance" data-value2="2" class="text-right text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200 transition-colors cursor-pointer">Large (0,40)</button>
                   </div>
                 </div>
+              </div>
+            </div>
+
+            <!-- Anti-slip pad pockets (cervical cradle only: the sole floor-resting model) -->
+            <div id="pad-pockets-row" class="hidden pt-3 border-t border-slate-100 dark:border-slate-800">
+              <div class="flex items-start justify-between gap-3">
+                <div class="min-w-0">
+                  <div class="text-xs font-semibold text-slate-800 dark:text-slate-200">Empreintes pour patins antidérapants</div>
+                  <p class="text-[10px] text-slate-500 dark:text-slate-400 leading-snug mt-0.5">4 logements Ø 12,6 mm sous la semelle, pour patins adhésifs Ø 12 mm (facultatif).</p>
+                </div>
+                <button id="btn-pad-pockets" type="button" role="switch" aria-checked="false" aria-pressed="false" data-action="setPadPockets" aria-label="Empreintes pour patins antidérapants" title="Ajouter 4 logements pour patins adhésifs sous la semelle" class="relative inline-flex h-6 w-11 shrink-0 items-center rounded-full bg-slate-300 dark:bg-slate-700 transition-colors cursor-pointer">
+                  <span id="pad-pockets-knob" class="inline-block h-5 w-5 translate-x-0.5 rounded-full bg-white shadow transition-transform"></span>
+                </button>
               </div>
             </div>
 

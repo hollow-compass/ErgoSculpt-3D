@@ -92,6 +92,59 @@ export function buildClosedRingMeshGeometry(startPole, rings, endPole, radialSeg
   return ensureOutwardWinding(geometry);
 }
 
+export function buildRingBodyWithCap(rings, endPole, radialSegments, cap) {
+  const vertices = [];
+  const indices = [];
+  const ringCount = rings.length;
+
+  for (let r = 0; r < ringCount; r++) {
+    const ring = rings[r];
+    for (let j = 0; j < radialSegments; j++) {
+      vertices.push(ring[j].x, ring[j].y, ring[j].z);
+    }
+  }
+
+  const endPoleIdx = ringCount * radialSegments;
+  vertices.push(endPole.x, endPole.y, endPole.z);
+
+  const extraOffset = endPoleIdx + 1;
+  for (const pt of cap.extra) vertices.push(pt.x, pt.y, pt.z);
+
+  // Ring-to-ring closed manifold quads (the bottom face is provided by `cap`).
+  for (let r = 0; r < ringCount - 1; r++) {
+    const r0 = r * radialSegments;
+    const r1 = (r + 1) * radialSegments;
+    for (let j = 0; j < radialSegments; j++) {
+      const jNext = (j + 1) % radialSegments;
+      const a = r0 + j;
+      const b = r0 + jNext;
+      const c = r1 + jNext;
+      const d = r1 + j;
+      indices.push(a, d, b);
+      indices.push(b, d, c);
+    }
+  }
+
+  // End cap fan (connects last ring to endPoleIdx)
+  const lastRingStart = (ringCount - 1) * radialSegments;
+  for (let j = 0; j < radialSegments; j++) {
+    const jNext = (j + 1) % radialSegments;
+    indices.push(lastRingStart + j, endPoleIdx, lastRingStart + jNext);
+  }
+
+  // Bottom cap: local indices 0..radialSegments-1 are the first ring, the rest
+  // index into `cap.extra`.
+  for (const [a, b, c] of cap.triangles) {
+    const map = (i) => (i < radialSegments ? i : extraOffset + (i - radialSegments));
+    indices.push(map(a), map(b), map(c));
+  }
+
+  const geometry = new THREE.BufferGeometry();
+  geometry.setAttribute('position', new THREE.Float32BufferAttribute(vertices, 3));
+  geometry.setIndex(indices);
+  return ensureOutwardWinding(geometry);
+}
+
 export function buildClosedTorusMeshGeometry(rings, radialSegments) {
   const vertices = [];
   const indices = [];
