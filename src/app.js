@@ -4328,7 +4328,7 @@ ${buildItemsXml.join('\n')}
       const subtitle = document.getElementById('changelog-current-version');
 
       if (badge) badge.textContent = `v${version}`;
-      if (subtitle) subtitle.textContent = `Version actuelle : v${version}`;
+      if (subtitle) subtitle.textContent = `${t('Version actuelle')} : v${version}`;
       document.title = `ErgoSculpt 3D v${version} — ${t("Générateur d'Accessoires de Bien-être & Massage 3D")}`;
 
       if (!container) return;
@@ -4532,7 +4532,8 @@ if (typeof window !== 'undefined') {
   Object.assign(window, UI_ACTIONS, {
     // Outils de développement : inventaire et manques de traduction de la page.
     __i18nStrings: () => collectTranslatableStrings(document.body),
-    __i18nMissing: () => findMissingTranslations(document.body),
+    // Compare l'inventaire courant (à faire en français) au dictionnaire visé.
+    __i18nMissing: (locale = 'en') => findMissingTranslations(document.body, locale),
   });
 }
 

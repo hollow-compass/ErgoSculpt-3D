@@ -130,8 +130,30 @@ export function translateTree(root) {
   if (!dict) return 0;
   let changed = 0;
 
-  // 1. Clés explicites : `data-t` sur un élément traduit son texte complet d'un bloc
-  //    (utile quand une phrase contient du balisage et serait découpée en fragments).
+  // 1. Phrase complète d'un bloc : quand une phrase contient du balisage (`<strong>`,
+  //    `<code>`), le texte est découpé en fragments dans le DOM. Si le texte complet de
+  //    l'élément correspond à une clé, on le remplace d'un bloc. Restreint aux éléments
+  //    dont les enfants sont purement typographiques — jamais un <label> avec <input>.
+  const INLINE_TAGS = new Set(['STRONG', 'EM', 'B', 'I', 'CODE', 'SPAN', 'KBD', 'SMALL', 'BR', 'U']);
+  if (typeof root.querySelectorAll === 'function') {
+    for (const el of root.querySelectorAll('*')) {
+      if (!el.children.length || isIgnored(el)) continue;
+      let inlineOnly = true;
+      for (const child of el.children) {
+        if (!INLINE_TAGS.has(child.tagName)) { inlineOnly = false; break; }
+      }
+      if (!inlineOnly) continue;
+      const key = normalizeKey(el.textContent);
+      if (key.length < 8 || key.length > 700) continue;
+      if (!Object.prototype.hasOwnProperty.call(dict, key)) continue;
+      if (el.textContent !== dict[key]) {
+        el.textContent = dict[key];
+        changed++;
+      }
+    }
+  }
+
+  // 2. Clés explicites : `data-t` sur un élément traduit son texte complet d'un bloc.
   if (typeof root.querySelectorAll === 'function') {
     for (const el of root.querySelectorAll('[data-t]')) {
       const key = normalizeKey(el.textContent);
@@ -203,7 +225,10 @@ export function watchTranslations(root) {
     pending.clear();
     for (const node of nodes) {
       if (!node || !node.isConnected) continue;
-      translateTree(node.nodeType === 1 ? node : node.parentElement);
+      const el = node.nodeType === 1 ? node : node.parentElement;
+      translateTree(el);
+      // Une phrase à balisage peut être remplacée au niveau du parent (bloc complet).
+      if (el && el.parentElement) translateTree(el.parentElement);
     }
   };
 
@@ -259,8 +284,9 @@ export function collectTranslatableStrings(root) {
  * Chaînes encore affichées en français alors que la langue active n'est pas le français :
  * c'est la boucle de travail des dictionnaires (exposée sous `window.__i18nMissing`).
  */
-export function findMissingTranslations(root) {
-  const dict = dictFor();
+export function findMissingTranslations(root, locale = activeLocale) {
+  const meta = LOCALES[locale];
+  const dict = meta && meta.dict;
   if (!dict) return [];
   return collectTranslatableStrings(root)
     .filter((key) => !Object.prototype.hasOwnProperty.call(dict, key));

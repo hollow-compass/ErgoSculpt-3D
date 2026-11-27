@@ -168,4 +168,107 @@ export default {
   "Bagues de prise • Méplat longitudinal anti-roulement": "Grip rings • Longitudinal anti-roll flat",
   "Maintenez le pied d’une main et utilisez l’embout large pour masser le talon, puis l’embout arrondi par pressions douces sous la voûte plantaire.": "Hold your foot with one hand and use the wide tip to massage the heel, then the rounded tip with gentle pressure under the arch.",
   "Stylet Bien-être Plantaire Double Embout": "Double-tip Wellness Foot Stylus",
+
+  // ── Catalogue des zones (6 × 2 modes) ───────────────────────────────────
+  // Nuque & Cervicales
+  "Berceau Sous-Occipital Autonome": "Standalone Sub-occipital Cradle",
+  "Semelle 100 % plate au sol • Piliers collerettes & gorge vertébrale": "100% flat base on the floor • Collared pillars & spinal groove",
+  "Allongez-vous sur le dos sur un tapis et placez la semelle plate du berceau sous la base du crâne (jamais sur les vertèbres). Laissez le poids de la tête relâcher les tensions pendant 2 minutes sans forcer.": "Lie on your back on a mat and place the cradle's flat base under the base of your skull (never on the vertebrae). Let the weight of your head release tension for 2 minutes without forcing.",
+  "Aucun support requis (semelle plate à Z = 0 mm)": "No supports required (flat base at Z = 0 mm)",
+  "Fourche Occipitale Ergonomique": "Ergonomic Occipital Fork",
+  "Manche à 3 empreintes digitales • Nervure dorsale & dos plat": "Handle with 3 finger grooves • Dorsal rib & flat back",
+  "La personne est allongée sur le dos. Placez les deux embouts de part et d’autre de la nuque (hors colonne) et effectuez des mouvements lents et très doux.": "The person lies on their back. Place the two tips on either side of the nape (away from the spine) and make slow, very gentle movements.",
+  "Aucun support requis (orientée à plat sur dos plat)": "No supports required (lies flat on its flat back)",
+
+  // Trapèzes & Épaules
+  "Canne de Levier Scapulaire (J-Hook)": "Scapular Lever Cane (J-Hook)",
+  "Manche cylindrique Ø 29 mm • Galet de préhension & crochet 180°": "Ø 29 mm cylindrical handle • Grip roller & 180° hook",
+  "Passez le crochet par-dessus votre épaule, posez l’embout arrondi sur le muscle trapèze (jamais sur l’os de l’omoplate) et tirez doucement la poignée vers le bas.": "Hang the hook over your shoulder, place the rounded tip on the trapezius muscle (never on the shoulder blade bone) and gently pull the handle downwards.",
+  "Aucun support requis (orientée à plat sur flanc plat)": "No supports required (lies flat on its flat side)",
+  "Dôme « Thumb-Saver » Tripode": "Tripod Thumb-Saver Dome",
+  "Calotte palmaire tri-lobe • Cône 40° sans support": "Tri-lobe palm dome • 40° cone, no supports",
+  "Placez la large calotte supérieure au creux de votre paume, doigts calés dans les 3 empreintes, et exercez des pressions circulaires progressives sur le muscle.": "Place the large upper dome in the hollow of your palm, fingers seated in the 3 grooves, and apply progressive circular pressure to the muscle.",
+  "Aucun support requis (inversé à plat sur sa calotte)": "No supports required (upside down, resting on its dome)",
+
+  // Bas du dos / Lombaires
+  "Double Rouleau « Peanut » Déchargé": "Unloaded Peanut Double Roller",
+  "Cylindrique roulant • Cannelures & embouts plats 45°": "Rolling cylinder • Flutes & 45° flat ends",
+  "Placez l’outil entre le bas de votre dos et un mur, colonne bien centrée dans la gorge de dégagement, puis fléchissez légèrement les jambes en douceur.": "Place the tool between your lower back and a wall, spine centred in the relief groove, then gently bend your knees.",
+  "Aucun support requis (orienté debout sur face plate 45°)": "No supports required (stands on its 45° flat face)",
+  "Lame de Massage Ailée Bi-Manuelle": "Two-handed Winged Massage Blade",
+  "Double poignée sculptée • Nervure dorsale & face plate": "Sculpted double handle • Dorsal rib & flat face",
+  "Avec une huile de massage, tenez les deux extrémités et faites glisser l’arête courbe de bas en haut sur les muscles lombaires (jamais sur la colonne).": "With massage oil, hold both ends and glide the curved edge upwards over the lumbar muscles (never on the spine).",
+  "Aucun support requis (orientée à plat sur face dorsale)": "No supports required (lies flat on its dorsal face)",
+
+  // Voûte plantaire
+  "Rouleau Plantaire Concave Stabilisé": "Stabilised Concave Foot Roller",
+  "Voûte cannelée • Collerettes striées anti-glisse plates 45°": "Fluted arch • Ribbed non-slip flanges, 45° flat",
+  "En position assise, posez le rouleau au sol, placez l’arche du pied au centre et faites rouler doucement d’avant en arrière pendant 2 minutes.": "Sitting down, place the roller on the floor, put the arch of your foot in the centre and roll gently back and forth for 2 minutes.",
+  "Aucun support requis (orienté debout sur collerette plate)": "No supports required (stands on its flat flange)",
+  "Aucun support requis (orienté à plat sur son méplat)": "No supports required (lies flat on its flat side)",
+
+  // Avant-bras & Poignets
+  "Pince de Détente Unilatérale en C": "Single-sided C-shaped Relief Clip",
+  "Nervure dorsale • Patin d’appui externe & flanc plat": "Dorsal rib • Outer support pad & flat side",
+  "Glissez votre avant-bras à l’intérieur de l’anneau en C et appuyez doucement le patin dorsal sur votre cuisse ou votre bureau tout en tournant le poignet.": "Slide your forearm inside the C-ring and gently press the dorsal pad against your thigh or desk while turning your wrist.",
+  "Selle de Massage Avant-Bras": "Forearm Massage Saddle",
+  "Poignée supérieure sculptée • Collerettes & flanc plat": "Sculpted top handle • Collars & flat side",
+  "Posez la gorge courbe sur l’avant-bras du receveur et glissez lentement du poignet vers le coude avec une pression légère.": "Place the curved groove on the receiver's forearm and glide slowly from wrist to elbow with light pressure.",
+
+  // Jambes
+  "Bâton de Massage à Double Poignée": "Double-handle Massage Stick",
+  "Deux poignées latérales • Zone centrale fixe et arrondie": "Two side handles • Fixed rounded centre",
+  "Tenez les deux poignées et faites glisser doucement la zone centrale arrondie sur les muscles des cuisses ou des mollets. Évitez les genoux.": "Hold both handles and gently glide the rounded centre over the thigh or calf muscles. Avoid the knees.",
+  "Pose à plat suggérée; supports à vérifier dans le slicer": "Flat pose suggested; check supports in your slicer",
+  "Outil à Manche et Tête Double Arrondie": "Handled Tool with Double Rounded Head",
+  "Prise centrale sculptée • Deux embouts arrondis": "Sculpted centre grip • Two rounded tips",
+  "Tenez la prise centrale et déplacez lentement les deux embouts arrondis sur les muscles des cuisses ou des mollets. Évitez les genoux et adaptez la pression au confort de la personne.": "Hold the centre grip and move both rounded tips slowly over the thigh or calf muscles. Avoid the knees and adjust pressure to the person's comfort.",
+
+  // ── Phrases à balisage (traduites d'un bloc) ─────────────────────────────
+  "Le format .STL ne contient que la géométrie 3D brute. Les paramètres affichés sont indicatifs et restent à saisir dans le slicer. Ces paramètres, matériaux et indications de supports ne sont pas validés par des essais mécaniques. Contrôlez la géométrie et les supports dans votre slicer avant fabrication; la validation des arêtes ne détecte pas toutes les intersections et ne certifie pas la pièce.": "The .STL format only contains raw 3D geometry. The displayed settings are indicative and must be entered in the slicer. These parameters, materials and support indications are not validated by mechanical testing. Check the geometry and supports in your slicer before manufacturing; edge validation does not detect every intersection and does not certify the part.",
+  "Unité du maillage : Millimètres (mm)": "Mesh unit: Millimetres (mm)",
+  "Appuyez sur Échap pour fermer": "Press Esc to close",
+  "Don libre : aucun montant imposé, aucune contrepartie.": "Free donation: no set amount, nothing in return.",
+  "Aucun reçu fiscal (éditeur particulier).": "No tax receipt (individual publisher).",
+  "Le paiement se fait sur PayPal, en dehors de l'application : aucune donnée personnelle n'est collectée ici.": "Payment is handled by PayPal, outside the application: no personal data is collected here.",
+  "Accessoires de confort non médicaux (non certifiés CE médical). La manipulation thérapeutique relève exclusivement des professionnels de santé qualifiés.": "Non-medical comfort accessories (not CE medical certified). Therapeutic manipulation is strictly reserved for qualified health professionals.",
+  "Vis mâle en plastique dur sur le corps (PLA+/PETG) • Taraudage femelle dans l'embout souple TPU (pas 2,4 mm à 45°, sans supports).": "Hard plastic male thread on the body (PLA+/PETG) • Female thread in the soft TPU tip (2.4 mm pitch at 45°, no supports).",
+  "ErgoSculpt 3D génère des accessoires de bien-être non médicaux. Cochez les 3 engagements ci-dessous pour débloquer le téléchargement des fichiers 3D :": "ErgoSculpt 3D generates non-medical wellness accessories. Tick the 3 commitments below to unlock the 3D file download:",
+  "Usage bien-être uniquement (Non-médical) : Les actes thérapeutiques relèvent exclusivement des professionnels de santé (masseurs-kinésithérapeutes, médecins). En cas de douleur aiguë ou persistante, je consulte un professionnel.": "Wellness use only (non-medical): Therapeutic actions are strictly reserved for health professionals (massage therapists, doctors). For acute or persistent pain, I consult a professional.",
+  "Respect des contre-indications anatomiques : Aucune pression directe sur les os (colonne vertébrale, omoplates), l'avant du cou, les zones inflammées, plaies ou varices ; arrêt immédiat en cas de douleur vive ou d'engourdissement.": "Respect for anatomical contraindications: No direct pressure on bones (spine, shoulder blades), the front of the neck, inflamed areas, wounds or varicose veins; stop immediately in case of sharp pain or numbness.",
+  "Responsabilité d'impression 3D & d'hygiène : J'assume le choix du filament, la solidité de l'impression (remplissage ≥ 30 %, parois épaisses) et le nettoyage des surfaces en contact avec la peau.": "3D printing & hygiene responsibility: I take responsibility for filament choice, print strength (infill ≥ 30%, thick walls) and cleaning of skin-contact surfaces.",
+  "Info .STL : Ce format n'embarque pas les réglages d'impression — pensez à saisir 4 périmètres et 35% Gyroïde dans votre slicer.": "Info .STL: This format does not carry print settings — remember to enter 4 perimeters and 35% Gyroid in your slicer.",
+  "Validez les 3 cases Mentions & Sécurité ci-dessus pour activer le téléchargement.": "Tick the 3 Terms & Safety boxes above to enable downloading.",
+  "Fichier numérique à usage personnel de bien-être. Relire les conditions de sécurité.": "Digital file for personal wellness use. Review the safety conditions.",
+  "Réservé au bien-être : Cet objet n'est pas un dispositif médical. Seuls les professionnels de santé (kinésithérapeutes, médecins) sont habilités à réaliser des soins thérapeutiques.": "Wellness use only: This object is not a medical device. Only health professionals (physiotherapists, doctors) are authorised to provide therapeutic care.",
+  "Zones interdites : N'appuyez jamais directement sur la colonne vertébrale, les os, l'avant du cou, une blessure récente ou une zone inflammée.": "Forbidden areas: Never press directly on the spine, bones, the front of the neck, a recent injury or an inflamed area.",
+  "Solidité d'impression : Respectez impérativement le taux de remplissage indiqué (≥ 30–45 %) et au moins 4 périmètres de paroi afin d'éviter toute casse sous contrainte.": "Print strength: Always respect the recommended infill (≥ 30–45%) and at least 4 wall perimeters to avoid breakage under load.",
+  "ErgoSculpt 3D vous permet de créer des accessoires de détente musculaire, relaxation et récupération sportive à imprimer chez vous. Ce sont des objets de confort du quotidien, pas du matériel médical.": "ErgoSculpt 3D lets you create muscle-relaxation, relaxation and sports-recovery accessories to print at home. They are everyday comfort objects, not medical equipment.",
+  "Vous imprimez les fichiers .STL ou .3MF vous-même : les réglages affichés sont indicatifs et ne garantissent pas la solidité. Vérifiez la géométrie, les supports, les réglages et la pièce imprimée avant usage; nettoyez-la régulièrement.": "You print the .STL or .3MF files yourself: the displayed settings are indicative and do not guarantee strength. Check the geometry, supports, settings and the printed part before use; clean it regularly.",
+  "♥ Soutenir": "♥ Support",
+
+  // ── Libellés techniques et pilules ──────────────────────────────────────
+  "Mode Auto-Massage": "Self-massage mode",
+  "Mode Par un proche": "Partner mode",
+  "Corps dur + TPU vissé": "Hard body + screw-on TPU",
+  "Taraudage femelle": "Female thread",
+  "4 parois min.": "4 walls min.",
+  "0 / 3 validés": "0 / 3 accepted",
+  "4 périmètres min. (≈ 1,6 mm)": "4 perimeters min. (≈ 1.6 mm)",
+  "4 périmètres et 35% Gyroïde": "4 perimeters and 35% Gyroid",
+  "30% Gyroïde": "30% Gyroid",
+  "35% Gyroïde": "35% Gyroid",
+  "40% Gyroïde": "40% Gyroid",
+  "PLA+ • 4 parois • 0,16–0,20 mm": "PLA+ • 4 walls • 0.16–0.20 mm",
+  "TPU 95A/85A • 3 parois • 15–20% Gyroïde": "TPU 95A/85A • 3 walls • 15–20% Gyroid",
+  "4 parois • 30% Gyroïde • mm": "4 walls • 30% Gyroid • mm",
+  "0,20 mm (buse 0,4 mm)": "0.20 mm (0.4 mm nozzle)",
+  "Échap": "Esc",
+  "Version actuelle": "Current version",
+
+  // ── Panneau de découpe (texte dynamique à balisage) ─────────────────────
+  "Coupe longitudinale 360° + 3 goupilles d’alignement Ø 6 mm : Les 2 moitiés reposent à plat sur leur plan de coupe (0 support) et retrouvent une forme parfaitement arrondie des deux côtés après collage. Chaque moitié est percée de 3 logements cylindriques répartis sur toute la longueur (base, milieu et extrémités), traversés par une goupille Ø 6 mm : un cylindre n’a aucun sens de montage, impossible de se tromper.": "360° longitudinal cut + 3 Ø 6 mm alignment dowels: both halves lie flat on their cut plane (no supports) and regain a perfectly round shape on both sides after gluing. Each half is drilled with 3 cylindrical sockets along its whole length (base, middle and ends), joined by a Ø 6 mm dowel: a cylinder has no mounting direction, so it cannot be assembled wrong.",
+  "Coupe longitudinale 360° + 4 goupilles d’alignement Ø 6 mm : Les 2 moitiés reposent à plat sur leur plan de coupe (0 support) et retrouvent une forme parfaitement arrondie des deux côtés après collage. Chaque moitié est percée de 4 logements cylindriques répartis sur toute la longueur (base, milieu et extrémités), traversés par une goupille Ø 6 mm : un cylindre n’a aucun sens de montage, impossible de se tromper.": "360° longitudinal cut + 4 Ø 6 mm alignment dowels: both halves lie flat on their cut plane (no supports) and regain a perfectly round shape on both sides after gluing. Each half is drilled with 4 cylindrical sockets along its whole length (base, middle and ends), joined by a Ø 6 mm dowel: a cylinder has no mounting direction, so it cannot be assembled wrong.",
+  "Coupe transversale + goupille centrale à clé anti-rotation : 2 moitiés posées sur leur grande section centrale plate (extrémités 100 % sphériques, 0 support) centrées par une goupille cannelée. La goupille et le logement portent un plat (section en D) : les 2 moitiés ne peuvent plus être collées de travers, le vrillage est impossible.": "Transverse cut + central dowel with anti-rotation key: both halves rest on their large flat central section (100% spherical ends, no supports), centred by a fluted dowel. The dowel and socket both have a flat (D-shaped section): the halves can no longer be glued crooked, twisting is impossible.",
+  "Déjà optimal sans collage : Ce modèle repose déjà sur une base 100 % plate (ou est déjà modulaire en 3 pièces vissées) sans aucun support.": "Already optimal without gluing: this model already rests on a 100% flat base (or is already modular in 3 screw-on parts) with no supports at all.",
 };
