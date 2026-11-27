@@ -131,11 +131,12 @@ try {
   const bom = [];
   const mojibake = [];
   const mixedEol = [];
+  // Ces fichiers documentent la vérification elle-même et citent la séquence fautive.
+  const mojibakeExempt = new Set(['docs/plan-audit-final.md', 'scripts/audit-final.cjs']);
   for (const file of textFiles) {
     const content = read(file);
     if (content.charCodeAt(0) === 0xfeff) bom.push(file);
-    // Ce plan documente la vérification elle-même : il cite la séquence fautive.
-    if (file !== 'docs/plan-audit-final.md' && /Ã[©¨¢¤´]/.test(content)) mojibake.push(file);
+    if (!mojibakeExempt.has(file) && /Ã[©¨¢¤´]/.test(content)) mojibake.push(file);
     const crlf = (content.match(/\r\n/g) || []).length;
     const lf = (content.match(/(?<!\r)\n/g) || []).length;
     if (crlf && lf) mixedEol.push(file);
@@ -196,8 +197,11 @@ try {
 
 // ── 8. État Git et tags ───────────────────────────────────────────────────
 try {
-  const status = git(['status', '--porcelain']).trim();
-  if (status) warn('Git', `arbre non propre (${status.split('\n').length} entrée(s))`);
+  const statusLines = git(['status', '--porcelain'])
+    .split('\n')
+    .filter((line) => line.trim() && !/docs\/audit-final-[0-9.]+\.md$/.test(line));
+  const status = statusLines.join('\n').trim();
+  if (status) warn('Git', `arbre non propre (${statusLines.length} entrée(s))`);
   else pass('Git', 'arbre propre');
 
   const last = git(['log', '-1', '--format=%h %s']).trim();
