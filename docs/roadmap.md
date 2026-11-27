@@ -189,7 +189,7 @@ Ce document suit les évolutions d'**ErgoSculpt 3D** jusqu'à la version **v2.14
 
 ---
 
-## 7. Phase 7 — Audit final complet (v3.0.0 « stabilisation ») 🟡 en cours
+## 7. Phase 7 — Audit final complet (v3.0.0 « stabilisation ») ✅
 
 > Plan détaillé, arborescence cible et runbook : [`docs/plan-audit-final.md`](./plan-audit-final.md).
 > À lancer **après** la phase 5, la phase 6 et le lot D.

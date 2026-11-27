@@ -1,10 +1,10 @@
 # Plan — audit final complet (phase 7, v3.0.0 « stabilisation »)
 
-> **État : en cours.** Outillage livré : `scripts/audit-final.cjs` et son rapport daté
-> (`docs/audit-final-2.14.1.md`), `docs/architecture.md`, `.gitattributes`, `SHA256SUMS.txt`,
-> tags annotés `v2.6.0` → `v2.14.1`, commandes de développement directes dans le README.
-> Restent : alignement des fichiers d'instructions (fait en v2.14.1), nettoyage des clés i18n
-> orphelines, puis recette manuelle (Lighthouse, clavier, matrice navigateurs × 4 langues).
+> **État : terminé en v3.0.0.** Outillage livré : `scripts/audit-final.cjs` et son rapport daté
+> (`docs/audit-final-3.0.0.md`), `docs/architecture.md`, `.gitattributes`, `SHA256SUMS.txt`,
+> tags annotés `v2.6.0` → `v3.0.0`, commandes de développement directes dans le README.
+> Nettoyage i18n fait (1 185 clés) et recette manuelle consignée dans
+> `docs/recette-finale-v3.0.0.md` (Lighthouse 1,00 / 1,00 / 1,00, 48 états Chromium).
 
 > À exécuter **une fois toutes les phases livrées** (5 : web/dons/sécurité, 6 : i18n, D : dépendances).
 > Objectif : qu'un tiers puisse reprendre le dépôt sans poser de question — et qu'aucune des négligences

@@ -4,6 +4,43 @@ export const APP_VERSION = pkg.version;
 
 export const CHANGELOG = [
   {
+    version: '3.0.0',
+    date: '27 novembre 2026',
+    title: 'Consolidation : accessibilité, SEO et recette finale',
+    sections: [
+      {
+        heading: 'Accessibilité',
+        items: [
+          'Les cinq **modales** sont de vrais dialogues (`role="dialog"`, `aria-modal`) : le focus entre dans la fenêtre à l’ouverture, **reste piégé** pendant la tabulation, et revient au bouton déclencheur à la fermeture (`Échap` compris).',
+          '**Contrastes** corrigés (sous-titres de mode, libellés inactifs des curseurs, aide de persistance) et **cibles tactiles portées à 24 px** (curseurs, libellés, pastilles de filament). L’interrupteur d’empreintes n’expose plus qu’`aria-checked`.',
+          'Lighthouse : **accessibilité 1,00** en thème clair et en thème sombre.',
+        ],
+      },
+      {
+        heading: 'SEO',
+        items: [
+          '`<meta name="description">` et `robots.txt` ajoutés ; navigation d’onglets sans rôle ARIA incohérent. Lighthouse : **SEO 1,00**, bonnes pratiques **1,00**.',
+        ],
+      },
+      {
+        heading: 'Qualité du dépôt',
+        items: [
+          '`scripts/audit-final.cjs` produit un rapport daté (versions, liens, encodage, bundle, tags, livrable) ; `docs/architecture.md` décrit le flux d’export en une page.',
+          '**12 tags annotés** posés (v2.6.0 → v2.14.1, puis v3.0.0), `SHA256SUMS.txt` livré avec l’exe, `.gitattributes` (LF, binaires).',
+          'Dictionnaires nettoyés : **1 185 clés** identiques en EN/ES/DE, aucune clé morte.',
+        ],
+      },
+      {
+        heading: 'Vérifications',
+        items: [
+          '`node --test` — **56/56** ; `release-check --release --web --i18n --strict` — 25/25 ; audit — 0 erreur, 0 avertissement.',
+          'Recette navigateurs : **48 états** Chromium (4 langues × 12 variantes) sans erreur console ; Edge rend l’interface et le modèle 3D ; Firefox headless rend l’interface (WebGL indisponible sans GPU dans ce mode).',
+          'Rapport complet : `docs/recette-finale-v3.0.0.md`.',
+        ],
+      },
+    ],
+  },
+  {
     version: '2.14.1',
     date: '27 novembre 2026',
     title: 'Empreintes : pieds de piliers dégagés',

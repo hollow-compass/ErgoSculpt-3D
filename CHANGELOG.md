@@ -4,6 +4,23 @@ Toutes les évolutions notables d'**ErgoSculpt 3D** sont documentées dans ce fi
 
 ---
 
+## [3.0.0] — 2026-11-27 — Consolidation : accessibilité, SEO et recette finale
+
+### Accessibilité
+- Modales en vrais dialogues (`role="dialog"`, `aria-modal`) : focus à l'ouverture, piège de tabulation, retour au déclencheur (`Échap` compris).
+- Contrastes corrigés (sous-titres de mode, libellés inactifs, aide de persistance), cibles portées à 24 px, `aria-pressed` retiré de l'interrupteur `role="switch"`.
+- Lighthouse accessibilité **1,00** en clair et en sombre.
+
+### SEO et qualité
+- `meta description` et `robots.txt` ; SEO **1,00**, bonnes pratiques **1,00**.
+- Audit final outillé (`scripts/audit-final.cjs`), architecture en une page, 12 tags annotés, `SHA256SUMS.txt`, `.gitattributes`.
+- Dictionnaires nettoyés : 1 185 clés identiques.
+
+### Vérifications
+- 56/56 tests ; 25/25 contrôles ; 48 états Chromium sans erreur console ; Edge et Firefox documentés avec leurs limites ; rapport `docs/recette-finale-v3.0.0.md`.
+
+---
+
 ## [2.14.1] — 2026-11-27 — Empreintes : pieds de piliers dégagés
 
 ### Correctif

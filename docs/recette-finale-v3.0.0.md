@@ -54,6 +54,28 @@ de bureau sur la page réelle.
 Implémentation : `openDialogById()` / `onDialogClose()` (mémorisation du déclencheur) et un
 gestionnaire `Tab` global dans `src/app.js` ; aucun changement de comportement à la souris.
 
-## D3. Matrice navigateurs × langues — à faire
+## D3. Matrice navigateurs × langues — ✅ (avec limites documentées)
 
-## D4. Clôture — à faire
+| Navigateur | Périmètre réellement testé | Résultat |
+| --- | --- | --- |
+| **Chromium** (navigateur de l'application) | 4 langues × 6 zones × 2 modes = **48 états**, thème clair ; exports `.STL`, `.ZIP`, `.3MF` (FR/EN/ES/DE) | 48/48 états rendus, dimensions renseignées, **0 message console** ; exports validés |
+| **Edge** (`msedge --headless=new`, capture 1400×1000) | rendu complet d'une page réelle | interface, CSS et **modèle 3D WebGL rendus** |
+| **Firefox** (`firefox --headless --screenshot`, profil temporaire) | rendu complet d'une page réelle | interface et CSS rendus ; **canvas WebGL vide en headless** (limite du navigateur sans GPU, pas une erreur de l'application) |
+| **Safari** | — | **non testable sous Windows** ; risque résiduel assumé (téléchargements `blob:` déjà éprouvés sur WebKit lors du lot v2.7.0, pas sur cette version) |
+
+Aucune erreur console n'a été relevée sur Chromium. Les parcours Firefox/Edge n'ont pas permis de
+tester les téléchargements (headless sans interactions) : ce point reste couvert par les exports
+Chromium et par les tests unitaires.
+
+## D4. Clôture — ✅
+
+| Contrôle | Valeur |
+| --- | --- |
+| `dist/` | **1,20 Mo** (budget 1,25 Mo), 15 fichiers |
+| Transfert initial mesuré | **356 Ko**, 8 requêtes |
+| Tests | `node --test` **56/56** |
+| Contrôles | `release-check --release --web --i18n --strict` **25/25** |
+| Audit dépôt | `audit-final` **0 erreur / 0 avertissement** |
+| Livrable | `release/ErgoSculpt-3D-v3.0.0-Portable.exe` + `SHA256SUMS.txt` |
+| Propriété du dépôt | `git status` vide, tag annoté `v3.0.0` |
+
