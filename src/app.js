@@ -39,8 +39,8 @@ import { setGeometryMaterial } from './geometry/material.js';
         sliderId: 'slider-intensity',
         valId: 'val-intensity',
         labelsId: 'labels-intensity',
-        activeClass: 'font-semibold text-brand-700 dark:text-brand-300',
-        inactiveClass: 'text-slate-400 dark:text-slate-500 hover:text-slate-700 dark:hover:text-slate-200'
+        activeClass: 'py-1.5 font-semibold text-brand-700 dark:text-brand-300',
+        inactiveClass: 'py-1.5 text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200'
       },
       scale: {
         stateKey: 'scale',
@@ -49,8 +49,8 @@ import { setGeometryMaterial } from './geometry/material.js';
         sliderId: 'slider-scale',
         valId: 'val-scale',
         labelsId: 'labels-scale',
-        activeClass: 'font-semibold text-brand-700 dark:text-brand-300',
-        inactiveClass: 'text-slate-400 dark:text-slate-500 hover:text-slate-700 dark:hover:text-slate-200'
+        activeClass: 'py-1.5 font-semibold text-brand-700 dark:text-brand-300',
+        inactiveClass: 'py-1.5 text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200'
       },
       texture: {
         stateKey: 'texture',
@@ -59,8 +59,8 @@ import { setGeometryMaterial } from './geometry/material.js';
         sliderId: 'slider-texture',
         valId: 'val-texture',
         labelsId: 'labels-texture',
-        activeClass: 'font-semibold text-brand-700 dark:text-brand-300',
-        inactiveClass: 'text-slate-400 dark:text-slate-500 hover:text-slate-700 dark:hover:text-slate-200'
+        activeClass: 'py-1.5 font-semibold text-brand-700 dark:text-brand-300',
+        inactiveClass: 'py-1.5 text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200'
       },
       clearance: {
         stateKey: 'threadClearance',
@@ -69,8 +69,8 @@ import { setGeometryMaterial } from './geometry/material.js';
         sliderId: 'slider-clearance',
         valId: 'val-clearance',
         labelsId: 'labels-clearance',
-        activeClass: 'font-semibold text-clay-600 dark:text-clay-400',
-        inactiveClass: 'text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200'
+        activeClass: 'py-1.5 font-semibold text-clay-600 dark:text-clay-400',
+        inactiveClass: 'py-1.5 text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white'
       }
     };
 
@@ -3033,7 +3033,6 @@ import { setGeometryMaterial } from './geometry/material.js';
       row.classList.toggle('hidden', !available);
       const on = available && state.padPockets;
       btn.setAttribute('aria-checked', on ? 'true' : 'false');
-      btn.setAttribute('aria-pressed', on ? 'true' : 'false');
       btn.className = `relative inline-flex h-6 w-11 shrink-0 items-center rounded-full transition-colors cursor-pointer ${
         on ? 'bg-brand-600 dark:bg-brand-500' : 'bg-slate-300 dark:bg-slate-700'
       }`;
