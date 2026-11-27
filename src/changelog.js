@@ -4,6 +4,42 @@ export const APP_VERSION = pkg.version;
 
 export const CHANGELOG = [
   {
+    version: '2.7.0',
+    date: '27 novembre 2026',
+    title: 'Version web : la même application, servie en HTTPS',
+    sections: [
+      {
+        heading: 'Une seule base de code, deux cibles',
+        items: [
+          'Le bundle est désormais **directement hébergeable** : `base: ./` (racine ou sous-dossier), exports `.STL` / `.3MF` / `.ZIP` calculés dans le navigateur, réglages conservés en `localStorage` — aucun serveur, aucun compte, aucun upload.',
+          'Une **détection de cible unique** (`data-runtime` sur `<html>`) distingue l’application Electron du navigateur ; le reste du code ne teste jamais la plateforme.',
+        ],
+      },
+      {
+        heading: 'Interface adaptée au navigateur',
+        items: [
+          'Panneau « Mentions & Sécurité » : la ligne de persistance annonce le fichier `settings/settings.json` en application de bureau, et « vos réglages sont conservés dans ce navigateur » sur le web.',
+          'Pastille discrète **« Version web · réglages locaux »** dans l’en-tête, masquable ; le choix est mémorisé (et n’est pas redemandé).',
+        ],
+      },
+      {
+        heading: 'Téléchargements plus robustes',
+        items: [
+          'Les URL `blob:` des fichiers générés sont **libérées après 4 secondes** au lieu de l’être dans la même action que le clic : Safari abandonnait les archives `.3MF` / `.ZIP` volumineuses (plus de 3 Mo).',
+        ],
+      },
+      {
+        heading: 'Vérifications',
+        items: [
+          '`node --test` — 37/37 tests passent ; `node scripts/release-check.cjs --release --web` — 20/20.',
+          'Recette **en sous-dossier** (`/app/`) : style appliqué, modèle affiché, changement de zone, export `.STL` produit, **0 violation CSP**, 0 erreur console.',
+          'Pastille : visible sur le web, masquage mémorisé après rechargement ; en Electron (`settings.json`), aucune pastille.',
+          '`node scripts/release-check.cjs --web` confirme les chemins relatifs du bundle, condition d’un hébergement en sous-dossier.',
+        ],
+      },
+    ],
+  },
+  {
     version: '2.6.0',
     date: '27 novembre 2026',
     title: 'Sécurité : CSP stricte, contrôles délégués et application verrouillée',

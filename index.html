@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ErgoSculpt 3D v2.6.0 — Générateur d'Accessoires de Bien-être & Massage 3D</title>
+  <title>ErgoSculpt 3D v2.7.0 — Générateur d'Accessoires de Bien-être & Massage 3D</title>
   <link rel="icon" type="image/png" href="./icon.png" />
   <script type="module" src="/src/bootstrap.js"></script>
 </head>
@@ -321,6 +321,12 @@
             <span id="plate-status-dot" class="hidden w-2 h-2 rounded-full bg-amber-500" aria-hidden="true"></span>
           </button>
 
+          <div id="web-pill" class="hidden items-center gap-1.5 px-2.5 py-1.5 rounded-xl text-[11px] font-semibold bg-emerald-50 dark:bg-emerald-900/40 text-emerald-800 dark:text-emerald-200 border border-emerald-200/90 dark:border-emerald-800/70" title="Version web : vos réglages restent dans ce navigateur">
+            <span class="w-1.5 h-1.5 rounded-full bg-emerald-500" aria-hidden="true"></span>
+            <span class="hidden md:inline">Version web · réglages locaux</span>
+            <button type="button" data-action="dismissWebPill" class="ml-0.5 -mr-1 px-1 rounded hover:bg-emerald-100 dark:hover:bg-emerald-900/60 focus:outline-none focus:ring-2 focus:ring-emerald-400/40" aria-label="Masquer l'indication version web" title="Masquer">×</button>
+          </div>
+
           <button id="btn-theme-toggle" type="button" data-action="toggleTheme" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200/80 dark:border-slate-700 hover:bg-slate-200/70 dark:hover:bg-slate-700 transition-colors cursor-pointer" title="Basculer entre le mode Jour et le mode Nuit" aria-pressed="false">
             <svg id="theme-icon-moon" class="w-4 h-4 text-slate-600 dark:text-amber-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
@@ -593,6 +599,8 @@
                 </span>
               </label>
             </div>
+
+            <p id="settings-storage-hint" class="mt-2.5 text-[10px] leading-relaxed text-amber-700/90 dark:text-amber-300/80"></p>
           </section>
 
           <!-- Step 5: 3D Print Specs & STL / 3MF Export -->

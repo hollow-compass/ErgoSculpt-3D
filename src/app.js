@@ -251,6 +251,46 @@ import { setGeometryMaterial } from './geometry/material.js';
 
     /**
      * ============================================================================
+     * RUNTIME TARGET (desktop Electron vs navigateur)
+     * ============================================================================
+     * Une seule détection, un seul attribut : `data-runtime` sur <html>. Le préload
+     * Electron expose `window.ergoSculptStorage` ; son absence signifie « version web ».
+     */
+    const IS_DESKTOP_RUNTIME = typeof window !== 'undefined' && !!window.ergoSculptStorage;
+    const WEB_PILL_STORAGE_KEY = 'ergosculpt.webPillDismissed';
+
+    function initRuntimeChrome() {
+      if (typeof document === 'undefined') return;
+      document.documentElement.dataset.runtime = IS_DESKTOP_RUNTIME ? 'desktop' : 'web';
+
+      const hint = document.getElementById('settings-storage-hint');
+      if (hint) {
+        hint.textContent = IS_DESKTOP_RUNTIME
+          ? 'Vos réglages sont enregistrés dans le fichier settings/settings.json, à côté de l’application.'
+          : 'Version web : vos réglages sont conservés dans ce navigateur (stockage local) et ne quittent pas votre appareil.';
+      }
+
+      const pill = document.getElementById('web-pill');
+      if (pill) {
+        let dismissed = false;
+        try { dismissed = localStorage.getItem(WEB_PILL_STORAGE_KEY) === '1'; } catch { dismissed = false; }
+        const show = !IS_DESKTOP_RUNTIME && !dismissed;
+        pill.classList.toggle('hidden', !show);
+        pill.classList.toggle('flex', show);
+      }
+    }
+
+    function dismissWebPill() {
+      try { localStorage.setItem(WEB_PILL_STORAGE_KEY, '1'); } catch { /* stockage refusé : masquage visuel seul */ }
+      const pill = document.getElementById('web-pill');
+      if (pill) {
+        pill.classList.add('hidden');
+        pill.classList.remove('flex');
+      }
+    }
+
+    /**
+     * ============================================================================
      * DAY / NIGHT THEME CONTROLLER
      * ============================================================================
      */
@@ -3943,7 +3983,9 @@ ${buildItemsXml.join('\n')}
       document.body.appendChild(link);
       link.click();
       document.body.removeChild(link);
-      URL.revokeObjectURL(url);
+      // Libération différée : Safari abandonne un téléchargement dont l'URL blob
+      // est révoquée dans le même tick que le clic (fichiers .3MF / .ZIP volumineux).
+      setTimeout(() => URL.revokeObjectURL(url), 4000);
 
       const multiNote = data.partMeta.length > 1
         ? `${data.partMeta.length} objets indépendants à plat sur le plateau (réorganisables librement)`
@@ -4108,7 +4150,9 @@ ${buildItemsXml.join('\n')}
       document.body.appendChild(link);
       link.click();
       document.body.removeChild(link);
-      URL.revokeObjectURL(url);
+      // Libération différée : Safari abandonne un téléchargement dont l'URL blob
+      // est révoquée dans le même tick que le clic (fichiers .3MF / .ZIP volumineux).
+      setTimeout(() => URL.revokeObjectURL(url), 4000);
 
       showToast(
         `${data.unitCount} fichiers .STL séparés prêts !`,
@@ -4133,7 +4177,9 @@ ${buildItemsXml.join('\n')}
       document.body.appendChild(link);
       link.click();
       document.body.removeChild(link);
-      URL.revokeObjectURL(url);
+      // Libération différée : Safari abandonne un téléchargement dont l'URL blob
+      // est révoquée dans le même tick que le clic (fichiers .3MF / .ZIP volumineux).
+      setTimeout(() => URL.revokeObjectURL(url), 4000);
 
       const matTip = unit.materialRole === 'tpu'
         ? 'Pièce souple TPU 95A/85A posée à plat sur Z = 0 mm (3 parois, 15–20 % Gyroïde).'
@@ -4172,7 +4218,9 @@ ${buildItemsXml.join('\n')}
       document.body.appendChild(link);
       link.click();
       document.body.removeChild(link);
-      URL.revokeObjectURL(url);
+      // Libération différée : Safari abandonne un téléchargement dont l'URL blob
+      // est révoquée dans le même tick que le clic (fichiers .3MF / .ZIP volumineux).
+      setTimeout(() => URL.revokeObjectURL(url), 4000);
 
       showToast(
         `Fichier ${fileName} téléchargé`,
@@ -4263,6 +4311,7 @@ ${buildItemsXml.join('\n')}
 
     if (typeof window !== 'undefined') {
       window.addEventListener('DOMContentLoaded', async () => {
+        initRuntimeChrome();
         await loadPersistedSettings();
         initTheme();
         renderChangelog();
@@ -4304,6 +4353,7 @@ const UI_ACTIONS = {
   confirmStlExport,
   confirmStlZipExport,
   copyStlSettingsToClipboard,
+  dismissWebPill,
   handleExportClick,
   openChangelogModal,
   openPlateModal,

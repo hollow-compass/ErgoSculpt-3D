@@ -37,8 +37,8 @@ calculés dans le navigateur, sans backend, sans compte, sans upload.
 | Lot | Tâches | Version | État |
 | --- | --- | --- | --- |
 | C.1 — CSP + Electron | T11, T12, T14, T15 (`--web`) | **v2.6.0** | ✅ livré |
+| A — version web | T1–T5 | **v2.7.0** | ✅ livré |
 | C.2 — en-têtes, consentement, légal | T13, T16, T18–T22 | v2.9.0 | en attente hébergeur / domaine |
-| A — version web | T1–T5 | v2.7.0 | à faire |
 | B — dons | T7–T10 | v2.8.0 | à faire |
 | D — socle | T23, T24 | v2.10.0 | à faire |
 | T15 (`--deps`) | reste de T15 | — | à faire avec le lot D |
@@ -47,28 +47,28 @@ calculés dans le navigateur, sans backend, sans compte, sans upload.
 
 ## 2. Lot A — Version web (v2.6.0, ≈ 1 j)
 
-### T1. Détection de cible à un seul endroit
+### T1. Détection de cible à un seul endroit — ✅ v2.7.0
 - **Objectif** : une seule vérité `desktop` / `web`, jamais re-testée dans le code.
 - **Fichiers** : `src/app.js` (boot) → `document.documentElement.dataset.runtime`.
 - **Recette** : dev / `dist` servi → `data-runtime="web"` ; exe Electron → `"desktop"`.
 
-### T2. Textes conditionnels
+### T2. Textes conditionnels — ✅ v2.7.0
 - **Objectif** : ne plus promettre `settings/settings.json` dans un navigateur.
 - **Fichiers** : `index.html` (id `settings-storage-hint`, panneau « Mentions & Sécurité »), `src/app.js` (texte au boot).
 - **Textes** : *desktop* « Sauvegarde portable dans `settings/settings.json` » · *web* « Réglages conservés dans ce navigateur (localStorage) ».
 - **Recette** : les deux modes affichent la bonne phrase.
 
-### T3. Repère « version web »
+### T3. Repère « version web » — ✅ v2.7.0
 - **Objectif** : l'utilisateur sait où sont ses réglages et ce qu'il utilise.
 - **Fichiers** : `index.html` (pastille `#web-pill` dans l'en-tête, masquée par défaut), `src/app.js` (affichage + mémorisation du masquage dans `localStorage`).
 - **Recette** : visible sur le web, masqué en Electron, réapparaît après effacement du stockage.
 
-### T4. Recette des exports + correctifs de téléchargement
+### T4. Recette des exports + correctifs de téléchargement — ✅ v2.7.0 (reste : Safari sur le domaine final)
 - **Objectif** : 3 exports × 3 navigateurs, zéro régression.
 - **Fichiers** : `src/app.js` (4 sites `createObjectURL` : libération différée pour Safari, `a.download` explicite, `rel` inutile en local).
 - **Recette** : Chrome / Firefox / Safari — `.STL` pièce unique, `.3MF`, `.ZIP` de `.STL` séparés ; noms de fichiers corrects, aucune erreur console. Test aussi en **sous-dossier** (`/app/`) pour valider `base: './'`.
 
-### T5. Garde-fou statique sur `dist/`
+### T5. Garde-fou statique sur `dist/` — ✅ v2.6.0 (mode `--web` de `release-check`)
 - **Objectif** : détecter un build inutilisable pour le web.
 - **Fichiers** : `scripts/release-check.cjs` (mode `--web`).
 - **Contrôles** : `dist/index.html` présent, aucune URL absolue `/assets/` (tout doit être relatif), aucun `http://` dans les bundles, aucune occurrence de `eval(`, `new Function`, `new Worker(`.

@@ -119,9 +119,11 @@ Ce document suit les évolutions d'**ErgoSculpt 3D** jusqu'à la version **v2.5.
 > Plan détaillé, décisions à prendre et séquence : [`docs/plan-web-dons-securite.md`](./plan-web-dons-securite.md).
 
 ### 5.1 Version web hébergeable
-- [ ] Servir le **même `dist/`** en HTTPS (une seule base de code, aucun fork) : la géométrie, les exports `.STL` / `.3MF` / `.ZIP` et les réglages (`localStorage`) fonctionnent déjà sans Electron.
-- [ ] Recette navigateurs (Chrome / Firefox / Safari) : exports pièce unique, `.3MF`, archive `.ZIP`, changements de zone et de découpe.
-- [ ] Textes adaptés au mode web (plus de `settings/settings.json`, réglages conservés dans le navigateur) et bandeau discret.
+- [x] v2.7.0 — le **même `dist/`** est servable en HTTPS (racine ou sous-dossier) : exports `.STL` / `.3MF` / `.ZIP` et réglages (`localStorage`) fonctionnent sans Electron.
+- [x] v2.7.0 — **détection de cible unique** (`data-runtime`), textes de persistance adaptés (« réglages dans ce navigateur ») et pastille « Version web » masquable et mémorisée.
+- [x] v2.7.0 — **libération différée des URL `blob:`** (4 s) : Safari n'abandonne plus les archives de plus de 3 Mo.
+- [x] v2.7.0 — recette **en sous-dossier** (`/app/`) : style, modèle, changement de zone, export `.STL`, 0 violation CSP.
+- [ ] Recette Chrome / Firefox / Safari sur le domaine définitif (dépend de l'hébergement).
 - [ ] Option ultérieure : PWA (manifest + service worker) pour un usage hors ligne.
 
 ### 5.2 Bouton « Dons »

@@ -4,6 +4,27 @@ Toutes les évolutions notables d'**ErgoSculpt 3D** sont documentées dans ce fi
 
 ---
 
+## [2.7.0] — 2026-11-27 — Version web : la même application, servie en HTTPS
+
+### Une seule base de code, deux cibles
+- Le bundle est désormais **directement hébergeable** : `base: ./` (racine ou sous-dossier), exports `.STL` / `.3MF` / `.ZIP` calculés dans le navigateur, réglages conservés en `localStorage` — aucun serveur, aucun compte, aucun upload.
+- Une **détection de cible unique** (`data-runtime` sur `<html>`) distingue l'application Electron du navigateur ; le reste du code ne teste jamais la plateforme.
+
+### Interface adaptée au navigateur
+- Panneau « Mentions & Sécurité » : la ligne de persistance annonce le fichier `settings/settings.json` en application de bureau, et « vos réglages sont conservés dans ce navigateur » sur le web.
+- Pastille discrète **« Version web · réglages locaux »** dans l'en-tête, masquable ; le choix est mémorisé et n'est pas redemandé.
+
+### Téléchargements plus robustes
+- Les URL `blob:` des fichiers générés sont **libérées après 4 secondes** au lieu de l'être dans la même action que le clic : Safari abandonnait les archives `.3MF` / `.ZIP` volumineuses.
+
+### Vérifications
+- `node --test` — **37/37** ; `node scripts/release-check.cjs --release --web` — **20/20**.
+- Recette **en sous-dossier** (`/app/`) : style appliqué, modèle affiché, changement de zone, export `.STL` produit, **0 violation CSP**, 0 erreur console.
+- Pastille visible sur le web, masquage mémorisé après rechargement ; en Electron, aucune pastille.
+- `release-check --web` confirme les chemins relatifs du bundle, condition d'un hébergement en sous-dossier.
+
+---
+
 ## [2.6.0] — 2026-11-27 — Sécurité : CSP stricte, contrôles délégués et application verrouillée
 
 ### Plus aucun gestionnaire inline
