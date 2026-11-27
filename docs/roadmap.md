@@ -218,4 +218,15 @@ Ce document suit les évolutions d'**ErgoSculpt 3D** jusqu'à la version **v2.5.
 - [ ] Procédure de release testée à blanc, rollback et runbook d’incident écrits.
 
 ### 7.6 Livrable
-- [ ] `scripts/audit-final.cjs` (lecture seule) → `docs/audit-final-v3.0.0.md` : preuve d’audit datée, sans point rouge.
+- [ ] `scripts/audit-final.cjs` (lecture seule) → `docs/audit-final-v3.0.0.md` : preuve d’audit v3.0.0 sans point rouge.
+
+---
+
+## 8. Améliorations produit hors feuille de route
+
+### 8.1 Berceau sous-occipital : antidérapant
+> Plan détaillé : [`docs/plan-nuque-antiderapant.md`](./plan-nuque-antiderapant.md).
+
+- [ ] **Avertissement (immédiat)** — zone *Nuque / Auto-massage* : « poser sur une surface non glissante (tapis, serviette) », même mention dans les métadonnées `.3MF` et le mémo `.STL`.
+- [ ] **Empreintes (v2.11.0)** — 4 logements sous la semelle (Ø 12,6 × 1,8 mm, chanfrein d’entrée 0,45°) pour patins adhésifs Ø 12 mm ; face inférieure reconstruite en grille (heightfield) pour rester imprimable sans support.
+- [ ] Repli si le pont de 12,6 mm n’est pas fiable : 4 pattes rapportées à coller, sans toucher la semelle.
