@@ -1,4 +1,4 @@
-# ErgoSculpt 3D v2.14.0
+# ErgoSculpt 3D v2.14.1
 
 **ErgoSculpt 3D** est un générateur paramétrique 3D d'accessoires de **bien-être, détente musculaire et récupération sportive** imprimables en 3D (`.STL` et `.3MF`), livré sous forme d'exécutable Windows portable **100 % hors-ligne**.
 
@@ -39,7 +39,7 @@ Les réglages et matériaux affichés sont des recommandations indicatives. La g
 
 ## Utilisation rapide (Windows Portable)
 
-1. Ouvrez le dossier `release/` et double-cliquez sur **`ErgoSculpt-3D-v2.14.0-Portable.exe`**.
+1. Ouvrez le dossier `release/` et double-cliquez sur **`ErgoSculpt-3D-v2.14.1-Portable.exe`**.
 2. Aucune installation ni connexion Internet n'est nécessaire.
 3. Vos préférences d'interface et de configuration sont enregistrées automatiquement dans `settings/settings.json` (les 3 cases de sécurité restent toujours à confirmer avant téléchargement).
 
@@ -47,7 +47,7 @@ Les réglages et matériaux affichés sont des recommandations indicatives. La g
 
 ```text
 release/
-├── ErgoSculpt-3D-v2.14.0-Portable.exe   # Application portable Windows (x64)
+├── ErgoSculpt-3D-v2.14.1-Portable.exe   # Application portable Windows (x64)
 ├── SHA256SUMS.txt                      # Empreinte SHA-256 de l'exécutable
 ├── ErgoSculpt-3D.ico                   # Icône Windows dédiée
 ├── README.md                           # Ce guide rapide
@@ -60,7 +60,7 @@ release/
 **Vérifier l'intégrité du téléchargement** (PowerShell, depuis `release/`) :
 
 ```powershell
-Get-FileHash .\ErgoSculpt-3D-v2.14.0-Portable.exe -Algorithm SHA256
+Get-FileHash .\ErgoSculpt-3D-v2.14.1-Portable.exe -Algorithm SHA256
 Get-Content .\SHA256SUMS.txt
 ```
 
@@ -88,7 +88,7 @@ node scripts/generate-codemap.cjs                # Régénère codemap.md
 
 ## Documentation
 
-- [CHANGELOG.md](./CHANGELOG.md) — historique complet (`v1.0.0` → `v2.14.0`).
-- `RELEASE_NOTES_v2.14.0.md` — détail des nouveautés de la version `2.14.0` : à la racine du dépôt, ou dans `documentation/` du dossier portable.
+- [CHANGELOG.md](./CHANGELOG.md) — historique complet (`v1.0.0` → `v2.14.1`).
+- `RELEASE_NOTES_v2.14.1.md` — détail des nouveautés de la version `2.14.1` : à la racine du dépôt, ou dans `documentation/` du dossier portable.
 - `documentation/roadmap.md` — feuille de route produit (livrée dans le dossier portable ; source `docs/roadmap.md` dans le dépôt).
 - `codemap.md` — index de navigation du code (ancres `fichier:ligne`, sections de `src/app.js` et `src/geometry/`, 12 variantes zone × mode, contrat DOM). Généré par `node scripts/generate-codemap.cjs` ; présent dans le dépôt uniquement, non livré avec l'exe.

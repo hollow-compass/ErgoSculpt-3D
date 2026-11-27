@@ -4,6 +4,18 @@ Toutes les évolutions notables d'**ErgoSculpt 3D** sont documentées dans ce fi
 
 ---
 
+## [2.14.1] — 2026-11-27 — Empreintes : pieds de piliers dégagés
+
+### Correctif
+- Le **pied des deux piliers** (rayon ≈ 23 mm) descendait jusqu'au fond de la semelle et traversait les quatre logements.
+- Option active : ce pied est remonté de **4,5 mm à l'intérieur de la semelle**, soit 4,5 mm au-dessus du plafond des logements. Silhouette extérieure inchangée.
+- Option désactivée : géométrie identique à la v2.14.0.
+
+### Vérifications
+- `node --test` 56/56 ; contrôle du dessous dans l'application ; export `.STL` avec l'option active.
+
+---
+
 ## [2.14.0] — 2026-11-27 — Empreintes antidérapantes pour le berceau sous-occipital
 
 ### Option d'impression

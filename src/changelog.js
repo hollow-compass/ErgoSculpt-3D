@@ -4,6 +4,27 @@ export const APP_VERSION = pkg.version;
 
 export const CHANGELOG = [
   {
+    version: '2.14.1',
+    date: '27 novembre 2026',
+    title: 'Empreintes : pieds de piliers dégagés',
+    sections: [
+      {
+        heading: 'Correctif',
+        items: [
+          'Le **pied des deux piliers** (rayon ≈ 23 mm) descendait jusqu’au fond de la semelle et traversait les quatre logements : les patins n’auraient pas pu être posés. Quand l’option est active, ce pied est remonté de **4,5 mm à l’intérieur de la semelle** — il reste donc **4,5 mm au-dessus du plafond** de chaque logement.',
+          'Silhouette extérieure et dessus du berceau inchangés : la partie remontée était entièrement noyée dans la semelle. Option désactivée : géométrie strictement identique à la v2.14.0.',
+        ],
+      },
+      {
+        heading: 'Vérifications',
+        items: [
+          '`node --test` — 56/56 ; contrôle du dessous dans l’application : les quatre logements sont dégagés, sans paroi qui les traverse.',
+          'Export `.STL` contrôlé avec l’option active ; réglages et traductions inchangés.',
+        ],
+      },
+    ],
+  },
+  {
     version: '2.14.0',
     date: '27 novembre 2026',
     title: 'Empreintes antidérapantes pour le berceau sous-occipital',

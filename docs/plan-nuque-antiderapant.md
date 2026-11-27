@@ -6,6 +6,8 @@
 > retenues sont ± 49,5 mm / ± 9,9 mm (2,75 / 0,55 unité) pour rester à ≥ 4 mm du bord,
 > et la mise en œuvre est une **triangulation du fond avec trous** plutôt qu'un
 > heightfield : le maillage reste fermé et le coût est de +534 triangles.
+> L'option active remonte aussi le **pied des deux piliers de 4,5 mm dans la semelle**
+> (v2.14.1) : sans cela, leur rayon d'environ 23 mm traversait les quatre logements.
 
 > Modèle concerné : *Nuque & Cervicales / Auto-massage* → **Berceau Sous-Occipital Autonome**
 > (`state.zoneId === 'neck' && state.mode === 'self'`, `src/geometry/shells.js` → `createSculptedBasePlate`).

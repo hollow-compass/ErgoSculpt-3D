@@ -1271,6 +1271,9 @@ import { setGeometryMaterial } from './geometry/material.js';
         toolGroup.add(bridge);
 
         [-1.82, 1.82].forEach((xSign) => {
+          // Empreintes actives : le pied des piliers est remonté à 0,35 unité au-dessus
+          // de la semelle (soit ~4,5 mm), pour ne pas traverser les logements de patins.
+          const pillarBaseY = state.padPockets ? baseYMin + 0.35 : baseYMin;
           if (isScrewed) {
             const stud = getThreadSpecs(tipRadius, scaleFactor);
             const pillar = createSculptedTube(
@@ -1290,7 +1293,7 @@ import { setGeometryMaterial } from './geometry/material.js';
                 ],
                 tubularSegments: 56,
                 radialSegments: 52,
-                flatBaseY: baseYMin,
+                flatBaseY: pillarBaseY,
                 flatStartCap: true,
                 endStud: stud
               }
@@ -1324,7 +1327,7 @@ import { setGeometryMaterial } from './geometry/material.js';
                 radialSegments: 52,
                 textureAmp: texAmp,
                 textureRange: [0.64, 0.98],
-                flatBaseY: baseYMin,
+                flatBaseY: pillarBaseY,
                 flatStartCap: true
               }
             );
