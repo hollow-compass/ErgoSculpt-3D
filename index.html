@@ -14,7 +14,7 @@
   <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none max-w-sm w-full px-4 sm:px-0"></div>
 
   <!-- 3MF SLICER SELECTION MODAL -->
-  <div id="slicer-modal" data-action="closeSlicerModal" data-backdrop class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/70 backdrop-blur-sm">
+  <div id="slicer-modal" role="dialog" aria-modal="true" aria-label="Choisir mon slicer" data-action="closeSlicerModal" data-backdrop class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/70 backdrop-blur-sm">
     <div class="bg-white dark:bg-slate-900 rounded-3xl max-w-lg w-full shadow-2xl border border-slate-200 dark:border-slate-700 overflow-hidden">
       <!-- Modal Header -->
       <div class="px-6 py-4 bg-brand-50/80 dark:bg-brand-900/40 border-b border-brand-200/70 dark:border-slate-700 flex items-center justify-between gap-3">
@@ -73,7 +73,7 @@
   </div>
 
   <!-- STL RECOMMENDED PRINT PARAMETERS MODAL -->
-  <div id="stl-params-modal" data-action="closeStlParamsModal" data-backdrop class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/70 backdrop-blur-sm">
+  <div id="stl-params-modal" role="dialog" aria-modal="true" aria-label="Réglages d'impression pour le .STL" data-action="closeStlParamsModal" data-backdrop class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/70 backdrop-blur-sm">
     <div class="bg-white dark:bg-slate-900 rounded-3xl max-w-lg w-full shadow-2xl border border-slate-200 dark:border-slate-700 overflow-hidden">
       <!-- Modal Header -->
       <div class="px-6 py-4 bg-slate-900 dark:bg-slate-950 text-white flex items-center justify-between gap-3">
@@ -183,7 +183,7 @@
   </div>
 
   <!-- CHANGELOG / RELEASE NOTES MODAL -->
-  <div id="changelog-modal" data-action="closeChangelogModal" data-backdrop class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/70 backdrop-blur-sm">
+  <div id="changelog-modal" role="dialog" aria-modal="true" aria-label="Notes de version" data-action="closeChangelogModal" data-backdrop class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/70 backdrop-blur-sm">
     <div class="bg-white dark:bg-slate-900 rounded-3xl max-w-xl w-full shadow-2xl border border-slate-200 dark:border-slate-700 overflow-hidden">
       <!-- Modal Header -->
       <div class="px-6 py-4 bg-brand-50/90 dark:bg-brand-900/40 border-b border-brand-200/80 dark:border-slate-700 flex items-center justify-between gap-3">
@@ -222,7 +222,7 @@
   </div>
 
   <!-- SOUTIEN DU PROJET (lien statique, aucun SDK) -->
-  <div id="donate-modal" data-action="closeDonateModal" data-backdrop class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/70 backdrop-blur-sm">
+  <div id="donate-modal" role="dialog" aria-modal="true" aria-label="Soutenir le projet" data-action="closeDonateModal" data-backdrop class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/70 backdrop-blur-sm">
     <div class="bg-white dark:bg-slate-900 rounded-3xl max-w-md w-full shadow-2xl border border-slate-200 dark:border-slate-700 overflow-hidden">
       <div class="px-6 py-4 bg-rose-50/90 dark:bg-rose-950/40 border-b border-rose-200/80 dark:border-slate-700 flex items-center justify-between gap-3">
         <div class="flex items-center gap-3">
@@ -263,7 +263,7 @@
   </div>
 
   <!-- PRINT BED SIZE MODAL -->
-  <div id="plate-modal" data-action="closePlateModal" data-backdrop class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/70 backdrop-blur-sm">
+  <div id="plate-modal" role="dialog" aria-modal="true" aria-label="Taille du plateau" data-action="closePlateModal" data-backdrop class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/70 backdrop-blur-sm">
     <div class="bg-white dark:bg-slate-900 rounded-3xl max-w-md w-full shadow-2xl border border-slate-200 dark:border-slate-700 overflow-hidden">
       <!-- Modal Header -->
       <div class="px-6 py-4 bg-brand-50/90 dark:bg-brand-900/40 border-b border-brand-200/80 dark:border-slate-700 flex items-center justify-between gap-3">

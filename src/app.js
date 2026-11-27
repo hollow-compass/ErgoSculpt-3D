@@ -345,13 +345,56 @@ import { setGeometryMaterial } from './geometry/material.js';
 
     function openDonateModal() {
       if (!DONATION_URL.trim()) return;
-      const modal = document.getElementById('donate-modal');
-      if (modal) modal.classList.remove('hidden');
+      openDialogById('donate-modal');
     }
 
     function closeDonateModal() {
       const modal = document.getElementById('donate-modal');
-      if (modal) modal.classList.add('hidden');
+      if (modal) {
+        modal.classList.add('hidden');
+        onDialogClose(modal);
+      }
+    }
+
+    /**
+     * Accessibilité des modales : focus déplacé à l'ouverture, piège de tabulation,
+     * retour du focus sur l'élément déclencheur à la fermeture.
+     */
+    const DIALOG_IDS = ['slicer-modal', 'stl-params-modal', 'changelog-modal', 'donate-modal', 'plate-modal'];
+    let dialogReturnFocus = null;
+
+    function dialogFocusables(modal) {
+      return Array.from(modal.querySelectorAll(
+        'button:not([disabled]), [href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'
+      )).filter((el) => el.offsetParent !== null || el === document.activeElement);
+    }
+
+    function openDialogById(id) {
+      const modal = document.getElementById(id);
+      if (!modal) return null;
+      const anotherOpen = DIALOG_IDS.some((other) => {
+        const el = document.getElementById(other);
+        return el && el !== modal && !el.classList.contains('hidden');
+      });
+      if (!anotherOpen) dialogReturnFocus = document.activeElement;
+      modal.classList.remove('hidden');
+      const focusables = dialogFocusables(modal);
+      if (focusables.length) requestAnimationFrame(() => focusables[0].focus({ preventScroll: true }));
+      return modal;
+    }
+
+    function onDialogClose(modal) {
+      if (!modal) return;
+      const anotherOpen = DIALOG_IDS.some((other) => {
+        const el = document.getElementById(other);
+        return el && el !== modal && !el.classList.contains('hidden');
+      });
+      if (anotherOpen) return;
+      const target = dialogReturnFocus;
+      dialogReturnFocus = null;
+      if (target && typeof target.focus === 'function' && document.contains(target)) {
+        target.focus({ preventScroll: true });
+      }
     }
 
     /**
@@ -622,11 +665,15 @@ import { setGeometryMaterial } from './geometry/material.js';
         }).join('');
       }
 
-      document.getElementById('stl-params-modal').classList.remove('hidden');
+      openDialogById('stl-params-modal');
     }
 
     function closeStlParamsModal() {
-      document.getElementById('stl-params-modal').classList.add('hidden');
+      const modal = document.getElementById('stl-params-modal');
+      if (modal) {
+        modal.classList.add('hidden');
+        onDialogClose(modal);
+      }
     }
 
     function confirmStlExport(roleFilter = 'all') {
@@ -3431,11 +3478,14 @@ import { setGeometryMaterial } from './geometry/material.js';
       }
       renderSlicerGrid();
       renderPlateWarning('slicer-plate-warning', units);
-      document.getElementById('slicer-modal').classList.remove('hidden');
+      openDialogById('slicer-modal');
     }
 
     function closeSlicerModal() {
-      document.getElementById('slicer-modal').classList.add('hidden');
+      const modal = document.getElementById('slicer-modal');
+      if (!modal) return;
+      modal.classList.add('hidden');
+      onDialogClose(modal);
     }
 
     function selectSlicer(slicerId) {
@@ -3931,13 +3981,16 @@ import { setGeometryMaterial } from './geometry/material.js';
       }
 
       platePreviewUnits = toolGroup ? collectExportUnits('all') : null;
-      modal.classList.remove('hidden');
+      openDialogById('plate-modal');
       refreshPlateReportFromInputs();
     }
 
     function closePlateModal() {
       const modal = document.getElementById('plate-modal');
-      if (modal) modal.classList.add('hidden');
+      if (modal) {
+        modal.classList.add('hidden');
+        onDialogClose(modal);
+      }
       platePreviewUnits = null;
     }
 
@@ -4527,13 +4580,15 @@ ${buildItemsXml.join('\n')}
 
     function openChangelogModal() {
       renderChangelog();
-      const modal = document.getElementById('changelog-modal');
-      if (modal) modal.classList.remove('hidden');
+      openDialogById('changelog-modal');
     }
 
     function closeChangelogModal() {
       const modal = document.getElementById('changelog-modal');
-      if (modal) modal.classList.add('hidden');
+      if (modal) {
+        modal.classList.add('hidden');
+        onDialogClose(modal);
+      }
     }
 
     if (typeof window !== 'undefined') {
@@ -4544,6 +4599,31 @@ ${buildItemsXml.join('\n')}
         closeStlParamsModal();
         closePlateModal();
         closeDonateModal();
+      });
+
+      // Piège de tabulation : le focus reste dans la modale ouverte.
+      window.addEventListener('keydown', (event) => {
+        if (event.key !== 'Tab') return;
+        const modal = DIALOG_IDS
+          .map((id) => document.getElementById(id))
+          .find((el) => el && !el.classList.contains('hidden'));
+        if (!modal) return;
+        const focusables = dialogFocusables(modal);
+        if (!focusables.length) return;
+        const first = focusables[0];
+        const last = focusables[focusables.length - 1];
+        if (!modal.contains(document.activeElement)) {
+          event.preventDefault();
+          first.focus({ preventScroll: true });
+          return;
+        }
+        if (event.shiftKey && document.activeElement === first) {
+          event.preventDefault();
+          last.focus({ preventScroll: true });
+        } else if (!event.shiftKey && document.activeElement === last) {
+          event.preventDefault();
+          first.focus({ preventScroll: true });
+        }
       });
     }
 

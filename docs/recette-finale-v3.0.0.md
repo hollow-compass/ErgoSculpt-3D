@@ -37,7 +37,22 @@ de bureau sur la page réelle.
 | Ressources | 8 requêtes, **356 Ko transférés** |
 | Trace Chromium | 2 tâches longues (> 50 ms), 60 ms de blocage cumulé |
 
-## D2. Clavier et accessibilité — à faire
+## D2. Clavier et accessibilité — ✅
+
+| Contrôle | Résultat |
+| --- | --- |
+| Rôles des modales | `role="dialog"`, `aria-modal="true"` et libellé sur les 5 modales |
+| Focus à l'ouverture | premier contrôle focusable de la modale (vérifié sur la modale `.STL`) |
+| Piège de tabulation | dernier → premier avec `Tab`, premier → dernier avec `Maj+Tab` (vérifié) |
+| `Échap` | ferme la modale et **rend le focus au bouton déclencheur** (vérifié) |
+| Interrupteur d'empreintes | `role="switch"` + `aria-checked`, sans `aria-pressed` |
+| Curseurs | `input[type=range]` natifs, hauteur 24 px, libellés cliquables à 24 px |
+| Contraste thème clair | Lighthouse accessibilité **1,00** |
+| Contraste thème sombre | Lighthouse accessibilité **1,00** |
+| Console | 0 message (erreur ou avertissement) pendant les parcours |
+
+Implémentation : `openDialogById()` / `onDialogClose()` (mémorisation du déclencheur) et un
+gestionnaire `Tab` global dans `src/app.js` ; aucun changement de comportement à la souris.
 
 ## D3. Matrice navigateurs × langues — à faire
 
