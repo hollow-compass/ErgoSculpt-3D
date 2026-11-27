@@ -4,6 +4,25 @@ Toutes les évolutions notables d'**ErgoSculpt 3D** sont documentées dans ce fi
 
 ---
 
+## [2.9.0] — 2026-11-27 — Socle d'internationalisation : interface traduisible sans toucher au français
+
+### Le français reste la source
+- L'interface est désormais **traduisible sans aucune modification du balisage** : le texte français sert de clé (`t('Soutenir le projet')` renvoie la traduction active, ou le français si elle manque). Aucun identifiant à inventer, aucun trou possible.
+- Nouveau module `src/i18n/` (sans dépendance) : `t()`, `setLocale()`, `translateTree()`, `fmtNum()`, `watchTranslations()`. Langues déclarées : **fr / en / es / de** (dictionnaires en/es/de vides, lots suivants).
+- Les rendus dynamiques (cartes de zones, grille de slicers, historique, rapport de plateau, toasts) sont traduits **automatiquement** : un observateur DOM traduit tout sous-arbre ajouté, et les toasts passent par le dictionnaire dans `showToast`.
+
+### Nombres et langue du document
+- `fmtNum()` remplace les séparateurs décimaux codés en dur : **« 1,4 mm » en français**, « 1.4 mm » en anglais. Les quatre endroits qui forçaient la virgule utilisent ce formateur.
+- `<html lang>` suit la langue active ; le choix est mémorisé dans `localStorage` (jamais lu depuis l'URL de la page).
+
+### Contrôles
+- Nouveau mode `node scripts/release-check.cjs --i18n` : dictionnaires valides (clés normalisées, valeurs non vides), `<html lang>` supporté, aucune locale lue depuis `location.search`, **aucun séparateur décimal codé en dur** dans le code.
+- `window.__i18nStrings()` inventorie les chaînes traduisibles (outil de génération des dictionnaires) : **530 chaînes** relevées sur l'application réelle.
+- `node --test` — **43/43** (6 nouveaux tests : normalisation des clés, substitution de paramètres, langues, formatage des nombres).
+- Recette : en français, rendu **strictement identique** (aucune régression visuelle, virgule conservée) ; en anglais (dictionnaire de 9 clés de test), panneau sécurité, libellés du plateau et **cartes de zones re-rendues** correctement traduits, 0 erreur console.
+
+---
+
 ## [2.8.0] — 2026-11-27 — Soutenir le projet : interface de don prête, sans SDK
 
 ### Trois points d'entrée, un seul lien

@@ -47,19 +47,19 @@ src/i18n/
 src/data/zones.i18n.js   # traductions structurées du catalogue
 ```
 
-### 2.1 Texte statique du HTML
-- `data-t` sur un élément → traduit son **texte** (la valeur FR présente dans le DOM est la clé).
-- `data-t="title"` / `data-t="title,aria-label"` → traduit **les attributs** listés, à partir de leur
-  valeur actuelle (aucune duplication de la phrase dans le balisage).
-- Exemple : `<button data-action="openPlateModal" title="Définir la taille du plateau">` devient
-  `<button data-action="openPlateModal" data-t="title" title="Définir la taille du plateau">`.
-- Au boot : `applyStaticTranslations()` ; si une clé manque, **le FR reste affiché** (aucun trou).
+### 2.1 Texte statique du HTML — sans marquer le balisage
+- **Aucun attribut à ajouter sur les 168 textes** : `translateTree(document.body)` parcourt les
+  nœuds texte (hors `script`/`style`/`code`/`textarea`/`pre`) et les attributs `title`, `aria-label`,
+  `placeholder`, `alt`, puis remplace **uniquement** les chaînes présentes dans le dictionnaire.
+- Repli naturel : une chaîne inconnue reste en français.
+- **Exception ciblée** : une phrase contenant du balisage (`<strong>`, `<code>`) est découpée en
+  fragments dans le DOM ; on pose alors `data-t` sur son conteneur pour que le texte complet serve
+  de clé (traduction d'un bloc).
 
-### 2.2 Texte dynamique
-- `t('Imprimer en {mat} ?', { mat })` : substitution `{param}`, repli sur la clé FR.
-- Les libellés de zones passent par `tZone(zone, mode, champ)`.
-- `fmtNum(value, digits)` : séparateur décimal selon la locale (`1,4 mm` en FR, `1.4 mm` en EN) —
-  remplace les `.toFixed()` affichés.
+### 2.1bis Texte dynamique — un seul observateur
+- `watchTranslations()` observe le DOM et traduit **tout sous-arbre ajouté** (cartes de zones, grille
+  de slicers, historique, rapport de plateau, toasts) : aucun site de rendu modifié un par un.
+- `showToast()` traduit titre et message : les 14 notifications sont couvertes sans être réécrites.
 
 ### 2.3 Locale et persistance
 - Ordre : `settings.locale` → `navigator.languages` ∩ langues supportées → `fr`.
@@ -71,31 +71,31 @@ src/data/zones.i18n.js   # traductions structurées du catalogue
 
 | Lot | Version | Contenu | Effort |
 | --- | --- | --- | --- |
-| I1 — socle | **v2.10.0** | infrastructure, extraction des ~450 chaînes, `data-t`, `t()`, `fmtNum`, contrôle `--i18n` | 2–3 j |
-| I2 — anglais | **v2.11.0** | `en.js` complet, sélecteur, persistance, `<html lang>`, recette | 1 j |
-| I3 — ES / DE | **v2.12.0** | deux dictionnaires + recette de longueur (DE plus long) | 1,5 j |
+| I1 — socle | **v2.9.0** ✅ | module `src/i18n/`, traduction automatique du DOM, `fmtNum`, `--i18n` | livré |
+| I2 — anglais | **v2.10.0** | `en.js` complet (530 chaînes), sélecteur, persistance, `<html lang>`, recette | 1 j |
+| I3 — ES / DE | **v2.11.0** | deux dictionnaires + recette de longueur (DE plus long) | 1,5 j |
 | I4 — SEO (option) | — | `/en/`, `/de/` pré-générés, `hreflang`, titres/descriptions | 1 j |
 | I5 — IT / PT / NL | — | à la demande, même mécanique | 0,5 j/langue |
 
 ## 4. Détail des tâches
 
-### T1. Infrastructure `src/i18n/index.js`
+### T1. Infrastructure `src/i18n/index.js` — ✅ v2.9.0
 - `SUPPORTED_LOCALES = ['fr', 'en', 'es', 'de']`, `LOCALE_META` (libellé, `Intl` locale).
 - `t(key, params)`, `hasKey`, `fmtNum`, `setLocale(locale, { persist })`.
 - `applyStaticTranslations(root = document)` : parcourt `[data-t]`, remplace texte/attributs.
 - **Recette** : `t('inconnu')` renvoie la clé ; `setLocale('fr')` restaure l'identique ; aucune exception si `localStorage` refuse.
 
-### T2. Extraction du HTML (168 textes + 36 attributs)
+### T2. Extraction du HTML (168 textes + 36 attributs) — ✅ v2.9.0, automatique
 - Ajout de `data-t` (+ `data-t="title"` etc.) sur les nœuds concernés, **sans toucher au texte FR**.
 - Fichiers : `index.html`.
 - **Recette** : en FR, comparaison du DOM rendu avant/après (aucun écart) ; `--i18n` liste les clés.
 
-### T3. Extraction de `src/app.js`
+### T3. Extraction de `src/app.js` — ✅ v2.9.0 (observateur DOM + `showToast`)
 - Envelopper chaque libellé dans `t(...)` ; convertir les `innerHTML` en interpolations `t()`.
 - Zones : `tZone` + `src/data/zones.i18n.js`.
 - **Recette** : en FR, 0 changement visuel ; les 14 toasts, 6 cartes de zones, 6 cartes de slicers, rapports plateau et modals vérifiés.
 
-### T4. Nombres et unités
+### T4. Nombres et unités — ✅ v2.9.0
 - `fmtNum` sur dimensions, poids, durées, jeu de filetage, rapports de plateau.
 - **Recette** : FR → `1,4 mm` ; EN → `1.4 mm` ; aucune régression sur les valeurs entières.
 
@@ -103,7 +103,7 @@ src/data/zones.i18n.js   # traductions structurées du catalogue
 - `data-action="setLocale" data-value="xx"` ; `settings.locale` ajouté au schéma existant (settings.json **et** localStorage) ; rechargement à chaud sans `reload()` (le modèle 3D n'est pas reconstruit pour un simple changement de texte).
 - **Recette** : choix conservé après rechargement ; `navigator.language` respecté à la première visite ; `document.documentElement.lang` correct.
 
-### T6. `release-check --i18n`
+### T6. `release-check --i18n` — ✅ v2.9.0
 - **Couverture** : toute clé utilisée (`t('...')`, `data-t`, `tZone`) existe dans chaque langue (hors FR) ;
   signale les clés **orphelines** (présentes mais plus utilisées).
 - **Garde-fous** : aucune chaîne FR accentuée hors `src/i18n/fr.js` et `src/changelog.js` ; `<html lang>` cohérent ; pas de lecture de `location.search` pour la locale sans liste blanche.

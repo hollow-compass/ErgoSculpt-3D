@@ -4,6 +4,37 @@ export const APP_VERSION = pkg.version;
 
 export const CHANGELOG = [
   {
+    version: '2.9.0',
+    date: '27 novembre 2026',
+    title: 'Socle d’internationalisation : interface traduisible sans toucher au français',
+    sections: [
+      {
+        heading: 'Le français reste la source',
+        items: [
+          'L’interface est désormais **traduisible sans aucune modification du balisage** : le texte français sert de clé (`t("Soutenir le projet")` renvoie la traduction active, ou le français si elle manque). Aucun identifiant technique à inventer, aucun trou possible.',
+          'Nouveau module `src/i18n/` (sans dépendance) : `t()`, `setLocale()`, `translateTree()`, `fmtNum()`, `watchTranslations()`. Langues déclarées : **fr / en / es / de** (dictionnaires en/es/de encore vides, lots suivants).',
+          'Les rendus dynamiques (cartes de zones, grille de slicers, historique, rapport de plateau, toasts) sont traduits **automatiquement** : un observateur DOM traduit tout sous-arbre ajouté, et les toasts passent par le dictionnaire dans `showToast`.',
+        ],
+      },
+      {
+        heading: 'Nombres et langue du document',
+        items: [
+          '`fmtNum()` remplace les séparateurs décimaux codés en dur : **« 1,4 mm » en français**, « 1.4 mm » en anglais. Les quatre endroits qui forçaient la virgule française utilisent désormais ce formateur.',
+          '`<html lang>` suit la langue active ; le choix est mémorisé dans `localStorage` (jamais lu depuis l’URL de la page).',
+        ],
+      },
+      {
+        heading: 'Contrôles',
+        items: [
+          'Nouveau mode `node scripts/release-check.cjs --i18n` : dictionnaires valides (clés normalisées, valeurs non vides), `<html lang>` supporté, aucune locale lue depuis `location.search`, **aucun séparateur décimal codé en dur** dans le code.',
+          '`window.__i18nStrings()` inventorie les chaînes traduisibles de la page (outil de génération des dictionnaires) : **530 chaînes** relevées sur l’application réelle.',
+          '`node --test` — **43/43** (6 nouveaux tests sur la normalisation des clés, la substitution de paramètres, les langues et le formatage des nombres).',
+          'Recette : en français, rendu **strictement identique** (aucune régression visuelle, virgule décimale conservée) ; en anglais (dictionnaire de 9 clés de test), barre d’onglets, panneau sécurité, libellés du plateau et **cartes de zones re-rendues** correctement traduits, 0 erreur console.',
+        ],
+      },
+    ],
+  },
+  {
     version: '2.8.0',
     date: '27 novembre 2026',
     title: 'Soutenir le projet : interface de don prête, sans SDK',

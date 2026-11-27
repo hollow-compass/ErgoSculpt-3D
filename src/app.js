@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { initLocale, translateTree, watchTranslations, collectTranslatableStrings, t, fmtNum } from './i18n/index.js';
 import { ZONES } from './data/zones.js';
 import { validateTriangleMesh } from './export/mesh-validation.js';
 import { buildBinaryStl } from './export/stl.js';
@@ -474,8 +475,8 @@ import { setGeometryMaterial } from './geometry/material.js';
       const activeMat = formattedRecommended;
 
       const perimeters = profile.perimeters || 4;
-      const wallThickness = (perimeters * 0.4).toFixed(1).replace('.', ',');
-      const clearText = `${state.threadClearance.toFixed(2).replace('.', ',')} mm`;
+      const wallThickness = fmtNum(perimeters * 0.4, 1);
+      const clearText = `${fmtNum(state.threadClearance, 2)} mm`;
       const alignLabel = splitKind === 'transverse' ? 'goupille centrale à clé' : '3 goupilles Ø6 mm';
 
       document.getElementById('stl-param-infill').textContent = isScrewed
@@ -589,7 +590,7 @@ import { setGeometryMaterial } from './geometry/material.js';
       const isSplitActive = splitKind !== 'none';
       const materials = getGeneratedPieceMaterials().join(' + ');
       const perimeters = profile.perimeters || 4;
-      const clearText = `${state.threadClearance.toFixed(2).replace('.', ',')} mm`;
+      const clearText = `${fmtNum(state.threadClearance, 2)} mm`;
       const splitLine = isSplitActive
         ? `Impression : 2 moitiés à coller (${splitKind === 'transverse' ? 'coupe transversale + goupille à clé anti-rotation' : 'coupe longitudinale 360° + 3 goupilles d’alignement Ø 6 mm'}, cyanoacrylate gel ou époxy 2K)`
         : 'Impression : 1 pièce directe (sans collage)';
@@ -2999,7 +3000,7 @@ import { setGeometryMaterial } from './geometry/material.js';
       const legendPill = document.getElementById('material-legend-pill');
       if (legendPill) legendPill.classList.toggle('hidden', !isScrewed);
 
-      const clearText = `${state.threadClearance.toFixed(2).replace('.', ',')} mm`;
+      const clearText = `${fmtNum(state.threadClearance, 2)} mm`;
       const valClear = document.getElementById('val-clearance');
       if (valClear) valClear.textContent = clearText;
       const pillClear = document.getElementById('bimaterial-clearance-pill');
@@ -3167,6 +3168,9 @@ import { setGeometryMaterial } from './geometry/material.js';
     }
 
     function showToast(title, message) {
+      // Les textes passent par le dictionnaire : aucun appelant à modifier.
+      const toastTitle = t(title);
+      const toastMessage = message ? t(message) : '';
       const container = document.getElementById('toast-container');
       const toast = document.createElement('div');
       toast.className = 'pointer-events-auto bg-slate-900 text-white rounded-2xl p-4 shadow-xl border border-slate-700/80 flex items-start gap-3 transition-all duration-300 transform translate-y-2 opacity-0';
@@ -3177,8 +3181,8 @@ import { setGeometryMaterial } from './geometry/material.js';
           </svg>
         </div>
         <div class="flex-1 min-w-0">
-          <p class="text-sm font-bold text-white">${title}</p>
-          <p class="text-xs text-slate-300 mt-0.5 leading-relaxed">${message}</p>
+          <p class="text-sm font-bold text-white">${toastTitle}</p>
+          <p class="text-xs text-slate-300 mt-0.5 leading-relaxed">${toastMessage}</p>
         </div>
       `;
       container.appendChild(toast);
@@ -3909,7 +3913,7 @@ import { setGeometryMaterial } from './geometry/material.js';
       const perimeters = profile.perimeters || 4;
       const activeMat = getGeneratedPieceMaterials().join(' + ');
       const infillPattern = /cubic/i.test(profile.infill) ? 'cubic' : 'gyroid';
-      const clearText = `${state.threadClearance.toFixed(2)}mm`;
+      const clearText = `${fmtNum(state.threadClearance, 2)}mm`;
 
       const zoneSlug = zone.name
         .normalize('NFD')
@@ -4165,7 +4169,7 @@ ${buildItemsXml.join('\n')}
         ``,
         `Réglages d'impression recommandés :`,
         `- Corps rigide (${materials[0]}) : ${perimeters} parois minimum, remplissage ${profile.infill}, couches ${isScrewed || isSplitActive ? '0,16–0,20 mm' : '0,20 mm'}`,
-        isScrewed ? `- Appuis souples (TPU 95A/85A) : 3 parois, remplissage 15–20 % Gyroïde, couches 0,16–0,20 mm (jeu de filetage ${state.threadClearance.toFixed(2)} mm)` : null,
+        isScrewed ? `- Appuis souples (TPU 95A/85A) : 3 parois, remplissage 15-20 % Gyroïde, couches 0,16-0,20 mm (jeu de filetage ${fmtNum(state.threadClearance, 2)} mm)` : null,
         isSplitActive ? `- Assemblage par collage : ponçage très léger des faces planes puis cyanoacrylate gel ou époxy 2K avec la ${splitKind === 'transverse' ? 'goupille centrale à clé anti-rotation (le plat de la goupille doit être engagé dans le boss plat du logement, dans le bon sens)' : 'goupille d’alignement Ø 6 mm (glisser les 3 goupilles dans les logements avant de coller)'}.` : null,
         ``,
         `Liste des fichiers inclus :`,
@@ -4359,6 +4363,8 @@ ${buildItemsXml.join('\n')}
     if (typeof window !== 'undefined') {
       window.addEventListener('DOMContentLoaded', async () => {
         initRuntimeChrome();
+        initLocale();
+        watchTranslations();
         initDonation();
         await loadPersistedSettings();
         initTheme();
@@ -4370,6 +4376,8 @@ ${buildItemsXml.join('\n')}
         syncUI();
         updatePlateUI(null);
         settingsLoaded = true;
+        // Première passe de traduction sur le DOM statique (sans effet en français).
+        translateTree(document.body);
         if (typeof THREE !== 'undefined') {
           initThree();
         } else {
@@ -4481,7 +4489,10 @@ if (typeof document !== 'undefined') {
 // API conservée sur `window` pour l'outillage de recette navigateur : c'est la même
 // table que celle du dispatcher, donc aucun nom ne peut manquer d'un côté.
 if (typeof window !== 'undefined') {
-  Object.assign(window, UI_ACTIONS);
+  Object.assign(window, UI_ACTIONS, {
+    // Outil de développement : inventaire des chaînes traduisibles de la page.
+    __i18nStrings: () => collectTranslatableStrings(document.body),
+  });
 }
 
 // Geometry generators exported for the Node regression tests (tests/export.test.js).

@@ -158,16 +158,16 @@ Ce document suit les évolutions d'**ErgoSculpt 3D** jusqu'à la version **v2.5.
 
 > Plan détaillé, décisions et pièges : [`docs/plan-i18n.md`](./plan-i18n.md).
 
-### 6.1 Socle i18n (v2.10.0)
-- [ ] `src/i18n/` sans dépendance : `t()`, `data-t` (texte **et** attributs), `fmtNum`, `setLocale`, persistance dans les réglages.
-- [ ] Extraction des **~450 chaînes** (168 textes + 36 attributs du HTML, ~200 dans `src/app.js`, ~55 dans `src/data/zones.js`) **sans modifier le français** : comparaison DOM avant/après.
-- [ ] Nouveau contrôle `release-check --i18n` : couverture des clés, clés orphelines, `<html lang>` cohérent, aucune lecture d’URL non filtrée.
+### 6.1 Socle i18n (v2.9.0)
+- [x] v2.9.0 — `src/i18n/` sans dépendance : `t()`, `translateTree()` (texte **et** attributs), `watchTranslations()` (rendus dynamiques), `fmtNum`, `setLocale`, persistance (`localStorage`).
+- [x] v2.9.0 — **aucune modification du balisage** : le texte français sert de clé, repli automatique sur le français ; `window.__i18nStrings()` inventorie **530 chaînes**.
+- [x] v2.9.0 — `release-check --i18n` : dictionnaires valides, `<html lang>` supporté, locale jamais lue depuis l’URL, aucun séparateur décimal codé en dur.
 
-### 6.2 Anglais (v2.11.0)
+### 6.2 Anglais (v2.10.0)
 - [ ] `en.js` complet, sélecteur de langue dans l’en-tête, `document.documentElement.lang`, titres et descriptions par locale.
 - [ ] Recette FR/EN : 12 variantes, 4 modals, 3 exports, thèmes, 0 violation CSP.
 
-### 6.3 Espagnol & allemand (v2.12.0)
+### 6.3 Espagnol & allemand (v2.11.0)
 - [ ] `es.js` et `de.js` + recette de longueur (l’allemand est ~15 % plus long) : aucun débordement de bouton ni de badge.
 
 ### 6.4 Hors périmètre

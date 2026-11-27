@@ -19,6 +19,7 @@ const root = path.join(__dirname, '..');
 const argv = new Set(process.argv.slice(2));
 const wantRelease = argv.has('--release');
 const wantWeb = argv.has('--web');
+const wantI18n = argv.has('--i18n');
 const skipTests = argv.has('--no-tests');
 const fixTemp = argv.has('--fix');
 
@@ -334,6 +335,81 @@ if (wantWeb) {
       if (/^Contact:/m.test(sec)) pass('security.txt', 'Contact renseigné');
       else fail('security.txt', 'champ Contact absent');
     }
+  }
+}
+
+// --- 5ter. Internationalisation (--i18n) -----------------------------------
+// Dictionnaires : clés = texte français exact (espaces normalisées), valeurs non vides.
+if (wantI18n) {
+  const { pathToFileURL } = require('url');
+  const normalize = (s) => String(s == null ? '' : s).replace(/\s+/g, ' ').trim();
+  const codes = ['en', 'es', 'de'];
+  let emptyDicts = 0;
+  let totalKeys = 0;
+
+  for (const code of codes) {
+    const file = `src/i18n/${code}.js`;
+    if (!exists(file)) {
+      fail('Dictionnaire i18n', `${file} manquant`);
+      continue;
+    }
+    const probe = spawnSync(process.execPath, [
+      '--input-type=module',
+      '-e',
+      `import d from ${JSON.stringify(pathToFileURL(rel(file)).href)}; process.stdout.write(JSON.stringify(d ?? {}));`,
+    ], { cwd: root, encoding: 'utf8' });
+
+    if (probe.status !== 0) {
+      fail('Dictionnaire i18n', `${file} illisible : ${(probe.stderr || '').trim().split('\n')[0]}`);
+      continue;
+    }
+    let dict;
+    try {
+      dict = JSON.parse(probe.stdout || '{}');
+    } catch {
+      fail('Dictionnaire i18n', `${file} n'exporte pas un objet`);
+      continue;
+    }
+    const entries = Object.entries(dict);
+    totalKeys += entries.length;
+    if (!entries.length) emptyDicts++;
+
+    const badKeys = entries.filter(([k, v]) =>
+      typeof k !== 'string' || !k.trim() || k !== normalize(k) || typeof v !== 'string' || !v.trim());
+    if (badKeys.length) {
+      fail('Dictionnaire i18n', `${file} : ${badKeys.length} clé(s) ou valeur(s) invalide(s) — espaces superflus, valeur vide ?`);
+    }
+  }
+
+  if (emptyDicts === codes.length) {
+    warn('Dictionnaires i18n', 'en/es/de vides — lots I2/I3 à venir (socle I1 livré)');
+  } else if (emptyDicts) {
+    pass('Dictionnaires i18n', `${totalKeys} clé(s), ${emptyDicts} langue(s) encore vide(s)`);
+  } else {
+    pass('Dictionnaires i18n', `${totalKeys} clé(s) sur ${codes.length} langues`);
+  }
+
+  // `<html lang>` doit désigner une langue supportée.
+  const langMatch = read('index.html').match(/<html[^>]*\slang="([^"]+)"/i);
+  if (!langMatch) {
+    fail('Langue du document', '<html lang="…"> absent de index.html');
+  } else if (!codes.includes(langMatch[1]) && langMatch[1] !== 'fr') {
+    fail('Langue du document', `lang="${langMatch[1]}" n'est pas une langue supportée`);
+  } else {
+    pass('Langue du document', `lang="${langMatch[1]}"`);
+  }
+
+  // La langue ne doit jamais venir de l'URL, et les nombres passent par fmtNum.
+  const i18nSources = collectJs('src').filter((f) => f.startsWith('src/i18n/')).map((f) => ({ f, s: read(f) }));
+  const urlReads = i18nSources.filter(({ s }) => /location\.search|URLSearchParams/.test(s));
+  if (urlReads.length) fail('Langue depuis l’URL', urlReads.map(({ f }) => f).join(', '));
+  else pass('Langue depuis l’URL', 'aucune lecture de location.search');
+
+  const commaHacks = collectJs('src').filter((f) => !f.startsWith('src/i18n/') && /replace\(\s*['"]\.['"]\s*,\s*['"],['"]\s*\)/.test(read(f)));
+  if (commaHacks.length) {
+    fail('Nombres formatés à la main', `${commaHacks.join(', ')} — utiliser fmtNum()`);
+  } else {
+    pass('Nombres formatés', 'aucun séparateur décimal codé en dur');
   }
 }
 
