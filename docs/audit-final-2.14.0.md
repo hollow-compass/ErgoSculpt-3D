@@ -2,11 +2,7 @@
 
 **Date :** 2026-11-27  
 **Commande :** `node scripts/audit-final.cjs`  
-**Résultat :** 0 erreur(s), 1 avertissement(s), 12 point(s) conforme(s)
-
-## Avertissements
-
-- ⚠ **Git** — arbre non propre (1 entrée(s))
+**Résultat :** 0 erreur(s), 0 avertissement(s), 13 point(s) conforme(s)
 
 ## Conformité
 
@@ -18,6 +14,7 @@
 - ✓ **Encodage** — 81 fichiers texte en UTF-8 sans BOM
 - ✓ **Débogage** — 26 sources sans console.log, debugger ni marqueur TODO
 - ✓ **Bundle** — 1.20 Mo, 15 fichiers, plus gros : dist/assets/three-DyUT92e9.js (497 Ko), 5 police(s) woff2
+- ✓ **Git** — arbre propre
 - ✓ **Git** — arbre propre
 - ✓ **Tags Git** — 12 tag(s), versions ≥ 2.6.0 couvertes
 - ✓ **Git** — plus gros objet : src/app.js (254 Ko)
