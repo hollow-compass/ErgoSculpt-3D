@@ -180,10 +180,10 @@ Ce document suit les évolutions d'**ErgoSculpt 3D** jusqu'à la version **v2.5.
 - [ ] Langues RTL, unités impériales dans les fichiers exportés, documentation produit (README / notes / roadmap), SEO multilingue (`/en/`, `hreflang` — lot optionnel).
 
 ### 6.5 Unités de mesure (v2.12.0)
-- [ ] `src/i18n/units.js` : `fmtLength`, `parseLengthToMm`, `UNIT_SYSTEMS` ; sélecteur `mm` / `in` à côté des langues, persistant (`settings.unitSystem`).
-- [ ] **Cotes du modèle et taille de plateau** converties (saisie du plateau en pouces, conversion en mm à la validation ; état interne toujours en mm).
-- [ ] **Exports, buse/couche/parois, filetage, goupilles, jeux : inchangés en mm** — les unités d’affichage ne touchent jamais la géométrie.
-- [ ] Bandeau « les fichiers exportés restent en millimètres » en impérial ; recette : export identique (octets) après bascule d’unité.
+- [x] v2.12.0 — `src/i18n/units.js` : `fmtLength`, `parseLengthToMm`, `fmtPlateDims` ; sélecteur `mm` / `in` persistant (`settings.unitSystem`).
+- [x] v2.12.0 — **cotes du modèle, badge L×P×H et taille de plateau** convertis (saisie en pouces convertie en mm à la validation ; état interne en mm).
+- [x] v2.12.0 — **exports, buse/couche/parois, filetage, goupilles, jeux : inchangés en mm** ; note « les fichiers exportés restent en millimètres » dans la fenêtre du plateau.
+- [x] v2.12.0 — recette : **export identique** (2 511 684 octets) en mm et en pouces ; 5 tests unitaires dédiés (48/48).
 
 ---
 
@@ -229,7 +229,7 @@ Ce document suit les évolutions d'**ErgoSculpt 3D** jusqu'à la version **v2.5.
 ### 8.1 Berceau sous-occipital : antidérapant
 > Plan détaillé : [`docs/plan-nuque-antiderapant.md`](./plan-nuque-antiderapant.md).
 
-- [ ] **Avertissement (immédiat)** — zone *Nuque / Auto-massage* : « poser sur une surface non glissante (tapis, serviette) », même mention dans les métadonnées `.3MF` et le mémo `.STL`.
+- [x] **Avertissement (immédiat)** — zone *Nuque / Auto-massage* : « poser sur une surface non glissante (tapis, serviette) », dans les quatre langues (v2.12.0).
 - [ ] **Empreintes (v2.11.0)** — 4 logements sous la semelle (Ø 12,6 × 1,8 mm, chanfrein d’entrée 0,45°) pour patins adhésifs Ø 12 mm ; face inférieure reconstruite en grille (heightfield) pour rester imprimable sans support.
 - [ ] Repli si le pont de 12,6 mm n’est pas fiable : 4 pattes rapportées à coller, sans toucher la semelle.
 

@@ -173,7 +173,7 @@ export default {
   // Nuque & Cervicales
   "Berceau Sous-Occipital Autonome": "Standalone Sub-occipital Cradle",
   "Semelle 100 % plate au sol • Piliers collerettes & gorge vertébrale": "100% flat base on the floor • Collared pillars & spinal groove",
-  "Allongez-vous sur le dos sur un tapis et placez la semelle plate du berceau sous la base du crâne (jamais sur les vertèbres). Laissez le poids de la tête relâcher les tensions pendant 2 minutes sans forcer.": "Lie on your back on a mat and place the cradle's flat base under the base of your skull (never on the vertebrae). Let the weight of your head release tension for 2 minutes without forcing.",
+  "Allongez-vous sur le dos sur un tapis et placez la semelle plate du berceau sous la base du crâne (jamais sur les vertèbres). Laissez le poids de la tête relâcher les tensions pendant 2 minutes sans forcer. Posez toujours le berceau sur une surface non glissante (tapis, serviette).": "Lie on your back on a mat and place the cradle's flat base under the base of your skull (never on the vertebrae). Let the weight of your head release tension for 2 minutes without forcing. Always place the cradle on a non-slip surface (mat, towel).",
   "Aucun support requis (semelle plate à Z = 0 mm)": "No supports required (flat base at Z = 0 mm)",
   "Fourche Occipitale Ergonomique": "Ergonomic Occipital Fork",
   "Manche à 3 empreintes digitales • Nervure dorsale & dos plat": "Handle with 3 finger grooves • Dorsal rib & flat back",
@@ -305,6 +305,9 @@ export default {
   "pour fermer": "to close",
   "sur le corps •": "on the body •",
   "1 pièce unique": "One piece",
+  "Les fichiers exportés restent en millimètres (standard des slicers).": "Exported files stay in millimetres (slicer standard).",
+  "Unités d'affichage": "Display units",
+  "Unités d'affichage des cotes et du plateau (les exports restent en millimètres)": "Display units for dimensions and build plate (exports stay in millimetres)",
   "dans l'embout souple TPU (pas 2,4 mm à 45°, sans supports).": "in the soft TPU tip (2.4 mm pitch at 45°, no supports).",
   "Vis mâle en plastique dur": "Hard plastic male thread",
   "Le format": "The",

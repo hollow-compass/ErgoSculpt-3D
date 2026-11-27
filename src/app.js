@@ -1,5 +1,6 @@
 import * as THREE from 'three';
 import { initLocale, translateTree, watchTranslations, collectTranslatableStrings, findMissingTranslations, getLocale, isSupportedLocale, LOCALES, setLocale, t, fmtNum } from './i18n/index.js';
+import { initUnitSystem, setUnitSystem, getUnitSystem, isSupportedUnitSystem, fmtLength, fmtPlateDims, displayFieldValue, parseLengthToMm, toDisplayLength, unitStep, unitLabel } from './i18n/units.js';
 import { ZONES } from './data/zones.js';
 import { validateTriangleMesh } from './export/mesh-validation.js';
 import { buildBinaryStl } from './export/stl.js';
@@ -90,6 +91,7 @@ import { setGeometryMaterial } from './geometry/material.js';
       zoneId: 'neck',
       mode: 'self', // 'self' | 'partner'
       locale: 'fr', // langue de l'interface (fr | en | es | de)
+      unitSystem: 'metric', // unités d'affichage (metric | imperial)
       intensity: 55, // 15 | 55 | 95 (3 crans)
       scale: 100,    // 80 | 100 | 120 (3 crans)
       texture: 0,    // 0 | 50 | 100 (3 crans)
@@ -128,6 +130,7 @@ import { setGeometryMaterial } from './geometry/material.js';
       return {
         theme: state.theme,
         locale: state.locale,
+        unitSystem: state.unitSystem,
         zoneId: state.zoneId,
         mode: state.mode,
         intensity: state.intensity,
@@ -153,6 +156,9 @@ import { setGeometryMaterial } from './geometry/material.js';
       }
       if (isSupportedLocale(raw.locale)) {
         state.locale = raw.locale;
+      }
+      if (isSupportedUnitSystem(raw.unitSystem)) {
+        state.unitSystem = raw.unitSystem;
       }
       if (typeof raw.zoneId === 'string' && ZONES.some((z) => z.id === raw.zoneId)) {
         state.zoneId = raw.zoneId;
@@ -354,6 +360,33 @@ import { setGeometryMaterial } from './geometry/material.js';
       if (typeof location !== 'undefined' && typeof location.reload === 'function') {
         location.reload();
       }
+    }
+
+    /**
+     * Changement d'unités d'affichage (mm / in) : persistance puis rechargement, comme
+     * la langue — les cotes et le plateau sont ensuite rendus dans la nouvelle unité.
+     * Les fichiers exportés restent en millimètres.
+     */
+    function changeUnitSystem(unitSystem) {
+      const next = isSupportedUnitSystem(unitSystem) ? unitSystem : 'metric';
+      setUnitSystem(next, { persist: true });
+      state.unitSystem = next;
+      try { flushSaveSettings(); } catch { /* pas encore chargé */ }
+      if (typeof location !== 'undefined' && typeof location.reload === 'function') {
+        location.reload();
+      }
+    }
+
+    function updateUnitSelector() {
+      const select = document.getElementById('unit-select');
+      if (!select) return;
+      select.value = getUnitSystem();
+      for (const option of select.options) {
+        const system = { mm: 'metric', in: 'imperial' }[option.value] || option.value;
+        option.textContent = option.value === 'mm' ? 'mm' : 'in';
+        option.value = system;
+      }
+      select.value = getUnitSystem();
     }
 
     /**
@@ -944,9 +977,9 @@ import { setGeometryMaterial } from './geometry/material.js';
       const dims = box.getSize(new THREE.Vector3());
       const mmPerLocalUnit = (state.scale / 100) * 18;
       const labels = {
-        width: `L ${Math.round(dims.x * mmPerLocalUnit)} mm`,
-        depth: `P ${Math.round(dims.z * mmPerLocalUnit)} mm`,
-        height: `H ${Math.round(dims.y * mmPerLocalUnit)} mm`,
+        width: `L ${fmtLength(dims.x * mmPerLocalUnit)}`,
+        depth: `P ${fmtLength(dims.z * mmPerLocalUnit)}`,
+        height: `H ${fmtLength(dims.y * mmPerLocalUnit)}`,
       };
       for (const edge of edges) {
         const dx = edge.b.x - edge.a.x;
@@ -2772,7 +2805,7 @@ import { setGeometryMaterial } from './geometry/material.js';
         const mmX = Math.round(size.x * 18);
         const mmY = Math.round(size.y * 18);
         const mmZ = Math.round(size.z * 18);
-        document.getElementById('dim-badge').textContent = `L × P × H : ${mmX} × ${mmZ} × ${mmY} mm`;
+        document.getElementById('dim-badge').textContent = `L × P × H : ${fmtPlateDims({ width: mmX, depth: mmZ, height: mmY })}`;
       }
       toolGroup.rotation.copy(savedRotation);
       toolGroup.updateMatrixWorld(true);
@@ -3656,11 +3689,11 @@ import { setGeometryMaterial } from './geometry/material.js';
     }
 
     function formatPlateSize(plate) {
-      return `${Math.round(plate.width)} × ${Math.round(plate.depth)} × ${Math.round(plate.height)} mm`;
+      return fmtPlateDims(plate);
     }
 
     function formatUnitSize(dims) {
-      return `${Math.round(dims.width)} × ${Math.round(dims.depth)} × ${Math.round(dims.height)} mm`;
+      return fmtPlateDims(dims);
     }
 
     function capitalizeSentence(text) {
@@ -3694,7 +3727,7 @@ import { setGeometryMaterial } from './geometry/material.js';
       const plate = getPlateConfig();
       const label = document.getElementById('plate-label');
       if (label) {
-        label.textContent = plate ? `Plateau ${formatPlateSize(plate)}` : 'Taille du plateau';
+        label.textContent = plate ? `${t('Plateau')} ${formatPlateSize(plate)}` : 'Taille du plateau';
       }
       const btn = document.getElementById('btn-plate');
       if (btn) {
@@ -3780,8 +3813,8 @@ import { setGeometryMaterial } from './geometry/material.js';
       const read = (id) => {
         const el = document.getElementById(id);
         if (!el) return 0;
-        const value = Number(String(el.value || '').replace(',', '.'));
-        if (!Number.isFinite(value) || value <= 0) return 0;
+        const value = parseLengthToMm(el.value); // saisie dans l'unité affichée (mm ou in)
+        if (!value) return 0;
         return Math.min(PLATE_MAX_MM, Math.max(PLATE_MIN_MM, Math.round(value)));
       };
       const width = read('plate-width');
@@ -3804,9 +3837,16 @@ import { setGeometryMaterial } from './geometry/material.js';
       const widthEl = document.getElementById('plate-width');
       const depthEl = document.getElementById('plate-depth');
       const heightEl = document.getElementById('plate-height');
-      if (widthEl) widthEl.value = plate ? String(Math.round(plate.width)) : '';
-      if (depthEl) depthEl.value = plate ? String(Math.round(plate.depth)) : '';
-      if (heightEl) heightEl.value = plate ? String(Math.round(plate.height)) : '';
+      if (widthEl) widthEl.value = plate ? displayFieldValue(plate.width) : '';
+      if (depthEl) depthEl.value = plate ? displayFieldValue(plate.depth) : '';
+      if (heightEl) heightEl.value = plate ? displayFieldValue(plate.height) : '';
+      // Champs et suffixes suivent l'unité d'affichage active (les valeurs restent en mm).
+      for (const el of [widthEl, depthEl, heightEl]) {
+        if (el) el.step = String(unitStep());
+      }
+      for (const suffix of document.querySelectorAll('.plate-unit')) {
+        suffix.textContent = unitLabel();
+      }
 
       platePreviewUnits = toolGroup ? collectExportUnits('all') : null;
       modal.classList.remove('hidden');
@@ -4403,9 +4443,11 @@ ${buildItemsXml.join('\n')}
         initRuntimeChrome();
         await loadPersistedSettings();
         initLocale(state.locale);
+        initUnitSystem(state.unitSystem);
         watchTranslations();
         initDonation();
         updateLocaleSelector();
+        updateUnitSelector();
         initTheme();
         renderChangelog();
         validateSafetyCheckboxes();
@@ -4440,6 +4482,7 @@ ${buildItemsXml.join('\n')}
 const UI_ACTIONS = {
   applyPlateSize,
   changeLocale,
+  changeUnitSystem,
   closeChangelogModal,
   closeDonateModal,
   closePlateModal,

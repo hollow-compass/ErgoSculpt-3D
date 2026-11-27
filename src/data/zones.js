@@ -7,7 +7,7 @@ export const ZONES = [
         self: {
           title: 'Berceau Sous-Occipital Autonome',
           subtitle: 'Semelle 100 % plate au sol • Piliers collerettes & gorge vertébrale',
-          instructions: 'Allongez-vous sur le dos sur un tapis et placez la semelle plate du berceau sous la base du crâne (jamais sur les vertèbres). Laissez le poids de la tête relâcher les tensions pendant 2 minutes sans forcer.',
+          instructions: 'Allongez-vous sur le dos sur un tapis et placez la semelle plate du berceau sous la base du crâne (jamais sur les vertèbres). Laissez le poids de la tête relâcher les tensions pendant 2 minutes sans forcer. Posez toujours le berceau sur une surface non glissante (tapis, serviette).',
           materials: ['PLA+', 'TPU 95A'],
           infill: '30% Gyroïde',
           perimeters: 4,

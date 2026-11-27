@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ErgoSculpt 3D v2.11.0 — Générateur d'Accessoires de Bien-être & Massage 3D</title>
+  <title>ErgoSculpt 3D v2.12.0 — Générateur d'Accessoires de Bien-être & Massage 3D</title>
   <link rel="icon" type="image/png" href="./icon.png" />
   <script type="module" src="/src/bootstrap.js"></script>
 </head>
@@ -290,27 +290,28 @@
             <span class="block text-[11px] font-semibold text-slate-600 dark:text-slate-300 mb-1">Largeur (X)</span>
             <div class="relative">
               <input id="plate-width" type="number" inputmode="numeric" min="50" max="1000" step="1" placeholder="220" data-action="refreshPlateReportFromInputs" data-event="input" data-enter-action="applyPlateSize" class="w-full pl-3 pr-8 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm font-semibold text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-brand-500/40 focus:border-brand-500" />
-              <span class="absolute right-2.5 top-1/2 -translate-y-1/2 text-[10px] font-mono text-slate-400 pointer-events-none">mm</span>
+              <span class="absolute right-2.5 top-1/2 -translate-y-1/2 text-[10px] font-mono text-slate-400 pointer-events-none plate-unit">mm</span>
             </div>
           </label>
           <label class="block">
             <span class="block text-[11px] font-semibold text-slate-600 dark:text-slate-300 mb-1">Profondeur (Y)</span>
             <div class="relative">
               <input id="plate-depth" type="number" inputmode="numeric" min="50" max="1000" step="1" placeholder="220" data-action="refreshPlateReportFromInputs" data-event="input" data-enter-action="applyPlateSize" class="w-full pl-3 pr-8 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm font-semibold text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-brand-500/40 focus:border-brand-500" />
-              <span class="absolute right-2.5 top-1/2 -translate-y-1/2 text-[10px] font-mono text-slate-400 pointer-events-none">mm</span>
+              <span class="absolute right-2.5 top-1/2 -translate-y-1/2 text-[10px] font-mono text-slate-400 pointer-events-none plate-unit">mm</span>
             </div>
           </label>
           <label class="block">
             <span class="block text-[11px] font-semibold text-slate-600 dark:text-slate-300 mb-1">Hauteur (Z)</span>
             <div class="relative">
               <input id="plate-height" type="number" inputmode="numeric" min="50" max="1000" step="1" placeholder="250" data-action="refreshPlateReportFromInputs" data-event="input" data-enter-action="applyPlateSize" class="w-full pl-3 pr-8 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm font-semibold text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-brand-500/40 focus:border-brand-500" />
-              <span class="absolute right-2.5 top-1/2 -translate-y-1/2 text-[10px] font-mono text-slate-400 pointer-events-none">mm</span>
+              <span class="absolute right-2.5 top-1/2 -translate-y-1/2 text-[10px] font-mono text-slate-400 pointer-events-none plate-unit">mm</span>
             </div>
           </label>
         </div>
 
         <!-- Live fit report (populated in refreshPlateReportFromInputs()) -->
         <div id="plate-fit-report" class="space-y-2"></div>
+        <p class="text-[10px] text-slate-500 dark:text-slate-400 leading-snug">Les fichiers exportés restent en millimètres (standard des slicers).</p>
       </div>
 
       <!-- Modal Footer -->
@@ -371,6 +372,12 @@
             <span class="hidden xl:inline">Version web · réglages locaux</span>
             <button type="button" data-action="dismissWebPill" class="ml-0.5 -mr-1 px-1 rounded hover:bg-emerald-100 dark:hover:bg-emerald-900/60 focus:outline-none focus:ring-2 focus:ring-emerald-400/40" aria-label="Masquer l'indication version web" title="Masquer">×</button>
           </div>
+
+          <label for="unit-select" class="sr-only">Unités d'affichage</label>
+          <select id="unit-select" data-action="changeUnitSystem" data-event="change" data-with-value class="inline-flex items-center px-2.5 py-1.5 rounded-xl text-xs font-bold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200/80 dark:border-slate-700 hover:bg-slate-200/70 dark:hover:bg-slate-700 transition-colors cursor-pointer" aria-label="Unités d'affichage" title="Unités d'affichage des cotes et du plateau (les exports restent en millimètres)">
+            <option value="metric" lang="fr">mm</option>
+            <option value="imperial" lang="en">in</option>
+          </select>
 
           <label for="locale-select" class="sr-only">Langue de l'interface</label>
           <select id="locale-select" data-action="changeLocale" data-event="change" data-with-value class="hidden items-center px-2.5 py-1.5 rounded-xl text-xs font-bold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200/80 dark:border-slate-700 hover:bg-slate-200/70 dark:hover:bg-slate-700 transition-colors cursor-pointer" aria-label="Langue de l'interface" title="Changer la langue de l'interface">

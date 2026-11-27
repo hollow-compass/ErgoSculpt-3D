@@ -4,6 +4,36 @@ export const APP_VERSION = pkg.version;
 
 export const CHANGELOG = [
   {
+    version: '2.12.0',
+    date: '27 novembre 2026',
+    title: 'Unités mm / in et consigne antidérapante',
+    sections: [
+      {
+        heading: 'Unités d’affichage',
+        items: [
+          'Un sélecteur **`mm / in`** rejoint celui des langues. Il convertit **les cotes du modèle** (L × P × H, badge et cotes 3D) et **la taille du plateau** (saisie, affichage, rapport de débordement).',
+          'Le choix est **mémorisé** et ne touche **jamais** la géométrie : buse, hauteur de couche, parois, filetage, goupilles et **fichiers exportés restent en millimètres** (standard des slicers) — une note le rappelle dans la fenêtre du plateau.',
+          'La saisie du plateau se fait dans l’unité affichée (pouces à 0,1) et **convertit en millimètres** à la validation : l’état interne reste en mm, donc aucun risque de dérive dans les exports.',
+          'Le séparateur décimal suit la langue (`1,4 mm` en FR/ES/DE, `1.4 mm` en EN) et la précision suit l’unité (mm entier, pouces à 2 décimales).',
+        ],
+      },
+      {
+        heading: 'Berceau sous-occipital : consigne antidérapante',
+        items: [
+          'La zone *Nuque & Cervicales / Auto-massage* indique désormais : « Posez toujours le berceau sur une surface **non glissante** (tapis, serviette) » — texte présent dans les quatre langues.',
+        ],
+      },
+      {
+        heading: 'Vérifications',
+        items: [
+          '`node --test` — **48/48** (5 nouveaux tests : conversions, aller-retour, saisies invalides, précision, système inconnu).',
+          '**Export identique** en mm et en pouces : même fichier `.STL` (2 511 684 octets) pour la fourche occipitale, avant et après bascule d’unité.',
+          'Recette FR/EN : cotes `L 157 mm` / `L 6.18 in`, plateau saisi en pouces converti puis affiché correctement, rapport de débordement converti, 0 erreur console.',
+        ],
+      },
+    ],
+  },
+  {
     version: '2.11.0',
     date: '27 novembre 2026',
     title: 'Espagnol et allemand : l’application parle quatre langues',

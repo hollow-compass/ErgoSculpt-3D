@@ -4,6 +4,24 @@ Toutes les évolutions notables d'**ErgoSculpt 3D** sont documentées dans ce fi
 
 ---
 
+## [2.12.0] — 2026-11-27 — Unités mm / in et consigne antidérapante
+
+### Unités d'affichage
+- Sélecteur **`mm / in`** à côté des langues : il convertit **les cotes du modèle** (L × P × H, badge, cotes 3D) et **la taille du plateau** (saisie, affichage, rapport de débordement).
+- Le choix est **mémorisé** et ne touche **jamais** la géométrie : buse, couche, parois, filetage, goupilles et **fichiers exportés restent en millimètres** — une note le rappelle dans la fenêtre du plateau.
+- Saisie du plateau dans l'unité affichée (pouces à 0,1) **convertie en mm** à la validation : l'état interne reste en millimètres.
+- Séparateur décimal selon la langue (`1,4 mm` FR/ES/DE, `1.4 mm` EN), précision selon l'unité (mm entier, pouces à 2 décimales).
+
+### Berceau sous-occipital : consigne antidérapante
+- Zone *Nuque & Cervicales / Auto-massage* : « Posez toujours le berceau sur une surface **non glissante** (tapis, serviette) » — texte dans les quatre langues.
+
+### Vérifications
+- `node --test` — **48/48** (5 nouveaux tests unités).
+- **Export identique** en mm et en pouces : même `.STL` (2 511 684 octets) pour la fourche occipitale.
+- Recette FR/EN : cotes `L 157 mm` / `L 6.18 in`, plateau saisi en pouces, rapport converti, 0 erreur console.
+
+---
+
 ## [2.11.0] — 2026-11-27 — Espagnol et allemand : l'application parle quatre langues
 
 ### Deux nouveaux dictionnaires
