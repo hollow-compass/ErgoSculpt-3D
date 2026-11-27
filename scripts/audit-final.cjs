@@ -223,7 +223,7 @@ try {
   const pack = git(['count-objects', '-vH']).split('\n').find((line) => line.startsWith('size-pack:'));
   const looseSize = loose ? loose.split(':')[1].trim() : '?';
   const packSize = pack ? pack.split(':')[1].trim() : '?';
-  pass('Git', `taille de l'historique : ${looseSize} (pack ${packSize})`);
+  console.log(`  · historique : ${looseSize} (pack ${packSize})`);
 
   const objects = git(['rev-list', '--objects', '--all']);
   const batch = spawnSync('git', ['cat-file', '--batch-check=%(objecttype) %(objectsize) %(rest)'], {
