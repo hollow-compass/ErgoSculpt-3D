@@ -125,9 +125,9 @@ Ce document suit les évolutions d'**ErgoSculpt 3D** jusqu'à la version **v2.5.
 - [ ] Option ultérieure : PWA (manifest + service worker) pour un usage hors ligne.
 
 ### 5.2 Bouton « Dons »
-- [ ] Lien **statique** PayPal hébergé (aucun SDK, aucun cookie, aucun script tiers), masqué si l’URL n’est pas configurée.
-- [ ] Encart « Soutenir le projet » dans l’en-tête et « À propos & Sécurité » : don libre, sans contrepartie, projet non médical.
-- [ ] Alternatives évaluées : Stripe Payment Link, Liberapay (0 %), GitHub Sponsors.
+- [ ] Lien **statique** PayPal hébergé (aucun SDK, aucun cookie, aucun script tiers), masqué si l’URL n’est pas configurée — **statut particulier, PayPal seul dans un premier temps**.
+- [ ] Encart « Soutenir le projet » dans l’en-tête et « À propos & Sécurité » : don libre, sans contrepartie, sans reçu fiscal, projet non médical.
+- [ ] Backlog : Liberapay / Stripe (mise en page prévue pour plusieurs liens).
 
 ### 5.3 Durcissement sécurité
 - [ ] En-têtes HTTP : HSTS, CSP stricte (`script-src 'self'`), `nosniff`, `no-referrer`, `Permissions-Policy`, `frame-ancestors 'none'`.

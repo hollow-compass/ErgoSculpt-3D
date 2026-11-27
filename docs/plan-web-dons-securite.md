@@ -18,16 +18,20 @@ calculés dans le navigateur, sans backend, sans compte, sans upload.
 
 **Le web n'est pas un portage** : c'est le même `dist/`, servi en HTTPS. Aucun fork, aucun module à réécrire.
 
-## 1. Décisions à prendre (bloquantes)
+## 1. Décisions
 
-| Sujet | Options | Recommandation |
+| Sujet | Décision | Conséquence sur le plan |
 | --- | --- | --- |
-| Hébergement | Cloudflare Pages / Netlify (HTTPS auto, CDN) · VPS nginx + certbot · mutualisé OVH | statique managé pour démarrer ; le plan fournit **les deux** jeux de configuration |
-| Domaine | ex. `ergosculpt3d.fr` | domaine dédié, `www` → apex |
-| Dons | PayPal hébergé · Stripe Payment Link · Liberapay (0 %) · GitHub Sponsors | **PayPal hébergé, lien statique** ; Liberapay en second lien |
-| Statut | particulier · association loi 1901 | à trancher avant d'afficher le bouton (fiscalité, reçus, mentions) |
-| Mesure d'audience | aucune · Plausible/Umami auto-hébergé | **aucune** : pas de cookie, pas de bandeau |
+| Hébergement | **à décider** | le plan reste **agnostique** : aucun lot ne dépend d'un hébergeur ; les deux jeux de configuration (T13a `_headers`, T13b nginx) sont prêts à être choisis |
+| Domaine | **à décider** | idem : rien à coder ; le nom n'apparaît que dans les mentions légales (T16) et la procédure de déploiement (T17) |
+| Dons | **particulier, PayPal seul** dans un premier temps | lien PayPal hébergé unique (`DONATION_URL`) ; Liberapay / Stripe restent au backlog (T9) ; pas de reçu fiscal, pas de TVA |
+| Statut | **particulier** | mentions légales allégées (nom + contact, pas d'adresse professionnelle) ; libellé « don libre, sans contrepartie » obligatoire ; les dons restent un revenu à déclarer le cas échéant |
+| Mesure d'audience | **aucune** | pas de cookie, pas de bandeau de consentement, `connect-src 'self'` inchangé |
 | Numérotation | `2.4.0` sauté volontairement | déjà déclaré dans `ALLOWED_SKIPS` |
+
+> **Aucune décision d'hébergement ne bloque le code** : les lots A, B et C.1–C.4 se font en local ; seuls
+> T13 (choix du jeu d'en-têtes), T17 (procédure) et T18 (surveillance) attendent l'hébergeur et le domaine.
+
 
 ## 2. Lot A — Version web (v2.6.0, ≈ 1 j)
 
@@ -71,12 +75,12 @@ calculés dans le navigateur, sans backend, sans compte, sans upload.
 ### T8. Encart + modal « Soutenir le projet »
 - **Objectif** : expliquer le don, sans pression ni contrepartie.
 - **Fichiers** : `index.html` (section dans `#view-concept`, modal `#donate-modal` calqué sur `#changelog-modal`), `src/app.js` (`openDonateModal` / `closeDonateModal` ajoutés à l'API `window`).
-- **Contenu** : projet libre et non médical, dons libres sans contrepartie, alternatives (Liberapay / Stripe), contact, aucune donnée collectée.
+- **Contenu** : projet libre et non médical, don libre **sans contrepartie**, aucun reçu fiscal (statut particulier), contact, aucune donnée collectée.
 - **Recette** : ouverture/fermeture clavier (`Échap`), focus piégé comme les autres modals, textes FR.
 
-### T9. Alternatives de paiement
-- **Objectif** : ne pas dépendre d'un seul prestataire.
-- **Fichiers** : `src/app.js` (`DONATION_LINKS` : `{ paypal, liberapay, stripe }`, seuls les non-vides s'affichent).
+### T9. Alternatives de paiement — **backlog** (décision : PayPal seul d'abord)
+- **Objectif** : pouvoir ajouter Liberapay / Stripe sans retoucher la mise en page.
+- **Fichiers (plus tard)** : `src/app.js` (`DONATION_LINKS` : `{ paypal, liberapay, stripe }`, seuls les non-vides s'affichent).
 - **Recette** : 1, 2 puis 3 liens configurés → mise en page stable.
 
 ### T10. Sécurité du lien
@@ -128,9 +132,9 @@ calculés dans le navigateur, sans backend, sans compte, sans upload.
 - `--deps` : `npm.cmd outdated --json` + `npm.cmd audit --omit=dev --json` (npm bloqué en direct sous PowerShell, mais `npm.cmd` fonctionne via `spawnSync`), avec liste d'exceptions justifiées.
 - **Recette** : les deux modes échouent volontairement quand on retire un artefact, puis passent une fois rétabli.
 
-### T16. Légal & RGPD
+### T16. Légal & RGPD — éditeur **particulier**
 - **Fichiers** : `index.html` (`#legal-modal`, `#privacy-modal`), liens dans le pied de page et dans « Mentions & Sécurité ».
-- **Contenu** : éditeur, hébergeur, contact ; **aucune donnée collectée, aucun cookie, aucun compte** ; `localStorage` local effaçable ; disclaimer non médical rappelé ; texte du don (libre, sans contrepartie).
+- **Contenu** : nom de l'éditeur particulier + moyen de contact (pas d'adresse professionnelle), hébergeur (complété quand il sera choisi) ; **aucune donnée collectée, aucun cookie, aucun compte** ; `localStorage` local effaçable ; disclaimer non médical rappelé ; texte du don : libre, sans contrepartie, **aucun reçu fiscal**.
 - **Recette** : accessibles au clavier, `Échap` ferme, aucune requête déclenchée à l'ouverture.
 
 ### T17. Procédure de déploiement
@@ -171,10 +175,10 @@ Recette serveur : `curl -I`, SSL Labs A+, redirection 301, cache `immutable` sur
 
 | Fichier | Rôle |
 | --- | --- |
-| `public/_headers` | en-têtes de sécurité (Netlify / Cloudflare Pages) |
+| `public/_headers` | en-têtes de sécurité *(si hébergement managé)* |
 | `public/.well-known/security.txt` | contact sécurité (RFC 9116) |
-| `deploy/nginx/ergosculpt.conf` | vhost TLS + en-têtes + cache |
-| `docs/deploy-web.md` | procédure de mise en ligne et de rollback |
+| `deploy/nginx/ergosculpt.conf` | vhost TLS + en-têtes + cache *(si VPS nginx)* |
+| `docs/deploy-web.md` | procédure de mise en ligne et de rollback *(complétée après choix de l'hébergeur)* |
 | `vite.config.js` (modifié) | plugin CSP au build |
 | `electron/main.cjs` (modifié) | sandbox, permissions, réseau, `openExternal` |
 | `index.html` + `src/app.js` (modifiés) | bouton et modal Dons, textes web, `data-action` |
@@ -189,11 +193,11 @@ Aucune dépendance npm ajoutée.
 | Refonte `on*=` → `data-action` : un contrôle oublié | liste de 31 actions, recette exhaustive, garde-fou `release-check --web` (zéro `on*=`) |
 | CSP cassant un export (`blob:`) ou une police | recette des 3 exports sous CSP, `blob:` autorisé, polices auto-hébergées |
 | Migration `three` : couleurs / ombres | captures avant/après, branche dédiée, retour arrière |
-| Fiscalité des dons | trancher le statut avant d'afficher le bouton |
+| Fiscalité des dons (statut particulier) | pas de reçu fiscal annoncé, libellé « don libre sans contrepartie », montants laissés à l'appréciation de l'utilisateur |
 | Deux cibles divergentes | une seule base, `release-check` commun, aucun code conditionnel hors T1/T2/T3 |
 | CSP meta ignorée en `file://` | test sur l'exe ; si nécessaire, injecter aussi par `onHeadersReceived` |
 
 ## 9. Hors périmètre (backlog)
 
 PWA / hors-ligne, comptes utilisateurs, paiement in-app, mesure d'audience, backend de partage de modèles,
-Click & Print.
+Click & Print, Liberapay / Stripe (T9 — PayPal seul dans un premier temps).

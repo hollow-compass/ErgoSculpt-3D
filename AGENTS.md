@@ -11,7 +11,7 @@
 - Never committed (`.gitignore`): `node_modules/`, `dist/`, `release/`, `build/`, `coverage/`, `*.tsbuildinfo`, `codemap.md`.
 - `codemap.md` is **generated**: after a structural change run `node scripts/generate-codemap.cjs --check` (exit 1 = stale), regenerate — do not commit the map.
 - `pre-commit` hook (`.githooks/`): blocks any commit while `codemap.md` is stale. Regenerate instead of bypassing with `--no-verify`.
-- **Commit scope**: never leave work uncommitted — in this repo **and** in every sibling project under `I:\IA Apps` (Bac3D-Studio, CityZ, World 3D, Y.A.A.G). At the end of a session, `git status` must be clean everywhere; commit each project in its own repo with its own message.
+- **Commit scope**: only this repository. Work stays uncommitted nowhere: at the end of a session `git status` is clean here. Sibling projects under `I:\IA Apps` are out of scope.
 
 ## What it is
 Electron portable app generating 3D print assets (.STL/.3MF) for "bien-être / détente musculaire" accessories; 6 zones (neck, shoulders, lumbar, foot, forearm, legs) x 2 modes (self / partner).
