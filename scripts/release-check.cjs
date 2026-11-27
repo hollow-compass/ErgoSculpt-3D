@@ -307,17 +307,19 @@ if (wantWeb) {
     if (dynamicCode.length) fail('Code dynamique', `eval / new Function dans ${dynamicCode.join(', ')}`);
     else pass('Code dynamique', 'aucun eval / new Function');
 
-    // Seuls les espaces de noms XML sont autorisés : toute autre URL serait une
-    // dépendance réseau (contraire au « 100 % hors-ligne » et à connect-src 'self').
+    // Seuls les espaces de noms XML et les liens de don (ouverture externe, jamais
+    // chargés comme ressource) sont autorisés : toute autre URL serait une dépendance
+    // réseau (contraire au « 100 % hors-ligne » et à connect-src 'self').
     const NAMESPACE_OK = /^https?:\/\/(www\.w3\.org|schemas\.(microsoft|openxmlformats|xmlsoap)\.(com|org))\//;
+    const DONATION_LINK_OK = /^https:\/\/(www\.)?(paypal\.com|paypal\.me|liberapay\.com|buy\.stripe\.com)\//;
     const external = new Set();
     for (const { s } of bundleSource) {
       for (const m of s.matchAll(/https?:\/\/[^\s"'`)<]+/g)) {
-        if (!NAMESPACE_OK.test(m[0])) external.add(m[0]);
+        if (!NAMESPACE_OK.test(m[0]) && !DONATION_LINK_OK.test(m[0])) external.add(m[0]);
       }
     }
     if (external.size) fail('Dépendances externes', [...external].slice(0, 4).join(', '));
-    else pass('Aucune URL externe', 'seuls les espaces de noms XML');
+    else pass('Aucune URL externe', 'espaces de noms XML + liens de don uniquement');
 
     // Fichiers de serveur facultatifs (lot C.2) : vérifiés seulement s'ils existent.
     if (exists('public/_headers')) {

@@ -128,8 +128,9 @@ Ce document suit les évolutions d'**ErgoSculpt 3D** jusqu'à la version **v2.5.
 - [ ] **PWA (backlog, sous condition)** : manifest + service worker *cache-first* du shell + toast de mise à jour. À déclencher seulement si les visites mobiles/tablette deviennent significatives ou si l'installation est demandée — sinon la version web suffit. À faire après C.2 (en-têtes) pour ne pas mêler cache et certificats dans les tests.
 
 ### 5.2 Bouton « Dons »
-- [ ] Lien **statique** PayPal hébergé (aucun SDK, aucun cookie, aucun script tiers), masqué si l’URL n’est pas configurée — **statut particulier, PayPal seul dans un premier temps**.
-- [ ] Encart « Soutenir le projet » dans l’en-tête et « À propos & Sécurité » : don libre, sans contrepartie, sans reçu fiscal, projet non médical.
+- [x] v2.8.0 — **trois points d’entrée** (icône ♥ dans l’en-tête, carte « Soutenir le projet », modal) vers **un seul lien statique `https://`** : aucun SDK, aucun cookie, aucun script tiers ; masqués tant qu’aucune URL n’est configurée (`DONATION_URL`).
+- [x] v2.8.0 — modal de cadrage : don libre **sans contrepartie**, aucun reçu fiscal (éditeur particulier), paiement hors application, aucune donnée collectée.
+- [ ] Fournir l’**URL PayPal** (`DONATION_URL`) → activation immédiate (v2.8.1).
 - [ ] Backlog : Liberapay / Stripe (mise en page prévue pour plusieurs liens).
 
 ### 5.3 Durcissement sécurité

@@ -4,6 +4,28 @@ Toutes les évolutions notables d'**ErgoSculpt 3D** sont documentées dans ce fi
 
 ---
 
+## [2.8.0] — 2026-11-27 — Soutenir le projet : interface de don prête, sans SDK
+
+### Trois points d'entrée, un seul lien
+- Une carte **« Soutenir le projet »** dans l'onglet *À propos & Sécurité*, une **modal** détaillée et une **icône ♥** dans l'en-tête : toutes pointent vers la même URL, ouverte dans un nouvel onglet avec `rel="noopener noreferrer"`.
+- Aucun SDK, aucun script tiers, aucun cookie, aucune mesure : simple lien `https://`. Le paiement se fait chez PayPal, **hors de l'application** — aucune donnée personnelle n'est collectée ici.
+- La modal précise le cadre : **don libre, sans contrepartie**, aucun reçu fiscal (éditeur particulier), projet non médical.
+
+### Dormant par défaut, activable en une ligne
+- Tant que `DONATION_URL` est vide, **les trois surfaces restent masquées** (aucun bouton mort) et l'ouverture programmatique de la modal est ignorée.
+- Seules les URL **`https://`** sont acceptées : la valeur est une constante du bundle, jamais lue depuis l'URL de la page. Une valeur invalide est refusée avec un avertissement en console.
+
+### En-tête réorganisé
+- Le bouton de don est une **icône compacte** (34 px) : les onglets *Studio 3D* / *À propos & Sécurité* tiennent sur une ligne (`whitespace-nowrap`) et le texte de la pastille « version web » n'apparaît qu'à partir de `xl`.
+- Aucun débordement horizontal à 1 500 px ; en dessous, les libellés se replient comme avant.
+
+### Vérifications
+- Avec une URL temporaire : bouton visible, carte visible, modal ouverte, `href` en `https://`, `rel="noopener noreferrer"`, fermeture par `Échap` **et** par clic sur le fond, **0 violation CSP**, 0 erreur console.
+- URL vidée : les trois surfaces sont masquées, `window.openDonateModal()` n'a aucun effet, aucun avertissement.
+- `release-check --web` : les liens de don (PayPal, Liberapay, Stripe) ne sont plus comptés comme dépendances externes ; `node --test` 37/37.
+
+---
+
 ## [2.7.1] — 2026-11-27 — Bundle allégé de moitié : polices latines uniquement
 
 ### Polices

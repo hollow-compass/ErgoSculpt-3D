@@ -291,6 +291,52 @@ import { setGeometryMaterial } from './geometry/material.js';
 
     /**
      * ============================================================================
+     * SOUTIEN DU PROJET (lien statique, aucun SDK, aucun cookie)
+     * ============================================================================
+     * Renseigner ici l'URL PayPal hébergée (ou `paypal.me/<compte>`) pour afficher le
+     * bouton d'en-tête, la carte « Soutenir le projet » et la modal associée.
+     * Laissée vide : aucune interface de don n'apparaît (aucun bouton mort).
+     * Seules les URL `https://` sont acceptées — la valeur est une constante du bundle,
+     * jamais lue depuis l'URL de la page (aucune injection possible).
+     */
+    const DONATION_URL = '';
+
+    function initDonation() {
+      if (typeof document === 'undefined') return;
+      const url = DONATION_URL.trim();
+      if (!url) return;
+      if (!/^https:\/\/[^\s"'<>]+$/i.test(url)) {
+        console.warn('[Don] URL ignorée : seules les URL https:// sont acceptées.');
+        return;
+      }
+      const btn = document.getElementById('btn-donate');
+      if (btn) {
+        btn.href = url;
+        btn.classList.remove('hidden');
+        btn.classList.add('inline-flex');
+      }
+      const modalLink = document.getElementById('donate-modal-link');
+      if (modalLink) modalLink.href = url;
+      const section = document.getElementById('donate-section');
+      if (section) {
+        section.classList.remove('hidden');
+        section.classList.add('flex');
+      }
+    }
+
+    function openDonateModal() {
+      if (!DONATION_URL.trim()) return;
+      const modal = document.getElementById('donate-modal');
+      if (modal) modal.classList.remove('hidden');
+    }
+
+    function closeDonateModal() {
+      const modal = document.getElementById('donate-modal');
+      if (modal) modal.classList.add('hidden');
+    }
+
+    /**
+     * ============================================================================
      * DAY / NIGHT THEME CONTROLLER
      * ============================================================================
      */
@@ -4290,6 +4336,7 @@ ${buildItemsXml.join('\n')}
         closeSlicerModal();
         closeStlParamsModal();
         closePlateModal();
+        closeDonateModal();
       });
     }
 
@@ -4312,6 +4359,7 @@ ${buildItemsXml.join('\n')}
     if (typeof window !== 'undefined') {
       window.addEventListener('DOMContentLoaded', async () => {
         initRuntimeChrome();
+        initDonation();
         await loadPersistedSettings();
         initTheme();
         renderChangelog();
@@ -4345,6 +4393,7 @@ ${buildItemsXml.join('\n')}
 const UI_ACTIONS = {
   applyPlateSize,
   closeChangelogModal,
+  closeDonateModal,
   closePlateModal,
   closeSlicerModal,
   closeStlParamsModal,
@@ -4356,6 +4405,7 @@ const UI_ACTIONS = {
   dismissWebPill,
   handleExportClick,
   openChangelogModal,
+  openDonateModal,
   openPlateModal,
   refreshPlateReportFromInputs,
   resetCamera,

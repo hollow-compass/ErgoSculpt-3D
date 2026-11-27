@@ -39,7 +39,7 @@ calculés dans le navigateur, sans backend, sans compte, sans upload.
 | C.1 — CSP + Electron | T11, T12, T14, T15 (`--web`) | **v2.6.0** | ✅ livré |
 | A — version web | T1–T5 | **v2.7.0** | ✅ livré |
 | C.2 — en-têtes, consentement, légal | T13, T16, T18–T22 | v2.9.0 | en attente hébergeur / domaine |
-| B — dons | T7–T10 | v2.8.0 | à faire |
+| B — dons | T7–T10 | **v2.8.0** | ✅ livré (URL PayPal à fournir) |
 | D — socle | T23, T24 | v2.10.0 | à faire |
 | T15 (`--deps`) | reste de T15 | — | à faire avec le lot D |
 
@@ -78,13 +78,13 @@ calculés dans le navigateur, sans backend, sans compte, sans upload.
 
 ## 3. Lot B — Bouton « Dons » (v2.8.0, ≈ 0,5–1 j)
 
-### T7. Lien statique, zéro SDK
+### T7. Lien statique, zéro SDK — ✅ v2.8.0
 - **Objectif** : encaisser un don sans introduire un script tiers (CSP intacte, aucun cookie).
 - **Fichiers** : `src/app.js` (constante `DONATION_URL`, vide par défaut), `index.html` (`<a id="btn-donate">` dans l'en-tête, après le bouton Plateau).
 - **Règles** : `target="_blank" rel="noopener noreferrer"` ; `hidden` si `DONATION_URL` est vide ; libellé FR « Soutenir le projet » ; `aria-label` explicite.
 - **Recette** : URL vide → aucun bouton ; URL renseignée → ouverture dans un onglet, aucun script chargé (onglet Réseau : 1 document, 0 requête tierce).
 
-### T8. Encart + modal « Soutenir le projet »
+### T8. Encart + modal « Soutenir le projet » — ✅ v2.8.0
 - **Objectif** : expliquer le don, sans pression ni contrepartie.
 - **Fichiers** : `index.html` (section dans `#view-concept`, modal `#donate-modal` calqué sur `#changelog-modal`), `src/app.js` (`openDonateModal` / `closeDonateModal` ajoutés à l'API `window`).
 - **Contenu** : projet libre et non médical, don libre **sans contrepartie**, aucun reçu fiscal (statut particulier), contact, aucune donnée collectée.
@@ -95,8 +95,8 @@ calculés dans le navigateur, sans backend, sans compte, sans upload.
 - **Fichiers (plus tard)** : `src/app.js` (`DONATION_LINKS` : `{ paypal, liberapay, stripe }`, seuls les non-vides s'affichent).
 - **Recette** : 1, 2 puis 3 liens configurés → mise en page stable.
 
-### T10. Sécurité du lien
-- **Contrôles** : aucun paramètre lu depuis l'URL (`location.search`) dans les liens, domaine en dur, pas de `javascript:` possible ; `release-check --web` vérifie qu'aucune URL de don n'est injectée par `location`.
+### T10. Sécurité du lien — ✅ v2.8.0
+- **Contrôles** : constante du bundle (jamais `location.search`), schéma `https://` imposé, valeur invalide ignorée avec avertissement ; `release-check --web` autorise explicitement les hôtes de don (PayPal, Liberapay, Stripe) sans les compter comme dépendances réseau.
 
 ## 4. Lot C — Durcissement, statistiques & RGPD (C.1 ✅ v2.6.0 · C.2 v2.9.0, ≈ 2 j)
 
