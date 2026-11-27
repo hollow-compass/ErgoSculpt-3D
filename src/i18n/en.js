@@ -55,7 +55,6 @@ export default {
   "Large (L)": "Large (L)",
   "Texture de surface": "Surface texture",
   "Lisse": "Smooth",
-  "Lisse (Huile / Glisse)": "Smooth (oil / glide)",
   "Ondulée": "Wavy",
   "Texturée": "Textured",
   "Points d'appui": "Contact points",
@@ -138,7 +137,6 @@ export default {
   "Fermer": "Close",
   "Automatique": "Automatic",
   "Vérifier que le modèle rentre avant d’exporter": "Check the model fits before exporting",
-  "Nouveau plateau": "New plate",
 
   // ── Sécurité / à propos ─────────────────────────────────────────────────
   "Bonnes pratiques & Sécurité": "Best practices & safety",
@@ -225,27 +223,6 @@ export default {
   "Tenez la prise centrale et déplacez lentement les deux embouts arrondis sur les muscles des cuisses ou des mollets. Évitez les genoux et adaptez la pression au confort de la personne.": "Hold the centre grip and move both rounded tips slowly over the thigh or calf muscles. Avoid the knees and adjust pressure to the person's comfort.",
 
   // ── Phrases à balisage (traduites d'un bloc) ─────────────────────────────
-  "Le format .STL ne contient que la géométrie 3D brute. Les paramètres affichés sont indicatifs et restent à saisir dans le slicer. Ces paramètres, matériaux et indications de supports ne sont pas validés par des essais mécaniques. Contrôlez la géométrie et les supports dans votre slicer avant fabrication; la validation des arêtes ne détecte pas toutes les intersections et ne certifie pas la pièce.": "The .STL format only contains raw 3D geometry. The displayed settings are indicative and must be entered in the slicer. These parameters, materials and support indications are not validated by mechanical testing. Check the geometry and supports in your slicer before manufacturing; edge validation does not detect every intersection and does not certify the part.",
-  "Unité du maillage : Millimètres (mm)": "Mesh unit: Millimetres (mm)",
-  "Appuyez sur Échap pour fermer": "Press Esc to close",
-  "Don libre : aucun montant imposé, aucune contrepartie.": "Free donation: no set amount, nothing in return.",
-  "Aucun reçu fiscal (éditeur particulier).": "No tax receipt (individual publisher).",
-  "Le paiement se fait sur PayPal, en dehors de l'application : aucune donnée personnelle n'est collectée ici.": "Payment is handled by PayPal, outside the application: no personal data is collected here.",
-  "Accessoires de confort non médicaux (non certifiés CE médical). La manipulation thérapeutique relève exclusivement des professionnels de santé qualifiés.": "Non-medical comfort accessories (not CE medical certified). Therapeutic manipulation is strictly reserved for qualified health professionals.",
-  "Vis mâle en plastique dur sur le corps (PLA+/PETG) • Taraudage femelle dans l'embout souple TPU (pas 2,4 mm à 45°, sans supports).": "Hard plastic male thread on the body (PLA+/PETG) • Female thread in the soft TPU tip (2.4 mm pitch at 45°, no supports).",
-  "ErgoSculpt 3D génère des accessoires de bien-être non médicaux. Cochez les 3 engagements ci-dessous pour débloquer le téléchargement des fichiers 3D :": "ErgoSculpt 3D generates non-medical wellness accessories. Tick the 3 commitments below to unlock the 3D file download:",
-  "Usage bien-être uniquement (Non-médical) : Les actes thérapeutiques relèvent exclusivement des professionnels de santé (masseurs-kinésithérapeutes, médecins). En cas de douleur aiguë ou persistante, je consulte un professionnel.": "Wellness use only (non-medical): Therapeutic actions are strictly reserved for health professionals (massage therapists, doctors). For acute or persistent pain, I consult a professional.",
-  "Respect des contre-indications anatomiques : Aucune pression directe sur les os (colonne vertébrale, omoplates), l'avant du cou, les zones inflammées, plaies ou varices ; arrêt immédiat en cas de douleur vive ou d'engourdissement.": "Respect for anatomical contraindications: No direct pressure on bones (spine, shoulder blades), the front of the neck, inflamed areas, wounds or varicose veins; stop immediately in case of sharp pain or numbness.",
-  "Responsabilité d'impression 3D & d'hygiène : J'assume le choix du filament, la solidité de l'impression (remplissage ≥ 30 %, parois épaisses) et le nettoyage des surfaces en contact avec la peau.": "3D printing & hygiene responsibility: I take responsibility for filament choice, print strength (infill ≥ 30%, thick walls) and cleaning of skin-contact surfaces.",
-  "Info .STL : Ce format n'embarque pas les réglages d'impression — pensez à saisir 4 périmètres et 35% Gyroïde dans votre slicer.": "Info .STL: This format does not carry print settings — remember to enter 4 perimeters and 35% Gyroid in your slicer.",
-  "Validez les 3 cases Mentions & Sécurité ci-dessus pour activer le téléchargement.": "Tick the 3 Terms & Safety boxes above to enable downloading.",
-  "Fichier numérique à usage personnel de bien-être. Relire les conditions de sécurité.": "Digital file for personal wellness use. Review the safety conditions.",
-  "Réservé au bien-être : Cet objet n'est pas un dispositif médical. Seuls les professionnels de santé (kinésithérapeutes, médecins) sont habilités à réaliser des soins thérapeutiques.": "Wellness use only: This object is not a medical device. Only health professionals (physiotherapists, doctors) are authorised to provide therapeutic care.",
-  "Zones interdites : N'appuyez jamais directement sur la colonne vertébrale, les os, l'avant du cou, une blessure récente ou une zone inflammée.": "Forbidden areas: Never press directly on the spine, bones, the front of the neck, a recent injury or an inflamed area.",
-  "Solidité d'impression : Respectez impérativement le taux de remplissage indiqué (≥ 30–45 %) et au moins 4 périmètres de paroi afin d'éviter toute casse sous contrainte.": "Print strength: Always respect the recommended infill (≥ 30–45%) and at least 4 wall perimeters to avoid breakage under load.",
-  "ErgoSculpt 3D vous permet de créer des accessoires de détente musculaire, relaxation et récupération sportive à imprimer chez vous. Ce sont des objets de confort du quotidien, pas du matériel médical.": "ErgoSculpt 3D lets you create muscle-relaxation, relaxation and sports-recovery accessories to print at home. They are everyday comfort objects, not medical equipment.",
-  "Vous imprimez les fichiers .STL ou .3MF vous-même : les réglages affichés sont indicatifs et ne garantissent pas la solidité. Vérifiez la géométrie, les supports, les réglages et la pièce imprimée avant usage; nettoyez-la régulièrement.": "You print the .STL or .3MF files yourself: the displayed settings are indicative and do not guarantee strength. Check the geometry, supports, settings and the printed part before use; clean it regularly.",
-  "♥ Soutenir": "♥ Support",
 
   // ── Libellés techniques et pilules ──────────────────────────────────────
   "Mode Auto-Massage": "Self-massage mode",
@@ -255,12 +232,10 @@ export default {
   "4 parois min.": "4 walls min.",
   "0 / 3 validés": "0 / 3 accepted",
   "4 périmètres min. (≈ 1,6 mm)": "4 perimeters min. (≈ 1.6 mm)",
-  "4 périmètres et 35% Gyroïde": "4 perimeters and 35% Gyroid",
   "4 périmètres et 30% Gyroïde": "4 perimeters and 30% Gyroid",
   "30% Gyroïde": "30% Gyroid",
   "35% Gyroïde": "35% Gyroid",
   "40% Gyroïde": "40% Gyroid",
-  "PLA+ • 4 parois • 0,16–0,20 mm": "PLA+ • 4 walls • 0.16–0.20 mm",
   "TPU 95A/85A • 3 parois • 15–20% Gyroïde": "TPU 95A/85A • 3 walls • 15–20% Gyroid",
   "4 parois • 30% Gyroïde • mm": "4 walls • 30% Gyroid • mm",
   "0,20 mm (buse 0,4 mm)": "0.20 mm (0.4 mm nozzle)",
@@ -346,20 +321,12 @@ export default {
   "Le format": "The",
   "ne contient que la géométrie 3D brute. Les paramètres affichés sont indicatifs et restent à saisir dans le slicer.": "format only contains raw 3D geometry. The displayed settings are indicative and must be entered in the slicer.",
   "Ces paramètres, matériaux et indications de supports ne sont pas validés par des essais mécaniques. Contrôlez la géométrie et les supports dans votre slicer avant fabrication; la validation des arêtes ne détecte pas toutes les intersections et ne certifie pas la pièce.": "These parameters, materials and support indications are not validated by mechanical testing. Check the geometry and supports in your slicer before manufacturing; edge validation does not detect every intersection and does not certify the part.",
-  "Coupe longitudinale 360° + 3 goupilles d’alignement Ø 6 mm :": "360° longitudinal cut + 3 Ø 6 mm alignment dowels:",
-  "Coupe longitudinale 360° + 4 goupilles d’alignement Ø 6 mm :": "360° longitudinal cut + 4 Ø 6 mm alignment dowels:",
-  "Les 2 moitiés reposent à plat sur leur plan de coupe (0 support) et retrouvent une forme parfaitement arrondie des deux côtés après collage. Chaque moitié est percée de 3 logements cylindriques répartis sur toute la longueur (base, milieu et extrémités), traversés par une goupille Ø 6 mm : un cylindre n’a aucun sens de montage, impossible de se tromper.": "Both halves lie flat on their cut plane (no supports) and regain a perfectly round shape on both sides after gluing. Each half is drilled with 3 cylindrical sockets along its whole length (base, middle and ends), joined by a Ø 6 mm dowel: a cylinder has no mounting direction, so it cannot be assembled wrong.",
-  "Les 2 moitiés reposent à plat sur leur plan de coupe (0 support) et retrouvent une forme parfaitement arrondie des deux côtés après collage. Chaque moitié est percée de 4 logements cylindriques répartis sur toute la longueur (base, milieu et extrémités), traversés par une goupille Ø 6 mm : un cylindre n’a aucun sens de montage, impossible de se tromper.": "Both halves lie flat on their cut plane (no supports) and regain a perfectly round shape on both sides after gluing. Each half is drilled with 4 cylindrical sockets along its whole length (base, middle and ends), joined by a Ø 6 mm dowel: a cylinder has no mounting direction, so it cannot be assembled wrong.",
   "Coupe transversale + goupille centrale à clé anti-rotation :": "Transverse cut + central dowel with anti-rotation key:",
   "2 moitiés posées sur leur grande section centrale plate (extrémités 100 % sphériques, 0 support) centrées par une goupille cannelée. La goupille et le logement portent un plat (section en D) : les 2 moitiés ne peuvent plus être collées de travers, le vrillage est impossible.": "both halves rest on their large flat central section (100% spherical ends, no supports), centred by a fluted dowel. The dowel and socket both have a flat (D-shaped section): the halves can no longer be glued crooked, twisting is impossible.",
   "Déjà optimal sans collage :": "Already optimal without gluing:",
   "Ce modèle repose déjà sur une base 100 % plate (ou est déjà modulaire en 3 pièces vissées) sans aucun support.": "this model already rests on a 100% flat base (or is already modular in 3 screw-on parts) with no supports at all.",
 
   // ── Panneau de découpe (texte dynamique à balisage) ─────────────────────
-  "Coupe longitudinale 360° + 3 goupilles d’alignement Ø 6 mm : Les 2 moitiés reposent à plat sur leur plan de coupe (0 support) et retrouvent une forme parfaitement arrondie des deux côtés après collage. Chaque moitié est percée de 3 logements cylindriques répartis sur toute la longueur (base, milieu et extrémités), traversés par une goupille Ø 6 mm : un cylindre n’a aucun sens de montage, impossible de se tromper.": "360° longitudinal cut + 3 Ø 6 mm alignment dowels: both halves lie flat on their cut plane (no supports) and regain a perfectly round shape on both sides after gluing. Each half is drilled with 3 cylindrical sockets along its whole length (base, middle and ends), joined by a Ø 6 mm dowel: a cylinder has no mounting direction, so it cannot be assembled wrong.",
-  "Coupe longitudinale 360° + 4 goupilles d’alignement Ø 6 mm : Les 2 moitiés reposent à plat sur leur plan de coupe (0 support) et retrouvent une forme parfaitement arrondie des deux côtés après collage. Chaque moitié est percée de 4 logements cylindriques répartis sur toute la longueur (base, milieu et extrémités), traversés par une goupille Ø 6 mm : un cylindre n’a aucun sens de montage, impossible de se tromper.": "360° longitudinal cut + 4 Ø 6 mm alignment dowels: both halves lie flat on their cut plane (no supports) and regain a perfectly round shape on both sides after gluing. Each half is drilled with 4 cylindrical sockets along its whole length (base, middle and ends), joined by a Ø 6 mm dowel: a cylinder has no mounting direction, so it cannot be assembled wrong.",
-  "Coupe transversale + goupille centrale à clé anti-rotation : 2 moitiés posées sur leur grande section centrale plate (extrémités 100 % sphériques, 0 support) centrées par une goupille cannelée. La goupille et le logement portent un plat (section en D) : les 2 moitiés ne peuvent plus être collées de travers, le vrillage est impossible.": "Transverse cut + central dowel with anti-rotation key: both halves rest on their large flat central section (100% spherical ends, no supports), centred by a fluted dowel. The dowel and socket both have a flat (D-shaped section): the halves can no longer be glued crooked, twisting is impossible.",
-  "Déjà optimal sans collage : Ce modèle repose déjà sur une base 100 % plate (ou est déjà modulaire en 3 pièces vissées) sans aucun support.": "Already optimal without gluing: this model already rests on a 100% flat base (or is already modular in 3 screw-on parts) with no supports at all.",
 
   // ── Modales d’export, archives et toasts (v2.13.2) ───────────────────
   "goupille centrale à clé": "keyed centre pin",
