@@ -32,7 +32,7 @@ Electron portable app generating 3D print assets (.STL/.3MF) for "bien-être / d
 `node scripts/release-check.cjs` must be green **before** the build (docs, scripts, temp files, tests) and again with `--release --no-tests` after `scripts/clean-release.cjs` (exe + `release/documentation/`). It fails on any divergence, so a forgotten doc is caught at build time instead of at release time.
 
 ## Gotchas
-- `src/app.js` is ~5 630 lines: everything (state, theme, safety, Three.js scene, geometry engine, exports) lives in that one file. Use `codemap.md` §3/§4/§5 instead of scrolling it.
+- `src/app.js` is ~5 900 lines (exact count in `codemap.md` §2): everything (state, theme, safety, Three.js scene, geometry engine, exports) lives in that one file. Use `codemap.md` §3/§4/§5 instead of scrolling it.
 - `src/app.js` runs in the browser (`window`, `document`, `localStorage`); its `window` usages are guarded, so it can be imported by Node for geometry regression tests (it exports its geometry generators: `createSculptedTube`, `createAlignmentDowelMesh`, `appendSocketRings`, `findBlockedDowelsInPieces`… — see codemap §7 for the full list).
 - Exports are blocked by `validateExportUnits()` → `validateTriangleMesh()` (tolerance 1e-5 mm; open / non-manifold / degenerate triangles).
 - UI text must stay in French; avoid `alert()`/`confirm()` (use modals + `showToast`).

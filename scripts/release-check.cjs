@@ -73,15 +73,41 @@ if (!readme.includes(notesFile)) {
   pass('Liens du README', 'notes de version + exe de la version courante');
 }
 
+// Chaque notes de version doit avoir son entrée dans le CHANGELOG (pas de note orpheline)
+const changelogVersions = new Set(
+  [...read('CHANGELOG.md').matchAll(/^##\s*\[([^\]]+)\]/gm)].map((m) => m[1])
+);
+const notesVersions = fs
+  .readdirSync(root)
+  .map((n) => (n.match(/^RELEASE_NOTES_v(.+)\.md$/) || [])[1])
+  .filter(Boolean);
+const orphanNotes = notesVersions.filter((v) => !changelogVersions.has(v));
+if (orphanNotes.length) {
+  fail('Notes sans entrée de CHANGELOG', orphanNotes.map((v) => `RELEASE_NOTES_v${v}.md`).join(', '));
+} else {
+  pass('Notes de version ↔ CHANGELOG', `${notesVersions.length} version(s) documentée(s)`);
+}
+
 // --- 2. Syntaxe des scripts et modules --------------------------------------
+// Découverte automatique : tout nouveau module (src/**, tests/) est contrôlé sans
+// avoir à tenir une liste à la main.
+const collectJs = (dir, out = []) => {
+  for (const entry of fs.readdirSync(rel(dir), { withFileTypes: true })) {
+    const relPath = `${dir}/${entry.name}`;
+    if (entry.isDirectory()) {
+      if (!SKIP_DIRS.has(entry.name)) collectJs(relPath, out);
+    } else if (entry.name.endsWith('.js')) {
+      out.push(relPath);
+    }
+  }
+  return out;
+};
+
 const syntaxTargets = [
+  ...collectJs('src'),
+  ...collectJs('tests'),
   ...fs.readdirSync(rel('scripts')).filter((n) => n.endsWith('.cjs')).map((n) => `scripts/${n}`),
   ...fs.readdirSync(rel('electron')).filter((n) => n.endsWith('.cjs')).map((n) => `electron/${n}`),
-  'src/app.js',
-  'src/bootstrap.js',
-  'src/changelog.js',
-  'src/data/zones.js',
-  'tests/export.test.js',
   'vite.config.js',
   'tailwind.config.js',
   'postcss.config.js',
