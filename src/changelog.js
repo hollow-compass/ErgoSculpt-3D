@@ -4,6 +4,37 @@ export const APP_VERSION = pkg.version;
 
 export const CHANGELOG = [
   {
+    version: '2.5.1',
+    date: '27 novembre 2026',
+    title: 'Moteur géométrique modulaire et contrôle d’auto-intersection',
+    sections: [
+      {
+        heading: 'Moteur — src/app.js découpé',
+        items: [
+          'Le moteur géométrique quitte src/app.js (5 860 → 4 337 lignes) pour src/geometry/ : briques de maillage fermé, filetage, enveloppes de révolution, tube sculpté, goupilles et noyaux rigides.',
+          'Chaque module est pur (aucun état, aucun accès au DOM) et src/app.js ré-exporte les générateurs : les tests de régression et les appels internes sont inchangés.',
+          'Le matériau des corps rigides est injecté par setGeometryMaterial() (src/geometry/material.js) : les générateurs restent importables hors navigateur.',
+          'Aucun changement visible dans l’interface ni dans la géométrie produite.',
+        ],
+      },
+      {
+        heading: 'Vérification — analyseur d’auto-intersection',
+        items: [
+          'Nouveau module src/export/self-intersection.js : grille spatiale + test triangle-triangle, qui détecte les traversées réelles et les recouvrements coplanaires. Il complète validateTriangleMesh(), qui ne voit ni auto-intersection ni faces qui se chevauchent.',
+          'Les lamelles de tessellation du plan de joint (aire inférieure à 0,001 mm²) sont comptées séparément comme négligeables, pour ne pas signaler un défaut là où il n’y en a pas.',
+          '8 tests dédiés : boîtes qui s’interpénètrent, recouvrement coplanaire, lamelle sous le seuil, tube coupé haut / bas, tube à plat, boss vissé dans les 3 modes, logement percé.',
+        ],
+      },
+      {
+        heading: 'Vérifications',
+        items: [
+          'node --test : 37/37 tests passent (29 existants + 8 nouveaux).',
+          'Recompilation complète vérifiée : vite build OK, release-check 10/10.',
+        ],
+      },
+    ],
+  },
+  {
     version: '2.5.0',
     date: '27 novembre 2026',
     title: 'Taille de plateau : vérifier que le modèle rentre avant d’exporter',
