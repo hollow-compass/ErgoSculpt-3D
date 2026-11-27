@@ -384,12 +384,8 @@ import { setGeometryMaterial } from './geometry/material.js';
     function updateUnitSelector() {
       const select = document.getElementById('unit-select');
       if (!select) return;
-      select.value = getUnitSystem();
-      for (const option of select.options) {
-        const system = { mm: 'metric', in: 'imperial' }[option.value] || option.value;
-        option.textContent = option.value === 'mm' ? 'mm' : 'in';
-        option.value = system;
-      }
+      // Les libellés (`mm` / `in`) et les valeurs (`metric` / `imperial`) sont déjà
+      // posés dans le DOM : ne pas les réécrire, sous peine de perdre l'association.
       select.value = getUnitSystem();
     }
 
