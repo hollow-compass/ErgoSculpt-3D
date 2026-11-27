@@ -4,6 +4,25 @@ Toutes les évolutions notables d'**ErgoSculpt 3D** sont documentées dans ce fi
 
 ---
 
+## [2.13.2] — 2026-11-27 — Modales d'export traduites et réglages simplifiés
+
+### Derniers textes traduits (FR / EN / ES / DE)
+- **Modales d'export** intégralement localisées : listes de pièces, nombre d'objets, bouton `.ZIP`, alertes de plateau, mémo de réglages, confirmations.
+- **Mémo texte des archives** (`.3MF`, `.ZIP`) traduit, nom de fichier compris : `LISEZMOI_Reglages_impression.txt`, `README_Print_Settings.txt`, `LEEME_Ajustes_de_impresion.txt`, `LIESMICH_Druckeinstellungen.txt`.
+- Descriptions et badges des **slicers**, dépassements (« largeur +21 mm »), erreurs d'export et toasts composés localisés.
+
+### Correctif du sélecteur d'unités
+- Le sélecteur affichait **« in » deux fois** : la mise à jour réécrivait la valeur des options, donc `mm` et `in` partageaient le même libellé. Les options du DOM sont conservées.
+
+### Réglages d'interface
+- **Texture de surface** : deux choix (`Lisse`, `Texturée`) ; `Ondulée` est retiré, une valeur à mi-course revient à `Lisse`.
+- Valeur dupliquée **à droite** des curseurs d'arrondi, de gabarit et de texture supprimée (le libellé sous la piste suffit) ; le jeu de filetage garde son relevé chiffré.
+
+### Vérifications
+- `node --test` 52/52 ; `--i18n --strict` : 125 textes vérifiés sur 3 dictionnaires ; recette réelle des modales et des archives en DE, ES, EN.
+
+---
+
 ## [2.13.1] — 2026-11-27 — Contrôle de couverture des traductions
 
 ### Garde-fou `--i18n --strict`

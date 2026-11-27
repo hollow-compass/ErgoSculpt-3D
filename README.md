@@ -1,4 +1,4 @@
-# ErgoSculpt 3D v2.13.1
+# ErgoSculpt 3D v2.13.2
 
 **ErgoSculpt 3D** est un générateur paramétrique 3D d'accessoires de **bien-être, détente musculaire et récupération sportive** imprimables en 3D (`.STL` et `.3MF`), livré sous forme d'exécutable Windows portable **100 % hors-ligne**.
 
@@ -13,10 +13,10 @@
   - **Coupe longitudinale + goupilles d’alignement Ø 6 mm** proposée sur les outils manuels coplanaires (2 extrémités + milieu, **4ᵉ goupille dans la base de la Canne J-Hook** ; logements percés dans les deux plans de joint : aucun sens de montage possible). Les goupilles font **2 × la profondeur du logement − 1 mm** (9 mm pour un logement de 5 mm) : ce jeu axial laisse les 2 faces de collage se plaquer, sans jour visible.
   - **Coupe transversale + goupille cannelée 45°** proposée sur certains modèles de révolution.
   - Conservation automatique en 1 pièce sur les modèles déjà optimaux (*Berceau Sous-Occipital* et rouleaux vissés TPU).
-- **Réglages rapides sur 3 crans exacts** :
-  - *Arrondi des points de contact* (`Large & Doux` · `Équilibré` · `Ciblé & Ferme`)
-  - *Gabarit anatomique* (`Compact (S)` · `Standard (M)` · `Large (L)`)
-  - *Texture de surface* (`Lisse` · `Ondulée` · `Texturée`)
+- **Réglages rapides** :
+  - *Arrondi des points de contact* sur 3 crans (`Large & Doux` · `Équilibré` · `Ciblé & Ferme`)
+  - *Gabarit anatomique* sur 3 crans (`Compact (S)` · `Standard (M)` · `Large (L)`)
+  - *Texture de surface* sur 2 crans (`Lisse` · `Texturée`)
 - **Mode bi-matière `Monobloc | Embouts vissés (TPU)`** :
   - Vis mâle générée dans le corps rigide (PLA+ / PETG, pas hélicoïdal `2,4 mm` à 45°); supports et tolérances doivent être vérifiés avec le slicer et l’imprimante utilisés.
   - **Taraudage femelle dans les embouts / manchons souples TPU** (95A / 85A, bague moletée de serrage à la main, plafond interne conique 45°).
@@ -38,7 +38,7 @@ Les réglages et matériaux affichés sont des recommandations indicatives. La g
 
 ## Utilisation rapide (Windows Portable)
 
-1. Ouvrez le dossier `release/` et double-cliquez sur **`ErgoSculpt-3D-v2.13.1-Portable.exe`**.
+1. Ouvrez le dossier `release/` et double-cliquez sur **`ErgoSculpt-3D-v2.13.2-Portable.exe`**.
 2. Aucune installation ni connexion Internet n'est nécessaire.
 3. Vos préférences d'interface et de configuration sont enregistrées automatiquement dans `settings/settings.json` (les 3 cases de sécurité restent toujours à confirmer avant téléchargement).
 
@@ -46,7 +46,7 @@ Les réglages et matériaux affichés sont des recommandations indicatives. La g
 
 ```text
 release/
-├── ErgoSculpt-3D-v2.13.1-Portable.exe   # Application portable Windows (x64)
+├── ErgoSculpt-3D-v2.13.2-Portable.exe   # Application portable Windows (x64)
 ├── ErgoSculpt-3D.ico                   # Icône Windows dédiée
 ├── README.md                           # Ce guide rapide
 ├── CHANGELOG.md                        # Historique complet des versions
@@ -73,7 +73,7 @@ npm run verify           # Vérifie doc, scripts, fichiers temporaires et tests 
 
 ## Documentation
 
-- [CHANGELOG.md](./CHANGELOG.md) — historique complet (`v1.0.0` → `v2.13.1`).
-- `RELEASE_NOTES_v2.13.1.md` — détail des nouveautés de la version `2.13.1` : à la racine du dépôt, ou dans `documentation/` du dossier portable.
+- [CHANGELOG.md](./CHANGELOG.md) — historique complet (`v1.0.0` → `v2.13.2`).
+- `RELEASE_NOTES_v2.13.2.md` — détail des nouveautés de la version `2.13.2` : à la racine du dépôt, ou dans `documentation/` du dossier portable.
 - `documentation/roadmap.md` — feuille de route produit (livrée dans le dossier portable ; source `docs/roadmap.md` dans le dépôt).
 - `codemap.md` — index de navigation du code (ancres `fichier:ligne`, sections de `src/app.js` et `src/geometry/`, 12 variantes zone × mode, contrat DOM). Généré par `node scripts/generate-codemap.cjs` ; présent dans le dépôt uniquement, non livré avec l'exe.

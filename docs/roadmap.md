@@ -17,7 +17,7 @@ Ce document suit les évolutions d'**ErgoSculpt 3D** jusqu'à la version **v2.5.
 
 - [x] **Identité & Sécurité juridique :** Nom `ErgoSculpt 3D`, bandeau permanent bien-être, encart de précautions et modale de validation obligatoire (3 engagements) avant tout téléchargement.
 - [x] **Moteur 3D paramétrique temps réel :** 12 morphologies distinctes (6 zones × 2 modes : *Auto-massage* vs *Par un proche / Détente à deux*).
-- [x] **Personnalisation en direct :** Arrondi des points de contact, gabarit anatomique (S / M / L), texture de surface (lisse, ondulée, texturée) et aperçu couleur de filament.
+- [x] **Personnalisation en direct :** Arrondi des points de contact, gabarit anatomique (S / M / L), texture de surface (lisse, texturée) et aperçu couleur de filament.
 - [x] **Recommandation dynamique de matériaux :** Bascule automatique singulier/pluriel (*« Matériau recommandé »* vs *« Matériaux recommandés »*) après génération + libre choix du filament par l'utilisateur.
 - [x] **Export `.STL` universel :** Convention de nommage `ErgoSculpt_3D_<Zone>.stl` + modale récapitulative des paramètres manuels à saisir dans le slicer (taux/motif de remplissage, nombre de périmètres, hauteur de couche, supports) avec bouton de copie en 1 clic.
 - [x] **Export `.3MF` :** Modale de sélection et archive avec géométrie millimétrique et mémo indicatif. Aucun réglage de slicer n’est annoncé comme appliqué automatiquement.

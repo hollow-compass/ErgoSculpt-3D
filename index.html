@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ErgoSculpt 3D v2.13.1 — Générateur d'Accessoires de Bien-être & Massage 3D</title>
+  <title>ErgoSculpt 3D v2.13.2 — Générateur d'Accessoires de Bien-être & Massage 3D</title>
   <link rel="icon" type="image/png" href="./icon.png" />
   <script type="module" src="/src/bootstrap.js"></script>
 </head>
@@ -498,7 +498,6 @@
             <div>
               <div class="flex justify-between text-xs font-medium mb-1.5">
                 <span class="text-slate-700 dark:text-slate-300">Arrondi des points de contact</span>
-                <span id="val-intensity" class="font-semibold text-brand-700 dark:text-brand-300">Équilibré</span>
               </div>
               <div class="step-slider-wrap">
                 <div class="step-slider-track"></div>
@@ -520,7 +519,6 @@
             <div>
               <div class="flex justify-between text-xs font-medium mb-1.5">
                 <span class="text-slate-700 dark:text-slate-300">Gabarit anatomique</span>
-                <span id="val-scale" class="font-semibold text-brand-700 dark:text-brand-300">Standard (M)</span>
               </div>
               <div class="step-slider-wrap">
                 <div class="step-slider-track"></div>
@@ -538,25 +536,22 @@
               </div>
             </div>
 
-            <!-- Texture Slider (3 discrete stops) -->
+            <!-- Texture Slider (2 discrete stops) -->
             <div>
               <div class="flex justify-between text-xs font-medium mb-1.5">
                 <span class="text-slate-700 dark:text-slate-300">Texture de surface</span>
-                <span id="val-texture" class="font-semibold text-brand-700 dark:text-brand-300">Lisse (Huile / Glisse)</span>
               </div>
               <div class="step-slider-wrap">
                 <div class="step-slider-track"></div>
                 <div class="step-slider-dots" aria-hidden="true">
                   <span class="step-slider-dot" data-stop="0"></span>
-                  <span class="step-slider-dot" data-stop="1"></span>
                   <span class="step-slider-dot" data-stop="2"></span>
                 </div>
-                <input id="slider-texture" type="range" min="0" max="2" step="1" value="0" class="step-range w-full" aria-label="Texture de surface" data-action="setStepParam" data-event="input" data-value="texture" data-with-value />
+                <input id="slider-texture" type="range" min="0" max="1" step="1" value="0" class="step-range w-full" aria-label="Texture de surface" data-action="setStepParam" data-event="input" data-value="texture" data-with-value />
               </div>
-              <div id="labels-texture" class="grid grid-cols-3 text-[10px] mt-1">
+              <div id="labels-texture" class="grid grid-cols-2 text-[10px] mt-1">
                 <button type="button" data-step-idx="0" data-action="setStepParam" data-value="texture" data-value2="0" class="text-left font-semibold text-brand-700 dark:text-brand-300 transition-colors cursor-pointer">Lisse</button>
-                <button type="button" data-step-idx="1" data-action="setStepParam" data-value="texture" data-value2="1" class="text-center text-slate-400 dark:text-slate-500 hover:text-slate-700 dark:hover:text-slate-200 transition-colors cursor-pointer">Ondulée</button>
-                <button type="button" data-step-idx="2" data-action="setStepParam" data-value="texture" data-value2="2" class="text-right text-slate-400 dark:text-slate-500 hover:text-slate-700 dark:hover:text-slate-200 transition-colors cursor-pointer">Texturée</button>
+                <button type="button" data-step-idx="1" data-action="setStepParam" data-value="texture" data-value2="1" class="text-right text-slate-400 dark:text-slate-500 hover:text-slate-700 dark:hover:text-slate-200 transition-colors cursor-pointer">Texturée</button>
               </div>
             </div>
 

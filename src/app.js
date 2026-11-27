@@ -54,8 +54,8 @@ import { setGeometryMaterial } from './geometry/material.js';
       },
       texture: {
         stateKey: 'texture',
-        values: [0, 50, 100],
-        displayLabels: ['Lisse (Huile / Glisse)', 'Ondulée', 'Texturée'],
+        values: [0, 100],
+        displayLabels: ['Lisse', 'Texturée'],
         sliderId: 'slider-texture',
         valId: 'val-texture',
         labelsId: 'labels-texture',
@@ -73,8 +73,6 @@ import { setGeometryMaterial } from './geometry/material.js';
         inactiveClass: 'text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200'
       }
     };
-
-    const STEP_ALIGN_CLASSES = ['text-left', 'text-center', 'text-right'];
 
     function nearestStepIndex(values, raw) {
       const num = Number(raw);
@@ -98,7 +96,7 @@ import { setGeometryMaterial } from './geometry/material.js';
       unitSystem: 'metric', // unités d'affichage (metric | imperial)
       intensity: 55, // 15 | 55 | 95 (3 crans)
       scale: 100,    // 80 | 100 | 120 (3 crans)
-      texture: 0,    // 0 | 50 | 100 (3 crans)
+      texture: 0,    // 0 | 100 (2 crans)
       assemblyMode: 'monobloc', // 'monobloc' | 'screw'
       splitMode: 'split',      // toujours 2 moitiés à coller (l'option 1 pièce a été retirée)
       threadClearance: 0.25,    // 0.15 | 0.25 | 0.40 mm (3 crans)
@@ -516,8 +514,8 @@ import { setGeometryMaterial } from './geometry/material.js';
       if (!isSafetyValid()) {
         scrollToSafetySection();
         showToast(
-          'Validation requise',
-          'Veuillez cocher les 3 engagements « Mentions & Sécurité » avant de télécharger le fichier 3D.'
+          t('Validation requise'),
+          t('Veuillez cocher les 3 engagements « Mentions & Sécurité » avant de télécharger le fichier 3D.')
         );
         return;
       }
@@ -548,27 +546,29 @@ import { setGeometryMaterial } from './geometry/material.js';
       const perimeters = profile.perimeters || 4;
       const wallThickness = fmtNum(perimeters * 0.4, 1);
       const clearText = `${fmtNum(state.threadClearance, 2)} mm`;
-      const alignLabel = splitKind === 'transverse' ? 'goupille centrale à clé' : '3 goupilles Ø6 mm';
+      const alignLabel = splitKind === 'transverse' ? t('goupille centrale à clé') : t('3 goupilles Ø6 mm');
 
       document.getElementById('stl-param-infill').textContent = isScrewed
-        ? `${profile.infill} (corps) • 15–20% Gyroïde (TPU)`
-        : profile.infill;
+        ? t('{infill} (corps) • 15–20% Gyroïde (TPU)', { infill: t(profile.infill) })
+        : t(profile.infill);
       document.getElementById('stl-param-perimeters').textContent = isScrewed
-        ? `${perimeters} parois corps (≈ ${wallThickness} mm) • 3 parois TPU`
-        : `${perimeters} périmètres min. (≈ ${wallThickness} mm)`;
+        ? t('{n} parois corps (≈ {wall} mm) • 3 parois TPU', { n: perimeters, wall: wallThickness })
+        : t('{n} périmètres min. (≈ {wall} mm)', { n: perimeters, wall: wallThickness });
       document.getElementById('stl-param-layer').textContent = isScrewed
-        ? `0,16–0,20 mm (filetage 45°, jeu ${clearText})`
+        ? t('0,16–0,20 mm (filetage 45°, jeu {clear})', { clear: clearText })
         : isSplitActive
-          ? '0,16–0,20 mm (2 moitiés + collage cyano/époxy)'
-          : '0,20 mm (buse 0,4 mm)';
+          ? t('0,16–0,20 mm (2 moitiés + collage cyano/époxy)')
+          : t('0,20 mm (buse 0,4 mm)');
       document.getElementById('stl-param-supports-val').textContent = isSplitActive
-        ? `Aucun support — 2 moitiés à plat + ${alignLabel}${isScrewed ? ' • Appuis TPU à plat' : ''}`
+        ? (isScrewed
+          ? t('Aucun support — 2 moitiés à plat + {align} • Appuis TPU à plat', { align: alignLabel })
+          : t('Aucun support — 2 moitiés à plat + {align}', { align: alignLabel }))
         : isScrewed
-          ? `${profile.supports || 'Aucun support'} • Appuis TPU à plat (sans support)`
-          : (profile.supports || 'Aucun support requis');
+          ? t('{supports} • Appuis TPU à plat (sans support)', { supports: t(profile.supports || 'Aucun support') })
+          : t(profile.supports || 'Aucun support requis');
       document.getElementById('stl-param-material-label').textContent = hasMultipleMaterials
-        ? 'Matériaux recommandés'
-        : 'Matériau recommandé';
+        ? t('Matériaux recommandés')
+        : t('Matériau recommandé');
       document.getElementById('stl-param-material').textContent = activeMat;
 
       const units = collectExportUnits('all');
@@ -589,14 +589,14 @@ import { setGeometryMaterial } from './geometry/material.js';
 
       if (isMultiObject && partsListEl) {
         if (partsCountEl) {
-          partsCountEl.textContent = `${units.length} objets séparés — réorganisables librement sur le plateau`;
+          partsCountEl.textContent = t('{n} objets séparés — réorganisables librement sur le plateau', { n: units.length });
         }
         if (btnZipLabel) {
-          btnZipLabel.textContent = `Télécharger les ${units.length} .STL séparés (.ZIP)`;
+          btnZipLabel.textContent = t('Télécharger les {n} .STL séparés (.ZIP)', { n: units.length });
         }
         partsListEl.innerHTML = units.map((u, idx) => {
           const isTpu = u.materialRole === 'tpu';
-          const dims = `${Math.round(u.width)}×${Math.round(u.depth)}×${Math.round(u.height)} mm`;
+          const dims = formatUnitSize(u);
           const matTag = isTpu
             ? '<span class="px-1.5 py-0.5 rounded text-[10px] font-bold bg-clay-400/20 text-clay-600 dark:text-clay-400 shrink-0">TPU 95A</span>'
             : `<span class="px-1.5 py-0.5 rounded text-[10px] font-bold bg-slate-200/80 dark:bg-slate-700 text-slate-700 dark:text-slate-200 shrink-0">${escapeXml(rigidMatLabel)}</span>`;
@@ -663,19 +663,39 @@ import { setGeometryMaterial } from './geometry/material.js';
       const perimeters = profile.perimeters || 4;
       const clearText = `${fmtNum(state.threadClearance, 2)} mm`;
       const splitLine = isSplitActive
-        ? `Impression : 2 moitiés à coller (${splitKind === 'transverse' ? 'coupe transversale + goupille à clé anti-rotation' : 'coupe longitudinale 360° + 3 goupilles d’alignement Ø 6 mm'}, cyanoacrylate gel ou époxy 2K)`
-        : 'Impression : 1 pièce directe (sans collage)';
+        ? t('Impression : 2 moitiés à coller ({kind}, cyanoacrylate gel ou époxy 2K)', {
+          kind: splitKind === 'transverse'
+            ? t('coupe transversale + goupille à clé anti-rotation')
+            : t('coupe longitudinale 360° + 3 goupilles d’alignement Ø 6 mm'),
+        })
+        : t('Impression : 1 pièce directe (sans collage)');
 
       const summaryText = [
-        `ErgoSculpt 3D — Paramètres d'impression (.STL)`,
-        `Pièce : ${profile.title} (${zone.name})`,
-        `Assemblage : ${isScrewed ? `Embouts vissés TPU (vis mâle rigide, jeu ${clearText})` : 'Monobloc'}`,
+        t('ErgoSculpt 3D — Paramètres d’impression (.STL)'),
+        t('Pièce : {title} ({zone})', { title: t(profile.title), zone: t(zone.name) }),
+        t('Assemblage : {mode}', {
+          mode: isScrewed
+            ? t('Embouts vissés TPU (vis mâle rigide, jeu {clear})', { clear: clearText })
+            : t('Monobloc'),
+        }),
         splitLine,
-        `Remplissage : ${isScrewed ? `${profile.infill} (corps) / 15-20% Gyroïde (TPU)` : profile.infill}`,
-        `Périmètres / Parois : ${isScrewed ? `${perimeters} parois (corps) / 3 parois (TPU)` : `${perimeters} minimum`}`,
-        `Hauteur de couche : ${isScrewed || isSplitActive ? '0,16-0,20 mm' : '0,20 mm'}`,
-        `Supports : ${isSplitActive ? 'Aucun (plan de coupe à plat sur Z = 0)' : (profile.supports || 'Aucun')}`,
-        `Matériau(x) recommandé(s) : ${materials}`
+        t('Remplissage : {value}', {
+          value: isScrewed
+            ? t('{infill} (corps) / 15-20% Gyroïde (TPU)', { infill: t(profile.infill) })
+            : t(profile.infill),
+        }),
+        t('Périmètres / Parois : {value}', {
+          value: isScrewed
+            ? t('{n} parois (corps) / 3 parois (TPU)', { n: perimeters })
+            : t('{n} minimum', { n: perimeters }),
+        }),
+        t('Hauteur de couche : {value}', {
+          value: isScrewed || isSplitActive ? t('0,16-0,20 mm') : t('0,20 mm'),
+        }),
+        t('Supports : {value}', {
+          value: isSplitActive ? t('Aucun (plan de coupe à plat sur Z = 0)') : t(profile.supports || 'Aucun'),
+        }),
+        t('Matériau(x) recommandé(s) : {materials}', { materials })
       ].join('\n');
 
       const tempArea = document.createElement('textarea');
@@ -688,13 +708,16 @@ import { setGeometryMaterial } from './geometry/material.js';
       try {
         document.execCommand('copy');
         showToast(
-          'Réglages copiés !',
-          `Remplissage (${profile.infill}) et ${perimeters} périmètres copiés dans le presse-papiers.`
+          t('Réglages copiés !'),
+          t('Remplissage ({infill}) et {n} périmètres copiés dans le presse-papiers.', {
+            infill: t(profile.infill),
+            n: perimeters,
+          })
         );
       } catch (err) {
         showToast(
-          'Copie impossible',
-          'Veuillez relever manuellement les paramètres affichés ci-dessus.'
+          t('Copie impossible'),
+          t('Veuillez relever manuellement les paramètres affichés ci-dessus.')
         );
       }
       document.body.removeChild(tempArea);
@@ -2874,7 +2897,9 @@ import { setGeometryMaterial } from './geometry/material.js';
         buttons.forEach((btn) => {
           const bIdx = Number(btn.dataset.stepIdx);
           const isActive = bIdx === idx;
-          const alignCls = STEP_ALIGN_CLASSES[bIdx] || 'text-center';
+          const alignCls = bIdx === 0
+            ? 'text-left'
+            : (bIdx === buttons.length - 1 ? 'text-right' : 'text-center');
           btn.className = `${alignCls} ${isActive ? cfg.activeClass : cfg.inactiveClass} transition-colors cursor-pointer`;
           btn.setAttribute('aria-pressed', isActive ? 'true' : 'false');
         });
@@ -3344,9 +3369,12 @@ import { setGeometryMaterial } from './geometry/material.js';
       const units = collectExportUnits('all');
       if (specsEl) {
         if (units.length > 1) {
-          specsEl.textContent = `${units.length} objets séparés (réorganisables sur le plateau) • ${perimeters} parois • mm`;
+          specsEl.textContent = t('{n} objets séparés (réorganisables sur le plateau) • {p} parois • mm', {
+            n: units.length,
+            p: perimeters,
+          });
         } else {
-          specsEl.textContent = `${perimeters} parois • ${profile.infill} • mm`;
+          specsEl.textContent = t('{p} parois • {infill} • mm', { p: perimeters, infill: t(profile.infill) });
         }
       }
       renderSlicerGrid();
@@ -3381,10 +3409,10 @@ import { setGeometryMaterial } from './geometry/material.js';
             </div>
             <div class="min-w-0 flex-1">
               <div class="flex items-center justify-between gap-1.5">
-                <span class="text-xs sm:text-sm font-bold text-slate-900 dark:text-white truncate">${s.name}</span>
-                <span class="text-[10px] font-semibold px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-700 text-slate-600 dark:text-slate-200 shrink-0">${s.badge}</span>
+                <span class="text-xs sm:text-sm font-bold text-slate-900 dark:text-white truncate">${t(s.name)}</span>
+                <span class="text-[10px] font-semibold px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-700 text-slate-600 dark:text-slate-200 shrink-0">${t(s.badge)}</span>
               </div>
-              <p class="text-[11px] text-slate-500 dark:text-slate-400 truncate mt-0.5">${s.printers}</p>
+              <p class="text-[11px] text-slate-500 dark:text-slate-400 truncate mt-0.5">${t(s.printers)}</p>
             </div>
           </button>
         `;
@@ -3393,11 +3421,11 @@ import { setGeometryMaterial } from './geometry/material.js';
       const currentSlicer = SLICERS.find((s) => s.id === state.selectedSlicer) || SLICERS[0];
       const btnLabel = document.getElementById('btn-download-3mf-label');
       if (btnLabel) {
-        btnLabel.textContent = `Télécharger pour ${currentSlicer.name}`;
+        btnLabel.textContent = t('Télécharger pour {slicer}', { slicer: t(currentSlicer.name) });
       }
       const hintEl = document.getElementById('slicer-hint');
       if (hintEl) {
-        hintEl.textContent = currentSlicer.note;
+        hintEl.textContent = t(currentSlicer.note);
       }
     }
 
@@ -3619,17 +3647,17 @@ import { setGeometryMaterial } from './geometry/material.js';
       const mainUnit = buildUsageGroupUnit(
         'main',
         isScrewed ? `_${fileSlug('Corps rigide')}` : '',
-        isScrewed ? 'Corps rigide' : 'Pièce complète',
+        isScrewed ? t('Corps rigide') : t('Pièce complète'),
         'rigid',
         groups.main,
         printQuat
       );
       if (mainUnit) units.push(mainUnit);
 
-      const halfAUnit = buildUsageGroupUnit('halfA', `_${fileSlug('Moitié A')}`, 'Moitié A', 'rigid', groups.halfA, halfAQuat);
+      const halfAUnit = buildUsageGroupUnit('halfA', `_${fileSlug('Moitié A')}`, t('Moitié A'), 'rigid', groups.halfA, halfAQuat);
       if (halfAUnit) units.push(halfAUnit);
 
-      const halfBUnit = buildUsageGroupUnit('halfB', `_${fileSlug('Moitié B')}`, 'Moitié B', 'rigid', groups.halfB, halfBQuat);
+      const halfBUnit = buildUsageGroupUnit('halfB', `_${fileSlug('Moitié B')}`, t('Moitié B'), 'rigid', groups.halfB, halfBQuat);
       if (halfBUnit) units.push(halfBUnit);
 
       groups.pins.forEach((pinMesh, idx) => {
@@ -3639,8 +3667,8 @@ import { setGeometryMaterial } from './geometry/material.js';
           ? (multiPin ? `_${fileSlug('Goupille d’alignement')}_${idx + 1}` : `_${fileSlug('Goupille de centrage')}`)
           : (multiPin ? `_${fileSlug('Goupille')}_${idx + 1}` : `_${fileSlug('Goupille de centrage')}`);
         const label = isDowel
-          ? (multiPin ? `Goupille d’alignement ${idx + 1}` : 'Goupille de centrage')
-          : (multiPin ? `Goupille ${idx + 1}` : 'Goupille de centrage');
+          ? (multiPin ? t('{name} {n}', { name: t('Goupille d’alignement'), n: idx + 1 }) : t('Goupille de centrage'))
+          : (multiPin ? t('{name} {n}', { name: t('Goupille'), n: idx + 1 }) : t('Goupille de centrage'));
         const u = buildSingleLocalUnit(`pin_${idx + 1}`, suffix, label, 'rigid', pinMesh);
         if (u) units.push(u);
       });
@@ -3648,7 +3676,7 @@ import { setGeometryMaterial } from './geometry/material.js';
       groups.detached.forEach((detMesh, idx) => {
         const multiDet = groups.detached.length > 1;
         const suffix = multiDet ? `_${fileSlug('Écrou rigide')}_${idx + 1}` : `_${fileSlug('Écrou rigide')}`;
-        const label = multiDet ? `Écrou rigide ${idx + 1}` : 'Écrou rigide';
+        const label = multiDet ? t('{name} {n}', { name: t('Écrou rigide'), n: idx + 1 }) : t('Écrou rigide');
         const u = buildSingleLocalUnit(`detached_${idx + 1}`, suffix, label, 'rigid', detMesh);
         if (u) units.push(u);
       });
@@ -3656,7 +3684,7 @@ import { setGeometryMaterial } from './geometry/material.js';
       groups.pads.forEach((padMesh, idx) => {
         const multiPad = groups.pads.length > 1;
         const suffix = multiPad ? `_${fileSlug('Appui TPU')}_${idx + 1}` : `_${fileSlug('Appui TPU')}`;
-        const label = multiPad ? `Appui TPU ${idx + 1}` : 'Appui TPU';
+        const label = multiPad ? t('{name} {n}', { name: t('Appui TPU'), n: idx + 1 }) : t('Appui TPU');
         const u = buildSingleLocalUnit(`pad_${idx + 1}`, suffix, label, 'tpu', padMesh);
         if (u) units.push(u);
       });
@@ -3754,9 +3782,9 @@ import { setGeometryMaterial } from './geometry/material.js';
 
     function plateOverflowText(overflow) {
       const parts = [];
-      if (overflow.width > 0) parts.push(`largeur +${Math.ceil(overflow.width)} mm`);
-      if (overflow.depth > 0) parts.push(`profondeur +${Math.ceil(overflow.depth)} mm`);
-      if (overflow.height > 0) parts.push(`hauteur +${Math.ceil(overflow.height)} mm`);
+      if (overflow.width > 0) parts.push(t('largeur +{n} mm', { n: Math.ceil(overflow.width) }));
+      if (overflow.depth > 0) parts.push(t('profondeur +{n} mm', { n: Math.ceil(overflow.depth) }));
+      if (overflow.height > 0) parts.push(t('hauteur +{n} mm', { n: Math.ceil(overflow.height) }));
       return parts.join(', ');
     }
 
@@ -3865,8 +3893,8 @@ import { setGeometryMaterial } from './geometry/material.js';
       const plate = readPlateForm();
       if (!plate) {
         showToast(
-          'Plateau incomplet',
-          'Renseignez les trois cotes (largeur, profondeur, hauteur) en millimètres, ou choisissez « Automatique ».'
+          t('Plateau incomplet'),
+          t('Renseignez les trois cotes (largeur, profondeur, hauteur) dans l’unité affichée, ou choisissez « Automatique ».')
         );
         return;
       }
@@ -3877,8 +3905,11 @@ import { setGeometryMaterial } from './geometry/material.js';
       closePlateModal();
       refreshPlateFit();
       showToast(
-        'Plateau enregistré',
-        `${formatPlateSize(plate)} : les exports .STL et .3MF placent désormais les pièces dans la zone utile (marge ${DEFAULT_PLATE_MARGIN_MM} mm).`
+        t('Plateau enregistré'),
+        t('{dims} : les exports .STL et .3MF placent désormais les pièces dans la zone utile (marge {margin} mm).', {
+          dims: formatPlateSize(plate),
+          margin: DEFAULT_PLATE_MARGIN_MM,
+        })
       );
     }
 
@@ -3893,7 +3924,7 @@ import { setGeometryMaterial } from './geometry/material.js';
       });
       closePlateModal();
       refreshPlateFit();
-      showToast('Plateau automatique', `Retour au placement historique sur ${DEFAULT_ROW_WIDTH_MM} mm de large.`);
+      showToast(t('Plateau automatique'), t('Retour au placement historique sur {n} mm de large.', { n: DEFAULT_ROW_WIDTH_MM }));
     }
 
     /** Encart d'alerte affiché dans les modals d'export quand le modèle ne rentre pas. */
@@ -3906,11 +3937,15 @@ import { setGeometryMaterial } from './geometry/material.js';
       const issues = [];
       if (!fit.packed.fits) {
         issues.push(
-          `l’ensemble compacté (${formatUnitSize(fit.packed)}) dépasse le plateau ${formatPlateSize(plate)} — ${plateOverflowText(fit.packed.overflow)}.`
+          t('l’ensemble compacté ({dims}) dépasse le plateau {plate} — {overflow}.', {
+            dims: formatUnitSize(fit.packed),
+            plate: formatPlateSize(plate),
+            overflow: plateOverflowText(fit.packed.overflow),
+          })
         );
       }
       if (!fit.largest.fits) {
-        issues.push(`${fit.largest.oversizedCount} pièce(s) dépassent le plateau même isolée(s) et tournée(s).`);
+        issues.push(t('{n} pièce(s) dépassent le plateau même isolée(s) et tournée(s).', { n: fit.largest.oversizedCount }));
       }
       return `
         <div class="p-3.5 rounded-xl bg-amber-50 dark:bg-amber-950/40 border border-amber-300/80 dark:border-amber-800/70 text-xs text-amber-950 dark:text-amber-100 leading-relaxed flex items-start gap-2.5">
@@ -3918,9 +3953,9 @@ import { setGeometryMaterial } from './geometry/material.js';
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
           </svg>
           <span>
-            <strong>Ce modèle ne rentre pas sur le plateau déclaré.</strong>
+            <strong>${t('Ce modèle ne rentre pas sur le plateau déclaré.')}</strong>
             ${capitalizeSentence(issues.join(' '))}
-            <span class="block mt-1.5">Modifiez le plateau dans l’en-tête ou réduisez l’échelle avant d’exporter.</span>
+            <span class="block mt-1.5">${t('Modifiez le plateau dans l’en-tête ou réduisez l’échelle avant d’exporter.')}</span>
           </span>
         </div>`;
     }
@@ -4067,18 +4102,30 @@ ${buildItemsXml.join('\n')}
 </model>`;
 
       const recommendationsText = [
-        `ErgoSculpt 3D — recommandations indicatives pour ${slicer.name}`,
-        `# Pièce : ${profile.title} (${zone.name})`,
-        `# Objets séparés sur le plateau : ${partMeta.length} (déplaçables et réorganisables individuellement)`,
-        `# Assemblage : ${isScrewed ? `Corps rigide (vis mâle) + Appuis souples TPU vissés (jeu ${clearText})` : 'Monobloc'}`,
-        `# Découpe : ${isSplitActive ? `2 moitiés à coller (${splitKind === 'transverse' ? 'goupille centrale à clé anti-rotation' : '3 goupilles d’alignement Ø 6 mm'})` : '1 pièce directe'}`,
-        `Parois recommandées : ${perimeters}`,
-        `Remplissage recommandé : ${profile.infill}`,
-        `Hauteur de couche indicative : 0,20 mm`,
-        `Motif de remplissage indicatif : ${infillPattern}`,
-        `Matériau recommandé : ${activeMat}`,
-        `Ces valeurs ne sont pas des réglages de slicer et doivent être confirmées manuellement.`,
-        `Supports : à vérifier dans le slicer selon l’orientation et la machine.`
+        t('ErgoSculpt 3D — recommandations indicatives pour {slicer}', { slicer: t(slicer.name) }),
+        t('# Pièce : {title} ({zone})', { title: t(profile.title), zone: t(zone.name) }),
+        t('# Objets séparés sur le plateau : {n} (déplaçables et réorganisables individuellement)', { n: partMeta.length }),
+        t('# Assemblage : {mode}', {
+          mode: isScrewed
+            ? t('Corps rigide (vis mâle) + Appuis souples TPU vissés (jeu {clear})', { clear: clearText })
+            : t('Monobloc'),
+        }),
+        t('# Découpe : {cut}', {
+          cut: isSplitActive
+            ? t('2 moitiés à coller ({kind})', {
+              kind: splitKind === 'transverse'
+                ? t('goupille centrale à clé anti-rotation')
+                : t('3 goupilles d’alignement Ø 6 mm'),
+            })
+            : t('1 pièce directe'),
+        }),
+        t('Parois recommandées : {n}', { n: perimeters }),
+        t('Remplissage recommandé : {infill}', { infill: t(profile.infill) }),
+        t('Hauteur de couche indicative : 0,20 mm'),
+        t('Motif de remplissage indicatif : {pattern}', { pattern: infillPattern }),
+        t('Matériau recommandé : {material}', { material: activeMat }),
+        t('Ces valeurs ne sont pas des réglages de slicer et doivent être confirmées manuellement.'),
+        t('Supports : à vérifier dans le slicer selon l’orientation et la machine.')
       ].join('\n');
 
       const splitTag = isSplitActive ? `${fileSlug('2 moitiés')}_` : '';
@@ -4118,11 +4165,15 @@ ${buildItemsXml.join('\n')}
       setTimeout(() => URL.revokeObjectURL(url), 4000);
 
       const multiNote = data.partMeta.length > 1
-        ? `${data.partMeta.length} objets indépendants à plat sur le plateau (réorganisables librement)`
-        : `${data.perimeters} parois, ${data.profile.infill}`;
+        ? t('{n} objets indépendants à plat sur le plateau (réorganisables librement)', { n: data.partMeta.length })
+        : t('{p} parois, {infill}', { p: data.perimeters, infill: t(data.profile.infill) });
       showToast(
-        `Export .3MF (${slicer.name}) prêt !`,
-        `Fichier « ${data.fileName} » généré (${multiNote}, matériau : ${data.activeMat}).`
+        t('Export .3MF ({slicer}) prêt !', { slicer: t(slicer.name) }),
+        t('Fichier « {file} » généré ({details}, matériau : {material}).', {
+          file: data.fileName,
+          details: multiNote,
+          material: data.activeMat,
+        })
       );
     }
 
@@ -4194,16 +4245,21 @@ ${buildItemsXml.join('\n')}
         .filter(({ result }) => !result.ok);
       if (failures.length) {
         const summary = failures.slice(0, 3).map(({ label, result }) =>
-          `${label}: ${result.boundaryEdges} arêtes ouvertes, ${result.nonManifoldEdges} arêtes non-manifold, ${result.degenerateTriangles} triangles dégénérés`
+          t('{label} : {open} arêtes ouvertes, {nonManifold} arêtes non-manifold, {degenerate} triangles dégénérés', {
+            label,
+            open: result.boundaryEdges,
+            nonManifold: result.nonManifoldEdges,
+            degenerate: result.degenerateTriangles,
+          })
         ).join(' ; ');
-        showToast('Export interrompu — maillage à vérifier', `${summary}. Aucun fichier n’a été produit.`);
+        showToast(t('Export interrompu — maillage à vérifier'), t('{details}. Aucun fichier n’a été produit.', { details: summary }));
         return false;
       }
       const blocked = findBlockedDowels();
       if (blocked.length) {
         showToast(
-          'Export interrompu — goupille bloquée',
-          `Une goupille d’alignement traverse la matière d’une autre pièce : elle ne peut pas être mise en place. ${blocked.length} goupille(s) concernée(s). Aucun fichier n’a été produit.`
+          t('Export interrompu — goupille bloquée'),
+          t('Une goupille d’alignement traverse la matière d’une autre pièce : elle ne peut pas être mise en place. {n} goupille(s) concernée(s). Aucun fichier n’a été produit.', { n: blocked.length })
         );
         return false;
       }
@@ -4239,20 +4295,31 @@ ${buildItemsXml.join('\n')}
       });
 
       const readmeLines = [
-        `ErgoSculpt 3D — Fichiers .STL séparés (${units.length} objets indépendants)`,
-        `Pièce : ${profile.title} (${zone.name})`,
-        `Chaque fichier .STL est orienté selon la pose suggérée (Z = 0 mm). Vérifiez la position, les supports et le maillage dans votre slicer avant impression.`,
+        t('ErgoSculpt 3D — Fichiers .STL séparés ({n} objets indépendants)', { n: units.length }),
+        t('Pièce : {title} ({zone})', { title: t(profile.title), zone: t(zone.name) }),
+        t('Chaque fichier .STL est orienté selon la pose suggérée (Z = 0 mm). Vérifiez la position, les supports et le maillage dans votre slicer avant impression.'),
         ``,
-        `Réglages d'impression recommandés :`,
-        `- Corps rigide (${materials[0]}) : ${perimeters} parois minimum, remplissage ${profile.infill}, couches ${isScrewed || isSplitActive ? '0,16–0,20 mm' : '0,20 mm'}`,
-        isScrewed ? `- Appuis souples (TPU 95A/85A) : 3 parois, remplissage 15-20 % Gyroïde, couches 0,16-0,20 mm (jeu de filetage ${fmtNum(state.threadClearance, 2)} mm)` : null,
-        isSplitActive ? `- Assemblage par collage : ponçage très léger des faces planes puis cyanoacrylate gel ou époxy 2K avec la ${splitKind === 'transverse' ? 'goupille centrale à clé anti-rotation (le plat de la goupille doit être engagé dans le boss plat du logement, dans le bon sens)' : 'goupille d’alignement Ø 6 mm (glisser les 3 goupilles dans les logements avant de coller)'}.` : null,
+        t('Réglages d’impression recommandés :'),
+        t('- Corps rigide ({material}) : {p} parois minimum, remplissage {infill}, couches {layers}', {
+          material: materials[0],
+          p: perimeters,
+          infill: t(profile.infill),
+          layers: isScrewed || isSplitActive ? t('0,16–0,20 mm') : t('0,20 mm'),
+        }),
+        isScrewed ? t('- Appuis souples (TPU 95A/85A) : 3 parois, remplissage 15-20 % Gyroïde, couches 0,16-0,20 mm (jeu de filetage {clear} mm)', { clear: fmtNum(state.threadClearance, 2) }) : null,
+        isSplitActive
+          ? t('- Assemblage par collage : ponçage très léger des faces planes puis cyanoacrylate gel ou époxy 2K avec la {kind}.', {
+            kind: splitKind === 'transverse'
+              ? t('goupille centrale à clé anti-rotation (le plat de la goupille doit être engagé dans le boss plat du logement, dans le bon sens)')
+              : t('goupille d’alignement Ø 6 mm (glisser les 3 goupilles dans les logements avant de coller)'),
+          })
+          : null,
         ``,
-        `Liste des fichiers inclus :`,
+        t('Liste des fichiers inclus :'),
         ...units.map((u, idx) => `${String(idx + 1).padStart(2, '0')}_${baseName}${u.nameSuffix}.stl — ${u.label} (${u.materialRole === 'tpu' ? 'TPU 95A' : materials[0]})`)
       ].filter((line) => line !== null).join('\n');
 
-      zipEntries.push({ path: 'LISEZMOI_Reglages_Impression.txt', content: readmeLines });
+      zipEntries.push({ path: `${fileSlug(t('LISEZMOI Réglages impression'))}.txt`, content: readmeLines });
 
       const splitTag = isSplitActive ? `_${fileSlug('2 moitiés')}` : '';
       const biTag = isScrewed ? `_${fileSlug('Bi-matière')}` : '';
@@ -4281,8 +4348,10 @@ ${buildItemsXml.join('\n')}
       setTimeout(() => URL.revokeObjectURL(url), 4000);
 
       showToast(
-        `${data.unitCount} fichiers .STL séparés prêts !`,
-        `Archive « ${data.fileName} » téléchargée : chaque pièce est indépendante à Z = 0 mm pour la placer librement sur votre plateau.`
+        t('{n} fichiers .STL séparés prêts !', { n: data.unitCount }),
+        t('Archive « {file} » téléchargée : chaque pièce est indépendante à Z = 0 mm pour la placer librement sur votre plateau.', {
+          file: data.fileName,
+        })
       );
     }
 
@@ -4308,9 +4377,11 @@ ${buildItemsXml.join('\n')}
       setTimeout(() => URL.revokeObjectURL(url), 4000);
 
       const matTip = unit.materialRole === 'tpu'
-        ? 'Pièce souple TPU 95A/85A posée à plat sur Z = 0 mm (3 parois, 15–20 % Gyroïde).'
-        : `Pièce rigide (${getGeneratedPieceMaterials()[0]}) posée à plat sur Z = 0 mm — réorganisable librement sur le plateau.`;
-      showToast(`Fichier ${fileName} téléchargé`, matTip);
+        ? t('Pièce souple TPU 95A/85A posée à plat sur Z = 0 mm (3 parois, 15–20 % Gyroïde).')
+        : t('Pièce rigide ({material}) posée à plat sur Z = 0 mm — réorganisable librement sur le plateau.', {
+          material: getGeneratedPieceMaterials()[0],
+        });
+      showToast(t('Fichier {file} téléchargé', { file: fileName }), matTip);
     }
 
     function exportSTL(roleFilter = 'all') {
@@ -4349,8 +4420,12 @@ ${buildItemsXml.join('\n')}
       setTimeout(() => URL.revokeObjectURL(url), 4000);
 
       showToast(
-        `Fichier ${fileName} téléchargé`,
-        `Pensez à régler votre slicer : ${perimeters} périmètres, remplissage ${profile.infill}, couches 0,20 mm (${activeMat}).`
+        t('Fichier {file} téléchargé', { file: fileName }),
+        t('Pensez à régler votre slicer : {p} périmètres, remplissage {infill}, couches 0,20 mm ({material}).', {
+          p: perimeters,
+          infill: t(profile.infill),
+          material: activeMat,
+        })
       );
     }
 

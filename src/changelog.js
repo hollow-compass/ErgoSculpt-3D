@@ -4,6 +4,41 @@ export const APP_VERSION = pkg.version;
 
 export const CHANGELOG = [
   {
+    version: '2.13.2',
+    date: '27 novembre 2026',
+    title: 'Modales d’export traduites et réglages simplifiés',
+    sections: [
+      {
+        heading: 'Derniers textes traduits (FR / EN / ES / DE)',
+        items: [
+          'Les **modales d’export** sont désormais entièrement dans la langue active : listes de pièces, nombre d’objets, bouton d’archive `.ZIP`, encarts d’alerte de plateau, mémo de réglages et messages de confirmation.',
+          'Le **mémo texte des archives** (`.3MF` et `.ZIP`) est traduit, y compris son nom de fichier : `LISEZMOI_Reglages_impression.txt`, `README_Print_Settings.txt`, `LEEME_Ajustes_de_impresion.txt`, `LIESMICH_Druckeinstellungen.txt`.',
+          'Descriptions et badges des **slicers**, dépassements de plateau (« largeur +21 mm »…), erreurs d’export (maillage, goupille bloquée) et toasts composés suivent aussi la langue.',
+        ],
+      },
+      {
+        heading: 'Correctif du sélecteur d’unités',
+        items: [
+          'Le sélecteur affichait **« in » deux fois** : la mise à jour réécrivait la valeur de chaque option, si bien que `mm` et `in` partageaient le même libellé. Les options du DOM sont maintenant conservées telles quelles.',
+        ],
+      },
+      {
+        heading: 'Réglages d’interface',
+        items: [
+          '**Texture de surface** : deux choix seulement — `Lisse` et `Texturée`. Le cran intermédiaire `Ondulée` est retiré ; une valeur enregistrée à mi-course est ramenée à `Lisse`.',
+          'La valeur affichée **à droite** des curseurs d’arrondi, de gabarit et de texture est supprimée : le libellé actif sous la piste suffit. Le jeu de filetage conserve son relevé chiffré (`0,25 mm`).',
+        ],
+      },
+      {
+        heading: 'Vérifications',
+        items: [
+          '`node --test` — 52/52 ; `release-check --i18n --strict` : **125 textes** vérifiés contre les trois dictionnaires.',
+          'Recette réelle des modales `.STL`, `.3MF`, du rapport de plateau et du contenu des archives en allemand, espagnol et anglais.',
+        ],
+      },
+    ],
+  },
+  {
     version: '2.13.1',
     date: '27 novembre 2026',
     title: 'Contrôle de couverture des traductions',

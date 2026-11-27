@@ -1,7 +1,7 @@
 {
   "name": "ergosculpt-3d",
   "productName": "ErgoSculpt 3D",
-  "version": "2.13.1",
+  "version": "2.13.2",
   "private": true,
   "description": "ErgoSculpt 3D — Générateur paramétrique d'accessoires de bien-être et détente musculaire imprimables en 3D (.STL / .3MF)",
   "author": "ErgoSculpt 3D",
