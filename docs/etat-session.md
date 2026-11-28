@@ -19,7 +19,7 @@ incidents et le retour arrière, [`runbook.md`](./runbook.md).
 | SHA-256 | `8b21ac64cd698d4d98df4023b4e92fc132e8dd7381d37bdaab2feb7520bd2e88` |
 | Tag | `v3.5.1` (annoté) — 21 tags, `v2.6.0` → `v3.5.1` |
 | Tests | `node --test` — **74/74** |
-| Contrôles | `release-check --release --web --i18n --strict` — **25/25** |
+| Contrôles | `release-check --release --web --i18n --strict` — **27/27** |
 | Audit | `docs/audit-final-3.5.1.md` — **0 erreur / 0 avertissement** |
 | Bundle web | `dist/` 1,18 Mo, 16 fichiers : `/` présentation (19 Ko CSS), `/app/` application ; CSP stricte validée |
 | Dépôt | local, branche `main`, **aucun remote**, arbre propre |
@@ -139,9 +139,10 @@ incidents et le retour arrière, [`runbook.md`](./runbook.md).
 - Budget bundle : tree-shaking puis polices réduites (polices 118 Ko) ; total **1,18 Mo** avec la page de présentation, cible 800 Ko abandonnée.
 - Lighthouse : accessibilité / bonnes pratiques / SEO à 1,0 ; performance toujours non mesurée.
 - Runbook incident/rollback : rédigé ([`runbook.md`](./runbook.md)).
-- Parité automatique des traductions de la présentation (B30) et du changelog applicatif
-  `CHANGELOG.md` ↔ `src/changelog.js` (B31) : contrôlées à la main le 28/11, à figer dans
-  `release-check`.
+- Parité des traductions de la présentation (B30) et du changelog applicatif
+  `CHANGELOG.md` ↔ `src/changelog.js` (B31) : **figées dans `release-check`** —
+  `i18n présentation` (78 clés × EN/ES/DE) et `Changelog applicatif ↔ CHANGELOG`
+  (41 versions).
 
 ### Produit (P2/P3)
 Body map, assistant 3 questions, gravure, lestage/thermo, calibration plateau, PWA,

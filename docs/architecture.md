@@ -100,9 +100,9 @@ Le build Vite a **deux entrées** : `index.html` (présentation, chunk `main-*`)
 | Commande | Rôle |
 | --- | --- |
 | `node --test` | tests unitaires (74) : export, plateau, auto-intersection, i18n et langues, unités, slug, nuque, empreintes, licence |
-| `node scripts/release-check.cjs` | syntaxe, versions, codemap, tests (CSP et bundle web avec `--web`) |
+| `node scripts/release-check.cjs` | syntaxe, versions, codemap, tests, parité `CHANGELOG.md` ↔ `src/changelog.js` (CSP et bundle web avec `--web`) |
 | `node scripts/release-check.cjs --release` | exe, documentation, notes |
-| `node scripts/release-check.cjs --i18n --strict` | chaque littéral `t()` présent dans les 3 dictionnaires |
+| `node scripts/release-check.cjs --i18n --strict` | chaque littéral `t()` présent dans les 3 dictionnaires + parité des dictionnaires de la présentation (`src/landing/main.js` ↔ `index.html`) |
 | `node scripts/release-check.cjs --deps` | veille dépendances : versions installées en retard et vulnérabilités de production (avertissements ; ignoré hors ligne) |
 | `node scripts/audit-final.cjs` | rapport d'audit (versions, liens, encodage, tags, bundle) |
 

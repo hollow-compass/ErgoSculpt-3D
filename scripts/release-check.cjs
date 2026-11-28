@@ -29,6 +29,47 @@ const rel = (p) => path.join(root, p);
 const read = (p) => fs.readFileSync(rel(p), 'utf8');
 const exists = (p) => fs.existsSync(rel(p));
 
+// Valeur d'un littéral objet (`const X = { … }`) sans exécuter le module : les
+// dictionnaires de la présentation sont déclarés dans un fichier qui importe du CSS
+// et touche au DOM, donc impossible à importer sous Node. Le littéral vient du
+// dépôt (aucune entrée externe) : l'évaluer ici reste sans risque.
+const readObjectLiteral = (source, marker) => {
+  const start = source.indexOf(marker);
+  if (start === -1) return null;
+  const open = source.indexOf('{', start + marker.length);
+  if (open === -1) return null;
+  let depth = 0;
+  let quote = null;
+  let lineComment = false;
+  let blockComment = false;
+  for (let i = open; i < source.length; i += 1) {
+    const ch = source[i];
+    const next = source[i + 1];
+    if (lineComment) { if (ch === '\n') lineComment = false; continue; }
+    if (blockComment) { if (ch === '*' && next === '/') { blockComment = false; i += 1; } continue; }
+    if (quote) {
+      if (ch === '\\') i += 1;
+      else if (ch === quote) quote = null;
+      continue;
+    }
+    if (ch === '/' && next === '/') { lineComment = true; i += 1; continue; }
+    if (ch === '/' && next === '*') { blockComment = true; i += 1; continue; }
+    if (ch === "'" || ch === '"' || ch === '`') { quote = ch; continue; }
+    if (ch === '{') depth += 1;
+    else if (ch === '}') {
+      depth -= 1;
+      if (depth === 0) {
+        try {
+          return new Function(`return (${source.slice(open, i + 1)});`)();
+        } catch {
+          return null;
+        }
+      }
+    }
+  }
+  return null;
+};
+
 // Liens relatifs markdown `](./cible)` d'un fichier, résolus dans un dossier de référence.
 const brokenLinks = (file, baseDir) =>
   [...read(file).matchAll(/\]\(\.\/([^)#]+)\)/g)]
@@ -147,7 +188,23 @@ if (strayNotes.length) {
   pass('Notes de version ↔ CHANGELOG', `${noteSections.size} section(s) fusionnée(s)`);
 }
 
-// --- 1b. Suite des versions --------------------------------------------------
+// --- 1b. Parité du changelog applicatif --------------------------------------
+// `src/changelog.js` alimente la modale de l'application : il doit couvrir
+// exactement les versions de `CHANGELOG.md` (seule la dernière était comparée).
+const appChangelogVersions = new Set(
+  [...read('src/changelog.js').matchAll(/version:\s*'([^']+)'/g)].map((m) => m[1])
+);
+const missingInApp = [...changelogVersions].filter((v) => !appChangelogVersions.has(v));
+const extraInApp = [...appChangelogVersions].filter((v) => !changelogVersions.has(v));
+if (missingInApp.length) {
+  fail('Changelog applicatif ↔ CHANGELOG', `version(s) absente(s) de src/changelog.js : ${missingInApp.join(', ')}`);
+} else if (extraInApp.length) {
+  fail('Changelog applicatif ↔ CHANGELOG', `version(s) sans entrée de CHANGELOG.md : ${extraInApp.join(', ')}`);
+} else {
+  pass('Changelog applicatif ↔ CHANGELOG', `${appChangelogVersions.size} version(s) alignée(s)`);
+}
+
+// --- 1c. Suite des versions --------------------------------------------------
 // Numéros volontairement non utilisés (saut documenté dans AGENTS.md, § Version bumps).
 const ALLOWED_SKIPS = new Set(['2.4.0']);
 const semver = (v) => v.split('.').map(Number);
@@ -430,6 +487,41 @@ if (wantI18n) {
       }
     }
     if (checked === 3) pass('i18n strict', `${literals.size} littéraux t() présents dans les 3 dictionnaires`);
+  }
+
+  // Présentation (`index.html` racine) : les dictionnaires embarqués dans
+  // `src/landing/main.js` doivent couvrir exactement les clés utilisées.
+  {
+    const landingSource = read('src/landing/main.js');
+    const langs = readObjectLiteral(landingSource, 'const LANGS =');
+    const html = read('index.html');
+    const used = new Set([...html.matchAll(/data-i18n="([^"]+)"/g)].map((m) => m[1]));
+    const special = ['title', 'meta'].filter((key) => new RegExp(`dict\\.${key}\\b`).test(landingSource));
+    const required = new Set([...used, ...special]);
+    const reference = new Set(Object.keys((langs && langs.en) || {}));
+
+    if (!reference.size) {
+      fail('i18n présentation', 'table LANGS (ou dictionnaire EN) illisible dans src/landing/main.js');
+    } else {
+      const missingKeys = [...required].filter((key) => !reference.has(key));
+      const unusedKeys = [...reference].filter((key) => !required.has(key));
+      const drifting = [];
+      for (const code of ['es', 'de']) {
+        const set = new Set(Object.keys(langs[code] || {}));
+        const missing = [...reference].filter((key) => !set.has(key));
+        const extra = [...set].filter((key) => !reference.has(key));
+        if (missing.length || extra.length) drifting.push(`${code} : ${missing.length} manquante(s), ${extra.length} en trop`);
+      }
+      if (missingKeys.length) {
+        fail('i18n présentation', `${missingKeys.length} clé(s) utilisée(s) dans index.html sans traduction : ${missingKeys.slice(0, 3).join(', ')}`);
+      } else if (unusedKeys.length) {
+        fail('i18n présentation', `${unusedKeys.length} clé(s) déclarée(s) mais inutilisée(s) dans index.html : ${unusedKeys.slice(0, 3).join(', ')}`);
+      } else if (drifting.length) {
+        fail('i18n présentation', `dictionnaires désalignés — ${drifting.join(' ; ')}`);
+      } else {
+        pass('i18n présentation', `${required.size} clé(s) sur EN/ES/DE, toutes utilisées dans index.html`);
+      }
+    }
   }
 
   // `<html lang>` doit désigner une langue supportée.
