@@ -1,6 +1,6 @@
 # État de session et reprise — ErgoSculpt 3D
 
-**Dernière mise à jour :** 28 novembre 2026 — **version 3.3.0**, tag annoté `v3.3.0`,
+**Dernière mise à jour :** 28 novembre 2026 — **version 3.5.0**, tag annoté `v3.5.0`,
 arbre propre.
 
 Ce fichier est le point de reprise : il résume l'état livré, les décisions prises et ce
@@ -14,16 +14,15 @@ incidents et le retour arrière, [`runbook.md`](./runbook.md).
 
 | Élément | Valeur |
 | --- | --- |
-| Version | **3.3.0** (lockstep : package.json, lock, changelog.js, CHANGELOG, index, README, notes) |
-| Exe | `release/ErgoSculpt-3D-v3.3.0-Portable.exe` — 109,6 Mo |
-| SHA-256 | `2618ad574f608cd027c8b26953b6eef52843d1ae048f9cd51dc8981c9121540a` |
-| Tag | `v3.3.0` (annoté) — 18 tags, `v2.6.0` → `v3.3.0` |
-| Tests | `node --test` — **67/67** |
-| Contrôles | `release-check --release --web --i18n --strict` — **26/26** |
-| Audit | `docs/audit-final-3.3.0.md` — **0 erreur / 0 avertissement** |
-| Bundle web | `dist/` 1,12 Mo, 11 fichiers ; CSP stricte validée |
+| Version | **3.5.0** (lockstep : package.json, lock, changelog.js, CHANGELOG, app/index.html, README, notes) |
+| Exe | `release/ErgoSculpt-3D-v3.5.0-Portable.exe` — 109,9 Mo |
+| SHA-256 | `290a810ec1cbeb20f7003113a7b65dfa5e7f4d26d4c958fa6b16afa29c9af115` |
+| Tag | `v3.5.0` (annoté) — 20 tags, `v2.6.0` → `v3.5.0` |
+| Tests | `node --test` — **68/68** |
+| Contrôles | `release-check --release --web --i18n` — **25/25** |
+| Audit | `docs/audit-final-3.5.0.md` — **0 erreur / 0 avertissement** |
+| Bundle web | `dist/` 1,17 Mo, 16 fichiers : `/` présentation (19 Ko CSS), `/app/` application ; CSP stricte validée |
 | Dépôt | local, branche `main`, **aucun remote**, arbre propre |
-| En préparation | **3.4.0** (three 0.187) : code et documentation prêts sur `main`, **pas encore taguée**, exe à reconstruire |
 
 ---
 
@@ -75,6 +74,15 @@ incidents et le retour arrière, [`runbook.md`](./runbook.md).
   incidents typiques.
 - `roadmap.md` remis à jour (v3.2.0, phase 7 recadrée, section 9 licence/dépôt/hébergement).
 
+### v3.5.0 — Page de présentation, application sous `/app/`
+- **`/`** : présentation statique (FR/EN/ES/DE, choix mémorisé) — promesse, 3 étapes, 6 zones,
+  réglages d'impression, sécurité, licence.
+- **`/app/`** : l'application, inchangée ; l'exe Electron charge `dist/app/index.html`.
+- Deux entrées Vite ; `release-check --web` et `check-lan` (19 contrôles) couvrent les deux
+  pages ; `clean-release` copie `deploy/` pour que les guides de déploiement restent lisibles
+  depuis `release/`.
+- Téléchargement Windows de la présentation **masqué** tant que l'exe n'est pas hébergé.
+
 ### Dette technique — three 0.187 (livré en 3.4.0)
 - **`three` 0.128 → 0.187** : imports nommés dans `src/app.js`, `src/geometry/*` et les
   tests ; garde `typeof THREE` remplacée par un `try/catch` autour de `initThree()`.
@@ -101,6 +109,7 @@ incidents et le retour arrière, [`runbook.md`](./runbook.md).
 | Exports | Toujours en **millimètres** ; `in` = affichage seulement. |
 | Modales | `role="dialog"`, focus piégé, `Échap` rend le focus ; jamais d'`alert()`/`confirm()`. |
 | Hébergement | Test local **HTTP** TrueNAS, pas d'exposition Internet tant que TLS/domaine/RGPD ne sont pas faits. |
+| Structure du site | **`/` = présentation**, **`/app/` = application** ; l'exe ouvre directement l'application. |
 | Bundle | CSP stricte, zéro `on*=`, zéro requête réseau hors licence/don (liens statiques). |
 
 ---

@@ -7,6 +7,30 @@ antérieures à la version 1.8.1 n'ont pas de notes séparées : voir le
 Ce fichier est mis à jour à chaque version : la nouvelle section est ajoutée en tête,
 juste après ce préambule.
 
+## v3.5.0 — 28 novembre 2026
+
+**Distribution :** application Windows portable x64 + bundle web statique.
+
+Le site gagne une page d'accueil ; l'application reste identique, simplement servie sous
+`/app/`. Rien ne change dans les fichiers exportés.
+
+### Présentation
+
+- Page d'accueil à la racine : promesse, trois étapes, six zones, réglages d'impression,
+  sécurité et licence — en **français, anglais, espagnol et allemand**.
+- Le bouton principal ouvre la version web ; le téléchargement Windows apparaîtra quand
+  l'exécutable sera hébergé.
+
+### Application
+
+- Servie sous **`/app/`** ; l'application portable Windows l'ouvre directement.
+- Aucun changement de géométrie, d'export ou de comportement.
+
+### Recette
+
+- Recette LAN étendue aux deux pages (**19 contrôles**) ; CSP vérifiée sur chacune.
+- Tests **68/68**.
+
 ## v3.4.0 — 28 novembre 2026
 
 **Distribution :** application Windows portable x64 + bundle web statique.

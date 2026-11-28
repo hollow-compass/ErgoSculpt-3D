@@ -6,7 +6,7 @@ const read = (path) => readFileSync(new URL(`../${path}`, import.meta.url), 'utf
 const LOCALES = ['en', 'es', 'de'];
 
 test('texture de surface : contrôle supprimé de l’interface et du modèle', () => {
-  const html = read('index.html');
+  const html = read('app/index.html');
   assert.ok(!html.includes('slider-texture'), 'curseur de texture supprimé');
   assert.ok(!html.includes('Texture de surface'), 'libellé de texture supprimé');
 

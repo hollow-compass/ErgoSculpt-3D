@@ -4,6 +4,21 @@ Toutes les évolutions notables d'**ErgoSculpt 3D** sont documentées dans ce fi
 
 ---
 
+## [3.5.0] — 2026-11-28 — Page de présentation, application sous `/app/`
+
+### Site
+- **Présentation à la racine** : promesse, trois étapes, six zones, réglages d'impression, sécurité et licence — en **FR / EN / ES / DE**, choix mémorisé localement.
+- Bouton principal « Ouvrir la version web » vers **`/app/`** ; téléchargement Windows masqué tant que l'exe n'est pas hébergé.
+- **Application déplacée sous `/app/`** : l'exécutable Windows l'ouvre directement (liens d'entrée mis à jour), le site public garde une URL de présentation.
+
+### Build et recette
+- Vite construit **deux entrées** ; le CSS applicatif reste un chunk dédié, la présentation a le sien (19 Ko).
+- `scripts/check-lan.cjs` passe à **19 contrôles** (présentation + application) ; `release-check --web` vérifie CSP et absence d'`on*=` sur les deux pages.
+- `deploy/truenas/nginx.conf` : `no-cache` sur les deux entrées HTML.
+- Tests : **68/68**, dont un test qui verrouille l'entrée Electron sous `dist/app/`.
+
+---
+
 ## [3.4.0] — 2026-11-28 — Three.js 0.187 et runbook d'exploitation
 
 ### Moteur 3D

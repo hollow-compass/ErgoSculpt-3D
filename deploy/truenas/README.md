@@ -14,7 +14,7 @@ node scripts/release-check.cjs --web
 ```
 
 Le dossier à publier est **`dist/`** (son contenu, pas le dossier lui-même) :
-`index.html`, `assets/`, `icon.png`, `robots.txt`.
+`index.html` (présentation), `app/` (application), `assets/`, `icon.png`, `robots.txt`.
 
 ## 2. Préparer le dataset TrueNAS
 
@@ -66,16 +66,18 @@ Ouvrir `http://<ip-truenas>:8088/` depuis un autre poste du réseau.
 
 | # | Contrôle | Attendu |
 |---|---|---|
-| 1 | Page d'accueil | interface complète, thème clair |
-| 2 | Console `F12` | aucune erreur, aucun message CSP |
-| 3 | Modèle 3D | rendu WebGL, rotation, zoom |
-| 4 | Zones / modes | 6 × 2 variantes se reconstruisent |
-| 5 | Exports | `.STL`, `.ZIP`, `.3MF` téléchargés, non vides |
-| 6 | Licence | pastille `CC BY-NC-SA` en haut, modale lisible |
-| 7 | Langues | FR → EN → ES → DE (la page se recharge) |
-| 8 | En-têtes | `curl -I http://<ip>:8088/` → `X-Content-Type-Options`, `X-Frame-Options`, `Referrer-Policy` |
+| 1 | Page d'accueil | présentation en `/`, bouton « Ouvrir la version web » |
+| 2 | Application | `/app/` : interface complète, thème clair |
+| 3 | Console `F12` | aucune erreur, aucun message CSP |
+| 4 | Modèle 3D | rendu WebGL, rotation, zoom |
+| 5 | Zones / modes | 6 × 2 variantes se reconstruisent |
+| 6 | Exports | `.STL`, `.ZIP`, `.3MF` téléchargés, non vides |
+| 7 | Licence | pastille `CC BY-NC-SA` en haut, modale lisible |
+| 8 | Langues | présentation FR/EN/ES/DE ; application FR → EN → ES → DE |
+| 9 | En-têtes | `curl -I http://<ip>:8088/` → `X-Content-Type-Options`, `X-Frame-Options`, `Referrer-Policy` |
 
-Recette automatisée (16 contrôles : en-têtes, CSP, cache, gzip, 404 réels, assets) :
+Recette automatisée (19 contrôles : en-têtes, CSP, cache, gzip, 404 réels, assets,
+présentation et application) :
 
 ```powershell
 node scripts/check-lan.cjs http://<ip-truenas>:8088

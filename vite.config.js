@@ -45,7 +45,12 @@ export default defineConfig({
   base: './',
   plugins: [cspPlugin],
   build: {
+    // Deux entrées : présentation à `/`, application à `/app/`.
     rollupOptions: {
+      input: {
+        main: 'index.html',
+        app: 'app/index.html',
+      },
       output: {
         // Rolldown (Vite 8) n'accepte plus la forme objet : le chunk `three` est
         // isolé par prédicat pour rester hors du chunk applicatif.

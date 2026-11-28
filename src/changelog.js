@@ -4,6 +4,28 @@ export const APP_VERSION = pkg.version;
 
 export const CHANGELOG = [
   {
+    version: '3.5.0',
+    date: '28 novembre 2026',
+    title: 'Page de présentation et application déplacée sous /app/',
+    sections: [
+      {
+        heading: 'Présentation',
+        items: [
+          'Nouvelle page d\'accueil à la racine du site : promesse, trois étapes, six zones, réglages d\'impression et rappels de sécurité — en **français, anglais, espagnol et allemand**.',
+          'Le bouton principal ouvre l\'application ; le téléchargement Windows reste masqué tant que l\'exécutable n\'est pas hébergé.',
+          'L\'application est désormais servie sous **`/app/`** (l\'exécutable Windows l\'ouvre directement, sans passer par la présentation).',
+        ],
+      },
+      {
+        heading: 'Recette',
+        items: [
+          'La recette LAN contrôle les deux pages ; `release-check --web` vérifie la CSP et l\'absence de gestionnaires inline sur chacune.',
+          'Tests : **68/68** (dont l\'entrée Electron sous `dist/app/`).',
+        ],
+      },
+    ],
+  },
+  {
     version: '3.4.0',
     date: '28 novembre 2026',
     title: 'Three.js 0.187 : rendu remis à niveau',

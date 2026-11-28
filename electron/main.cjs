@@ -232,7 +232,7 @@ function createMainWindow() {
     }
   });
 
-  win.loadFile(path.join(__dirname, '..', 'dist', 'index.html'));
+  win.loadFile(path.join(__dirname, '..', 'dist', 'app', 'index.html'));
 }
 
 app.whenReady().then(() => {

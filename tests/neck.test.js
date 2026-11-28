@@ -38,7 +38,7 @@ test('nuque / auto-massage : le verrou monobloc est câblé dans l’interface',
   assert.match(app, /isScrewOnlyModel\(state\.zoneId, state\.mode\)/, 'modèle verrouillé détecté');
   assert.match(app, /if \(isScrewOnlyModel\(state\.zoneId, state\.mode\) && mode !== 'screw'\) return;/, 'setAssemblyMode ignore monobloc');
 
-  const html = read('index.html');
+  const html = read('app/index.html');
   assert.match(html, /id="assembly-mode-buttons"/, 'groupe de boutons identifiable');
   assert.match(html, /id="assembly-locked-note"/, 'note de verrouillage présente');
   assert.match(html, /Écoutez votre corps/, 'avertissement vertiges/nausées dans les précautions');

@@ -53,6 +53,12 @@ test('Electron accepts a saved legs zone preference', () => {
   assert.match(main, /VALID_ZONES\s*=\s*new Set\(\[[^\]]*'legs'/);
 });
 
+test('Electron loads the app entry under dist/app/', () => {
+  const main = readFileSync(new URL('../electron/main.cjs', import.meta.url), 'utf8');
+  assert.match(main, /'dist',\s*'app',\s*'index\.html'/);
+  assert.doesNotMatch(main, /'dist',\s*'index\.html'/);
+});
+
 test('mesh validator accepts a closed, consistently oriented cube', () => {
   assert.equal(validateTriangleMesh(cube).ok, true);
 });

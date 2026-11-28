@@ -1,0 +1,281 @@
+import '../fonts.css';
+import '../landing.css';
+
+/*
+ * Page de présentation : quatre langues, un dictionnaire par langue.
+ * Les textes français restent dans le HTML (page lisible sans JavaScript) ;
+ * les autres langues remplacent les nœuds portant `data-i18n`.
+ */
+
+const UI_URL = './app/';
+const WINDOWS_URL = ''; // renseigner quand l'exe sera hébergé
+const DONATION_URL = ''; // même convention que DONATION_URL dans l'application
+
+const LANGS = {
+  fr: {},
+  en: {
+    skip: 'Skip to content',
+    'nav.how': 'How it works',
+    'nav.zones': 'Body areas',
+    'nav.safety': 'Safety',
+    'nav.lang': 'Language',
+    'nav.launch': 'Open the app',
+    'hero.badge': 'Wellness use — not medical',
+    'hero.title': 'Comfort accessories, shaped for your body and printed at home.',
+    'hero.lead':
+      'Pick a body area, adjust fit and contact, then export a file ready for your slicer. Six areas, two usage modes, no account, no data sent anywhere.',
+    'hero.cta': 'Open the web version',
+    'hero.windows': 'Download for Windows',
+    'hero.windowsNote': 'Portable Windows app coming here soon.',
+    'hero.point.free': 'Free, no ads',
+    'hero.point.offline': 'Works offline',
+    'hero.point.export': '.STL and .3MF ready to print',
+    'hero.preview.label': 'Model preview',
+    'hero.preview.model': 'Occipital cradle',
+    'hero.preview.desc': 'Stable base on the floor, twin cervical domes, soft screwed tips.',
+    'hero.stat.zones': 'Areas',
+    'hero.stat.modes': 'Modes',
+    'hero.stat.langs': 'Languages',
+    'how.title': 'Three steps, no CAD skills',
+    'how.lead':
+      'The app builds the geometry from your choices: no modelling software, no technical setup to learn.',
+    'how.1.title': 'Choose the area',
+    'how.1.desc': 'Neck, shoulders, lower back, arch of the foot, forearms or legs: the shape changes with the area.',
+    'how.2.title': 'Adjust',
+    'how.2.desc': 'Size, contact roundness, colour, assembly mode: the model updates live.',
+    'how.3.title': 'Export',
+    'how.3.desc': 'Download a .STL or .3MF with the recommended print settings, then open it in your slicer.',
+    'zones.title': 'Six body areas, two ways to use them',
+    'zones.lead':
+      'Every area exists in self-massage and in “by someone else” mode: the shape, contact points and instructions change.',
+    'zones.neck': 'Neck and cervicals',
+    'zones.neck.desc': 'Floor cradle, soft contact mandatory.',
+    'zones.shoulders': 'Trapezius and shoulders',
+    'zones.shoulders.desc': 'Hook cane, no pressure on the shoulder blade.',
+    'zones.lumbar': 'Lower back and lumbar',
+    'zones.lumbar.desc': 'Sculpted roller, pressure either side of the spine.',
+    'zones.foot': 'Arch of the foot',
+    'zones.foot.desc': 'Double-tip stylus, gentle pressure.',
+    'zones.forearm': 'Forearms and wrists',
+    'zones.forearm.desc': 'Rollers and grip domes.',
+    'zones.legs': 'Legs (thighs and calves)',
+    'zones.legs.desc': 'Double-handle sticks, rounded sections.',
+    'print.title': 'Made for a home printer',
+    'print.lead':
+      'Models fit a common build plate, need no supports on most variants, and the settings are repeated in the export.',
+    'print.pla.label': 'Rigid body',
+    'print.tpu.label': 'Soft contact',
+    'print.walls.label': 'Perimeters',
+    'print.walls.value': '4 minimum',
+    'print.infill.label': 'Infill',
+    'print.infill.value': '30% gyroid',
+    'safety.title': 'Wellness, not medicine',
+    'safety.medical':
+      'Non-medical comfort objects. Therapeutic manipulation belongs to qualified health professionals.',
+    'safety.avoid':
+      'Never press directly on the spine, bones, front of the neck, an inflamed area or a wound.',
+    'safety.stop': 'Stop immediately on dizziness, nausea or pain — and get up slowly.',
+    'safety.license': 'Models licensed CC BY-NC-SA 4.0: non-commercial sharing and modification with attribution.',
+    'footer.medical': 'non-medical wellness accessories',
+    'footer.app': 'Open the app',
+    'footer.donate': 'Support the project',
+    title: 'ErgoSculpt 3D — 3D-printable muscle-relaxation accessories',
+    meta: 'Six body areas, two usage modes, wellness accessories you can 3D print and export as .STL / .3MF. Free web app, no account.',
+  },
+  es: {
+    skip: 'Ir al contenido',
+    'nav.how': 'Cómo funciona',
+    'nav.zones': 'Zonas',
+    'nav.safety': 'Seguridad',
+    'nav.lang': 'Idioma',
+    'nav.launch': 'Abrir la aplicación',
+    'hero.badge': 'Uso de bienestar — no médico',
+    'hero.title': 'Accesorios de descanso, adaptados a tu cuerpo e impresos en casa.',
+    'hero.lead':
+      'Elige una zona, ajusta la morfología y el contacto, y exporta un archivo listo para laminar. Seis zonas, dos modos de uso, sin cuenta y sin enviar datos.',
+    'hero.cta': 'Abrir la versión web',
+    'hero.windows': 'Descargar para Windows',
+    'hero.windowsNote': 'Aplicación portable para Windows próximamente.',
+    'hero.point.free': 'Gratis y sin publicidad',
+    'hero.point.offline': 'Funciona sin conexión',
+    'hero.point.export': '.STL y .3MF listos para imprimir',
+    'hero.preview.label': 'Vista de un modelo',
+    'hero.preview.model': 'Cuna suboccipital',
+    'hero.preview.desc': 'Base estable en el suelo, dobles cúpulas cervicales, puntas blandas atornilladas.',
+    'hero.stat.zones': 'Zonas',
+    'hero.stat.modes': 'Modos',
+    'hero.stat.langs': 'Idiomas',
+    'how.title': 'Tres pasos, sin conocimientos de CAD',
+    'how.lead':
+      'La aplicación construye la geometría a partir de tus elecciones: ni software de modelado ni ajustes técnicos que aprender.',
+    'how.1.title': 'Elegir la zona',
+    'how.1.desc': 'Nuca, hombros, lumbares, planta del pie, antebrazos o piernas: la forma cambia con la zona.',
+    'how.2.title': 'Ajustar',
+    'how.2.desc': 'Tamaño, redondeo de los puntos de contacto, color, montaje: el modelo se actualiza en directo.',
+    'how.3.title': 'Exportar',
+    'how.3.desc': 'Descarga un .STL o .3MF con los ajustes de impresión recomendados y ábrelo en tu laminador.',
+    'zones.title': 'Seis zonas, dos formas de usarlas',
+    'zones.lead':
+      'Cada zona existe en automasaje y en modo «por otra persona»: cambian la forma, los puntos de apoyo y las instrucciones.',
+    'zones.neck': 'Nuca y cervicales',
+    'zones.neck.desc': 'Cuna en el suelo, contacto blando obligatorio.',
+    'zones.shoulders': 'Trapecios y hombros',
+    'zones.shoulders.desc': 'Bastón con gancho, sin presión sobre la escápula.',
+    'zones.lumbar': 'Zona lumbar',
+    'zones.lumbar.desc': 'Rodillo esculpido, apoyo a ambos lados de la columna.',
+    'zones.foot': 'Planta del pie',
+    'zones.foot.desc': 'Estilete de doble punta, presiones suaves.',
+    'zones.forearm': 'Antebrazos y muñecas',
+    'zones.forearm.desc': 'Rodillos y cúpulas de agarre.',
+    'zones.legs': 'Piernas (muslos y pantorrillas)',
+    'zones.legs.desc': 'Bastones de doble mango, tramos redondeados.',
+    'print.title': 'Pensado para una impresora doméstica',
+    'print.lead':
+      'Los modelos caben en una cama habitual, casi no necesitan soportes y los ajustes se repiten en la exportación.',
+    'print.pla.label': 'Cuerpo rígido',
+    'print.tpu.label': 'Contacto blando',
+    'print.walls.label': 'Perímetros',
+    'print.walls.value': '4 mínimo',
+    'print.infill.label': 'Relleno',
+    'print.infill.value': '30 % giroide',
+    'safety.title': 'Bienestar, no medicina',
+    'safety.medical':
+      'Objetos de confort no médicos. La manipulación terapéutica corresponde a profesionales sanitarios.',
+    'safety.avoid':
+      'Nunca presiones directamente sobre la columna, los huesos, la parte delantera del cuello, una zona inflamada o una herida.',
+    'safety.stop': 'Detente de inmediato ante mareo, náuseas o dolor, y levántate despacio.',
+    'safety.license': 'Modelos con licencia CC BY-NC-SA 4.0: compartir y modificar sin uso comercial, con atribución.',
+    'footer.medical': 'accesorios de bienestar no médicos',
+    'footer.app': 'Abrir la aplicación',
+    'footer.donate': 'Apoyar el proyecto',
+    title: 'ErgoSculpt 3D — Accesorios de relajación muscular imprimibles en 3D',
+    meta: 'Seis zonas del cuerpo, dos modos de uso y accesorios de bienestar imprimibles en 3D, exportables en .STL / .3MF. Aplicación web gratuita, sin cuenta.',
+  },
+  de: {
+    skip: 'Zum Inhalt',
+    'nav.how': 'So funktioniert es',
+    'nav.zones': 'Körperzonen',
+    'nav.safety': 'Sicherheit',
+    'nav.lang': 'Sprache',
+    'nav.launch': 'App öffnen',
+    'hero.badge': 'Wellness-Nutzung — nicht medizinisch',
+    'hero.title': 'Komfort-Accessoires, auf deinen Körper abgestimmt und zu Hause gedruckt.',
+    'hero.lead':
+      'Zone wählen, Form und Kontakt anpassen, dann eine slicerfertige Datei exportieren. Sechs Zonen, zwei Nutzungsmodi, kein Konto, keine Datenübertragung.',
+    'hero.cta': 'Web-Version öffnen',
+    'hero.windows': 'Für Windows herunterladen',
+    'hero.windowsNote': 'Portable Windows-App folgt hier in Kürze.',
+    'hero.point.free': 'Kostenlos, keine Werbung',
+    'hero.point.offline': 'Läuft offline',
+    'hero.point.export': '.STL und .3MF druckfertig',
+    'hero.preview.label': 'Modellvorschau',
+    'hero.preview.model': 'Okzipitalgabel',
+    'hero.preview.desc': 'Stabile Basis am Boden, doppelte Nackenkuppeln, weiche geschraubte Spitzen.',
+    'hero.stat.zones': 'Zonen',
+    'hero.stat.modes': 'Modi',
+    'hero.stat.langs': 'Sprachen',
+    'how.title': 'Drei Schritte, kein CAD-Wissen',
+    'how.lead':
+      'Die App baut die Geometrie aus deinen Angaben: keine Modellierungssoftware, keine technischen Einstellungen zu lernen.',
+    'how.1.title': 'Zone wählen',
+    'how.1.desc': 'Nacken, Schultern, Lendenwirbel, Fußgewölbe, Unterarme oder Beine: die Form folgt der Zone.',
+    'how.2.title': 'Anpassen',
+    'how.2.desc': 'Größe, Rundung der Kontaktpunkte, Farbe, Montage: das Modell aktualisiert sich live.',
+    'how.3.title': 'Exportieren',
+    'how.3.desc': 'Lade eine .STL- oder .3MF-Datei mit den empfohlenen Druckeinstellungen und öffne sie im Slicer.',
+    'zones.title': 'Sechs Körperzonen, zwei Nutzungsarten',
+    'zones.lead':
+      'Jede Zone gibt es zur Selbstmassage und im Modus „durch eine andere Person“: Form, Kontaktpunkte und Anleitung ändern sich.',
+    'zones.neck': 'Nacken und Halswirbel',
+    'zones.neck.desc': 'Bodenwiege, weicher Kontakt zwingend.',
+    'zones.shoulders': 'Trapez und Schultern',
+    'zones.shoulders.desc': 'Hakenstab, kein Druck auf das Schulterblatt.',
+    'zones.lumbar': 'Unterer Rücken',
+    'zones.lumbar.desc': 'Modellierte Rolle, Druck beiderseits der Wirbelsäule.',
+    'zones.foot': 'Fußgewölbe',
+    'zones.foot.desc': 'Stift mit zwei Spitzen, sanfter Druck.',
+    'zones.forearm': 'Unterarme und Handgelenke',
+    'zones.forearm.desc': 'Rollen und Griffkuppeln.',
+    'zones.legs': 'Beine (Oberschenkel und Waden)',
+    'zones.legs.desc': 'Stäbe mit zwei Griffen, gerundete Abschnitte.',
+    'print.title': 'Für einen Heimdrucker gemacht',
+    'print.lead':
+      'Die Modelle passen auf ein übliches Druckbett, brauchen meist keine Stützen, und die Einstellungen stehen im Export.',
+    'print.pla.label': 'Steifer Körper',
+    'print.tpu.label': 'Weicher Kontakt',
+    'print.walls.label': 'Wände',
+    'print.walls.value': 'mindestens 4',
+    'print.infill.label': 'Füllung',
+    'print.infill.value': '30 % Gyroid',
+    'safety.title': 'Wellness, keine Medizin',
+    'safety.medical':
+      'Nicht medizinische Komfortobjekte. Therapeutische Anwendungen gehören zu qualifiziertem Fachpersonal.',
+    'safety.avoid':
+      'Nie direkt auf Wirbelsäule, Knochen, die Vorderseite des Halses, entzündete Stellen oder Wunden drücken.',
+    'safety.stop': 'Bei Schwindel, Übelkeit oder Schmerz sofort aufhören — und langsam aufstehen.',
+    'safety.license': 'Modelle unter CC BY-NC-SA 4.0: nicht kommerzielles Teilen und Bearbeiten mit Namensnennung.',
+    'footer.medical': 'nicht medizinische Wellness-Accessoires',
+    'footer.app': 'App öffnen',
+    'footer.donate': 'Projekt unterstützen',
+    title: 'ErgoSculpt 3D — 3D-druckbare Accessoires zur Muskelentspannung',
+    meta: 'Sechs Körperzonen, zwei Nutzungsmodi und 3D-druckbare Wellness-Accessoires als .STL / .3MF. Kostenlose Web-App, kein Konto.',
+  },
+};
+
+const STORAGE_KEY = 'ergosculpt-landing-lang';
+
+function detectLanguage() {
+  const stored = localStorage.getItem(STORAGE_KEY);
+  if (stored && Object.hasOwn(LANGS, stored)) return stored;
+  const fromBrowser = (navigator.language || 'fr').slice(0, 2).toLowerCase();
+  return Object.hasOwn(LANGS, fromBrowser) ? fromBrowser : 'fr';
+}
+
+function applyLanguage(lang) {
+  const dict = LANGS[lang] || {};
+  document.documentElement.lang = lang;
+  for (const node of document.querySelectorAll('[data-i18n]')) {
+    const key = node.dataset.i18n;
+    const value = dict[key];
+    if (typeof value === 'string' && value) node.textContent = value;
+  }
+  if (dict.title) document.title = dict.title;
+  const meta = document.querySelector('meta[name="description"]');
+  if (meta && dict.meta) meta.setAttribute('content', dict.meta);
+  const select = document.getElementById('lang');
+  if (select) select.value = lang;
+  const year = document.getElementById('year');
+  if (year) year.textContent = String(new Date().getFullYear());
+}
+
+function wireLinks() {
+  const windowsCta = document.getElementById('cta-windows');
+  const windowsNote = document.getElementById('cta-windows-note');
+  if (WINDOWS_URL && windowsCta) {
+    windowsCta.href = WINDOWS_URL;
+    windowsCta.hidden = false;
+    if (windowsNote) windowsNote.hidden = true;
+  }
+  const donate = document.getElementById('donate-link');
+  if (DONATION_URL && donate) {
+    donate.hidden = false;
+    donate.addEventListener('click', () => {
+      window.open(DONATION_URL, '_blank', 'noopener,noreferrer');
+    });
+  }
+  for (const link of document.querySelectorAll('a[href="./app/"]')) {
+    link.setAttribute('href', UI_URL);
+  }
+}
+
+const select = document.getElementById('lang');
+if (select) {
+  select.addEventListener('change', () => {
+    const lang = Object.hasOwn(LANGS, select.value) ? select.value : 'fr';
+    localStorage.setItem(STORAGE_KEY, lang);
+    applyLanguage(lang);
+  });
+}
+
+applyLanguage(detectLanguage());
+wireLinks();

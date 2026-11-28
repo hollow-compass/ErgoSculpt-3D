@@ -47,7 +47,7 @@ const TEMP_FILE = /(\.tmp|\.temp|\.log|\.bak|\.orig|\.rej)$|~$|^(Thumbs\.db|desk
 const version = JSON.parse(read('package.json')).version;
 const changelogApp = (read('src/changelog.js').match(/version:\s*'([^']+)'/) || [])[1];
 const changelogMd = (read('CHANGELOG.md').match(/^##\s*\[([^\]]+)\]/m) || [])[1];
-const htmlTitle = (read('index.html').match(/ErgoSculpt 3D v([0-9]+\.[0-9]+\.[0-9]+)/) || [])[1];
+const htmlTitle = (read('app/index.html').match(/ErgoSculpt 3D v([0-9]+\.[0-9]+\.[0-9]+)/) || [])[1];
 const readmeTitle = (read('README.md').match(/^#\s*ErgoSculpt 3D v([0-9]+\.[0-9]+\.[0-9]+)/m) || [])[1];
 const notesFile = 'RELEASE_NOTES.md';
 
@@ -55,7 +55,7 @@ const lockstep = [
   ['package.json', version],
   ['src/changelog.js', changelogApp],
   ['CHANGELOG.md', changelogMd],
-  ['index.html', htmlTitle],
+  ['app/index.html', htmlTitle],
   ['README.md', readmeTitle],
 ];
 const divergent = lockstep.filter(([, v]) => v !== version);
@@ -258,9 +258,9 @@ if (exists('dist/assets')) {
   const sourceFiles = [
     ...collectJs('src'),
     'index.html',
+    'app/index.html',
     'vite.config.js',
     'postcss.config.js',
-    'tailwind.config.js',
   ].filter(exists);
   const newestSource = Math.max(...sourceFiles.map((f) => fs.statSync(rel(f)).mtimeMs));
   if (!assets.length) {
@@ -279,37 +279,41 @@ if (exists('dist/assets')) {
 // Vérifie que `dist/` est servable tel quel par un hébergeur statique, avec une
 // CSP stricte : c'est la recette « version web » (phase 5, lot A/C.1).
 if (wantWeb) {
-  const distIndex = 'dist/index.html';
-  if (!exists(distIndex)) {
-    fail('Bundle web', 'dist/index.html absent — lancer le build');
+  const pages = ['dist/index.html', 'dist/app/index.html'];
+  const missingPages = pages.filter((page) => !exists(page));
+  if (missingPages.length) {
+    fail('Bundle web', `${missingPages.join(', ')} absent(s) — lancer le build`);
   } else {
-    const html = read(distIndex);
+    const cspProblems = [];
+    const inlineProblems = [];
+    const absoluteProblems = [];
+    for (const page of pages) {
+      const html = read(page);
+      const metaMatch = html.match(/<meta http-equiv="Content-Security-Policy"[^>]*content="([^"]*)"/);
+      const csp = metaMatch ? metaMatch[1].replace(/&#39;/g, "'").replace(/&quot;/g, '"') : '';
+      if (!csp) {
+        cspProblems.push(`${page} : méta absente`);
+      } else if (!/script-src 'self'/.test(csp)) {
+        cspProblems.push(`${page} : script-src 'self' absent`);
+      } else if (/unsafe-inline|unsafe-eval/.test(csp)) {
+        cspProblems.push(`${page} : politique permissive (unsafe-*)`);
+      }
 
-    const metaMatch = html.match(/<meta http-equiv="Content-Security-Policy"[^>]*content="([^"]*)"/);
-    const csp = metaMatch ? metaMatch[1].replace(/&#39;/g, "'").replace(/&quot;/g, '"') : '';
-    if (!csp) {
-      fail('CSP', 'meta Content-Security-Policy absente de dist/index.html');
-    } else if (!/script-src 'self'/.test(csp)) {
-      fail('CSP', `script-src 'self' absent : ${csp}`);
-    } else if (/unsafe-inline|unsafe-eval/.test(csp)) {
-      fail('CSP', `politique permissive (unsafe-*) : ${csp}`);
-    } else {
-      pass('CSP', "script-src 'self' + style-src 'self', sans unsafe-*");
+      const inlineHandlers = (html.match(/\son[a-z]+=/g) || []).length;
+      if (inlineHandlers) inlineProblems.push(`${page} : ${inlineHandlers} attribut(s)`);
+
+      const absolute = (html.match(/"\/assets\//g) || []).length;
+      if (absolute) absoluteProblems.push(`${page} : ${absolute} référence(s) absolue(s)`);
     }
 
-    const inlineHandlers = (html.match(/\son[a-z]+=/g) || []).length;
-    if (inlineHandlers) {
-      fail('Gestionnaires inline', `${inlineHandlers} attribut(s) on*= dans dist/index.html (dispatcher data-action attendu)`);
-    } else {
-      pass('Gestionnaires inline', 'aucun — dispatcher data-action');
-    }
+    if (cspProblems.length) fail('CSP', cspProblems.join(' ; '));
+    else pass('CSP', "script-src 'self' + style-src 'self' — présentation et application");
 
-    const absolute = (html.match(/"\/assets\//g) || []).length;
-    if (absolute) {
-      fail('Chemins du bundle', 'références /assets/ absolues : cassé dans un sous-dossier');
-    } else {
-      pass('Chemins du bundle', 'relatifs (base: ./)');
-    }
+    if (inlineProblems.length) fail('Gestionnaires inline', `${inlineProblems.join(' ; ')} — dispatcher data-action attendu`);
+    else pass('Gestionnaires inline', 'aucun — dispatcher data-action');
+
+    if (absoluteProblems.length) fail('Chemins du bundle', `${absoluteProblems.join(' ; ')} — cassé dans un sous-dossier`);
+    else pass('Chemins du bundle', 'relatifs (base: ./)');
 
     const jsAssets = fs.readdirSync(rel('dist/assets')).filter((n) => n.endsWith('.js'));
     const bundleSource = jsAssets.map((n) => ({ n, s: fs.readFileSync(rel(`dist/assets/${n}`), 'utf8') }));
@@ -429,7 +433,7 @@ if (wantI18n) {
   }
 
   // `<html lang>` doit désigner une langue supportée.
-  const langMatch = read('index.html').match(/<html[^>]*\slang="([^"]+)"/i);
+  const langMatch = read('app/index.html').match(/<html[^>]*\slang="([^"]+)"/i);
   if (!langMatch) {
     fail('Langue du document', '<html lang="…"> absent de index.html');
   } else if (!codes.includes(langMatch[1]) && langMatch[1] !== 'fr') {
@@ -470,7 +474,7 @@ if (wantI18n) {
     for (const locale of ['fr', 'en', 'es', 'de']) {
       if (!licenseDoc.includes(`deed.${locale}`)) problems.push(`section ${locale} absente de LICENSE-MODELS.md`);
     }
-    if (!/data-action="openLicenseModal"/.test(read('index.html'))) problems.push('aucun déclencheur dans index.html');
+    if (!/data-action="openLicenseModal"/.test(read('app/index.html'))) problems.push('aucun déclencheur dans index.html');
     if (!/licenseFileName\(/.test(read('src/app.js'))) problems.push('les exports ne joignent pas la licence');
     if (problems.length) fail('Licence des modèles', problems.join(' ; '));
     else pass('Licence des modèles', 'CC BY-NC-SA 4.0 — module, documentation, exports, interface');

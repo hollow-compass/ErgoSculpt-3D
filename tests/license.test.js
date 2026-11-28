@@ -71,7 +71,7 @@ test('licence des modèles : métadonnées 3MF et en-tête STL', () => {
 });
 
 test('licence des modèles : câblage UI, exports et documentation', () => {
-  const html = read('index.html');
+  const html = read('app/index.html');
   assert.match(html, /id="license-modal"/, 'modale de licence présente');
   assert.match(html, /data-action="openLicenseModal"/, 'déclencheur de la modale');
   assert.match(html, /CC BY-NC-SA 4\.0/, 'mention de licence visible');

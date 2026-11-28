@@ -1,49 +1,11 @@
 @import 'tailwindcss' source(none);
+@import './theme.css';
 
 /* Détection limitée aux sources réelles : sans cela, Tailwind 4 balaie aussi les
    documents de `docs/` et les blocs de code qu'ils contiennent, et émet des
    utilitaires que l'interface n'utilise pas (+27 Ko de CSS au build). */
-@source '../index.html';
+@source '../app/index.html';
 @source './**/*.{js,html}';
-
-@custom-variant dark (&:is(.dark *));
-
-@theme {
-  --font-sans: Inter, system-ui, -apple-system, Segoe UI, sans-serif;
-
-  --color-brand-50: #f4f7f5;
-  --color-brand-100: #e3ebe6;
-  --color-brand-200: #c7d8ce;
-  --color-brand-300: #9fbbae;
-  --color-brand-400: #729988;
-  --color-brand-500: #517c6a;
-  --color-brand-600: #3e6253;
-  --color-brand-700: #334f44;
-  --color-brand-800: #2b4038;
-  --color-brand-900: #24352f;
-
-  --color-clay-400: #e07a5f;
-  --color-clay-500: #d16042;
-  --color-clay-600: #b84a2d;
-}
-
-/*
-  The default border color has changed to `currentcolor` in Tailwind CSS v4,
-  so we've added these compatibility styles to make sure everything still
-  looks the same as it did with Tailwind CSS v3.
-
-  If we ever want to remove these styles, we need to add an explicit border
-  color utility to any element that depends on these defaults.
-*/
-@layer base {
-  *,
-  ::after,
-  ::before,
-  ::backdrop,
-  ::file-selector-button {
-    border-color: var(--color-gray-200, currentcolor);
-  }
-}
 
 ::-webkit-scrollbar {
   width: 6px;

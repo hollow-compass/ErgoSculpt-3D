@@ -1,0 +1,38 @@
+/*
+ * Jetons de thème partagés par l'application (`src/style.css`) et la présentation
+ * (`src/landing.css`). Tailwind 4 les expose comme variables et comme utilitaires
+ * (`bg-brand-500`, `text-clay-600`, `font-sans`).
+ */
+
+@custom-variant dark (&:is(.dark *));
+
+@theme {
+  --font-sans: Inter, system-ui, -apple-system, Segoe UI, sans-serif;
+
+  --color-brand-50: #f4f7f5;
+  --color-brand-100: #e3ebe6;
+  --color-brand-200: #c7d8ce;
+  --color-brand-300: #9fbbae;
+  --color-brand-400: #729988;
+  --color-brand-500: #517c6a;
+  --color-brand-600: #3e6253;
+  --color-brand-700: #334f44;
+  --color-brand-800: #2b4038;
+  --color-brand-900: #24352f;
+
+  --color-clay-400: #e07a5f;
+  --color-clay-500: #d16042;
+  --color-clay-600: #b84a2d;
+}
+
+/* La couleur de bordure par défaut de Tailwind 4 est `currentcolor` :
+   ce socle conserve l'aspect obtenu avec Tailwind 3. */
+@layer base {
+  *,
+  ::after,
+  ::before,
+  ::backdrop,
+  ::file-selector-button {
+    border-color: var(--color-gray-200, currentcolor);
+  }
+}

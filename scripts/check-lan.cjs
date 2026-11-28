@@ -72,10 +72,30 @@ function headerIs(headers, name, expected) {
 
 function assetPaths(html) {
   const found = new Set();
-  const re = /(?:src|href)="(\.\/)?(assets\/[^"]+|\/assets\/[^"]+)"/g;
+  const re = /(?:src|href)="(?:\.\/|\.\.\/)?(assets\/[^"]+|\/assets\/[^"]+)"/g;
   let match;
-  while ((match = re.exec(html))) found.add('/' + match[2].replace(/^\/+/, ''));
+  while ((match = re.exec(html))) found.add('/' + match[1].replace(/^\/+/, ''));
   return [...found];
+}
+
+async function checkAppPage() {
+  let app;
+  try {
+    app = await request('/app/');
+  } catch (error) {
+    fail('Application — /app/', error.message);
+    return;
+  }
+  if (app.status !== 200) {
+    fail('Application — /app/', `reçu ${app.status}`);
+    return;
+  }
+  const html = app.body.toString('utf8');
+  if (/id="viewport-container"/.test(html)) pass('Application — /app/');
+  else fail('Application — /app/', 'page servie mais conteneur 3D absent');
+  const title = html.match(/<title>([^<]*)<\/title>/)?.[1] || '';
+  if (/ErgoSculpt 3D v\d+\.\d+\.\d+/.test(title)) pass('Application — titre de version', title);
+  else fail('Application — titre de version', title || 'titre absent');
 }
 
 (async () => {
@@ -95,8 +115,8 @@ function assetPaths(html) {
 
   const html = home.body.toString('utf8');
   const title = html.match(/<title>([^<]*)<\/title>/)?.[1] || '';
-  if (/ErgoSculpt 3D v\d+\.\d+\.\d+/.test(title)) pass('Titre de version', title);
-  else fail('Titre de version', title || 'titre absent');
+  if (/ErgoSculpt 3D/.test(title)) pass('Titre de la présentation', title);
+  else fail('Titre de la présentation', title || 'titre absent');
 
   // 2. CSP stricte dans la page (les guillemets sont encodés en entités par le minifieur)
   const decodeEntities = (value) =>
@@ -189,6 +209,9 @@ function assetPaths(html) {
     .filter((u) => new URL(u).host !== new URL(base).host);
   if (!external.length) pass('Aucune dépendance externe bloquante');
   else fail('Aucune dépendance externe bloquante', external.join(', '));
+
+  // 8. L'application sous /app/ répond et sert bien son entrée.
+  await checkAppPage();
 
   // Rapport
   const failed = results.filter((r) => !r.ok);
