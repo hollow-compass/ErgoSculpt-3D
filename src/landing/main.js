@@ -15,6 +15,7 @@ const LANGS = {
   fr: {},
   en: {
     skip: 'Skip to content',
+    'nav.versions': 'Apps',
     'nav.how': 'How it works',
     'nav.zones': 'Body areas',
     'nav.safety': 'Safety',
@@ -24,9 +25,26 @@ const LANGS = {
     'hero.title': 'Comfort accessories, shaped for your body and printed at home.',
     'hero.lead':
       'Pick a body area, adjust fit and contact, then export a file ready for your slicer. Six areas, two usage modes, no account, no data sent anywhere.',
-    'hero.cta': 'Open the web version',
-    'hero.windows': 'Download for Windows',
-    'hero.windowsNote': 'Portable Windows app coming here soon.',
+    'hero.cta': 'Use it in the browser',
+    'hero.compare': 'Compare the two versions',
+    'versions.title': 'Two ways to use it',
+    'versions.lead':
+      'The same tool, two distributions: nothing to install in the browser, or a portable app that works offline.',
+    'versions.web.badge': 'No install',
+    'versions.web.title': 'In the browser',
+    'versions.web.desc': 'Open the app directly: no installation, no download.',
+    'versions.web.p1': 'Always the latest version',
+    'versions.web.p2': 'Nothing to install or update',
+    'versions.web.p3': 'Settings kept in your browser',
+    'versions.web.cta': 'Use it in the browser',
+    'versions.download.badge': 'Offline',
+    'versions.download.title': 'Windows app',
+    'versions.download.desc': 'Portable executable: the same tool without a browser or an internet connection.',
+    'versions.download.p1': 'Works offline, no account',
+    'versions.download.p2': 'Settings stored next to the executable',
+    'versions.download.p3': '.STL / .3MF files generated on your machine',
+    'versions.download.cta': 'Download for Windows',
+    'versions.download.soon': 'Download available soon. Linux version planned next.',
     'hero.point.free': 'Free, no ads',
     'hero.point.offline': 'Works offline',
     'hero.point.export': '.STL and .3MF ready to print',
@@ -84,6 +102,7 @@ const LANGS = {
   },
   es: {
     skip: 'Ir al contenido',
+    'nav.versions': 'Aplicaciones',
     'nav.how': 'Cómo funciona',
     'nav.zones': 'Zonas',
     'nav.safety': 'Seguridad',
@@ -93,9 +112,26 @@ const LANGS = {
     'hero.title': 'Accesorios de descanso, adaptados a tu cuerpo e impresos en casa.',
     'hero.lead':
       'Elige una zona, ajusta la morfología y el contacto, y exporta un archivo listo para laminar. Seis zonas, dos modos de uso, sin cuenta y sin enviar datos.',
-    'hero.cta': 'Abrir la versión web',
-    'hero.windows': 'Descargar para Windows',
-    'hero.windowsNote': 'Aplicación portable para Windows próximamente.',
+    'hero.cta': 'Usar en el navegador',
+    'hero.compare': 'Comparar las dos versiones',
+    'versions.title': 'Dos formas de usarlo',
+    'versions.lead':
+      'La misma herramienta, dos distribuciones: nada que instalar en el navegador, o una aplicación portable que funciona sin conexión.',
+    'versions.web.badge': 'Sin instalación',
+    'versions.web.title': 'En el navegador',
+    'versions.web.desc': 'Abre la aplicación directamente: sin instalación ni descarga.',
+    'versions.web.p1': 'Siempre la última versión',
+    'versions.web.p2': 'Nada que instalar ni actualizar',
+    'versions.web.p3': 'Ajustes guardados en el navegador',
+    'versions.web.cta': 'Usar en el navegador',
+    'versions.download.badge': 'Sin conexión',
+    'versions.download.title': 'Aplicación para Windows',
+    'versions.download.desc': 'Ejecutable portable: la misma herramienta sin navegador ni conexión a Internet.',
+    'versions.download.p1': 'Funciona sin conexión, sin cuenta',
+    'versions.download.p2': 'Ajustes guardados junto al ejecutable',
+    'versions.download.p3': 'Archivos .STL / .3MF generados en tu equipo',
+    'versions.download.cta': 'Descargar para Windows',
+    'versions.download.soon': 'Descarga disponible pronto. Versión Linux prevista después.',
     'hero.point.free': 'Gratis y sin publicidad',
     'hero.point.offline': 'Funciona sin conexión',
     'hero.point.export': '.STL y .3MF listos para imprimir',
@@ -153,6 +189,7 @@ const LANGS = {
   },
   de: {
     skip: 'Zum Inhalt',
+    'nav.versions': 'Apps',
     'nav.how': 'So funktioniert es',
     'nav.zones': 'Körperzonen',
     'nav.safety': 'Sicherheit',
@@ -162,9 +199,26 @@ const LANGS = {
     'hero.title': 'Komfort-Accessoires, auf deinen Körper abgestimmt und zu Hause gedruckt.',
     'hero.lead':
       'Zone wählen, Form und Kontakt anpassen, dann eine slicerfertige Datei exportieren. Sechs Zonen, zwei Nutzungsmodi, kein Konto, keine Datenübertragung.',
-    'hero.cta': 'Web-Version öffnen',
-    'hero.windows': 'Für Windows herunterladen',
-    'hero.windowsNote': 'Portable Windows-App folgt hier in Kürze.',
+    'hero.cta': 'Im Browser nutzen',
+    'hero.compare': 'Beide Versionen vergleichen',
+    'versions.title': 'Zwei Arten der Nutzung',
+    'versions.lead':
+      'Dasselbe Werkzeug, zwei Varianten: nichts im Browser zu installieren oder eine portable App, die offline läuft.',
+    'versions.web.badge': 'Ohne Installation',
+    'versions.web.title': 'Im Browser',
+    'versions.web.desc': 'App direkt öffnen: keine Installation, kein Download.',
+    'versions.web.p1': 'Immer die neueste Version',
+    'versions.web.p2': 'Nichts zu installieren oder zu aktualisieren',
+    'versions.web.p3': 'Einstellungen im Browser gespeichert',
+    'versions.web.cta': 'Im Browser nutzen',
+    'versions.download.badge': 'Offline',
+    'versions.download.title': 'Windows-App',
+    'versions.download.desc': 'Portable Anwendung: dasselbe Werkzeug ohne Browser und ohne Internetverbindung.',
+    'versions.download.p1': 'Läuft offline, ohne Konto',
+    'versions.download.p2': 'Einstellungen liegen neben der Anwendung',
+    'versions.download.p3': '.STL- / .3MF-Dateien entstehen auf deinem Rechner',
+    'versions.download.cta': 'Für Windows herunterladen',
+    'versions.download.soon': 'Download bald verfügbar. Linux-Version folgt.',
     'hero.point.free': 'Kostenlos, keine Werbung',
     'hero.point.offline': 'Läuft offline',
     'hero.point.export': '.STL und .3MF druckfertig',
@@ -222,7 +276,9 @@ const LANGS = {
   },
 };
 
-const STORAGE_KEY = 'ergosculpt-landing-lang';
+// Langue partagée avec l'application : même clé que `LOCALE_STORAGE_KEY`
+// (`src/i18n/index.js`), pour que le choix fait ici soit repris dans `/app/`.
+const STORAGE_KEY = 'ergosculpt.locale';
 
 function detectLanguage() {
   const stored = localStorage.getItem(STORAGE_KEY);

@@ -4,6 +4,33 @@ export const APP_VERSION = pkg.version;
 
 export const CHANGELOG = [
   {
+    version: '3.5.1',
+    date: '28 novembre 2026',
+    title: 'Langue du navigateur et deux versions sur la présentation',
+    sections: [
+      {
+        heading: 'Application',
+        items: [
+          'Au **premier lancement**, la langue suit celle du navigateur (`navigator.languages`) : français, anglais, espagnol ou allemand, avec repli français.',
+          'Le choix de langue est désormais **partagé avec la présentation** (même clé de stockage) : choisir l\'anglais sur le site ouvre l\'application en anglais.',
+        ],
+      },
+      {
+        heading: 'Présentation',
+        items: [
+          'Nouvelle section **« Deux façons de l\'utiliser »** : dans le navigateur (rien à installer) ou application Windows portable (hors-ligne, Linux annoncé).',
+          'Le téléchargement reste affiché « bientôt disponible » tant que l\'exécutable n\'est pas hébergé.',
+        ],
+      },
+      {
+        heading: 'Vérifications',
+        items: [
+          'Tests : **74/74**, dont 6 tests sur la sélection de langue (navigateur, choix enregistré, repli).',
+        ],
+      },
+    ],
+  },
+  {
     version: '3.5.0',
     date: '28 novembre 2026',
     title: 'Page de présentation et application déplacée sous /app/',

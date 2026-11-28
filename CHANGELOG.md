@@ -4,6 +4,21 @@ Toutes les évolutions notables d'**ErgoSculpt 3D** sont documentées dans ce fi
 
 ---
 
+## [3.5.1] — 2026-11-28 — Langue du navigateur et deux versions en vitrine
+
+### Application
+- Au **premier lancement**, la langue suit le navigateur (`navigator.languages`) : FR/EN/ES/DE, repli français ; un choix enregistré reste prioritaire.
+- La **présentation et l'application partagent la clé de langue** : choisir l'anglais sur le site ouvre l'application en anglais.
+- Test dédié : `tests/locale.test.js` (6 cas) — ordre de priorité, repli, clé partagée.
+
+### Présentation
+- Section **« Deux façons de l'utiliser »** : version navigateur (aucune installation) et application Windows portable (hors-ligne, Linux annoncé). Le téléchargement affiche « bientôt disponible » jusqu'à l'hébergement de l'exe.
+
+### Vérifications
+- Tests **74/74** ; CSP et absence d'`on*=` toujours contrôlées sur les deux pages.
+
+---
+
 ## [3.5.0] — 2026-11-28 — Page de présentation, application sous `/app/`
 
 ### Site

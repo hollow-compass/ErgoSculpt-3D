@@ -1,6 +1,6 @@
 # État de session et reprise — ErgoSculpt 3D
 
-**Dernière mise à jour :** 28 novembre 2026 — **version 3.5.0**, tag annoté `v3.5.0`,
+**Dernière mise à jour :** 28 novembre 2026 — **version 3.5.1**, tag annoté `v3.5.1`,
 arbre propre.
 
 Ce fichier est le point de reprise : il résume l'état livré, les décisions prises et ce
@@ -14,14 +14,14 @@ incidents et le retour arrière, [`runbook.md`](./runbook.md).
 
 | Élément | Valeur |
 | --- | --- |
-| Version | **3.5.0** (lockstep : package.json, lock, changelog.js, CHANGELOG, app/index.html, README, notes) |
-| Exe | `release/ErgoSculpt-3D-v3.5.0-Portable.exe` — 109,9 Mo |
-| SHA-256 | `290a810ec1cbeb20f7003113a7b65dfa5e7f4d26d4c958fa6b16afa29c9af115` |
-| Tag | `v3.5.0` (annoté) — 20 tags, `v2.6.0` → `v3.5.0` |
-| Tests | `node --test` — **68/68** |
-| Contrôles | `release-check --release --web --i18n` — **25/25** |
-| Audit | `docs/audit-final-3.5.0.md` — **0 erreur / 0 avertissement** |
-| Bundle web | `dist/` 1,17 Mo, 16 fichiers : `/` présentation (19 Ko CSS), `/app/` application ; CSP stricte validée |
+| Version | **3.5.1** (lockstep : package.json, lock, changelog.js, CHANGELOG, app/index.html, README, notes) |
+| Exe | `release/ErgoSculpt-3D-v3.5.1-Portable.exe` — 109,9 Mo |
+| SHA-256 | `8b21ac64cd698d4d98df4023b4e92fc132e8dd7381d37bdaab2feb7520bd2e88` |
+| Tag | `v3.5.1` (annoté) — 21 tags, `v2.6.0` → `v3.5.1` |
+| Tests | `node --test` — **74/74** |
+| Contrôles | `release-check --release --web --i18n` — **24/24** |
+| Audit | `docs/audit-final-3.5.1.md` — **0 erreur / 0 avertissement** |
+| Bundle web | `dist/` 1,18 Mo, 16 fichiers : `/` présentation (19 Ko CSS), `/app/` application ; CSP stricte validée |
 | Dépôt | local, branche `main`, **aucun remote**, arbre propre |
 
 ---
@@ -73,6 +73,14 @@ incidents et le retour arrière, [`runbook.md`](./runbook.md).
 - **`docs/runbook.md`** : publication, vérification de livraison, rollback exe/site,
   incidents typiques.
 - `roadmap.md` remis à jour (v3.2.0, phase 7 recadrée, section 9 licence/dépôt/hébergement).
+
+### v3.5.1 — Langue du navigateur et deux versions en vitrine
+- **Langue au premier lancement** : `navigator.languages` décide (FR/EN/ES/DE, repli FR) ;
+  seul un choix enregistré la précède. `tests/locale.test.js` verrouille l'ordre de priorité.
+- **Clé de langue partagée** entre la présentation et l'application (`ergosculpt.locale`) :
+  choisir EN sur le site ouvre l'app en anglais.
+- Présentation : section **« Deux façons de l'utiliser »** — navigateur (aucune installation)
+  vs application Windows portable (hors-ligne, Linux annoncé) ; téléchargement « bientôt ».
 
 ### v3.5.0 — Page de présentation, application sous `/app/`
 - **`/`** : présentation statique (FR/EN/ES/DE, choix mémorisé) — promesse, 3 étapes, 6 zones,

@@ -7,6 +7,30 @@ antérieures à la version 1.8.1 n'ont pas de notes séparées : voir le
 Ce fichier est mis à jour à chaque version : la nouvelle section est ajoutée en tête,
 juste après ce préambule.
 
+## v3.5.1 — 28 novembre 2026
+
+**Distribution :** application Windows portable x64 + bundle web statique.
+
+Deux ajustements nés de la mise en ligne : l'application parle la langue du navigateur, et la
+présentation distingue clairement les deux façons de l'utiliser.
+
+### Application
+
+- **Langue du navigateur au premier lancement** (FR / EN / ES / DE, repli français) ; un choix
+  enregistré reste prioritaire.
+- La présentation et l'application **partagent le choix de langue** : ouvrir l'app depuis un
+  site en anglais démarre l'app en anglais.
+
+### Présentation
+
+- Nouvelle section **« Deux façons de l'utiliser »** : dans le navigateur, ou application
+  Windows portable hors-ligne (version Linux annoncée). Téléchargement affiché comme
+  bientôt disponible tant que l'exécutable n'est pas hébergé.
+
+### Vérifications
+
+- Tests **74/74** (dont la sélection de langue) ; CSP vérifiée sur les deux pages.
+
 ## v3.5.0 — 28 novembre 2026
 
 **Distribution :** application Windows portable x64 + bundle web statique.

@@ -102,6 +102,10 @@ import { setGeometryMaterial } from './geometry/material.js';
       return bestIdx;
     }
 
+    // Locale réellement enregistrée (réglages ou fichier) : `null` tant que rien
+    // n'a été choisi, pour laisser `initLocale` suivre `navigator.languages`.
+    let persistedLocale = null;
+
     const state = {
       zoneId: 'neck',
       mode: 'self', // 'self' | 'partner'
@@ -171,6 +175,7 @@ import { setGeometryMaterial } from './geometry/material.js';
       }
       if (isSupportedLocale(raw.locale)) {
         state.locale = raw.locale;
+        persistedLocale = raw.locale;
       }
       if (isSupportedUnitSystem(raw.unitSystem)) {
         state.unitSystem = raw.unitSystem;
@@ -4687,7 +4692,11 @@ ${buildItemsXml.join('\n')}
       window.addEventListener('DOMContentLoaded', async () => {
         initRuntimeChrome();
         await loadPersistedSettings();
-        initLocale(state.locale);
+        // Aucune préférence enregistrée → `navigator.languages` décide (le français
+        // reste le repli). Le choix effectif est ensuite recopié dans l'état pour
+        // que la prochaine sauvegarde des réglages le conserve.
+        initLocale(persistedLocale);
+        state.locale = getLocale();
         initUnitSystem(state.unitSystem);
         watchTranslations();
         initDonation();

@@ -28,6 +28,7 @@
         </a>
 
         <nav class="order-3 flex w-full items-center gap-4 text-sm font-semibold text-slate-600 sm:order-none sm:ml-6 sm:w-auto" aria-label="Sections">
+          <a class="hover:text-brand-700" href="#versions" data-i18n="nav.versions">Applications</a>
           <a class="hover:text-brand-700" href="#fonctionnement" data-i18n="nav.how">Fonctionnement</a>
           <a class="hover:text-brand-700" href="#zones" data-i18n="nav.zones">Zones</a>
           <a class="hover:text-brand-700" href="#securite" data-i18n="nav.safety">Sécurité</a>
@@ -79,20 +80,15 @@
                 class="inline-flex items-center gap-2 rounded-xl bg-brand-600 px-5 py-3 text-sm font-bold text-white shadow-md transition-colors hover:bg-brand-500"
                 data-i18n="hero.cta"
               >
-                Ouvrir la version web
+                Utiliser dans le navigateur
               </a>
               <a
-                id="cta-windows"
-                href="#"
-                hidden
+                href="#versions"
                 class="inline-flex items-center gap-2 rounded-xl border border-slate-300 bg-white px-5 py-3 text-sm font-bold text-slate-700 transition-colors hover:border-brand-400"
-                data-i18n="hero.windows"
+                data-i18n="hero.compare"
               >
-                Télécharger pour Windows
+                Comparer les deux versions
               </a>
-              <span id="cta-windows-note" class="text-xs text-slate-500" data-i18n="hero.windowsNote">
-                Application portable bientôt disponible ici.
-              </span>
             </div>
 
             <ul class="mt-7 flex flex-wrap gap-x-6 gap-y-2 text-xs font-semibold text-slate-500">
@@ -132,6 +128,68 @@
               </div>
             </dl>
           </div>
+        </div>
+      </section>
+
+      <section id="versions" class="mx-auto max-w-6xl px-4 pt-14 sm:px-6">
+        <h2 class="text-2xl font-extrabold tracking-tight text-slate-900 sm:text-3xl" data-i18n="versions.title">
+          Deux façons de l'utiliser
+        </h2>
+        <p class="mt-2 max-w-2xl text-sm leading-relaxed text-slate-600" data-i18n="versions.lead">
+          Le même outil, deux distributions : rien à installer dans le navigateur, ou une application
+          portable qui fonctionne hors-ligne.
+        </p>
+        <div class="mt-6 grid gap-4 md:grid-cols-2">
+          <article class="flex flex-col rounded-3xl border border-brand-200/80 bg-white p-6 shadow-sm">
+            <span class="inline-flex w-fit items-center rounded-full bg-brand-100 px-2.5 py-1 text-[11px] font-bold uppercase tracking-wider text-brand-800" data-i18n="versions.web.badge">
+              Sans installation
+            </span>
+            <h3 class="mt-3 text-lg font-extrabold text-slate-900" data-i18n="versions.web.title">Dans le navigateur</h3>
+            <p class="mt-1.5 text-sm leading-relaxed text-slate-600" data-i18n="versions.web.desc">
+              Ouvrez l'application directement : aucune installation, aucun téléchargement.
+            </p>
+            <ul class="mt-4 space-y-1.5 text-sm text-slate-600">
+              <li data-i18n="versions.web.p1">Toujours la dernière version</li>
+              <li data-i18n="versions.web.p2">Rien à installer, rien à mettre à jour</li>
+              <li data-i18n="versions.web.p3">Réglages conservés dans le navigateur</li>
+            </ul>
+            <a
+              href="./app/"
+              class="mt-auto inline-flex items-center justify-center gap-2 rounded-xl bg-brand-600 px-5 py-3 text-sm font-bold text-white shadow-sm transition-colors hover:bg-brand-500 sm:mt-6"
+              data-i18n="versions.web.cta"
+            >
+              Utiliser dans le navigateur
+            </a>
+          </article>
+
+          <article class="flex flex-col rounded-3xl border border-slate-200/80 bg-slate-50/70 p-6">
+            <span class="inline-flex w-fit items-center rounded-full bg-slate-200 px-2.5 py-1 text-[11px] font-bold uppercase tracking-wider text-slate-700" data-i18n="versions.download.badge">
+              Hors-ligne
+            </span>
+            <h3 class="mt-3 text-lg font-extrabold text-slate-900" data-i18n="versions.download.title">Application Windows</h3>
+            <p class="mt-1.5 text-sm leading-relaxed text-slate-600" data-i18n="versions.download.desc">
+              Exécutable portable : le même outil sans navigateur ni connexion Internet.
+            </p>
+            <ul class="mt-4 space-y-1.5 text-sm text-slate-600">
+              <li data-i18n="versions.download.p1">Fonctionne hors-ligne, sans compte</li>
+              <li data-i18n="versions.download.p2">Réglages enregistrés à côté de l'exécutable</li>
+              <li data-i18n="versions.download.p3">Fichiers .STL / .3MF générés sur votre machine</li>
+            </ul>
+            <div class="mt-auto sm:mt-6">
+              <a
+                id="cta-windows"
+                href="#"
+                hidden
+                class="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-slate-800 px-5 py-3 text-sm font-bold text-white transition-colors hover:bg-slate-700"
+                data-i18n="versions.download.cta"
+              >
+                Télécharger pour Windows
+              </a>
+              <p id="cta-windows-note" class="text-xs leading-relaxed text-slate-500" data-i18n="versions.download.soon">
+                Téléchargement bientôt disponible. Version Linux prévue ensuite.
+              </p>
+            </div>
+          </article>
         </div>
       </section>
 
