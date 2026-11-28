@@ -92,7 +92,7 @@ file d'attente, [`backlog.md`](./backlog.md) ; pour le code, `codemap.md`.
 ## 4. Ce qui reste ouvert
 
 ### P0 — actionnable tout de suite
-- **Ressayer la nuque avec TPU** après la v3.2.0 (le retour nausées vient d'un seul test).
+- **Ressayer la nuque en v3.3.0** (TPU + surface lisse) sur quelques sessions : le retour nausées vient d'un seul test.
 - **Recette LAN TrueNAS** : déployer, vérifier console, exports, licence, langues, en-têtes.
 - **Contact commercial** (adresse ou page) pour les demandes de licence.
 - **URL PayPal** → `DONATION_URL` dans `src/app.js` active le bouton de don.

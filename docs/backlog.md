@@ -13,8 +13,9 @@ Ce fichier est la file d'attente opérationnelle. La feuille de route
 
 | ID | Élément | Pourquoi | État | Prêt quand / bloqué par | Effort |
 |---|---|---|---|---|---|
-| B1 | **Test d'impression du pont de 12,6 mm** (berceau + empreintes) | valide ou invalide la géométrie livrée | ✅ | test du 28/11 : emplacements conformes ; appui rigide mal toléré → B2 | S |
+| B1 | **Test d'impression du pont de 12,6 mm** (berceau + empreintes) | valide ou invalide la géométrie livrée | ✅ | test du 28/11 : emplacements conformes ; appui rigide mal toléré → TPU obligatoire (v3.2.0) | S |
 | B2 | **Repli : 4 pattes rapportées à coller** | si B1 échoue, sauve l'option sans refaire la semelle | 💤 | inutile après B1 ; ne rouvrir que si une autre machine affaisse le pont | M |
+| B27 | **Retester la nuque en v3.3.0** (embouts TPU, surface lisse) | valider que la gêne disparaît et que le confort est acceptable | 🔜 | quelques sessions de 1–2 min, arrêt au moindre vertige | S |
 | B3 | **Recette LAN TrueNAS** (`Pool1/AppData/ErgoSculpt3D`) | valide l'hébergement web réel | 🔜 | config livrée dans `deploy/truenas/` | S |
 | B4 | **Contact pour autorisations commerciales** | la licence CC BY-NC-SA interdit la vente aux tiers ; il faut une porte de sortie | ⛔ | adresse e-mail ou page à publier | S |
 | B5 | **URL PayPal** (`DONATION_URL`) | active le bouton de don, masqué aujourd'hui | ⛔ | lien PayPal fourni | S |
@@ -67,8 +68,9 @@ pixels sociaux, tag manager. Ces éléments ne sont pas « en attente » : ils s
 
 ## Ordre recommandé
 
-1. **B1** (impression) → décision **B2**.
+1. **B27** (retest nuque TPU/lisse) → si la gêne persiste, arrêter ce modèle.
 2. **B3** (recette LAN) → **B5/B4** (dons, contact) dès que les informations existent.
 3. **B6/B7/B8** avant toute URL publique.
 4. **B11** avant toute nouvelle fonctionnalité 3D.
 5. **B16/B17** si l'usage grand public devient l'objectif.
+6. **B2** seulement si un pont de 12,6 mm s'affaisse sur une autre machine.
