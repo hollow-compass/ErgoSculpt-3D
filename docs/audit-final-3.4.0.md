@@ -7,13 +7,13 @@
 ## Conformité
 
 - ✓ **Versions** — 3.4.0 en lockstep sur 7 emplacements
-- ✓ **Arborescence** — 88 fichiers versionnés, aucun nom temporaire ou non ASCII
+- ✓ **Arborescence** — 87 fichiers versionnés, aucun nom temporaire ou non ASCII
 - ✓ **Arborescence** — aucun fichier versionné de plus de 1 Mo
 - ✓ **Notes de version** — fichier unique, 28 sections pour 39 versions
 - ✓ **Liens Markdown** — 28 fichiers, aucun lien relatif cassé
-- ✓ **Encodage** — 80 fichiers texte en UTF-8 sans BOM
+- ✓ **Encodage** — 79 fichiers texte en UTF-8 sans BOM
 - ✓ **Débogage** — 27 sources sans console.log, debugger ni marqueur TODO
-- ✓ **Bundle** — 1.09 Mo, 11 fichiers, plus gros : dist/assets/three-cPJuzuOI.js (525 Ko), 5 police(s) woff2
+- ✓ **Bundle** — 1.12 Mo, 11 fichiers, plus gros : dist/assets/three-DhYlVZzT.js (534 Ko), 5 police(s) woff2
 - ✓ **Git** — arbre propre
 - ✓ **Git** — arbre propre
 - ✓ **Tags Git** — 19 tag(s), versions ≥ 2.6.0 couvertes

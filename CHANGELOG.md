@@ -14,7 +14,7 @@ Toutes les évolutions notables d'**ErgoSculpt 3D** sont documentées dans ce fi
 
 ### Bundle
 - **Polices** : seuls les 5 woff2 latin sont livrés (270 → **118 Ko**) ; les `.woff` de secours n'étaient téléchargés par aucun navigateur ciblé (Chromium/Electron, Firefox, Safari ≥ 10).
-- Bundle web : **1,26 → 1,15 Mo** brut (≈ 277 Ko compressés), dont 118 Ko de polices.
+- Bundle web : **1,26 → 1,12 Mo** brut (≈ 277 Ko compressés), dont 118 Ko de polices.
 
 ### Chaîne de build
 - **Vite 6 → 8** (Rolldown) : `manualChunks` réécrit en prédicat pour garder le chunk `three` isolé ; build complet en ~1 s.

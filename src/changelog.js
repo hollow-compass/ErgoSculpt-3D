@@ -20,7 +20,7 @@ export const CHANGELOG = [
         heading: 'Bundle',
         items: [
           'Polices : seuls les **5 fichiers woff2 latin** sont livrés (270 → 118 Ko) ; les `.woff` de secours n\'étaient téléchargés par aucun navigateur ciblé.',
-          'Bundle web : **1,26 → 1,15 Mo** brut (≈ 277 Ko compressés).',
+          'Bundle web : **1,26 → 1,12 Mo** brut (≈ 277 Ko compressés).',
         ],
       },
       {

@@ -27,7 +27,7 @@ s'affichent évolue, recalibrée pour rester fidèle.
 
 - **Polices** : seuls les **5 woff2 latin** sont livrés (270 → **118 Ko**) ; les `.woff` de
   secours n'étaient téléchargés par aucun navigateur ciblé.
-- Bundle web : **1,26 → 1,15 Mo** brut (≈ 277 Ko compressés), dont 118 Ko de polices.
+- Bundle web : **1,26 → 1,12 Mo** brut (≈ 277 Ko compressés), dont 118 Ko de polices.
 
 ### Chaîne de build
 
