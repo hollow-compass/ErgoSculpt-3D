@@ -4,6 +4,34 @@ export const APP_VERSION = pkg.version;
 
 export const CHANGELOG = [
   {
+    version: '3.4.0',
+    date: '28 novembre 2026',
+    title: 'Three.js 0.187 : rendu remis à niveau',
+    sections: [
+      {
+        heading: 'Moteur 3D',
+        items: [
+          'La bibliothèque de rendu passe de **0.128 (2021) à 0.187** : gestion des couleurs sRGB et éclairage physique, au lieu des réglages historiques.',
+          'Exposition de la scène recalibrée (1,08 → 4) pour conserver la luminosité des modèles ; thèmes clair et sombre vérifiés par captures avant/après.',
+          'Les imports sont désormais nommés : le bundle ne conserve que les classes réellement utilisées.',
+        ],
+      },
+      {
+        heading: 'Documentation',
+        items: [
+          'Nouveau **runbook** (`docs/runbook.md`) : publication, vérification d\'une livraison, retour arrière, incidents typiques.',
+          'Backlog mis à jour (dette technique soldée, budget bundle réévalué).',
+        ],
+      },
+      {
+        heading: 'Vérifications',
+        items: [
+          'Tests : **67/67**. Build web et application portable contrôlés (CSP stricte, aucune erreur console).',
+        ],
+      },
+    ],
+  },
+  {
     version: '3.3.0',
     date: '28 novembre 2026',
     title: 'Texture de surface retirée : lisse uniquement',

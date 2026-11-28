@@ -23,6 +23,7 @@ incidents et le retour arrière, [`runbook.md`](./runbook.md).
 | Audit | `docs/audit-final-3.3.0.md` — **0 erreur / 0 avertissement** |
 | Bundle web | `dist/` 1,21 Mo, 16 fichiers ; CSP stricte validée |
 | Dépôt | local, branche `main`, **aucun remote**, arbre propre |
+| En préparation | **3.4.0** (three 0.187) : code et documentation prêts sur `main`, **pas encore taguée**, exe à reconstruire |
 
 ---
 

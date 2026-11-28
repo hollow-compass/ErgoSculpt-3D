@@ -4,6 +4,24 @@ Toutes les évolutions notables d'**ErgoSculpt 3D** sont documentées dans ce fi
 
 ---
 
+## [3.4.0] — 2026-11-28 — Three.js 0.187 et runbook d'exploitation
+
+### Moteur 3D
+- `three` **0.128 → 0.187** : gestion des couleurs sRGB et éclairage physique (les réglages hérités de 2021 disparaissent).
+- Exposition de la scène recalibrée (**1,08 → 4**) pour retrouver la luminosité précédente ; captures avant/après en thème clair et sombre, luminance de l'objet à +2 % de la référence, aucun pixel saturé.
+- **Imports nommés** dans `src/app.js`, `src/geometry/*` et les tests : le namespace empêchait le tree-shaking (gain mesuré modeste, le renderer tire l'essentiel de la bibliothèque).
+- Garde `typeof THREE` remplacée par un `try/catch` autour de `initThree()` : le message « Moteur 3D indisponible » ne s'affiche plus que sur un échec réel d'initialisation WebGL.
+
+### Documentation
+- **`docs/runbook.md`** : publication dans l'ordre imposé, vérification d'une livraison (`SHA256SUMS.txt`), rollback exe/site, incidents typiques → diagnostic → action.
+- Backlog : dette technique soldée, budget bundle réévalué (les polices sont le prochain levier).
+
+### Vérifications
+- Tests : **67/67** à chaque étape de la migration.
+- `release-check --web` vert ; build de production contrôlé (CSP stricte, aucune erreur console).
+
+---
+
 ## [3.3.0] — 2026-11-28 — Texture de surface retirée : lisse uniquement
 
 ### Réglages

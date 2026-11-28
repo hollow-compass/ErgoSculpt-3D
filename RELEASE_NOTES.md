@@ -7,6 +7,32 @@ antérieures à la version 1.8.1 n'ont pas de notes séparées : voir le
 Ce fichier est mis à jour à chaque version : la nouvelle section est ajoutée en tête,
 juste après ce préambule.
 
+## v3.4.0 — 28 novembre 2026
+
+**Distribution :** application Windows portable x64 + bundle web statique.
+
+Le moteur de rendu passe de Three.js **0.128 (2021)** à **0.187** : couleurs sRGB et éclairage
+physique. Rien ne change dans les fichiers exportés — seule la façon dont les modèles
+s'affichent évolue, recalibrée pour rester fidèle.
+
+### Moteur 3D
+
+- `three` **0.128 → 0.187**, avec les imports nommés pour ne garder que le code utilisé.
+- Exposition de la scène recalibrée (**1,08 → 4**) afin de retrouver la luminosité
+  précédente ; thèmes clair et sombre vérifiés par captures avant/après.
+- Le message « Moteur 3D indisponible » ne s'affiche plus que si l'initialisation WebGL
+  échoue réellement.
+
+### Documentation
+
+- Nouveau **runbook** (`docs/runbook.md`) : publier, vérifier une livraison, revenir en
+  arrière, diagnostiquer les incidents courants.
+- Backlog remis à jour (dette technique soldée, budget bundle réévalué).
+
+### Vérifications
+
+- Tests **67/67** à chaque étape ; bundle web contrôlé (CSP stricte, aucune erreur console).
+
 ## v3.3.0 — 28 novembre 2026
 
 **Distribution :** application Windows portable x64 + bundle web statique.
