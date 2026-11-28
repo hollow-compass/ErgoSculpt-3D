@@ -242,7 +242,6 @@ Ce document suit les évolutions d'**ErgoSculpt 3D** jusqu'à la version **v3.3.
 - [x] **Empreintes (v2.14.0)** — interrupteur propre au berceau, **désactivé par défaut** : 4 logements Ø 12,6 × 1,8 mm sous la semelle pour patins adhésifs Ø 12 mm. Fond triangulé avec trous (pas de heightfield), maillage fermé, +534 triangles.
 - [x] **Dégagement des piliers (v2.14.1)** — quand l'option est active, le pied des deux piliers est remonté de 4,5 mm dans la semelle pour ne pas traverser les logements.
 - [x] **Test d'impression (v3.2.0)** — emplacements des quatre logements validés, pont conforme. En revanche, l'appui rigide direct est **mal toléré (nausées)** : le berceau sous-occipital n'existe plus qu'en **embouts TPU vissés**, option monobloc supprimée.
-- [ ] Repli si le pont de 12,6 mm n'est pas fiable à l'impression : 4 pattes rapportées à coller — **non nécessaire** après le test.
 
 ### 8.2 Libellé ambigu : « Par un proche → utilisé par une autre personne » ✅
 Le sous-titre décrivait **qui tient l'objet**, pas **sur qui il est appliqué** — d'où la confusion.

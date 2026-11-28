@@ -46,7 +46,7 @@ file d'attente, [`backlog.md`](./backlog.md) ; pour le code, `codemap.md`.
 
 ### v3.2.0 — Nuque : TPU obligatoire et mode d'emploi
 - **Retour d'impression** : les 4 logements de patins et le pont de 12,6 mm sont
-  **conformes** ; les pattes rapportées ne sont pas nécessaires.
+  **conformes**.
 - **Nausées** constatées avec l'appui rigide : le berceau sous-occipital
   (`neck` / `self`) est le **seul modèle sans option monobloc**. `isScrewOnlyModel()`
   (`src/data/zones.js`) + `enforceAssemblyMode()` (`src/app.js`) forcent les **embouts TPU

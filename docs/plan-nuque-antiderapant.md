@@ -31,11 +31,13 @@ Deux réponses possibles, non exclusives :
 | --- | --- | --- | --- |
 | **A — Avertissement** (à faire tout de suite) | Texte dans « Comment utiliser l'objet » + note dans les métadonnées `.3MF`/`.STL` | nul | 0,2 j |
 | **B — Empreintes** (recommandée ensuite) | 4 logements cylindriques sous la semelle pour patins Ø 12 mm | moyen (géométrie de fond) | 0,75–1 j |
-| C — Pattes rapportées | 4 pieds imprimés à part et collés | faible | 0,3 j |
 | D — Rien | — | — | — |
 
 **Recommandation : A immédiatement, puis B.** A corrige le risque d'usage sans toucher au modèle ;
-B apporte le confort d'usage réel. C seulement si B dérape techniquement.
+B apporte le confort d'usage réel.
+
+> **Décision v3.2.0** : A et B livrés. Aucune variante de repli n'est prévue : un pont qui s'affaisse
+> relève du réglage machine, du ressort du preneur d'impression (voir §7).
 
 ## 2. Spécification des empreintes (option B)
 
@@ -52,13 +54,9 @@ B apporte le confort d'usage réel. C seulement si B dérape techniquement.
 
 **Contrainte de fabrication** : les empreintes sont des **soustractions** dans une semelle déjà générée
 par anneaux horizontaux (`createSculptedBasePlate`). Un trou vertical n'est pas représentable par un
-anneau unique (topologie) → deux voies :
-
-- **B1 (préférée)** : remplacer la seule **face inférieure plate** par une **grille (heightfield)** sur
-  l'emprise de la semelle, avec les 4 cuvettes, soudée au chanfrein existant. Coût : une fonction de
-  fond dédiée, ~80 lignes, validée par le validateur de maillage.
-- **B2 (repli)** : 4 **plots en creux négatif** imprimés à part et collés sous la semelle (pièce
-  rapportée, comme les embouts TPU). Zéro risque sur la semelle, mais pièce supplémentaire.
+anneau unique (topologie) → la **face inférieure plate** est remplacée par une **grille (heightfield)**
+sur l'emprise de la semelle, avec les 4 cuvettes, soudée au chanfrein existant. Coût : une fonction de
+fond dédiée, ~80 lignes, validée par le validateur de maillage.
 
 ## 3. Avertissement (option A)
 
@@ -86,7 +84,7 @@ aucune régression sur les 11 autres variantes.
 
 | Risque | Parade |
 | --- | --- |
-| Pont de 12,6 mm qui s'affaisse chez certaines machines | fond plat + 4 parois, ou repli B2 (pièce rapportée) ; documenter |
+| Pont de 12,6 mm qui s'affaisse chez certaines machines | contrainte de fabrication standard : corriger le **réglage machine** (débit, température, refroidissement, surplomb) |
 | Empreinte trop près du chanfrein | positions calculées avec 10 mm de marge, vérifiées par test |
 | Patins de diamètres différents | logement Ø 12,6 (standard) ; mention « Ø 12 mm » dans la doc |
 | Fausse impression de sécurité (la pièce glisse quand même) | l'avertissement A reste affiché même avec B |
@@ -96,7 +94,6 @@ aucune régression sur les 11 autres variantes.
 
 1. **v2.10.x — option A** : textes + métadonnées + notes (0,2 j, aucun risque).
 2. **v2.11.0 — option B** : heightfield de fond + 4 cuvettes, tests, recette d'impression (0,75–1 j).
-3. Si le pont n'est pas fiable : bascule sur **C** (pattes rapportées) sans changer l'avertissement.
 
 ---
 
@@ -105,7 +102,6 @@ aucune régression sur les 11 autres variantes.
 **Test réel** : berceau `neck` / `self` avec empreintes, pont de 12,6 mm.
 
 - [x] **Emplacements des logements validés** — les quatre patins tombent juste, la semelle reste plane.
-- [ ] Repli en pattes rapportées : **non nécessaire** pour l'instant.
 - [x] **Sensibilité** : le modèle provoque des **nausées** chez l'utilisateur testé, avec un appui rigide.
 
 **Décision** : le berceau sous-occipital est le **seul modèle sans option monobloc**. Il est
