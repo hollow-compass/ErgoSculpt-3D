@@ -170,8 +170,8 @@ node scripts/audit-final.cjs
 
 ### Ordre d'une release (appris à la v3.1.x / v3.2.0)
 1. Bump lockstep : `package.json`, `package-lock.json`, `src/changelog.js`,
-   `CHANGELOG.md`, **section en tête de `RELEASE_NOTES.md`**, `<title>` de `index.html`,
-   README.
+   `CHANGELOG.md`, **section en tête de `RELEASE_NOTES.md`**, `<title>` de
+   `app/index.html`, README.
 2. `vite build`, puis `release-check --web --i18n --strict`.
 3. Packaging, `clean-release`, puis `release-check --release --web --i18n --strict`.
 4. Commit de release + tag annoté.

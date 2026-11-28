@@ -145,8 +145,8 @@ Ce document suit les évolutions d'**ErgoSculpt 3D** jusqu'à la version **v3.3.
 - [x] v2.6.0 — contrôle `release-check --web` (CSP, zéro `on*=`, chemins relatifs, aucun `eval`, aucune URL externe).
 - [ ] En-têtes HTTP : HSTS, CSP côté serveur, `nosniff`, `no-referrer`, `Permissions-Policy`, `frame-ancestors 'none'`.
 - [ ] TLS : Let's Encrypt (ou TLS managé), redirection 301 http → https, renouvellement surveillé, objectif A+ SSL Labs.
-- [ ] Dépendances : migration `three` 0.128 → 0.16x (isolée, captures avant/après), montée `vite`, veille trimestrielle avec `release-check --deps`.
-- [ ] Publication : `npm ci`, SHA-256 de l’exe, tag Git par version, monitoring disponibilité + certificat.
+- [x] v3.4.0 — dépendances : `three` 0.187 (exposition recalibrée 1,08 → 4, captures avant/après), Vite 8, Tailwind 4 ; veille trimestrielle via `release-check --deps`.
+- [ ] Publication : `npm ci` (ou `node …/npm-cli.js ci`, `npm` bloqué par la politique PowerShell), SHA-256 de l’exe, tag Git par version, monitoring disponibilité + certificat.
 
 ### 5.4 Légal
 - [ ] Mentions légales, politique de confidentialité (seuls cookies : mesure d’audience après consentement), CGU courte, page « Soutenir le projet ».
