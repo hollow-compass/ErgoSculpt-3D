@@ -42,6 +42,11 @@ Contraintes déjà en place, qui simplifient le travail :
 
 ## 2. Architecture (sans dépendance)
 
+> **Écart assumé à l'implémentation** : l'esquisse ci-dessous est l'intention initiale ; le code
+> livré n'a ni `src/i18n/fr.js` ni `src/data/zones.i18n.js`. Le français est la clé elle-même
+> (repli intégré), les zones restent dans `src/data/zones.js`, et les fonctions s'appellent
+> `fmtNum()` / `translateTree()` / `setLocale()`. Voir `docs/architecture.md`.
+
 ```
 src/i18n/
 ├── index.js      # locale active, t(), tzNum(), applyStaticTranslations(), setLocale()
@@ -189,7 +194,7 @@ modèles en millimètres — le choix reste **opt-in**.
 ### T6. `release-check --i18n` — ✅ v2.9.0
 - **Couverture** : toute clé utilisée (`t('...')`, `data-t`, `tZone`) existe dans chaque langue (hors FR) ;
   signale les clés **orphelines** (présentes mais plus utilisées).
-- **Garde-fous** : aucune chaîne FR accentuée hors `src/i18n/fr.js` et `src/changelog.js` ; `<html lang>` cohérent ; pas de lecture de `location.search` pour la locale sans liste blanche.
+- **Garde-fous** : aucune chaîne FR accentuée hors des dictionnaires (`src/i18n/{en,es,de}.js`) et de `src/changelog.js` ; `<html lang>` cohérent ; pas de lecture de `location.search` pour la locale sans liste blanche.
 - **Recette** : retirer une clé de `en.js` → échec explicite avec la clé ; la remettre → vert.
 
 ### T7. Recette par langue

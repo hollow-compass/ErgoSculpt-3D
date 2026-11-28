@@ -52,9 +52,10 @@ release/
 ├── ErgoSculpt-3D.ico                   # Icône Windows dédiée
 ├── README.md                           # Ce guide rapide
 ├── CHANGELOG.md                        # Historique complet des versions
+├── RELEASE_NOTES.md                    # Notes de version (section la plus récente en tête)
 ├── LICENSE                             # Licence du code (propriétaire)
 ├── LICENSE-MODELS.md                   # Licence des modèles (CC BY-NC-SA 4.0)
-├── documentation/                      # Notes de la version courante & feuille de route
+├── documentation/                      # Feuille de route, plans et rapports d'audit
 └── settings/
     └── settings.json                   # Préférences utilisateur sauvegardées localement
 ```

@@ -93,7 +93,7 @@ scripts/*.cjs         icône, codemap, release, nettoyage, audit (Node natif)
 | Commande | Rôle |
 | --- | --- |
 | `node --test` | tests unitaires (67) : export, plateau, i18n, unités, slug, licence |
-| `node scripts/release-check.cjs` | syntaxe, versions, codemap, tests, CSP web |
+| `node scripts/release-check.cjs` | syntaxe, versions, codemap, tests (CSP et bundle web avec `--web`) |
 | `node scripts/release-check.cjs --release` | exe, documentation, notes |
 | `node scripts/release-check.cjs --i18n --strict` | chaque littéral `t()` présent dans les 3 dictionnaires |
 | `node scripts/release-check.cjs --deps` | veille dépendances : versions installées en retard et vulnérabilités de production (avertissements ; ignoré hors ligne) |

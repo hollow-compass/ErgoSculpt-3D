@@ -16,7 +16,7 @@ file d'attente, [`backlog.md`](./backlog.md) ; pour le code, `codemap.md`.
 | Version | **3.3.0** (lockstep : package.json, lock, changelog.js, CHANGELOG, index, README, notes) |
 | Exe | `release/ErgoSculpt-3D-v3.3.0-Portable.exe` — 109,6 Mo |
 | SHA-256 | `2618ad574f608cd027c8b26953b6eef52843d1ae048f9cd51dc8981c9121540a` |
-| Tag | `v3.3.0` (annoté) — précédents : `v3.0.0`, `v3.1.0`, `v3.1.1`, `v3.2.0` |
+| Tag | `v3.3.0` (annoté) — 18 tags, `v2.6.0` → `v3.3.0` |
 | Tests | `node --test` — **67/67** |
 | Contrôles | `release-check --release --web --i18n --strict` — **26/26** |
 | Audit | `docs/audit-final-3.3.0.md` — **0 erreur / 0 avertissement** |
