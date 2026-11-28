@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import * as THREE from 'three';
+import { Vector3 } from 'three';
 import { findSelfIntersections, classifyTrianglePair } from '../src/export/self-intersection.js';
 import {
   createSculptedTube,
@@ -21,9 +21,9 @@ function geometryTriangles(geometry) {
     const b = idx ? idx.getX(i + 1) : i + 1;
     const c = idx ? idx.getX(i + 2) : i + 2;
     triangles.push([
-      new THREE.Vector3().fromBufferAttribute(pos, a),
-      new THREE.Vector3().fromBufferAttribute(pos, b),
-      new THREE.Vector3().fromBufferAttribute(pos, c),
+      new Vector3().fromBufferAttribute(pos, a),
+      new Vector3().fromBufferAttribute(pos, b),
+      new Vector3().fromBufferAttribute(pos, c),
     ]);
   }
   return triangles;
@@ -35,7 +35,7 @@ function box(cx, cy, cz, size = 2) {
   const p = [
     [cx - h, cy - h, cz - h], [cx + h, cy - h, cz - h], [cx + h, cy + h, cz - h], [cx - h, cy + h, cz - h],
     [cx - h, cy - h, cz + h], [cx + h, cy - h, cz + h], [cx + h, cy + h, cz + h], [cx - h, cy + h, cz + h],
-  ].map(([x, y, z]) => new THREE.Vector3(x, y, z));
+  ].map(([x, y, z]) => new Vector3(x, y, z));
   const quads = [
     [0, 1, 2], [0, 2, 3], [5, 4, 7], [5, 7, 6],
     [4, 0, 3], [4, 3, 7], [1, 5, 6], [1, 6, 2],
@@ -108,9 +108,9 @@ test('auto-intersection : les moitiés réelles des outils ne se traversent pas'
   // Mêmes paramètres que le test de maillage : demi-tube vissé, coupe top / bottom.
   const stud = getThreadSpecs(0.94, 1);
   const points = [
-    new THREE.Vector3(0, -0.04, 0),
-    new THREE.Vector3(1.15, 0.96, 0),
-    new THREE.Vector3(1.58, 1.96, 0),
+    new Vector3(0, -0.04, 0),
+    new Vector3(1.15, 0.96, 0),
+    new Vector3(1.58, 1.96, 0),
   ];
   const options = {
     radiusFn: (t) => 0.86 * (1 - t) + 0.9976 * t,

@@ -1,4 +1,4 @@
-import * as THREE from 'three';
+import { CatmullRomCurve3, Mesh, Vector3 } from 'three';
 import { getGeometryMaterial } from './material.js';
 import { buildClosedRingMeshGeometry } from './mesh-builders.js';
 import { threadEnvelope, threadWave } from './threads.js';
@@ -38,7 +38,7 @@ export function createSculptedTube(points, opts = {}) {
     flatStartCap = false // When true, start end closes with a flat disc directly at P0 (zero buried overhang)
   } = opts;
 
-  const curve = new THREE.CatmullRomCurve3(points, false, 'centripetal', 0.5);
+  const curve = new CatmullRomCurve3(points, false, 'centripetal', 0.5);
   const isSplit = splitHalf === 'top' || splitHalf === 'bottom';
   const splitSign = splitHalf === 'bottom' ? -1 : 1;
   const usePlanarXY = isSplit || flatZMin !== null;
@@ -91,9 +91,9 @@ export function createSculptedTube(points, opts = {}) {
     if (T.lengthSq() < 1e-8) T.set(1, 0, 0);
     T.normalize();
     // (S, U, T) is right-handed with U = (0, 0, +1) perpendicular to print bed
-    const S = new THREE.Vector3(-T.y, T.x, 0);
-    const U = new THREE.Vector3(0, 0, 1);
-    return { P: new THREE.Vector3(P.x, P.y, 0), T, S, U };
+    const S = new Vector3(-T.y, T.x, 0);
+    const U = new Vector3(0, 0, 1);
+    return { P: new Vector3(P.x, P.y, 0), T, S, U };
   };
 
   const getFrameAt = (idx) => {
@@ -289,7 +289,7 @@ export function createSculptedTube(points, opts = {}) {
         let u = splitSign * r * Math.sin(v);
         if (splitHalf === 'top' && u < 0) u = 0;
         if (splitHalf === 'bottom' && u > 0) u = 0;
-        ring.push(new THREE.Vector3(
+        ring.push(new Vector3(
           center.x + s * S.x + u * U.x,
           center.y + s * S.y + u * U.y,
           center.z + s * S.z + u * U.z
@@ -299,7 +299,7 @@ export function createSculptedTube(points, opts = {}) {
         const s = r * Math.cos(v);
         let u = r * Math.sin(v);
         if (clampFlat && u < -D) u = -D;
-        ring.push(new THREE.Vector3(
+        ring.push(new Vector3(
           center.x + s * S.x + u * U.x,
           center.y + s * S.y + u * U.y,
           center.z + s * S.z + u * U.z
@@ -358,7 +358,7 @@ export function createSculptedTube(points, opts = {}) {
       for (let j = 0; j < effRadial; j++) {
         const v = (j / effRadial) * Math.PI * 2;
         const pt = evalHalfCrossSection(v, wL, wR, curH, 0, 0, 0);
-        ring.push(new THREE.Vector3(
+        ring.push(new Vector3(
           center.x + pt.s * f0.S.x + pt.u * f0.U.x,
           center.y + pt.s * f0.S.y + pt.u * f0.U.y,
           center.z + pt.s * f0.S.z + pt.u * f0.U.z
@@ -391,7 +391,7 @@ export function createSculptedTube(points, opts = {}) {
         const v = (j / effRadial) * Math.PI * 2;
         const pt = evalFlatCrossSection(v, wL, wR, Math.max(0.02, curH), curD, Math.min(chamfer, curD * 0.45), 0, 0);
         const finalU = Math.max(-D + lift, pt.u);
-        ring.push(new THREE.Vector3(
+        ring.push(new Vector3(
           center.x + pt.s * f0.S.x + finalU * f0.U.x,
           center.y + pt.s * f0.S.y + finalU * f0.U.y,
           center.z + pt.s * f0.S.z + finalU * f0.U.z
@@ -406,7 +406,7 @@ export function createSculptedTube(points, opts = {}) {
     const ring = [];
     for (let j = 0; j < effRadial; j++) {
       const v = (j / effRadial) * Math.PI * 2;
-      const p = new THREE.Vector3(
+      const p = new Vector3(
         f0.P.x + innerR * (Math.cos(v) * f0.S.x + Math.sin(v) * f0.U.x),
         f0.P.y + innerR * (Math.cos(v) * f0.S.y + Math.sin(v) * f0.U.y),
         f0.P.z + innerR * (Math.cos(v) * f0.S.z + Math.sin(v) * f0.U.z)
@@ -425,7 +425,7 @@ export function createSculptedTube(points, opts = {}) {
       const ring = [];
       for (let j = 0; j < effRadial; j++) {
         const v = (j / effRadial) * Math.PI * 2;
-        const p = new THREE.Vector3(
+        const p = new Vector3(
           ringCenter.x + r * (Math.cos(v) * f0.S.x + Math.sin(v) * f0.U.x),
           ringCenter.y + r * (Math.cos(v) * f0.S.y + Math.sin(v) * f0.U.y),
           ringCenter.z + r * (Math.cos(v) * f0.S.z + Math.sin(v) * f0.U.z)
@@ -457,7 +457,7 @@ export function createSculptedTube(points, opts = {}) {
       for (let j = 0; j < effRadial; j++) {
         const v = (j / effRadial) * Math.PI * 2;
         const pt = evalHalfCrossSection(v, wL, wR, hT, dorsalRib * ribEnv, socket);
-        ring.push(new THREE.Vector3(
+        ring.push(new Vector3(
           fr.P.x + pt.s * fr.S.x + pt.u * fr.U.x,
           fr.P.y + pt.s * fr.S.y + pt.u * fr.U.y,
           fr.P.z + pt.s * fr.S.z + pt.u * fr.U.z
@@ -470,7 +470,7 @@ export function createSculptedTube(points, opts = {}) {
       for (let j = 0; j < effRadial; j++) {
         const v = (j / effRadial) * Math.PI * 2;
         const pt = evalFlatCrossSection(v, wL, wR, hT, D, chamfer, dorsalRib * ribEnv);
-        ring.push(new THREE.Vector3(
+        ring.push(new Vector3(
           fr.P.x + pt.s * fr.S.x + pt.u * fr.U.x,
           fr.P.y + pt.s * fr.S.y + pt.u * fr.U.y,
           fr.P.z + pt.s * fr.S.z + pt.u * fr.U.z
@@ -480,7 +480,7 @@ export function createSculptedTube(points, opts = {}) {
       for (let j = 0; j < effRadial; j++) {
         const v = (j / effRadial) * Math.PI * 2;
         const r = Math.max(0.04, baseR);
-        const p = new THREE.Vector3(
+        const p = new Vector3(
           fr.P.x + r * (Math.cos(v) * fr.S.x + Math.sin(v) * fr.U.x),
           fr.P.y + r * (Math.cos(v) * fr.S.y + Math.sin(v) * fr.U.y),
           fr.P.z + r * (Math.cos(v) * fr.S.z + Math.sin(v) * fr.U.z)
@@ -538,7 +538,7 @@ export function createSculptedTube(points, opts = {}) {
       for (let j = 0; j < effRadial; j++) {
         const v = (j / effRadial) * Math.PI * 2;
         const pt = evalHalfCrossSection(v, wL, wR, curH, 0, 0, 0);
-        ring.push(new THREE.Vector3(
+        ring.push(new Vector3(
           center.x + pt.s * f1.S.x + pt.u * f1.U.x,
           center.y + pt.s * f1.S.y + pt.u * f1.U.y,
           center.z + pt.s * f1.S.z + pt.u * f1.U.z
@@ -570,7 +570,7 @@ export function createSculptedTube(points, opts = {}) {
         const v = (j / effRadial) * Math.PI * 2;
         const pt = evalFlatCrossSection(v, wL, wR, Math.max(0.02, curH), curD, Math.min(chamfer, curD * 0.45), 0, 0);
         const finalU = Math.max(-D + lift, pt.u);
-        ring.push(new THREE.Vector3(
+        ring.push(new Vector3(
           center.x + pt.s * f1.S.x + finalU * f1.U.x,
           center.y + pt.s * f1.S.y + finalU * f1.U.y,
           center.z + pt.s * f1.S.z + finalU * f1.U.z
@@ -587,7 +587,7 @@ export function createSculptedTube(points, opts = {}) {
       const ring = [];
       for (let j = 0; j < effRadial; j++) {
         const v = (j / effRadial) * Math.PI * 2;
-        ring.push(new THREE.Vector3(
+        ring.push(new Vector3(
           ringCenter.x + r * (Math.cos(v) * f1.S.x + Math.sin(v) * f1.U.x),
           ringCenter.y + r * (Math.cos(v) * f1.S.y + Math.sin(v) * f1.U.y),
           ringCenter.z + r * (Math.cos(v) * f1.S.z + Math.sin(v) * f1.U.z)
@@ -598,7 +598,7 @@ export function createSculptedTube(points, opts = {}) {
   }
 
   const geometry = buildClosedRingMeshGeometry(startPole, rings, endPole, effRadial);
-  const tubeMesh = new THREE.Mesh(geometry, getGeometryMaterial());
+  const tubeMesh = new Mesh(geometry, getGeometryMaterial());
   tubeMesh.castShadow = true;
   tubeMesh.receiveShadow = true;
   tubeMesh.userData.role = 'body';

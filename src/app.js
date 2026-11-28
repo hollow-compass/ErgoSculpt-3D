@@ -1,4 +1,26 @@
-import * as THREE from 'three';
+import {
+  ACESFilmicToneMapping,
+  Box3,
+  CatmullRomCurve3,
+  Color,
+  DirectionalLight,
+  GridHelper,
+  Group,
+  HemisphereLight,
+  MathUtils,
+  Matrix4,
+  Mesh,
+  MeshStandardMaterial,
+  PerspectiveCamera,
+  PCFSoftShadowMap,
+  PlaneGeometry,
+  Quaternion,
+  Scene,
+  ShadowMaterial,
+  Sphere,
+  Vector3,
+  WebGLRenderer,
+} from 'three';
 import { initLocale, translateTree, watchTranslations, collectTranslatableStrings, findMissingTranslations, getLocale, isSupportedLocale, LOCALES, setLocale, t, fmtNum } from './i18n/index.js';
 import { initUnitSystem, setUnitSystem, getUnitSystem, isSupportedUnitSystem, fmtLength, fmtPlateDims, displayFieldValue, parseLengthToMm, toDisplayLength, unitStep, unitLabel } from './i18n/units.js';
 import { slug } from './i18n/slug.js';
@@ -835,7 +857,7 @@ import { setGeometryMaterial } from './geometry/material.js';
           gridHelper.material.dispose();
         }
       }
-      gridHelper = new THREE.GridHelper(
+      gridHelper = new GridHelper(
         36,
         36,
         isDark ? 0x64748b : 0x94a3b8,
@@ -853,13 +875,13 @@ import { setGeometryMaterial } from './geometry/material.js';
       const width = Math.max(2, container.clientWidth || 600);
       const height = Math.max(2, container.clientHeight || 460);
 
-      scene = new THREE.Scene();
-      cameraTarget = new THREE.Vector3(0, -1.2, 0);
+      scene = new Scene();
+      cameraTarget = new Vector3(0, -1.2, 0);
 
-      camera = new THREE.PerspectiveCamera(40, width / height, 0.1, 1000);
+      camera = new PerspectiveCamera(40, width / height, 0.1, 1000);
       updateCameraPosition();
 
-      renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, preserveDrawingBuffer: true });
+      renderer = new WebGLRenderer({ antialias: true, alpha: true, preserveDrawingBuffer: true });
       renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
       renderer.setSize(width, height, false);
       renderer.domElement.style.position = 'absolute';
@@ -869,18 +891,18 @@ import { setGeometryMaterial } from './geometry/material.js';
       renderer.domElement.style.display = 'block';
       renderer.domElement.style.zIndex = '0';
       renderer.shadowMap.enabled = true;
-      renderer.shadowMap.type = THREE.PCFSoftShadowMap;
-      renderer.toneMapping = THREE.ACESFilmicToneMapping;
-      renderer.toneMappingExposure = 1.08;
+      renderer.shadowMap.type = PCFSoftShadowMap;
+      renderer.toneMapping = ACESFilmicToneMapping;
+      renderer.toneMappingExposure = 4;
 
       container.appendChild(renderer.domElement);
 
       // Studio Lighting
-      hemiLight = new THREE.HemisphereLight(0xffffff, 0xcbd5e1, 0.78);
+      hemiLight = new HemisphereLight(0xffffff, 0xcbd5e1, 0.78);
       hemiLight.position.set(0, 30, 0);
       scene.add(hemiLight);
 
-      const keyLight = new THREE.DirectionalLight(0xffffff, 0.9);
+      const keyLight = new DirectionalLight(0xffffff, 0.9);
       keyLight.position.set(16, 28, 20);
       keyLight.castShadow = true;
       keyLight.shadow.mapSize.width = 1024;
@@ -895,14 +917,14 @@ import { setGeometryMaterial } from './geometry/material.js';
       keyLight.shadow.bias = -0.0005;
       scene.add(keyLight);
 
-      rimLight = new THREE.DirectionalLight(0xe2e8f0, 0.45);
+      rimLight = new DirectionalLight(0xe2e8f0, 0.45);
       rimLight.position.set(-16, 10, -14);
       scene.add(rimLight);
 
       // Shadow receiver plane
-      const planeGeo = new THREE.PlaneGeometry(60, 60);
-      const planeMat = new THREE.ShadowMaterial({ opacity: 0.12 });
-      shadowPlane = new THREE.Mesh(planeGeo, planeMat);
+      const planeGeo = new PlaneGeometry(60, 60);
+      const planeMat = new ShadowMaterial({ opacity: 0.12 });
+      shadowPlane = new Mesh(planeGeo, planeMat);
       shadowPlane.rotation.x = -Math.PI / 2;
       shadowPlane.position.y = -4.19;
       shadowPlane.receiveShadow = true;
@@ -912,8 +934,8 @@ import { setGeometryMaterial } from './geometry/material.js';
       applyThreeTheme(state.theme === 'dark');
 
       // Filament Material (Rigid Structural Body: PLA+ / PETG)
-      filamentMaterial = new THREE.MeshStandardMaterial({
-        color: new THREE.Color(state.color),
+      filamentMaterial = new MeshStandardMaterial({
+        color: new Color(state.color),
         roughness: 0.40,
         metalness: 0.06,
         wireframe: state.wireframe
@@ -921,14 +943,14 @@ import { setGeometryMaterial } from './geometry/material.js';
       setGeometryMaterial(filamentMaterial);
 
       // Soft Contact Material (Flexible Screwed Pads/Sleeves: TPU 95A / 85A)
-      tpuMaterial = new THREE.MeshStandardMaterial({
-        color: new THREE.Color(getTpuDisplayColor(state.color)),
+      tpuMaterial = new MeshStandardMaterial({
+        color: new Color(getTpuDisplayColor(state.color)),
         roughness: 0.78,
         metalness: 0.02,
         wireframe: state.wireframe
       });
 
-      toolGroup = new THREE.Group();
+      toolGroup = new Group();
       scene.add(toolGroup);
 
       setupViewportControls(renderer.domElement);
@@ -1061,17 +1083,17 @@ import { setGeometryMaterial } from './geometry/material.js';
 
       const box = dimensionBoundsLocal;
       const point = (x, y, z) => {
-        const p = toolGroup.localToWorld(new THREE.Vector3(x, y, z)).project(camera);
+        const p = toolGroup.localToWorld(new Vector3(x, y, z)).project(camera);
         return { x: (p.x * 0.5 + 0.5) * width, y: (-p.y * 0.5 + 0.5) * height };
       };
-      const center3 = box.getCenter(new THREE.Vector3());
+      const center3 = box.getCenter(new Vector3());
       const center = point(center3.x, center3.y, center3.z);
       const edges = [
         { axis: 'width', a: point(box.min.x, box.min.y, box.min.z), b: point(box.max.x, box.min.y, box.min.z) },
         { axis: 'depth', a: point(box.max.x, box.min.y, box.min.z), b: point(box.max.x, box.min.y, box.max.z) },
         { axis: 'height', a: point(box.max.x, box.min.y, box.max.z), b: point(box.max.x, box.max.y, box.max.z) },
       ];
-      const dims = box.getSize(new THREE.Vector3());
+      const dims = box.getSize(new Vector3());
       const mmPerLocalUnit = (state.scale / 100) * 18;
       const labels = {
         width: `L ${fmtLength(dims.x * mmPerLocalUnit)}`,
@@ -1175,12 +1197,12 @@ import { setGeometryMaterial } from './geometry/material.js';
         outerProfileFn: capOptions.outerProfileFn || null,
         knurlGrip: capOptions.knurlGrip !== false
       });
-      const mesh = new THREE.Mesh(geo, tpuMaterial);
+      const mesh = new Mesh(geo, tpuMaterial);
       mesh.castShadow = true;
       mesh.receiveShadow = true;
 
       const axis = anchor.axis.clone().normalize();
-      const quat = new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 1, 0), axis);
+      const quat = new Quaternion().setFromUnitVectors(new Vector3(0, 1, 0), axis);
       mesh.quaternion.copy(quat);
 
       const explodeOffset = state.explodedView ? (studSpecs.studLength + 0.68) : 0;
@@ -1192,7 +1214,7 @@ import { setGeometryMaterial } from './geometry/material.js';
       if (capOptions.attachedTo) mesh.userData.attachedTo = capOptions.attachedTo;
       mesh.userData.assembledPosition = anchor.point.clone();
       mesh.userData.assembledQuaternion = quat.clone();
-      mesh.userData.flatLocalUp = new THREE.Vector3(0, 1, 0);
+      mesh.userData.flatLocalUp = new Vector3(0, 1, 0);
       return mesh;
     }
 
@@ -1242,17 +1264,17 @@ import { setGeometryMaterial } from './geometry/material.js';
       const tipRadius = 1.16 - intensityNorm * 0.48;
 
       // Pure right-handed rotations (det = +1) placing each part's flat print face straight DOWN (-Y)
-      const qIdentity = new THREE.Quaternion();
-      const qFlatBack = new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(1, 0, 0), -Math.PI / 2);  // -Z -> -Y
-      const qFlatFront = new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(1, 0, 0), Math.PI / 2);  // +Z -> -Y
-      const qUpsideDown = new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(1, 0, 0), Math.PI);     // +Y -> -Y
-      const qUprightPosX = new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0, 0, 1), Math.PI / 2);  // -X -> -Y, +X -> +Y
-      const qUprightNegX = new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0, 0, 1), -Math.PI / 2); // +X -> -Y, -X -> +Y
+      const qIdentity = new Quaternion();
+      const qFlatBack = new Quaternion().setFromAxisAngle(new Vector3(1, 0, 0), -Math.PI / 2);  // -Z -> -Y
+      const qFlatFront = new Quaternion().setFromAxisAngle(new Vector3(1, 0, 0), Math.PI / 2);  // +Z -> -Y
+      const qUpsideDown = new Quaternion().setFromAxisAngle(new Vector3(1, 0, 0), Math.PI);     // +Y -> -Y
+      const qUprightPosX = new Quaternion().setFromAxisAngle(new Vector3(0, 0, 1), Math.PI / 2);  // -X -> -Y, +X -> +Y
+      const qUprightNegX = new Quaternion().setFromAxisAngle(new Vector3(0, 0, 1), -Math.PI / 2); // +X -> -Y, -X -> +Y
 
       let printQuaternion = qIdentity.clone();
       let halfAPrintQuaternion = qFlatBack.clone();
       let halfBPrintQuaternion = qFlatFront.clone();
-      let splitExplodeAxis = new THREE.Vector3(0, 0, 1);
+      let splitExplodeAxis = new Vector3(0, 0, 1);
 
       // Helper for all 6 planar XY hand tools: builds 1 flat-backed piece OR 2 symmetric 360° halves
       // aligned by cylindrical dowels (one socket pair at each end + one in the middle).
@@ -1269,7 +1291,7 @@ import { setGeometryMaterial } from './geometry/material.js';
         // orientation: the parts can no longer be assembled the wrong way round.
         const sockets = [];
         if (dowelOpts) {
-          const curve = new THREE.CatmullRomCurve3(pts, false, 'centripetal', 0.5);
+          const curve = new CatmullRomCurve3(pts, false, 'centripetal', 0.5);
           const positions = dowelOpts.tPositions || [0.22, 0.5, 0.78];
           const mmUnit = 18 * scaleFactor;
           const socketRadius = (DOWEL_DIAMETER_MM * 0.5 + DOWEL_CLEARANCE_MM) / mmUnit;
@@ -1324,7 +1346,7 @@ import { setGeometryMaterial } from './geometry/material.js';
           radialSegments: 72,
           padPockets
         });
-        const baseMesh = new THREE.Mesh(baseGeo, filamentMaterial);
+        const baseMesh = new Mesh(baseGeo, filamentMaterial);
         baseMesh.castShadow = true;
         baseMesh.receiveShadow = true;
         baseMesh.userData.role = 'body';
@@ -1332,11 +1354,11 @@ import { setGeometryMaterial } from './geometry/material.js';
         toolGroup.add(baseMesh);
 
         const bridgePts = [
-          new THREE.Vector3(-1.82, -1.96, 0),
-          new THREE.Vector3(-0.92, -1.72, 0),
-          new THREE.Vector3(0, -1.90, 0),
-          new THREE.Vector3(0.92, -1.72, 0),
-          new THREE.Vector3(1.82, -1.96, 0)
+          new Vector3(-1.82, -1.96, 0),
+          new Vector3(-0.92, -1.72, 0),
+          new Vector3(0, -1.90, 0),
+          new Vector3(0.92, -1.72, 0),
+          new Vector3(1.82, -1.96, 0)
         ];
         const bridge = createSculptedTube(bridgePts, {
           radiusFn: (t) => 0.48 - 0.08 * Math.sin(t * Math.PI),
@@ -1364,9 +1386,9 @@ import { setGeometryMaterial } from './geometry/material.js';
             const stud = getThreadSpecs(tipRadius, scaleFactor);
             const pillar = createSculptedTube(
               [
-                new THREE.Vector3(xSign, baseYMin, 0.04),
-                new THREE.Vector3(xSign * 0.96, -1.35, -0.05),
-                new THREE.Vector3(xSign * 0.88, 0.52 + intensityNorm * 0.32, -0.22)
+                new Vector3(xSign, baseYMin, 0.04),
+                new Vector3(xSign * 0.96, -1.35, -0.05),
+                new Vector3(xSign * 0.88, 0.52 + intensityNorm * 0.32, -0.22)
               ],
               {
                 radiusFn: (t) => {
@@ -1395,9 +1417,9 @@ import { setGeometryMaterial } from './geometry/material.js';
           } else {
             const pillar = createSculptedTube(
               [
-                new THREE.Vector3(xSign, baseYMin, 0.04),
-                new THREE.Vector3(xSign * 0.96, -1.25, -0.05),
-                new THREE.Vector3(xSign * 0.88, 1.08 + intensityNorm * 0.45, -0.24)
+                new Vector3(xSign, baseYMin, 0.04),
+                new Vector3(xSign * 0.96, -1.25, -0.05),
+                new Vector3(xSign * 0.88, 1.08 + intensityNorm * 0.45, -0.24)
               ],
               {
                 radiusFn: (t) => {
@@ -1427,9 +1449,9 @@ import { setGeometryMaterial } from './geometry/material.js';
         const flatZ = isScrewed ? -Math.min(0.42, stud.studCore - 0.01) : -0.48;
 
         const handlePts = [
-          new THREE.Vector3(0, -3.55, 0),
-          new THREE.Vector3(0, -1.75, 0),
-          new THREE.Vector3(0, 0.12, 0)
+          new Vector3(0, -3.55, 0),
+          new Vector3(0, -1.75, 0),
+          new Vector3(0, 0.12, 0)
         ];
         addPlanarPart(
           handlePts,
@@ -1462,14 +1484,14 @@ import { setGeometryMaterial } from './geometry/material.js';
         [-1, 1].forEach((dir) => {
           const prongPts = isScrewed
             ? [
-                new THREE.Vector3(0, -0.04, 0),
-                new THREE.Vector3(dir * 1.15, 0.96, 0),
-                new THREE.Vector3(dir * 1.58, 1.96 + intensityNorm * 0.24, 0)
+                new Vector3(0, -0.04, 0),
+                new Vector3(dir * 1.15, 0.96, 0),
+                new Vector3(dir * 1.58, 1.96 + intensityNorm * 0.24, 0)
               ]
             : [
-                new THREE.Vector3(0, -0.04, 0),
-                new THREE.Vector3(dir * 1.25, 1.08, 0),
-                new THREE.Vector3(dir * 1.72, 2.38 + intensityNorm * 0.34, 0)
+                new Vector3(0, -0.04, 0),
+                new Vector3(dir * 1.25, 1.08, 0),
+                new Vector3(dir * 1.72, 2.38 + intensityNorm * 0.34, 0)
               ];
 
           const prong = addPlanarPart(
@@ -1513,23 +1535,23 @@ import { setGeometryMaterial } from './geometry/material.js';
         // --- Tracé géométrique : manche droit + demi-tour d'arc + pointe conique ---
         const CANE_R = 0.80;                 // rayon du tube (Ø 28,8 mm)
         const ARC_R = 2.40;                  // rayon de courbure du crochet (ouverture interne ~58 mm)
-        const handleBottom = new THREE.Vector3(-1.95, -3.60, 0);
-        const handleTop = new THREE.Vector3(-1.95, 1.00, 0);
-        const arcCenter = new THREE.Vector3(handleTop.x + ARC_R, handleTop.y, 0);
+        const handleBottom = new Vector3(-1.95, -3.60, 0);
+        const handleTop = new Vector3(-1.95, 1.00, 0);
+        const arcCenter = new Vector3(handleTop.x + ARC_R, handleTop.y, 0);
         const canePts = [
           handleBottom,
-          new THREE.Vector3(-1.95, -1.30, 0),
+          new Vector3(-1.95, -1.30, 0),
           handleTop
         ];
         for (let i = 1; i <= 18; i++) {                    // demi-tour d'arc (180°)
           const a = Math.PI - (i / 18) * Math.PI;
-          canePts.push(new THREE.Vector3(
+          canePts.push(new Vector3(
             arcCenter.x + Math.cos(a) * ARC_R,
             arcCenter.y + Math.sin(a) * ARC_R,
             0
           ));
         }
-        canePts.push(new THREE.Vector3(arcCenter.x + ARC_R, arcCenter.y - 0.88, 0));  // pointe
+        canePts.push(new Vector3(arcCenter.x + ARC_R, arcCenter.y - 0.88, 0));  // pointe
 
         // --- Section : cylindre constant + galet sphérique de préhension + cône de pointe ---
         const baseWidth = (t) => {
@@ -1562,9 +1584,9 @@ import { setGeometryMaterial } from './geometry/material.js';
         // Repose-doigts : barre droite (section plate) perpendiculaire au manche
         addPlanarPart(
           [
-            new THREE.Vector3(-2.42, -1.12, 0),
-            new THREE.Vector3(-1.45, -1.30, 0),
-            new THREE.Vector3(-0.58, -1.06, 0)
+            new Vector3(-2.42, -1.12, 0),
+            new Vector3(-1.45, -1.30, 0),
+            new Vector3(-0.58, -1.06, 0)
           ],
           {
             radiusFn: (t) => 0.62 - 0.08 * t,
@@ -1595,7 +1617,7 @@ import { setGeometryMaterial } from './geometry/material.js';
         if (isSplitTrans) {
           halfAPrintQuaternion = qIdentity.clone();
           halfBPrintQuaternion = qUpsideDown.clone();
-          splitExplodeAxis = new THREE.Vector3(0, 1, 0);
+          splitExplodeAxis = new Vector3(0, 1, 0);
 
           const yCut = 1.12;
           const domeH = 1.18;
@@ -1619,7 +1641,7 @@ import { setGeometryMaterial } from './geometry/material.js';
           }
           const endSocketA = appendSocketRings(ringsA, yCut, 2.12, socketR, socketDepth, +1, keyCfg);
           const geoA = createSculptedRevolutionGeometry(yCut + domeH, ringsA, endSocketA, 64);
-          const meshA = new THREE.Mesh(geoA, filamentMaterial);
+          const meshA = new Mesh(geoA, filamentMaterial);
           meshA.castShadow = true;
           meshA.receiveShadow = true;
           meshA.userData.role = 'body';
@@ -1679,7 +1701,7 @@ import { setGeometryMaterial } from './geometry/material.js';
             endY = ySeat - stud.studLength - 0.04;
 
             const tipCap = createScrewedTpuCapMesh(
-              { point: new THREE.Vector3(0, ySeat, 0), axis: new THREE.Vector3(0, -1, 0), radius: tipR },
+              { point: new Vector3(0, ySeat, 0), axis: new Vector3(0, -1, 0), radius: tipR },
               stud,
               { outerRadius: tipR * 1.06, capHeight: Math.max(stud.studLength + 0.50, tipR * 1.18), attachedTo: 'halfB' }
             );
@@ -1706,7 +1728,7 @@ import { setGeometryMaterial } from './geometry/material.js';
           }
 
           const geoB = createSculptedRevolutionGeometry(startSocketB, ringsB, endY, 64);
-          const meshB = new THREE.Mesh(geoB, filamentMaterial);
+          const meshB = new Mesh(geoB, filamentMaterial);
           meshB.castShadow = true;
           meshB.receiveShadow = true;
           meshB.userData.role = 'body';
@@ -1773,7 +1795,7 @@ import { setGeometryMaterial } from './geometry/material.js';
             endY = ySeat - stud.studLength - 0.04;
 
             const domeGeo = createSculptedRevolutionGeometry(yTop, rings, endY, 64);
-            const domeMesh = new THREE.Mesh(domeGeo, filamentMaterial);
+            const domeMesh = new Mesh(domeGeo, filamentMaterial);
             domeMesh.castShadow = true;
             domeMesh.receiveShadow = true;
             domeMesh.userData.role = 'body';
@@ -1781,7 +1803,7 @@ import { setGeometryMaterial } from './geometry/material.js';
             toolGroup.add(domeMesh);
 
             const tipCap = createScrewedTpuCapMesh(
-              { point: new THREE.Vector3(0, ySeat, 0), axis: new THREE.Vector3(0, -1, 0), radius: tipR },
+              { point: new Vector3(0, ySeat, 0), axis: new Vector3(0, -1, 0), radius: tipR },
               stud,
               { outerRadius: tipR * 1.06, capHeight: Math.max(stud.studLength + 0.50, tipR * 1.18)}
             );
@@ -1807,7 +1829,7 @@ import { setGeometryMaterial } from './geometry/material.js';
             endY = yTipStart - tipDomeH;
 
             const domeGeo = createSculptedRevolutionGeometry(yTop, rings, endY, 64);
-            const domeMesh = new THREE.Mesh(domeGeo, filamentMaterial);
+            const domeMesh = new Mesh(domeGeo, filamentMaterial);
             domeMesh.castShadow = true;
             domeMesh.receiveShadow = true;
             domeMesh.userData.role = 'body';
@@ -1846,7 +1868,7 @@ import { setGeometryMaterial } from './geometry/material.js';
             radialSegments: 52
           });
           coreGeo.rotateZ(-Math.PI / 2); // +Y -> +X
-          const coreMesh = new THREE.Mesh(coreGeo, filamentMaterial);
+          const coreMesh = new Mesh(coreGeo, filamentMaterial);
           coreMesh.position.y = -1.6;
           coreMesh.castShadow = true;
           coreMesh.receiveShadow = true;
@@ -1878,8 +1900,8 @@ import { setGeometryMaterial } from './geometry/material.js';
 
           [-1, 1].forEach((dir) => {
             const anchor = {
-              point: new THREE.Vector3(dir * seatOffset, -1.6, 0),
-              axis: new THREE.Vector3(dir, 0, 0),
+              point: new Vector3(dir * seatOffset, -1.6, 0),
+              axis: new Vector3(dir, 0, 0),
               radius: peakRadius
             };
             const lobeMesh = createScrewedTpuCapMesh(anchor, {
@@ -1900,7 +1922,7 @@ import { setGeometryMaterial } from './geometry/material.js';
           // 2 moitiés identiques coupées en x = 0 : extrémités 100 % hémisphériques arrondies + goupille centrale 45° !
           halfAPrintQuaternion = qUprightPosX.clone(); // +X half: x = 0 face down
           halfBPrintQuaternion = qUprightNegX.clone(); // -X half: x = 0 face down
-          splitExplodeAxis = new THREE.Vector3(1, 0, 0);
+          splitExplodeAxis = new Vector3(1, 0, 0);
 
           const cutR = 0.88;
           const socketR = 0.36;
@@ -1953,7 +1975,7 @@ import { setGeometryMaterial } from './geometry/material.js';
 
           const geoRight = buildPeanutHalfGeo(KEY_AZIMUTH_HALF_A);
           geoRight.rotateZ(-Math.PI / 2); // +Y -> +X
-          const meshA = new THREE.Mesh(geoRight, filamentMaterial);
+          const meshA = new Mesh(geoRight, filamentMaterial);
           meshA.position.y = -1.6;
           meshA.castShadow = true;
           meshA.receiveShadow = true;
@@ -1963,7 +1985,7 @@ import { setGeometryMaterial } from './geometry/material.js';
 
           const geoLeft = buildPeanutHalfGeo(KEY_AZIMUTH_HALF_B);
           geoLeft.rotateZ(Math.PI / 2); // +Y -> -X
-          const meshB = new THREE.Mesh(geoLeft, filamentMaterial);
+          const meshB = new Mesh(geoLeft, filamentMaterial);
           meshB.position.y = -1.6;
           meshB.castShadow = true;
           meshB.receiveShadow = true;
@@ -1976,7 +1998,7 @@ import { setGeometryMaterial } from './geometry/material.js';
           // coaxiaux et alignés sur le même côté une fois assemblés.
           const dowel = createAlignmentDowelMesh(socketR, socketDepth, scaleFactor, 0.22, { flatFrac: TRANSVERSE_KEY_FLAT_FRAC, keyAzimuth: KEY_AZIMUTH_HALF_A });
           dowel.position.set(0, -1.6, 0);
-          dowel.quaternion.setFromAxisAngle(new THREE.Vector3(0, 0, 1), -Math.PI / 2);
+          dowel.quaternion.setFromAxisAngle(new Vector3(0, 0, 1), -Math.PI / 2);
           toolGroup.add(dowel);
         } else {
           const endFlatR = 0.98;
@@ -2020,7 +2042,7 @@ import { setGeometryMaterial } from './geometry/material.js';
 
           const peanutGeo = createSculptedRevolutionGeometry(-halfLen, rings, halfLen, 64);
           peanutGeo.rotateZ(-Math.PI / 2);
-          const peanutMesh = new THREE.Mesh(peanutGeo, filamentMaterial);
+          const peanutMesh = new Mesh(peanutGeo, filamentMaterial);
           peanutMesh.position.y = -1.6;
           peanutMesh.castShadow = true;
           peanutMesh.receiveShadow = true;
@@ -2037,13 +2059,13 @@ import { setGeometryMaterial } from './geometry/material.js';
         const flatZ = isScrewed ? -Math.min(0.40, stud.studCore - 0.01) : -0.46;
 
         const bladePts = [
-          new THREE.Vector3(-4.45, 0.92, 0),
-          new THREE.Vector3(-2.45, -0.52, 0),
-          new THREE.Vector3(0, -1.08, 0),
-          new THREE.Vector3(2.45, -0.52, 0),
-          new THREE.Vector3(4.45, 0.92, 0)
+          new Vector3(-4.45, 0.92, 0),
+          new Vector3(-2.45, -0.52, 0),
+          new Vector3(0, -1.08, 0),
+          new Vector3(2.45, -0.52, 0),
+          new Vector3(4.45, 0.92, 0)
         ];
-        const bladeCurve = new THREE.CatmullRomCurve3(bladePts, false, 'centripetal', 0.5);
+        const bladeCurve = new CatmullRomCurve3(bladePts, false, 'centripetal', 0.5);
         // Paramètre de la lame correspondant à une abscisse donnée.
         const tAtX = (xTarget) => {
           let bestT = 0.5;
@@ -2112,11 +2134,11 @@ import { setGeometryMaterial } from './geometry/material.js';
 
         addPlanarPart(
           [
-            new THREE.Vector3(-3.85, 1.05, 0),
-            new THREE.Vector3(-1.85, 1.38, 0),
-            new THREE.Vector3(0, 1.48, 0),
-            new THREE.Vector3(1.85, 1.38, 0),
-            new THREE.Vector3(3.85, 1.05, 0)
+            new Vector3(-3.85, 1.05, 0),
+            new Vector3(-1.85, 1.38, 0),
+            new Vector3(0, 1.48, 0),
+            new Vector3(1.85, 1.38, 0),
+            new Vector3(3.85, 1.05, 0)
           ],
           {
             radiusFn: (t) => {
@@ -2157,8 +2179,8 @@ import { setGeometryMaterial } from './geometry/material.js';
                 flatZMin: half ? null : flatZ,
                 splitHalf: half
               });
-              const bossMesh = new THREE.Mesh(bossGeo, filamentMaterial);
-              bossMesh.quaternion.setFromAxisAngle(new THREE.Vector3(0, 0, 1), Math.PI);
+              const bossMesh = new Mesh(bossGeo, filamentMaterial);
+              bossMesh.quaternion.setFromAxisAngle(new Vector3(0, 0, 1), Math.PI);
               bossMesh.position.set(xPos, anchorY, 0);
               bossMesh.castShadow = true;
               bossMesh.receiveShadow = true;
@@ -2168,7 +2190,7 @@ import { setGeometryMaterial } from './geometry/material.js';
             });
 
             const padMesh = createScrewedTpuCapMesh(
-              { point: new THREE.Vector3(xPos, anchorY, 0), axis: new THREE.Vector3(0, -1, 0), radius: padRadius },
+              { point: new Vector3(xPos, anchorY, 0), axis: new Vector3(0, -1, 0), radius: padRadius },
               stud,
               { outerRadius: padRadius, capHeight: Math.max(stud.studLength + 0.46, 0.94)}
             );
@@ -2208,7 +2230,7 @@ import { setGeometryMaterial } from './geometry/material.js';
             radialSegments: 56
           });
           coreGeo.rotateZ(-Math.PI / 2);
-          const coreMesh = new THREE.Mesh(coreGeo, filamentMaterial);
+          const coreMesh = new Mesh(coreGeo, filamentMaterial);
           coreMesh.position.y = -2.0;
           coreMesh.castShadow = true;
           coreMesh.receiveShadow = true;
@@ -2225,16 +2247,16 @@ import { setGeometryMaterial } from './geometry/material.js';
             clearance,
             radialSegments: 56
           });
-          const sleeveMesh = new THREE.Mesh(sleeveGeo, tpuMaterial);
-          const xQuat = new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 1, 0), new THREE.Vector3(1, 0, 0));
+          const sleeveMesh = new Mesh(sleeveGeo, tpuMaterial);
+          const xQuat = new Quaternion().setFromUnitVectors(new Vector3(0, 1, 0), new Vector3(1, 0, 0));
           sleeveMesh.quaternion.copy(xQuat);
           sleeveMesh.position.set(state.explodedView ? 1.85 : 0, -2.0, 0);
           sleeveMesh.castShadow = true;
           sleeveMesh.receiveShadow = true;
           sleeveMesh.userData.role = 'pad';
-          sleeveMesh.userData.assembledPosition = new THREE.Vector3(0, -2.0, 0);
+          sleeveMesh.userData.assembledPosition = new Vector3(0, -2.0, 0);
           sleeveMesh.userData.assembledQuaternion = xQuat.clone();
-          sleeveMesh.userData.flatLocalUp = new THREE.Vector3(0, 1, 0);
+          sleeveMesh.userData.flatLocalUp = new Vector3(0, 1, 0);
           toolGroup.add(sleeveMesh);
 
           const nutLen = (halfLen + bevel) - sleeveHalf;
@@ -2261,22 +2283,22 @@ import { setGeometryMaterial } from './geometry/material.js';
               return { r: maxR, y: (totalH - bevel) * (1 - f) + 0.04 * f };
             }
           });
-          const nutMesh = new THREE.Mesh(nutGeo, filamentMaterial);
+          const nutMesh = new Mesh(nutGeo, filamentMaterial);
           nutMesh.quaternion.copy(xQuat);
           nutMesh.position.set(sleeveHalf + (state.explodedView ? 3.85 : 0), -2.0, 0);
           nutMesh.castShadow = true;
           nutMesh.receiveShadow = true;
           nutMesh.userData.role = 'body';
           nutMesh.userData.detachedRigid = true;
-          nutMesh.userData.assembledPosition = new THREE.Vector3(sleeveHalf, -2.0, 0);
+          nutMesh.userData.assembledPosition = new Vector3(sleeveHalf, -2.0, 0);
           nutMesh.userData.assembledQuaternion = xQuat.clone();
-          nutMesh.userData.flatLocalUp = new THREE.Vector3(0, 1, 0);
+          nutMesh.userData.flatLocalUp = new Vector3(0, 1, 0);
           toolGroup.add(nutMesh);
         } else if (isSplitTrans) {
           // 2 demi-rouleaux symétriques coupés au centre (x = 0) : hauteur divisée par 2 + goupille centrale 45° !
           halfAPrintQuaternion = qUprightPosX.clone();
           halfBPrintQuaternion = qUprightNegX.clone();
-          splitExplodeAxis = new THREE.Vector3(1, 0, 0);
+          splitExplodeAxis = new Vector3(1, 0, 0);
 
           const yTop = halfLen + bevel;
           const rimLen = 0.62;
@@ -2329,7 +2351,7 @@ import { setGeometryMaterial } from './geometry/material.js';
 
           const geoRight = buildFootHalfGeo(KEY_AZIMUTH_HALF_A);
           geoRight.rotateZ(-Math.PI / 2);
-          const meshA = new THREE.Mesh(geoRight, filamentMaterial);
+          const meshA = new Mesh(geoRight, filamentMaterial);
           meshA.position.y = -2.0;
           meshA.castShadow = true;
           meshA.receiveShadow = true;
@@ -2339,7 +2361,7 @@ import { setGeometryMaterial } from './geometry/material.js';
 
           const geoLeft = buildFootHalfGeo(KEY_AZIMUTH_HALF_B);
           geoLeft.rotateZ(Math.PI / 2);
-          const meshB = new THREE.Mesh(geoLeft, filamentMaterial);
+          const meshB = new Mesh(geoLeft, filamentMaterial);
           meshB.position.y = -2.0;
           meshB.castShadow = true;
           meshB.receiveShadow = true;
@@ -2351,7 +2373,7 @@ import { setGeometryMaterial } from './geometry/material.js';
           // 2 moitiés sont pivotées de ±90° autour de Z.
           const dowel = createAlignmentDowelMesh(socketR, socketDepth, scaleFactor, 0.22, { flatFrac: TRANSVERSE_KEY_FLAT_FRAC, keyAzimuth: KEY_AZIMUTH_HALF_A });
           dowel.position.set(0, -2.0, 0);
-          dowel.quaternion.setFromAxisAngle(new THREE.Vector3(0, 0, 1), -Math.PI / 2);
+          dowel.quaternion.setFromAxisAngle(new Vector3(0, 0, 1), -Math.PI / 2);
           toolGroup.add(dowel);
         } else {
           const yBot = -halfLen - bevel;
@@ -2414,7 +2436,7 @@ import { setGeometryMaterial } from './geometry/material.js';
 
           const footGeo = createSculptedRevolutionGeometry(yBot, rings, yTop, 64);
           footGeo.rotateZ(-Math.PI / 2);
-          const footMesh = new THREE.Mesh(footGeo, filamentMaterial);
+          const footMesh = new Mesh(footGeo, filamentMaterial);
           footMesh.position.y = -2.0;
           footMesh.castShadow = true;
           footMesh.receiveShadow = true;
@@ -2434,16 +2456,16 @@ import { setGeometryMaterial } from './geometry/material.js';
 
         const wandPts = isScrewed
           ? [
-              new THREE.Vector3(-2.95, -0.78, 0),
-              new THREE.Vector3(-1.15, -0.18, 0),
-              new THREE.Vector3(1.10, 0.22, 0),
-              new THREE.Vector3(2.95, 0.72, 0)
+              new Vector3(-2.95, -0.78, 0),
+              new Vector3(-1.15, -0.18, 0),
+              new Vector3(1.10, 0.22, 0),
+              new Vector3(2.95, 0.72, 0)
             ]
           : [
-              new THREE.Vector3(-3.55, -0.95, 0),
-              new THREE.Vector3(-1.35, -0.18, 0),
-              new THREE.Vector3(1.25, 0.24, 0),
-              new THREE.Vector3(3.55, 0.88, 0)
+              new Vector3(-3.55, -0.95, 0),
+              new Vector3(-1.35, -0.18, 0),
+              new Vector3(1.25, 0.24, 0),
+              new Vector3(3.55, 0.88, 0)
             ];
 
         const wand = addPlanarPart(
@@ -2500,7 +2522,7 @@ import { setGeometryMaterial } from './geometry/material.js';
         const maxAngle = isScrewed ? Math.PI * 0.60 : Math.PI * 0.72;
         for (let i = 0; i <= arcSteps; i++) {
           const angle = -maxAngle + (i / arcSteps) * (maxAngle * 2);
-          cPts.push(new THREE.Vector3(Math.cos(angle) * 2.55, Math.sin(angle) * 2.55 - 0.5, 0));
+          cPts.push(new Vector3(Math.cos(angle) * 2.55, Math.sin(angle) * 2.55 - 0.5, 0));
         }
 
         const tipR = 0.76 + intensityNorm * 0.14;
@@ -2564,18 +2586,18 @@ import { setGeometryMaterial } from './geometry/material.js';
 
         const saddlePts = isScrewed
           ? [
-              new THREE.Vector3(-2.45, -1.35, 0),
-              new THREE.Vector3(-1.72, 0.46, 0),
-              new THREE.Vector3(0, 1.48, 0),
-              new THREE.Vector3(1.72, 0.46, 0),
-              new THREE.Vector3(2.45, -1.35, 0)
+              new Vector3(-2.45, -1.35, 0),
+              new Vector3(-1.72, 0.46, 0),
+              new Vector3(0, 1.48, 0),
+              new Vector3(1.72, 0.46, 0),
+              new Vector3(2.45, -1.35, 0)
             ]
           : [
-              new THREE.Vector3(-2.60, -1.75, 0),
-              new THREE.Vector3(-1.72, 0.46, 0),
-              new THREE.Vector3(0, 1.48, 0),
-              new THREE.Vector3(1.72, 0.46, 0),
-              new THREE.Vector3(2.60, -1.75, 0)
+              new Vector3(-2.60, -1.75, 0),
+              new Vector3(-1.72, 0.46, 0),
+              new Vector3(0, 1.48, 0),
+              new Vector3(1.72, 0.46, 0),
+              new Vector3(2.60, -1.75, 0)
             ];
 
         const baseWidth = (t) => {
@@ -2631,15 +2653,15 @@ import { setGeometryMaterial } from './geometry/material.js';
         const stud = isScrewed ? getThreadSpecs(contactR * 0.82, scaleFactor) : null;
         const flatZ = isScrewed ? -Math.min(0.40, stud.studCore - 0.01) : -0.46;
         const points = [
-          new THREE.Vector3(-4.25, -0.18, 0),
-          new THREE.Vector3(-3.52, 0.02, 0),
-          new THREE.Vector3(-2.45, 0.05, 0),
-          new THREE.Vector3(-1.25, -0.04, 0),
-          new THREE.Vector3(0, 0, 0),
-          new THREE.Vector3(1.25, 0.04, 0),
-          new THREE.Vector3(2.45, -0.05, 0),
-          new THREE.Vector3(3.52, -0.02, 0),
-          new THREE.Vector3(4.25, 0.18, 0)
+          new Vector3(-4.25, -0.18, 0),
+          new Vector3(-3.52, 0.02, 0),
+          new Vector3(-2.45, 0.05, 0),
+          new Vector3(-1.25, -0.04, 0),
+          new Vector3(0, 0, 0),
+          new Vector3(1.25, 0.04, 0),
+          new Vector3(2.45, -0.05, 0),
+          new Vector3(3.52, -0.02, 0),
+          new Vector3(4.25, 0.18, 0)
         ];
         const stick = addPlanarPart(points, {
           radiusFn: (t) => {
@@ -2684,15 +2706,15 @@ import { setGeometryMaterial } from './geometry/material.js';
         const stud = isScrewed ? getThreadSpecs(tipR, scaleFactor) : null;
         const flatZ = isScrewed ? -Math.min(0.40, stud.studCore - 0.01) : -0.46;
         const headTool = addPlanarPart([
-          new THREE.Vector3(-3.35, -1.12, 0),
-          new THREE.Vector3(-3.08, 0.02, 0),
-          new THREE.Vector3(-2.20, 1.02, 0),
-          new THREE.Vector3(-1.08, 1.54, 0),
-          new THREE.Vector3(0, 1.70, 0),
-          new THREE.Vector3(1.08, 1.54, 0),
-          new THREE.Vector3(2.20, 1.02, 0),
-          new THREE.Vector3(3.08, 0.02, 0),
-          new THREE.Vector3(3.35, -1.12, 0)
+          new Vector3(-3.35, -1.12, 0),
+          new Vector3(-3.08, 0.02, 0),
+          new Vector3(-2.20, 1.02, 0),
+          new Vector3(-1.08, 1.54, 0),
+          new Vector3(0, 1.70, 0),
+          new Vector3(1.08, 1.54, 0),
+          new Vector3(2.20, 1.02, 0),
+          new Vector3(3.08, 0.02, 0),
+          new Vector3(3.35, -1.12, 0)
         ], {
           radiusFn: (t) => {
             const endHead = Math.max(Math.exp(-Math.pow(t / 0.105, 2)), Math.exp(-Math.pow((1 - t) / 0.105, 2)));
@@ -2777,12 +2799,12 @@ import { setGeometryMaterial } from './geometry/material.js';
 
         const addPlateUnit = (meshes, quat) => {
           if (!meshes.length) return;
-          const pivot = new THREE.Group();
+          const pivot = new Group();
           pivot.userData.isPrintPivot = true;
           meshes.forEach((m) => pivot.add(m));
           pivot.quaternion.copy(quat);
           pivot.updateMatrixWorld(true);
-          const b = new THREE.Box3().setFromObject(pivot);
+          const b = new Box3().setFromObject(pivot);
           if (!b.isEmpty()) {
             const cx = (b.min.x + b.max.x) * 0.5;
             const cz = (b.min.z + b.max.z) * 0.5;
@@ -2859,16 +2881,16 @@ import { setGeometryMaterial } from './geometry/material.js';
       const savedRotation = toolGroup.rotation.clone();
       toolGroup.rotation.set(0, 0, 0);
       toolGroup.updateMatrixWorld(true);
-      const box = new THREE.Box3().setFromObject(toolGroup);
+      const box = new Box3().setFromObject(toolGroup);
       if (!box.isEmpty()) {
         const yOffset = -4.18 - box.min.y;
         toolGroup.position.y += yOffset;
         toolGroup.updateMatrixWorld(true);
-        box.translate(new THREE.Vector3(0, yOffset, 0));
+        box.translate(new Vector3(0, yOffset, 0));
 
-        dimensionBoundsLocal = new THREE.Box3();
+        dimensionBoundsLocal = new Box3();
         for (let i = 0; i < 8; i++) {
-          const corner = new THREE.Vector3(
+          const corner = new Vector3(
             (i & 1) ? box.max.x : box.min.x,
             (i & 2) ? box.max.y : box.min.y,
             (i & 4) ? box.max.z : box.min.z
@@ -2876,7 +2898,7 @@ import { setGeometryMaterial } from './geometry/material.js';
           dimensionBoundsLocal.expandByPoint(toolGroup.worldToLocal(corner));
         }
 
-        const size = new THREE.Vector3();
+        const size = new Vector3();
         box.getSize(size);
         const mmX = Math.round(size.x * 18);
         const mmY = Math.round(size.y * 18);
@@ -3303,11 +3325,11 @@ import { setGeometryMaterial } from './geometry/material.js';
     function computeFitCameraRadius() {
       if (!toolGroup || !camera) return 22;
       toolGroup.updateMatrixWorld(true);
-      const box = new THREE.Box3().setFromObject(toolGroup);
+      const box = new Box3().setFromObject(toolGroup);
       if (box.isEmpty()) return 22;
-      const sphere = new THREE.Sphere();
+      const sphere = new Sphere();
       box.getBoundingSphere(sphere);
-      const vFovRad = THREE.MathUtils.degToRad(camera.fov);
+      const vFovRad = MathUtils.degToRad(camera.fov);
       const aspect = Math.max(0.4, camera.aspect || 1.5);
       const hFovRad = 2 * Math.atan(Math.tan(vFovRad * 0.5) * aspect);
       const minHalfFov = Math.min(vFovRad, hFovRad) * 0.5;
@@ -3318,9 +3340,9 @@ import { setGeometryMaterial } from './geometry/material.js';
     function fitCameraToScene(resetAngles = false) {
       if (!toolGroup || !camera) return;
       toolGroup.updateMatrixWorld(true);
-      const box = new THREE.Box3().setFromObject(toolGroup);
+      const box = new Box3().setFromObject(toolGroup);
       if (!box.isEmpty()) {
-        const center = new THREE.Vector3();
+        const center = new Vector3();
         box.getCenter(center);
         cameraTarget.set(0, center.y, 0);
       } else {
@@ -3563,7 +3585,7 @@ import { setGeometryMaterial } from './geometry/material.js';
       if (!toolGroup) return [];
 
       const scaleMm = (state.scale / 100) * mmScale;
-      const qIdentity = new THREE.Quaternion();
+      const qIdentity = new Quaternion();
       const printQuat = (toolGroup.userData && toolGroup.userData.printQuaternion)
         ? toolGroup.userData.printQuaternion.clone()
         : qIdentity.clone();
@@ -3574,7 +3596,7 @@ import { setGeometryMaterial } from './geometry/material.js';
         ? toolGroup.userData.halfBPrintQuaternion.clone()
         : printQuat.clone();
       const splitKind = (toolGroup.userData && toolGroup.userData.splitKind) || 'none';
-      const unitScale = new THREE.Vector3(1, 1, 1);
+      const unitScale = new Vector3(1, 1, 1);
 
       const makeBounds = () => ({ minX: Infinity, maxX: -Infinity, minY: Infinity, maxY: -Infinity, minZ: Infinity, maxZ: -Infinity });
       const addTriTo = (triangles, bounds, a, b, c) => {
@@ -3606,16 +3628,16 @@ import { setGeometryMaterial } from './geometry/material.js';
 
       const buildUsageGroupUnit = (id, nameSuffix, label, materialRole, meshes, groupQuat) => {
         if (!meshes.length) return null;
-        const rotMat = new THREE.Matrix4().makeRotationFromQuaternion(groupQuat);
+        const rotMat = new Matrix4().makeRotationFromQuaternion(groupQuat);
         const meshMatrices = meshes.map((child) => {
           const uPos = child.userData.usagePosition || child.position;
           const uQuat = child.userData.usageQuaternion || child.quaternion;
-          const usageMat = new THREE.Matrix4().compose(uPos, uQuat, unitScale);
-          return new THREE.Matrix4().multiplyMatrices(rotMat, usageMat);
+          const usageMat = new Matrix4().compose(uPos, uQuat, unitScale);
+          return new Matrix4().multiplyMatrices(rotMat, usageMat);
         });
 
         let pMinX = Infinity, pMaxX = -Infinity, pMinY = Infinity, pMinZ = Infinity, pMaxZ = -Infinity;
-        const tmpV = new THREE.Vector3();
+        const tmpV = new Vector3();
         meshes.forEach((child, mIdx) => {
           const pos = child.geometry.attributes.position;
           if (!pos) return;
@@ -3637,8 +3659,8 @@ import { setGeometryMaterial } from './geometry/material.js';
         const bounds = makeBounds();
 
         const toPrintSlicer = (pos, idx, mat) => {
-          const v = new THREE.Vector3().fromBufferAttribute(pos, idx).applyMatrix4(mat);
-          return new THREE.Vector3(
+          const v = new Vector3().fromBufferAttribute(pos, idx).applyMatrix4(mat);
+          return new Vector3(
             (v.x - cx) * scaleMm,
             -(v.z - cz) * scaleMm,
             (v.y - pMinY) * scaleMm
@@ -3685,8 +3707,8 @@ import { setGeometryMaterial } from './geometry/material.js';
         const localQuat = (mesh.userData.partGroup === 'pin' && mesh.userData.pinKind === 'spline' && mesh.userData.printQuaternion)
           ? mesh.userData.printQuaternion
           : qIdentity;
-        const localRotMat = new THREE.Matrix4().makeRotationFromQuaternion(localQuat);
-        const tmpV = new THREE.Vector3();
+        const localRotMat = new Matrix4().makeRotationFromQuaternion(localQuat);
+        const tmpV = new Vector3();
 
         let lMinX = Infinity, lMaxX = -Infinity, lMinY = Infinity, lMinZ = Infinity, lMaxZ = -Infinity;
         for (let i = 0; i < pos.count; i++) {
@@ -3705,8 +3727,8 @@ import { setGeometryMaterial } from './geometry/material.js';
         const bounds = makeBounds();
 
         const toVec = (idx) => {
-          const v = new THREE.Vector3().fromBufferAttribute(pos, idx).applyMatrix4(localRotMat);
-          return new THREE.Vector3(
+          const v = new Vector3().fromBufferAttribute(pos, idx).applyMatrix4(localRotMat);
+          return new Vector3(
             (v.x - cx) * scaleMm,
             -(v.z - cz) * scaleMm,
             (v.y - lMinY) * scaleMm
@@ -4098,9 +4120,9 @@ import { setGeometryMaterial } from './geometry/material.js';
       placements.forEach(({ unit, tx, ty }) => {
         for (let i = 0; i < unit.triangles.length; i++) {
           const [a, b, c] = unit.triangles[i];
-          const pa = new THREE.Vector3(a.x + tx, a.y + ty, a.z);
-          const pb = new THREE.Vector3(b.x + tx, b.y + ty, b.z);
-          const pc = new THREE.Vector3(c.x + tx, c.y + ty, c.z);
+          const pa = new Vector3(a.x + tx, a.y + ty, a.z);
+          const pb = new Vector3(b.x + tx, b.y + ty, b.z);
+          const pc = new Vector3(c.x + tx, c.y + ty, c.z);
           triangles.push([pa, pb, pc]);
           for (const v of [pa, pb, pc]) {
             if (v.x < bounds.minX) bounds.minX = v.x;
@@ -4314,7 +4336,7 @@ ${buildItemsXml.join('\n')}
         const count = index ? index.count : pos.count;
         const uPos = child.userData.usagePosition || child.position;
         const uQuat = child.userData.usageQuaternion || child.quaternion;
-        const matrix = new THREE.Matrix4().compose(uPos, uQuat, new THREE.Vector3(1, 1, 1));
+        const matrix = new Matrix4().compose(uPos, uQuat, new Vector3(1, 1, 1));
         let halfLen = 0;
         let radius = 0;
         for (let i = 0; i < pos.count; i++) {
@@ -4324,7 +4346,7 @@ ${buildItemsXml.join('\n')}
         }
         const verts = [];
         for (let i = 0; i < pos.count; i++) {
-          verts.push(new THREE.Vector3().fromBufferAttribute(pos, i).applyMatrix4(matrix));
+          verts.push(new Vector3().fromBufferAttribute(pos, i).applyMatrix4(matrix));
         }
         const triangles = [];
         for (let i = 0; i < count; i += 3) {
@@ -4337,8 +4359,8 @@ ${buildItemsXml.join('\n')}
           group,
           triangles,
           origin: uPos.clone(),
-          axis: new THREE.Vector3(0, 1, 0).applyQuaternion(uQuat),
-          side: new THREE.Vector3(1, 0, 0).applyQuaternion(uQuat),
+          axis: new Vector3(0, 1, 0).applyQuaternion(uQuat),
+          side: new Vector3(1, 0, 0).applyQuaternion(uQuat),
           halfLen,
           radius
         });
@@ -4682,9 +4704,12 @@ ${buildItemsXml.join('\n')}
         settingsLoaded = true;
         // Première passe de traduction sur le DOM statique (sans effet en français).
         translateTree(document.body);
-        if (typeof THREE !== 'undefined') {
+        // three est une dépendance statique (bundlée) : seul un échec d'initialisation
+        // WebGL (contexte refusé, pilote absent) justifie le message d'indisponibilité.
+        try {
           initThree();
-        } else {
+        } catch (error) {
+          console.error(error);
           showToast(
             'Moteur 3D indisponible',
             'Impossible de charger la bibliothèque Three.js. Vérifiez votre connexion Internet.'

@@ -1,4 +1,4 @@
-import * as THREE from 'three';
+import { ShapeUtils, Vector2, Vector3 } from 'three';
 import { buildClosedRingMeshGeometry, buildClosedTorusMeshGeometry, buildRingBodyWithCap } from './mesh-builders.js';
 import { threadEnvelope, threadWave } from './threads.js';
 
@@ -12,14 +12,14 @@ import { threadEnvelope, threadWave } from './threads.js';
  * Supports tri-lobe finger grips, traction flutes, 45° print bevels and flat seating faces.
  */
 export function createSculptedRevolutionGeometry(startY, ringSpecs, endY, radialSegments = 64) {
-  const startPole = new THREE.Vector3(0, startY, 0);
-  const endPole = new THREE.Vector3(0, endY, 0);
+  const startPole = new Vector3(0, startY, 0);
+  const endPole = new Vector3(0, endY, 0);
   const rings = ringSpecs.map(({ y, rFn }) => {
     const ring = [];
     for (let j = 0; j < radialSegments; j++) {
       const phi = (j / radialSegments) * Math.PI * 2;
       const r = Math.max(0.01, typeof rFn === 'function' ? rFn(phi) : rFn);
-      ring.push(new THREE.Vector3(r * Math.cos(phi), y, -r * Math.sin(phi)));
+      ring.push(new Vector3(r * Math.cos(phi), y, -r * Math.sin(phi)));
     }
     return ring;
   });
@@ -62,9 +62,9 @@ export function createSculptedBasePlate(opts) {
     return { x, z };
   };
 
-  const startPole = new THREE.Vector3(0, yMin, 0);
+  const startPole = new Vector3(0, yMin, 0);
   const yTopBase = yMin + height;
-  const endPole = new THREE.Vector3(0, yTopBase - centerDip, 0);
+  const endPole = new Vector3(0, yTopBase - centerDip, 0);
   const rings = [];
 
   const pushLayer = (yFn, inset, zScale = 1) => {
@@ -73,7 +73,7 @@ export function createSculptedBasePlate(opts) {
       const phi = (j / radialSegments) * Math.PI * 2;
       const pt = contourPoint(phi, inset);
       const y = typeof yFn === 'function' ? yFn(phi, pt.x, pt.z) : yFn;
-      ring.push(new THREE.Vector3(pt.x, y, pt.z * zScale));
+      ring.push(new Vector3(pt.x, y, pt.z * zScale));
     }
     rings.push(ring);
   };
@@ -151,7 +151,7 @@ function buildPocketedBottomCap(boundaryRing, { radius, depth, chamfer, offsetX,
   const yMin = boundaryRing[0].y;
   const rOpen = radius + chamfer;
 
-  const contour = boundaryRing.map((p) => new THREE.Vector2(p.x, p.z));
+  const contour = boundaryRing.map((p) => new Vector2(p.x, p.z));
   const holes = [];
   for (const sx of [-1, 1]) {
     for (const sz of [-1, 1]) {
@@ -160,7 +160,7 @@ function buildPocketedBottomCap(boundaryRing, { radius, depth, chamfer, offsetX,
       const pts = [];
       for (let i = 0; i < segments; i++) {
         const a = (i / segments) * Math.PI * 2;
-        pts.push(new THREE.Vector2(cx + rOpen * Math.cos(a), cz + rOpen * Math.sin(a)));
+        pts.push(new Vector2(cx + rOpen * Math.cos(a), cz + rOpen * Math.sin(a)));
       }
       if (!pts.every((p) => pointInPolygon(p, contour))) {
         throw new Error('Empreinte de patin hors de la semelle');
@@ -169,25 +169,25 @@ function buildPocketedBottomCap(boundaryRing, { radius, depth, chamfer, offsetX,
     }
   }
 
-  const faces = THREE.ShapeUtils.triangulateShape(contour, holes.map((h) => h.pts));
+  const faces = ShapeUtils.triangulateShape(contour, holes.map((h) => h.pts));
 
   const extra = [];
   // 1. Ouvertures (partagées avec le fond triangulé)
   for (const hole of holes) {
-    for (const p of hole.pts) extra.push(new THREE.Vector3(p.x, yMin, p.y));
+    for (const p of hole.pts) extra.push(new Vector3(p.x, yMin, p.y));
   }
   // 2. Parois, fonds de logement et centre de chaque fond
   const wellBase = holes.length * segments;
   for (const { cx, cz } of holes) {
     for (let i = 0; i < segments; i++) {
       const a = (i / segments) * Math.PI * 2;
-      extra.push(new THREE.Vector3(cx + radius * Math.cos(a), yMin + chamfer, cz + radius * Math.sin(a)));
+      extra.push(new Vector3(cx + radius * Math.cos(a), yMin + chamfer, cz + radius * Math.sin(a)));
     }
     for (let i = 0; i < segments; i++) {
       const a = (i / segments) * Math.PI * 2;
-      extra.push(new THREE.Vector3(cx + radius * Math.cos(a), yMin + depth, cz + radius * Math.sin(a)));
+      extra.push(new Vector3(cx + radius * Math.cos(a), yMin + depth, cz + radius * Math.sin(a)));
     }
-    extra.push(new THREE.Vector3(cx, yMin + depth, cz));
+    extra.push(new Vector3(cx, yMin + depth, cz));
   }
 
   const localOfExtra = (index) => radialSegments + index;
@@ -284,13 +284,13 @@ export function createThreadedCapGeometry(opts) {
     for (let j = 0; j < radialSegments; j++) {
       const v = (j / radialSegments) * Math.PI * 2;
       const r = Math.max(0.01, rFn(v));
-      ring.push(new THREE.Vector3(r * Math.cos(v), y, -r * Math.sin(v)));
+      ring.push(new Vector3(r * Math.cos(v), y, -r * Math.sin(v)));
     }
     return ring;
   };
 
-  const startPole = new THREE.Vector3(0, effHeight, 0);
-  const endPole = new THREE.Vector3(0, boreDepth + ceilingConeH, 0);
+  const startPole = new Vector3(0, effHeight, 0);
+  const endPole = new Vector3(0, boreDepth + ceilingConeH, 0);
   const rings = [];
 
   // 1. Outer sculpted cushion dome / body (from top pole y = effHeight down to base chamfer)
@@ -399,13 +399,13 @@ export function createRigidThreadedBossGeometry(opts) {
       } else if (flatZMin !== null && z < flatZMin) {
         z = flatZMin;
       }
-      ring.push(new THREE.Vector3(x, y, z));
+      ring.push(new Vector3(x, y, z));
     }
     return ring;
   };
 
-  const startPole = new THREE.Vector3(0, -baseEmbed - 0.04, 0);
-  const endPole = new THREE.Vector3(0, studLength + 0.03, 0);
+  const startPole = new Vector3(0, -baseEmbed - 0.04, 0);
+  const endPole = new Vector3(0, studLength + 0.03, 0);
   const rings = [];
 
   // Embedded sculpted rigid collar base
@@ -463,7 +463,7 @@ export function createThreadedSleeveGeometry(opts) {
     for (let j = 0; j < radialSegments; j++) {
       const v = (j / radialSegments) * Math.PI * 2;
       const r = Math.max(0.02, rFn(v));
-      ring.push(new THREE.Vector3(r * Math.cos(v), y, -r * Math.sin(v)));
+      ring.push(new Vector3(r * Math.cos(v), y, -r * Math.sin(v)));
     }
     return ring;
   };

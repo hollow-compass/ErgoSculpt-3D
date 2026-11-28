@@ -1,4 +1,4 @@
-import * as THREE from 'three';
+import { Mesh, Quaternion } from 'three';
 import { getGeometryMaterial } from './material.js';
 import { createSculptedRevolutionGeometry } from './shells.js';
 import { DOWEL_END_CLEARANCE_MM } from './dowel-specs.js';
@@ -80,13 +80,13 @@ export function createAlignmentDowelMesh(socketRadius, halfDepth, scaleFactor = 
   rings.push({ y: h, rFn: profileFor((r - ch) * 0.5) });
 
   const geo = createSculptedRevolutionGeometry(-h, rings, h, 48);
-  const mesh = new THREE.Mesh(geo, getGeometryMaterial());
+  const mesh = new Mesh(geo, getGeometryMaterial());
   mesh.castShadow = true;
   mesh.receiveShadow = true;
   mesh.userData.role = 'body';
   mesh.userData.partGroup = 'pin';
   mesh.userData.pinKind = 'dowel';
-  mesh.userData.printQuaternion = new THREE.Quaternion(); // Already upright on local y = -h!
+  mesh.userData.printQuaternion = new Quaternion(); // Already upright on local y = -h!
   return mesh;
 }
 

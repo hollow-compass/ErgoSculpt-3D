@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import * as THREE from 'three';
+import { CatmullRomCurve3, Vector3 } from 'three';
 import { ZONES } from '../src/data/zones.js';
 import { validateTriangleMesh } from '../src/export/mesh-validation.js';
 import { buildBinaryStl } from '../src/export/stl.js';
@@ -20,9 +20,9 @@ function geometryTriangles(geometry) {
     const b = idx ? idx.getX(i + 1) : i + 1;
     const c = idx ? idx.getX(i + 2) : i + 2;
     triangles.push([
-      new THREE.Vector3().fromBufferAttribute(pos, a),
-      new THREE.Vector3().fromBufferAttribute(pos, b),
-      new THREE.Vector3().fromBufferAttribute(pos, c),
+      new Vector3().fromBufferAttribute(pos, a),
+      new Vector3().fromBufferAttribute(pos, b),
+      new Vector3().fromBufferAttribute(pos, c),
     ]);
   }
   return triangles;
@@ -76,9 +76,9 @@ test('split half of a screwed tool keeps a watertight, non-degenerate mesh', () 
   // Neck partner prong, screw mode (real rebuild3DModel parameters, intensity = 15)
   const stud = getThreadSpecs(0.94, 1);
   const points = [
-    new THREE.Vector3(0, -0.04, 0),
-    new THREE.Vector3(1.15, 0.96, 0),
-    new THREE.Vector3(1.58, 1.96, 0),
+    new Vector3(0, -0.04, 0),
+    new Vector3(1.15, 0.96, 0),
+    new Vector3(1.58, 1.96, 0),
   ];
   const options = {
     radiusFn: (t) => 0.86 * (1 - t) + 0.9976 * t,
@@ -113,9 +113,9 @@ test('split half of a screwed tool keeps a watertight, non-degenerate mesh', () 
 test('split half drilled with a cylindrical dowel socket stays watertight and really hollow', () => {
   // Fourche Occipitale handle — longitudinal split (real rebuild3DModel parameters)
   const points = [
-    new THREE.Vector3(0, -3.55, 0),
-    new THREE.Vector3(0, -1.75, 0),
-    new THREE.Vector3(0, 0.12, 0),
+    new Vector3(0, -3.55, 0),
+    new Vector3(0, -1.75, 0),
+    new Vector3(0, 0.12, 0),
   ];
   const options = {
     radiusFn: (t) => 0.78 + 0.18 * Math.sin(t * Math.PI),
@@ -151,7 +151,7 @@ test('split half drilled with a cylindrical dowel socket stays watertight and re
     let solidInside = 0;
     let deepest = 0;
     for (let i = 0; i < pos.count; i++) {
-      const p = new THREE.Vector3().fromBufferAttribute(pos, i);
+      const p = new Vector3().fromBufferAttribute(pos, i);
       const radial = Math.hypot(p.x - socket.x, p.y - socket.y);
       if (radial > socketRadius * 0.3) continue;   // only the core of the bore
       const depth = p.z * sign;
@@ -170,7 +170,7 @@ test('split half drilled with a cylindrical dowel socket stays watertight and re
   let yMin = Infinity;
   let yMax = -Infinity;
   for (let i = 0; i < dpos.count; i++) {
-    const p = new THREE.Vector3().fromBufferAttribute(dpos, i);
+    const p = new Vector3().fromBufferAttribute(dpos, i);
     rMax = Math.max(rMax, Math.hypot(p.x, p.z));
     yMin = Math.min(yMin, p.y);
     yMax = Math.max(yMax, p.y);
@@ -235,19 +235,19 @@ test('les 2 moitiés d’un outil coupé en longueur sont le miroir exact l’un
   // J-Hook (canne de levier scapulaire) — paramètres réels de src/app.js
   const CANE_R = 0.80;
   const ARC_R = 2.40;
-  const handleBottom = new THREE.Vector3(-1.95, -3.60, 0);
-  const handleTop = new THREE.Vector3(-1.95, 1.00, 0);
-  const arcCenter = new THREE.Vector3(handleTop.x + ARC_R, handleTop.y, 0);
-  const canePts = [handleBottom, new THREE.Vector3(-1.95, -1.30, 0), handleTop];
+  const handleBottom = new Vector3(-1.95, -3.60, 0);
+  const handleTop = new Vector3(-1.95, 1.00, 0);
+  const arcCenter = new Vector3(handleTop.x + ARC_R, handleTop.y, 0);
+  const canePts = [handleBottom, new Vector3(-1.95, -1.30, 0), handleTop];
   for (let i = 1; i <= 18; i++) {
     const a = Math.PI - (i / 18) * Math.PI;
-    canePts.push(new THREE.Vector3(
+    canePts.push(new Vector3(
       arcCenter.x + Math.cos(a) * ARC_R,
       arcCenter.y + Math.sin(a) * ARC_R,
       0
     ));
   }
-  canePts.push(new THREE.Vector3(arcCenter.x + ARC_R, arcCenter.y - 0.88, 0));
+  canePts.push(new Vector3(arcCenter.x + ARC_R, arcCenter.y - 0.88, 0));
 
   const baseWidth = (t) => {
     const grip = Math.exp(-Math.pow((t - 0.44) / 0.115, 2)) * 0.15;
@@ -266,7 +266,7 @@ test('les 2 moitiés d’un outil coupé en longueur sont le miroir exact l’un
     radialSegments: 52,
   };
 
-  const curve = new THREE.CatmullRomCurve3(canePts, false, 'centripetal', 0.5);
+  const curve = new CatmullRomCurve3(canePts, false, 'centripetal', 0.5);
   const sockets = [0.30, 0.50, 0.78].map((t) => {
     const p = curve.getPointAt(t);
     return { x: p.x, y: p.y, radius: socketRadius, depth: socketDepth, t };
@@ -280,7 +280,7 @@ test('les 2 moitiés d’un outil coupé en longueur sont le miroir exact l’un
   const vertices = (mesh) => {
     const pos = mesh.geometry.attributes.position;
     const list = [];
-    for (let i = 0; i < pos.count; i++) list.push(new THREE.Vector3().fromBufferAttribute(pos, i));
+    for (let i = 0; i < pos.count; i++) list.push(new Vector3().fromBufferAttribute(pos, i));
     return list;
   };
 
@@ -301,9 +301,9 @@ test('les 2 moitiés d’un outil coupé en longueur sont le miroir exact l’un
 test('le bord du logement de goupille est réparti régulièrement (trou visuellement rond)', () => {
   // Fourche Occipitale handle — logement central (même géométrie que le test ci-dessus)
   const points = [
-    new THREE.Vector3(0, -3.55, 0),
-    new THREE.Vector3(0, -1.75, 0),
-    new THREE.Vector3(0, 0.12, 0),
+    new Vector3(0, -3.55, 0),
+    new Vector3(0, -1.75, 0),
+    new Vector3(0, 0.12, 0),
   ];
   const options = {
     radiusFn: (t) => 0.78 + 0.18 * Math.sin(t * Math.PI),
@@ -328,7 +328,7 @@ test('le bord du logement de goupille est réparti régulièrement (trou visuell
   const pos = mesh.geometry.attributes.position;
   const angles = [];
   for (let i = 0; i < pos.count; i++) {
-    const p = new THREE.Vector3().fromBufferAttribute(pos, i);
+    const p = new Vector3().fromBufferAttribute(pos, i);
     if (Math.abs(p.z) > 0.05) continue;
     const r = Math.hypot(p.x - socket.x, p.y - socket.y);
     if (r < socketRadius * 0.92 || r > socketRadius * 1.02) continue;
@@ -377,7 +377,7 @@ test('goupille transverse : la clé anti-rotation en D garde le jeu radial et bl
   let minGap = Infinity;
   let maxGap = -Infinity;
   for (let i = 0; i < pos.count; i++) {
-    const p = new THREE.Vector3().fromBufferAttribute(pos, i);
+    const p = new Vector3().fromBufferAttribute(pos, i);
     if (Math.abs(p.y) > h - 0.12) continue;
     const rad = Math.hypot(p.x, p.z);
     maxR = Math.max(maxR, rad);
@@ -407,7 +407,7 @@ test('goupille transverse : la clé anti-rotation en D garde le jeu radial et bl
   let plainMinX = Infinity;
   let plainMaxX = -Infinity;
   for (let i = 0; i < ppos.count; i++) {
-    const p = new THREE.Vector3().fromBufferAttribute(ppos, i);
+    const p = new Vector3().fromBufferAttribute(ppos, i);
     if (Math.abs(p.y) > h - 0.12) continue;
     plainMinX = Math.min(plainMinX, p.x);
     plainMaxX = Math.max(plainMaxX, p.x);
@@ -444,7 +444,7 @@ test('logement transverse : boss plat de la clé vertical et fond conique auto-s
   let bossMaxX = -Infinity;
   let boreMaxR = 0;
   for (let i = 0; i < pos.count; i++) {
-    const p = new THREE.Vector3().fromBufferAttribute(pos, i);
+    const p = new Vector3().fromBufferAttribute(pos, i);
     if (p.y < 0.02 || p.y > socketDepth - 0.02) continue;   // paroi cylindrique du logement
     const rad = Math.hypot(p.x, p.z);
     boreMaxR = Math.max(boreMaxR, rad);
@@ -495,7 +495,7 @@ test('le contrôle « goupille bloquée » détecte une goupille traversant une 
     const p = [
       [cx - hx, cy - hy, cz - hz], [cx + hx, cy - hy, cz - hz], [cx + hx, cy + hy, cz - hz], [cx - hx, cy + hy, cz - hz],
       [cx - hx, cy - hy, cz + hz], [cx + hx, cy - hy, cz + hz], [cx + hx, cy + hy, cz + hz], [cx - hx, cy + hy, cz + hz],
-    ].map(([x, y, z]) => new THREE.Vector3(x, y, z));
+    ].map(([x, y, z]) => new Vector3(x, y, z));
     const quads = [
       [0, 1, 2], [0, 2, 3], [5, 4, 7], [5, 7, 6],
       [4, 0, 3], [4, 3, 7], [1, 5, 6], [1, 6, 2],
@@ -506,18 +506,18 @@ test('le contrôle « goupille bloquée » détecte une goupille traversant une 
   const piece = (group, triangles) => ({
     group,
     triangles,
-    origin: new THREE.Vector3(0, 0, 0),
-    axis: new THREE.Vector3(0, 1, 0),
-    side: new THREE.Vector3(1, 0, 0),
+    origin: new Vector3(0, 0, 0),
+    axis: new Vector3(0, 1, 0),
+    side: new Vector3(1, 0, 0),
     halfLen: 1,
     radius: 1,
   });
   const pin = {
     group: 'pin',
     triangles: [],
-    origin: new THREE.Vector3(0, 0, 0),
-    axis: new THREE.Vector3(0, 1, 0),
-    side: new THREE.Vector3(1, 0, 0),
+    origin: new Vector3(0, 0, 0),
+    axis: new Vector3(0, 1, 0),
+    side: new Vector3(1, 0, 0),
     halfLen: 5,
     radius: 3,
   };

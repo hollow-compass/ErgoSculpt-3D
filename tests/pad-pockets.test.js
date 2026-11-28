@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import * as THREE from 'three';
+import { Box3, Vector3 } from 'three';
 import { createSculptedBasePlate } from '../src/geometry/shells.js';
 import { validateTriangleMesh } from '../src/export/mesh-validation.js';
 
@@ -23,7 +23,7 @@ const POCKETS = { radius: 0.35, depth: 0.1, chamfer: 0.4 / 18, offsetX: 2.75, of
 function trianglesOf(geometry) {
   const position = geometry.attributes.position;
   const index = geometry.index;
-  const point = (i) => new THREE.Vector3().fromBufferAttribute(position, i);
+  const point = (i) => new Vector3().fromBufferAttribute(position, i);
   const triangles = [];
   for (let i = 0; i < index.count; i += 3) {
     triangles.push([point(index.getX(i)), point(index.getX(i + 1)), point(index.getX(i + 2))]);
@@ -34,7 +34,7 @@ function trianglesOf(geometry) {
 function signedVolume(triangles) {
   let volume = 0;
   for (const [a, b, c] of triangles) {
-    volume += a.dot(new THREE.Vector3().crossVectors(b, c)) / 6;
+    volume += a.dot(new Vector3().crossVectors(b, c)) / 6;
   }
   return volume;
 }
@@ -83,8 +83,8 @@ test('empreintes : fonds à 1,8 mm, positions symétriques, enveloppe inchangée
   assert.ok(Math.abs(maxX - (POCKETS.offsetX + POCKETS.radius)) < 1e-4);
   assert.ok(Math.abs(minX + (POCKETS.offsetX + POCKETS.radius)) < 1e-4);
 
-  const plainBox = new THREE.Box3().setFromBufferAttribute(plain.attributes.position);
-  const box = new THREE.Box3().setFromBufferAttribute(position);
+  const plainBox = new Box3().setFromBufferAttribute(plain.attributes.position);
+  const box = new Box3().setFromBufferAttribute(position);
   assert.ok(box.min.distanceTo(plainBox.min) < 1e-9);
   assert.ok(box.max.distanceTo(plainBox.max) < 1e-9);
 });
@@ -100,9 +100,9 @@ test('empreintes : normales tournées vers l’extérieur du solide', () => {
   let walls = 0;
   let floors = 0;
   for (const [a, b, c] of triangles) {
-    const normal = new THREE.Vector3().crossVectors(
-      new THREE.Vector3().subVectors(b, a),
-      new THREE.Vector3().subVectors(c, a)
+    const normal = new Vector3().crossVectors(
+      new Vector3().subVectors(b, a),
+      new Vector3().subVectors(c, a)
     ).normalize();
     const ys = [a.y, b.y, c.y];
     const near = (value, target) => Math.abs(value - target) < 1e-4;
@@ -125,7 +125,7 @@ test('empreintes : normales tournées vers l’extérieur du solide', () => {
       if (!center) continue;
       const cx = (a.x + b.x + c.x) / 3;
       const cz = (a.z + b.z + c.z) / 3;
-      const radial = new THREE.Vector3(cx - center.x, 0, cz - center.z).normalize();
+      const radial = new Vector3(cx - center.x, 0, cz - center.z).normalize();
       walls++;
       assert.ok(normal.dot(radial) < -0.9, `paroi de logement orientée vers l’extérieur (${normal.dot(radial).toFixed(2)})`);
     }

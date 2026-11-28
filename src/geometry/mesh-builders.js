@@ -1,4 +1,4 @@
-import * as THREE from 'three';
+import { BufferGeometry, Float32BufferAttribute, Vector3 } from 'three';
 
 /**
  * Briques de maillage fermé partagées par tous les générateurs :
@@ -11,10 +11,10 @@ export function ensureOutwardWinding(geometry) {
   const idx = geometry.index;
   if (!pos || !idx) return geometry;
 
-  const v0 = new THREE.Vector3();
-  const v1 = new THREE.Vector3();
-  const v2 = new THREE.Vector3();
-  const cross = new THREE.Vector3();
+  const v0 = new Vector3();
+  const v1 = new Vector3();
+  const v2 = new Vector3();
+  const cross = new Vector3();
   let signedVolume = 0;
 
   for (let i = 0; i < idx.count; i += 3) {
@@ -86,8 +86,8 @@ export function buildClosedRingMeshGeometry(startPole, rings, endPole, radialSeg
     indices.push(lastRingStart + j, endPoleIdx, lastRingStart + jNext);
   }
 
-  const geometry = new THREE.BufferGeometry();
-  geometry.setAttribute('position', new THREE.Float32BufferAttribute(vertices, 3));
+  const geometry = new BufferGeometry();
+  geometry.setAttribute('position', new Float32BufferAttribute(vertices, 3));
   geometry.setIndex(indices);
   return ensureOutwardWinding(geometry);
 }
@@ -139,8 +139,8 @@ export function buildRingBodyWithCap(rings, endPole, radialSegments, cap) {
     indices.push(map(a), map(b), map(c));
   }
 
-  const geometry = new THREE.BufferGeometry();
-  geometry.setAttribute('position', new THREE.Float32BufferAttribute(vertices, 3));
+  const geometry = new BufferGeometry();
+  geometry.setAttribute('position', new Float32BufferAttribute(vertices, 3));
   geometry.setIndex(indices);
   return ensureOutwardWinding(geometry);
 }
@@ -173,8 +173,8 @@ export function buildClosedTorusMeshGeometry(rings, radialSegments) {
     }
   }
 
-  const geometry = new THREE.BufferGeometry();
-  geometry.setAttribute('position', new THREE.Float32BufferAttribute(vertices, 3));
+  const geometry = new BufferGeometry();
+  geometry.setAttribute('position', new Float32BufferAttribute(vertices, 3));
   geometry.setIndex(indices);
   return ensureOutwardWinding(geometry);
 }

@@ -1,4 +1,4 @@
-import * as THREE from 'three';
+import { Vector3 } from 'three';
 import { buildClosedRingMeshGeometry } from './mesh-builders.js';
 import { threadEnvelope, threadWave } from './threads.js';
 
@@ -22,13 +22,13 @@ export function createPeanutRigidCoreGeometry({ halfLen, spinalHalf, studMajor, 
     for (let j = 0; j < radialSegments; j++) {
       const v = (j / radialSegments) * Math.PI * 2;
       const r = Math.max(0.01, rFn(v));
-      ring.push(new THREE.Vector3(r * Math.cos(v), y, -r * Math.sin(v)));
+      ring.push(new Vector3(r * Math.cos(v), y, -r * Math.sin(v)));
     }
     return ring;
   };
 
-  const startPole = new THREE.Vector3(0, -halfLen, 0);
-  const endPole = new THREE.Vector3(0, halfLen + 0.04, 0);
+  const startPole = new Vector3(0, -halfLen, 0);
+  const endPole = new Vector3(0, halfLen + 0.04, 0);
   const rings = [];
 
   // Flat bottom print base at y = -halfLen + 45° chamfer into left male screw
@@ -112,13 +112,13 @@ export function createFootRigidCoreGeometry({ flangeOuterR, flangeStart, flangeE
     for (let j = 0; j < radialSegments; j++) {
       const v = (j / radialSegments) * Math.PI * 2;
       const r = Math.max(0.01, rFn(v));
-      ring.push(new THREE.Vector3(r * Math.cos(v), y, -r * Math.sin(v)));
+      ring.push(new Vector3(r * Math.cos(v), y, -r * Math.sin(v)));
     }
     return ring;
   };
 
-  const startPole = new THREE.Vector3(0, flangeStart, 0);
-  const endPole = new THREE.Vector3(0, shaftEnd + 0.04, 0);
+  const startPole = new Vector3(0, flangeStart, 0);
+  const endPole = new Vector3(0, shaftEnd + 0.04, 0);
   const rings = [];
 
   // Wide dead-flat bottom flange face at y = flangeStart + exact 45° bottom bevel
