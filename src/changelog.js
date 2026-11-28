@@ -20,7 +20,14 @@ export const CHANGELOG = [
         heading: 'Bundle',
         items: [
           'Polices : seuls les **5 fichiers woff2 latin** sont livrés (270 → 118 Ko) ; les `.woff` de secours n\'étaient téléchargés par aucun navigateur ciblé.',
-          'Bundle web : **1,26 → 1,10 Mo** (dont 118 Ko de polices), transfert compressé autour de 260 Ko.',
+          'Bundle web : **1,26 → 1,15 Mo** brut (≈ 277 Ko compressés).',
+        ],
+      },
+      {
+        heading: 'Chaîne de build',
+        items: [
+          '**Vite 8** (Rolldown) et **Tailwind CSS 4** : build complet en ~1 s, thème déclaré dans `@theme`, variante sombre explicite, `autoprefixer` retiré.',
+          'Rendu vérifié en thème clair et sombre après migration ; CSS 72 Ko bruts (11 Ko compressés).',
         ],
       },
       {

@@ -21,7 +21,7 @@ incidents et le retour arrière, [`runbook.md`](./runbook.md).
 | Tests | `node --test` — **67/67** |
 | Contrôles | `release-check --release --web --i18n --strict` — **26/26** |
 | Audit | `docs/audit-final-3.3.0.md` — **0 erreur / 0 avertissement** |
-| Bundle web | `dist/` 1,09 Mo, 11 fichiers ; CSP stricte validée |
+| Bundle web | `dist/` 1,15 Mo, 11 fichiers ; CSP stricte validée |
 | Dépôt | local, branche `main`, **aucun remote**, arbre propre |
 | En préparation | **3.4.0** (three 0.187) : code et documentation prêts sur `main`, **pas encore taguée**, exe à reconstruire |
 
@@ -83,7 +83,9 @@ incidents et le retour arrière, [`runbook.md`](./runbook.md).
   (luminance de l'objet 147 → 150, saturation accentuée, aucun pixel saturé), thèmes clair
   et sombre vérifiés.
 - **Bundle** : tree-shaking réel mais gain marginal (`WebGLRenderer` tire l'essentiel) ; les
-  polices ont été réduites aux 5 woff2 latin (270 → 118 Ko), soit 1,26 → 1,10 Mo au total.
+  polices ont été réduites aux 5 woff2 latin (270 → 118 Ko). Total 1,26 → **1,15 Mo**.
+- **Chaîne de build** : Vite 6 → **8** (Rolldown, `manualChunks` en prédicat) et Tailwind
+  CSS 3 → **4** (`@theme`, `@source`, `autoprefixer` retiré) ; rendu vérifié clair/sombre.
 
 ---
 

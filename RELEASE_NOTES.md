@@ -27,7 +27,13 @@ s'affichent évolue, recalibrée pour rester fidèle.
 
 - **Polices** : seuls les **5 woff2 latin** sont livrés (270 → **118 Ko**) ; les `.woff` de
   secours n'étaient téléchargés par aucun navigateur ciblé.
-- Bundle web : **1,26 → 1,10 Mo** (dont 118 Ko de polices), transfert compressé ~260 Ko.
+- Bundle web : **1,26 → 1,15 Mo** brut (≈ 277 Ko compressés), dont 118 Ko de polices.
+
+### Chaîne de build
+
+- **Vite 8** (Rolldown) et **Tailwind CSS 4** : thème en `@theme`, variante sombre
+  explicite, détection limitée aux sources ; `autoprefixer` retiré (le plugin Tailwind 4
+  préfixe lui-même). Rendu vérifié en thème clair et sombre.
 
 ### Documentation
 
