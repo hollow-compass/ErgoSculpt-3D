@@ -7,11 +7,11 @@
 ## Conformité
 
 - ✓ **Versions** — 3.1.1 en lockstep sur 7 emplacements
-- ✓ **Arborescence** — 76 fichiers versionnés, aucun nom temporaire ou non ASCII
+- ✓ **Arborescence** — 79 fichiers versionnés, aucun nom temporaire ou non ASCII
 - ✓ **Arborescence** — aucun fichier versionné de plus de 1 Mo
 - ✓ **Notes de version** — fichier unique, 25 sections pour 36 versions
-- ✓ **Liens Markdown** — 21 fichiers, aucun lien relatif cassé
-- ✓ **Encodage** — 70 fichiers texte en UTF-8 sans BOM
+- ✓ **Liens Markdown** — 22 fichiers, aucun lien relatif cassé
+- ✓ **Encodage** — 71 fichiers texte en UTF-8 sans BOM
 - ✓ **Débogage** — 27 sources sans console.log, debugger ni marqueur TODO
 - ✓ **Bundle** — 1.21 Mo, 16 fichiers, plus gros : dist/assets/three-DyUT92e9.js (497 Ko), 5 police(s) woff2
 - ✓ **Git** — arbre propre
