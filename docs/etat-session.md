@@ -1,0 +1,167 @@
+# État de session et reprise — ErgoSculpt 3D
+
+**Dernière mise à jour :** 28 novembre 2026 — **version 3.2.0**, tag annoté `v3.2.0`,
+arbre propre.
+
+Ce fichier est le point de reprise : il résume l'état livré, les décisions prises et ce
+qui reste ouvert. Pour le détail historique, voir [`roadmap.md`](./roadmap.md) ; pour la
+file d'attente, [`backlog.md`](./backlog.md) ; pour le code, `codemap.md`.
+
+---
+
+## 1. Livrable courant
+
+| Élément | Valeur |
+| --- | --- |
+| Version | **3.2.0** (lockstep : package.json, lock, changelog.js, CHANGELOG, index, README, notes) |
+| Exe | `release/ErgoSculpt-3D-v3.2.0-Portable.exe` — 109,6 Mo |
+| SHA-256 | `9a20ee3eef857fc55698ee78de4d7f2f2049aa8ab83a852284bad4685a12227a` |
+| Tag | `v3.2.0` (annoté) — initialisé depuis `v3.0.0`, `v3.1.0`, `v3.1.1` |
+| Tests | `node --test` — **64/64** |
+| Contrôles | `release-check --release --web --i18n --strict` — **26/26** |
+| Audit | `docs/audit-final-3.2.0.md` — **0 erreur / 0 avertissement** |
+| Bundle web | `dist/` 1,21 Mo, 16 fichiers ; CSP stricte validée |
+| Dépôt | local, branche `main`, **aucun remote**, arbre propre |
+
+---
+
+## 2. Ce qui a été fait récemment
+
+### v3.1.0 — Licence des modèles (CC BY-NC-SA 4.0)
+- Modèles exportés (`.STL`, `.3MF`, impressions) sous **CC BY-NC-SA 4.0** : partage et
+  modification non commerciale, attribution, partage à l'identique.
+- **Vente réservée à l'auteur** ; autorisations commerciales séparées possibles.
+- Source unique **`src/license/models.js`** (4 langues) : interface, `.ZIP`
+  (`LICENCE.txt`), `.3MF` (`Designer` / `Copyright` / `License Terms` +
+  `Metadata/LICENSE.txt`) et en-tête `.STL`.
+- Code applicatif propriétaire : **`LICENSE`** ; texte complet : **`LICENSE-MODELS.md`**.
+
+### v3.1.1 — Licence visible + notes fusionnées
+- Pastille `CC BY-NC-SA` dans l'en-tête, ligne de licence dans les modales `.STL` / `.3MF`,
+  encadré sous les boutons d'export ; modale accessible (focus piégé, `Échap`).
+- Les **24 notes de version** sont fusionnées dans **`RELEASE_NOTES.md`** (sections
+  `## v<semver>`, plus récente en tête). Plus aucun `RELEASE_NOTES_v*.md`.
+- `release-check`, `audit-final`, `clean-release`, README, AGENTS, plans alignés.
+
+### v3.2.0 — Nuque : TPU obligatoire et mode d'emploi
+- **Retour d'impression** : les 4 logements de patins et le pont de 12,6 mm sont
+  **conformes** ; les pattes rapportées ne sont pas nécessaires.
+- **Nausées** constatées avec l'appui rigide : le berceau sous-occipital
+  (`neck` / `self`) est le **seul modèle sans option monobloc**. `isScrewOnlyModel()`
+  (`src/data/zones.js`) + `enforceAssemblyMode()` (`src/app.js`) forcent les **embouts TPU
+  vissés** ; le sélecteur est masqué, remplacé par « Contact souple obligatoire ».
+  Le choix précédent est restauré en quittant le modèle.
+- **Deux modes d'emploi** selon l'option empreintes : sol dur et lisse avec patins, tapis
+  ou serviette sans patins ; arrêt immédiat en cas de vertige, nausée ou douleur.
+- Précaution générale **« Écoutez votre corps »** ajoutée.
+- Tests dédiés : `tests/neck.test.js` (3 tests).
+
+### Documentation et hébergement
+- **`deploy/truenas/`** : compose nginx + `nginx.conf` + procédure, chemins
+  `/mnt/Pool1/AppData/ErgoSculpt3D`, port `8088`, réseau local sans TLS.
+- **`docs/backlog.md`** : P0 → P3, états prêt/bloqué, efforts, ordre recommandé.
+- `roadmap.md` remis à jour (v3.2.0, phase 7 recadrée, section 9 licence/dépôt/hébergement).
+
+---
+
+## 3. Décisions à ne pas rouvrir sans raison
+
+| Sujet | Décision |
+| --- | --- |
+| Licence des modèles | **CC BY-NC-SA 4.0** (choix explicite après hésitation avec BY-SA). Auteur crédité « ErgoSculpt 3D », **aucune URL** pour l'instant. |
+| Nuque auto-massage | **Pas de monobloc**, uniquement embouts TPU vissés (retour nausées). |
+| Notes de version | **Un seul fichier** `RELEASE_NOTES.md`, nouvelle section en tête. |
+| Langues UI | FR source, EN/ES/DE ; historique et docs restent en français. |
+| Exports | Toujours en **millimètres** ; `in` = affichage seulement. |
+| Modales | `role="dialog"`, focus piégé, `Échap` rend le focus ; jamais d'`alert()`/`confirm()`. |
+| Hébergement | Test local **HTTP** TrueNAS, pas d'exposition Internet tant que TLS/domaine/RGPD ne sont pas faits. |
+| Bundle | CSP stricte, zéro `on*=`, zéro requête réseau hors licence/don (liens statiques). |
+
+---
+
+## 4. Ce qui reste ouvert
+
+### P0 — actionnable tout de suite
+- **Ressayer la nuque avec TPU** après la v3.2.0 (le retour nausées vient d'un seul test).
+- **Recette LAN TrueNAS** : déployer, vérifier console, exports, licence, langues, en-têtes.
+- **Contact commercial** (adresse ou page) pour les demandes de licence.
+- **URL PayPal** → `DONATION_URL` dans `src/app.js` active le bouton de don.
+
+### P1 — publication
+- Domaine + TLS + HSTS + 301 ; `security.txt` ; mentions légales ; RGPD/analytics.
+- Firefox bureau et Safari (non testables ici : WebGL headless / Windows).
+
+### Dette technique
+- Migration `three` **0.128 → r18x** (dette principale, à faire avant les évolutions 3D).
+- Budget bundle 800 Ko (actuel 1,21 Mo) ; Lighthouse performance non mesuré hors ligne.
+- Runbook incident/rollback.
+
+### Produit (P2/P3)
+Body map, assistant 3 questions, gravure, lestage/thermo, calibration plateau, PWA,
+Liberapay/Stripe, photo morphing, Click & Print, B2B, SEO multilingue. Détail et critères
+dans [`backlog.md`](./backlog.md).
+
+---
+
+## 5. Reprendre le travail
+
+1. Lire **`AGENTS.md`** (règles du dépôt), puis **ce fichier** et **`docs/backlog.md`**.
+2. Pour le code, ouvrir **`codemap.md`** (ancres `fichier:ligne`) — le régénérer après
+   toute modification structurelle : `node scripts/generate-codemap.cjs`.
+3. Commandes (Node direct, `npm` bloqué par la politique PowerShell) :
+
+```bash
+node --test
+node node_modules/vite/bin/vite.js build
+node scripts/release-check.cjs --web --i18n --strict
+node node_modules/electron-builder/out/cli/cli.js --win portable
+node scripts/clean-release.cjs
+node scripts/release-check.cjs --release --web --i18n --strict
+node scripts/audit-final.cjs
+```
+
+### Ordre d'une release (appris à la v3.1.x / v3.2.0)
+1. Bump lockstep : `package.json`, `package-lock.json`, `src/changelog.js`,
+   `CHANGELOG.md`, **section en tête de `RELEASE_NOTES.md`**, `<title>` de `index.html`,
+   README.
+2. `vite build`, puis `release-check --web --i18n --strict`.
+3. Packaging, `clean-release`, puis `release-check --release --web --i18n --strict`.
+4. Commit de release + tag annoté.
+5. `audit-final` : il réécrit son rapport → régénérer `codemap.md`, commiter le rapport,
+   relancer l'audit ; répéter jusqu'à stabilité (les compteurs s'auto-incluent).
+6. Si le rapport d'audit a changé après le packaging : relancer `clean-release` pour
+   rafraîchir `release/documentation/`.
+
+### Pièges connus
+- Le hook `pre-commit` refuse un `codemap.md` périmé : régénérer, jamais `--no-verify`.
+- `release-check` exige `RELEASE_NOTES.md` à la racine avec `## v<version>` et **aucun**
+  fichier `RELEASE_NOTES_v*.md`.
+- Écritures de fichiers sous PowerShell : éviter `Get-Content`/`Set-Content` (BOM, accents).
+- `audit-final` est en lecture seule hors son rapport ; ne pas le lancer en boucle sans
+  régénérer le codemap.
+- Le README est copié dans `release/` : ne pas y mettre de liens vers `docs/`.
+
+---
+
+## 6. Fichiers clés
+
+| Fichier | Rôle |
+| --- | --- |
+| `src/app.js` | état, UI, modales, 12 branches géométrie, exports, verrou nuque |
+| `src/data/zones.js` | 6 zones × 2 modes, instructions (2 variantes nuque), `isScrewOnlyModel()` |
+| `src/license/models.js` | licence CC BY-NC-SA 4.0, attribution, métadonnées 3MF, en-tête STL |
+| `src/geometry/*` | géométrie pure (aucun `state`/`document`) |
+| `src/export/*` | validation, plateau, STL, 3MF, ZIP |
+| `src/i18n/{en,es,de}.js` | dictionnaires (clé = texte français exact) |
+| `tests/license.test.js`, `tests/neck.test.js` | garde-fous licence et nuque |
+| `deploy/truenas/` | hébergement local TrueNAS SCALE |
+| `docs/backlog.md`, `docs/roadmap.md`, `docs/architecture.md` | pilotage, historique, invariants |
+
+---
+
+## 7. Limites assumées
+
+- Safari non testable sous Windows ; Firefox headless sans WebGL (tester en bureau).
+- Lighthouse performance non mesuré (CLI absent hors ligne).
+- Licence : texte rédigé sans juriste ; l'auteur conserve les droits commerciaux.
+- Le retour « nausées » ne vaut pas avis médical : en cas de gêne persistante, arrêter.

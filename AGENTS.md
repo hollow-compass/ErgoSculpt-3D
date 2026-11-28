@@ -28,6 +28,11 @@ Electron portable app generating 3D print assets (.STL/.3MF) for "bien-être / d
 - `node scripts/clean-release.cjs` — finalize `release/` (copies `CHANGELOG.md`, `RELEASE_NOTES.md` and the licence files at the root of `release/`, writes `SHA256SUMS.txt`, and `docs/*` — dont `roadmap.md` — into `release/documentation/`, which never receives a second copy of the changelog or the release notes; preserves existing `settings/`).
 - `node scripts/release-check.cjs` — **run before and after every rebuild**: version lockstep (package.json / changelog / index.html / README / notes), `package-lock.json` + cohérence de la version d'Electron, script syntax, `codemap.md` freshness, stray temp files (`--fix` deletes them), `dist/` freshness (toutes les sources de `src/`), and the test suite (`--no-tests` to skip). Add `--release` after packaging to also verify the exe name/size and `release/documentation/`; add `--web` to verify the web bundle (strict CSP, zero inline `on*=`, relative asset paths, no `eval`, no external URL); add `--i18n` to validate the dictionaries (`src/i18n/en|es|de.js`), the `<html lang>`, the absence of locale read from the URL and of hard-coded decimal separators. Wired into `build:exe` on both sides of the build.
 
+## Current state — read before changing behaviour
+`docs/etat-session.md` records the delivered version, the decisions not to reopen, the open
+items and the exact release order. `docs/backlog.md` holds the prioritised queue; `docs/roadmap.md`
+holds the history. Update the handoff file at the end of any session that changes direction.
+
 ## Version bumps (per release, in lockstep)
 `package.json` → `src/changelog.js` → `CHANGELOG.md` → new section at the top of `RELEASE_NOTES.md` → `<title>` of `index.html` (fallback title; the runtime title is set by `renderChangelog()` and `BrowserWindow.title`). Then run the build pipeline; `dist/` should be regenerated (hashes change when version changes).
 
