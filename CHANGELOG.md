@@ -4,6 +4,19 @@ Toutes les évolutions notables d'**ErgoSculpt 3D** sont documentées dans ce fi
 
 ---
 
+## [3.3.0] — 2026-11-28 — Texture de surface retirée : lisse uniquement
+
+### Réglages
+- Curseur **Texture de surface** et choix `Lisse | Texturée` **supprimés** (texture imprimée non viable : rugosité, temps, rendu irrégulier).
+- Géométrie **toujours lisse** : ondulations retirées du tube, des embouts TPU et des manchons ; cannelures et nervure dorsale conservées.
+- Ancien réglage `texture` ignoré ; exports inchangés par ailleurs.
+
+### Nettoyage
+- Clés de traduction mortes supprimées (EN/ES/DE).
+- Test `tests/texture-removed.test.js`. Tests : **67/67**.
+
+---
+
 ## [3.2.0] — 2026-11-28 — Nuque : embouts TPU obligatoires et mode d'emploi adapté
 
 ### Berceau sous-occipital

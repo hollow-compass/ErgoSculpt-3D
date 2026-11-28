@@ -7,6 +7,27 @@ antérieures à la version 1.8.1 n'ont pas de notes séparées : voir le
 Ce fichier est mis à jour à chaque version : la nouvelle section est ajoutée en tête,
 juste après ce préambule.
 
+## v3.3.0 — 28 novembre 2026
+
+**Distribution :** application Windows portable x64 + bundle web statique.
+
+Le réglage de texture ne tenait pas ses promesses à l'impression : il disparaît, les modèles
+sortent **lisses**.
+
+### Réglages
+
+- Curseur **Texture de surface** et crans `Lisse` · `Texturée` **supprimés**.
+- Géométrie **toujours lisse** : les ondulations de contact sont retirées du tube, des embouts
+  TPU et des manchons. Les cannelures de préhension et la nervure dorsale restent.
+- Un réglage `texture` encore enregistré est ignoré sans erreur.
+
+### Nettoyage
+
+- Clés de traduction mortes retirées en anglais, espagnol et allemand.
+- Test de non-régression `tests/texture-removed.test.js` : plus aucun curseur, état, paramètre
+  de géométrie ni clé de dictionnaire lié à la texture.
+- `node --test` — **67/67**.
+
 ## v3.2.0 — 28 novembre 2026
 
 **Distribution :** application Windows portable x64 + bundle web statique.

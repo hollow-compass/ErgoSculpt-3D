@@ -1,6 +1,6 @@
 # État de session et reprise — ErgoSculpt 3D
 
-**Dernière mise à jour :** 28 novembre 2026 — **version 3.2.0**, tag annoté `v3.2.0`,
+**Dernière mise à jour :** 28 novembre 2026 — **version 3.3.0**, tag annoté `v3.3.0`,
 arbre propre.
 
 Ce fichier est le point de reprise : il résume l'état livré, les décisions prises et ce
@@ -13,13 +13,13 @@ file d'attente, [`backlog.md`](./backlog.md) ; pour le code, `codemap.md`.
 
 | Élément | Valeur |
 | --- | --- |
-| Version | **3.2.0** (lockstep : package.json, lock, changelog.js, CHANGELOG, index, README, notes) |
-| Exe | `release/ErgoSculpt-3D-v3.2.0-Portable.exe` — 109,6 Mo |
-| SHA-256 | `9a20ee3eef857fc55698ee78de4d7f2f2049aa8ab83a852284bad4685a12227a` |
+| Version | **3.3.0** (lockstep : package.json, lock, changelog.js, CHANGELOG, index, README, notes) |
+| Exe | `release/ErgoSculpt-3D-v3.3.0-Portable.exe` — 109,6 Mo |
+| SHA-256 | `2618ad574f608cd027c8b26953b6eef52843d1ae048f9cd51dc8981c9121540a` |
 | Tag | `v3.2.0` (annoté) — initialisé depuis `v3.0.0`, `v3.1.0`, `v3.1.1` |
-| Tests | `node --test` — **64/64** |
+| Tests | `node --test` — **67/67** |
 | Contrôles | `release-check --release --web --i18n --strict` — **26/26** |
-| Audit | `docs/audit-final-3.2.0.md` — **0 erreur / 0 avertissement** |
+| Audit | `docs/audit-final-3.3.0.md` — **0 erreur / 0 avertissement** |
 | Bundle web | `dist/` 1,21 Mo, 16 fichiers ; CSP stricte validée |
 | Dépôt | local, branche `main`, **aucun remote**, arbre propre |
 
@@ -42,6 +42,14 @@ file d'attente, [`backlog.md`](./backlog.md) ; pour le code, `codemap.md`.
 - Les **24 notes de version** sont fusionnées dans **`RELEASE_NOTES.md`** (sections
   `## v<semver>`, plus récente en tête). Plus aucun `RELEASE_NOTES_v*.md`.
 - `release-check`, `audit-final`, `clean-release`, README, AGENTS, plans alignés.
+
+### v3.3.0 — Texture retirée (lisse uniquement)
+- Curseur **Texture de surface** et crans `Lisse` / `Texturée` **supprimés** : la texture
+  imprimée n'était pas viable.
+- Géométrie **toujours lisse** : ondulations retirées du tube, des embouts TPU et des
+  manchons ; cannelures et nervure dorsale conservées.
+- Ancien réglage `texture` ignoré ; clés i18n mortes supprimées ; test de non-régression
+  `tests/texture-removed.test.js`.
 
 ### v3.2.0 — Nuque : TPU obligatoire et mode d'emploi
 - **Retour d'impression** : les 4 logements de patins et le pont de 12,6 mm sont
@@ -70,6 +78,7 @@ file d'attente, [`backlog.md`](./backlog.md) ; pour le code, `codemap.md`.
 | --- | --- |
 | Licence des modèles | **CC BY-NC-SA 4.0** (choix explicite après hésitation avec BY-SA). Auteur crédité « ErgoSculpt 3D », **aucune URL** pour l'instant. |
 | Nuque auto-massage | **Pas de monobloc**, uniquement embouts TPU vissés (retour nausées). |
+| Texture de surface | **Lisse uniquement** : le réglage et la texture imprimée sont supprimés (v3.3.0). |
 | Notes de version | **Un seul fichier** `RELEASE_NOTES.md`, nouvelle section en tête. |
 | Langues UI | FR source, EN/ES/DE ; historique et docs restent en français. |
 | Exports | Toujours en **millimètres** ; `in` = affichage seulement. |
@@ -153,7 +162,7 @@ node scripts/audit-final.cjs
 | `src/geometry/*` | géométrie pure (aucun `state`/`document`) |
 | `src/export/*` | validation, plateau, STL, 3MF, ZIP |
 | `src/i18n/{en,es,de}.js` | dictionnaires (clé = texte français exact) |
-| `tests/license.test.js`, `tests/neck.test.js` | garde-fous licence et nuque |
+| `tests/license.test.js`, `tests/neck.test.js`, `tests/texture-removed.test.js` | garde-fous licence, nuque et texture |
 | `deploy/truenas/` | hébergement local TrueNAS SCALE |
 | `docs/backlog.md`, `docs/roadmap.md`, `docs/architecture.md` | pilotage, historique, invariants |
 

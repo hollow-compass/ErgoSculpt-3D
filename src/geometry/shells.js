@@ -259,7 +259,6 @@ export function createThreadedCapGeometry(opts) {
     threadPitch,
     threadAmp,
     clearance,
-    textureAmp = 0,
     radialSegments = 52,
     outerProfileFn = null,
     knurlGrip = true
@@ -303,10 +302,7 @@ export function createThreadedCapGeometry(opts) {
       const safeR = Math.max(u > 0.22 ? minOuterR : 0.03, pt.r);
       rings.push(makeRing(pt.y, (v) => {
         const subtleFlute = u > 0.18 && u < 0.84 ? Math.cos(v * 12) * 0.022 : 0;
-        const rib = textureAmp > 0 && u > 0.14 && u < 0.86
-          ? (Math.sin(u * Math.PI * 10) * (0.55 + 0.45 * Math.cos(v * 8)) * textureAmp * 0.85)
-          : 0;
-        return Math.max(0.02, safeR + subtleFlute + rib);
+        return Math.max(0.02, safeR + subtleFlute);
       }));
     }
   } else {
@@ -319,10 +315,7 @@ export function createThreadedCapGeometry(opts) {
       const y = skirtH + domeH * Math.cos(a);
       const baseR = effOuterR * Math.sin(a);
       rings.push(makeRing(y, (v) => {
-        const rib = textureAmp > 0 && i > 2 && i < domeSteps
-          ? (Math.sin(u * Math.PI * 6) * (0.55 + 0.45 * Math.cos(v * 8)) * textureAmp * 0.85)
-          : 0;
-        return Math.max(0.02, baseR + rib);
+        return Math.max(0.02, baseR);
       }));
     }
     // Sculpted knurled tightening collar skirt (easy finger grip for screwing/unscrewing TPU cap)
@@ -458,7 +451,6 @@ export function createThreadedSleeveGeometry(opts) {
     threadPitch,
     threadAmp,
     clearance,
-    textureAmp = 0,
     radialSegments = 56
   } = opts;
 
@@ -488,10 +480,7 @@ export function createThreadedSleeveGeometry(opts) {
     const endFade = Math.sin(Math.min(1, u * 6) * (Math.PI / 2)) * Math.sin(Math.min(1, (1 - u) * 6) * (Math.PI / 2));
     rings.push(makeRing(y, (v) => {
       const tractionFlute = Math.cos(v * 14) * 0.026 * endFade;
-      const rib = textureAmp > 0
-        ? (Math.sin(u * Math.PI * 16) * (0.60 + 0.40 * Math.cos(v * 7)) * textureAmp * 0.95 * endFade)
-        : 0;
-      return Math.max(minOuter, baseR + tractionFlute + rib);
+      return Math.max(minOuter, baseR + tractionFlute);
     }));
   }
 

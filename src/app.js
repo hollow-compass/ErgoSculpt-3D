@@ -53,16 +53,6 @@ import { setGeometryMaterial } from './geometry/material.js';
         activeClass: 'py-1.5 font-semibold text-brand-700 dark:text-brand-300',
         inactiveClass: 'py-1.5 text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200'
       },
-      texture: {
-        stateKey: 'texture',
-        values: [0, 100],
-        displayLabels: ['Lisse', 'Texturée'],
-        sliderId: 'slider-texture',
-        valId: 'val-texture',
-        labelsId: 'labels-texture',
-        activeClass: 'py-1.5 font-semibold text-brand-700 dark:text-brand-300',
-        inactiveClass: 'py-1.5 text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200'
-      },
       clearance: {
         stateKey: 'threadClearance',
         values: [0.15, 0.25, 0.40],
@@ -97,7 +87,6 @@ import { setGeometryMaterial } from './geometry/material.js';
       unitSystem: 'metric', // unités d'affichage (metric | imperial)
       intensity: 55, // 15 | 55 | 95 (3 crans)
       scale: 100,    // 80 | 100 | 120 (3 crans)
-      texture: 0,    // 0 | 100 (2 crans)
       assemblyMode: 'monobloc', // 'monobloc' | 'screw'
       splitMode: 'split',      // toujours 2 moitiés à coller (l'option 1 pièce a été retirée)
       threadClearance: 0.25,    // 0.15 | 0.25 | 0.40 mm (3 crans)
@@ -139,7 +128,6 @@ import { setGeometryMaterial } from './geometry/material.js';
         mode: state.mode,
         intensity: state.intensity,
         scale: state.scale,
-        texture: state.texture,
         assemblyMode: state.assemblyMode,
         splitMode: state.splitMode,
         threadClearance: state.threadClearance,
@@ -178,10 +166,6 @@ import { setGeometryMaterial } from './geometry/material.js';
       if (raw.scale !== undefined) {
         const idx = nearestStepIndex(STEP_CONFIG.scale.values, raw.scale);
         state.scale = STEP_CONFIG.scale.values[idx];
-      }
-      if (raw.texture !== undefined) {
-        const idx = nearestStepIndex(STEP_CONFIG.texture.values, raw.texture);
-        state.texture = STEP_CONFIG.texture.values[idx];
       }
       if (raw.assemblyMode === 'monobloc' || raw.assemblyMode === 'screw') {
         state.assemblyMode = raw.assemblyMode;
@@ -1187,7 +1171,6 @@ import { setGeometryMaterial } from './geometry/material.js';
         threadPitch: studSpecs.threadPitch,
         threadAmp: studSpecs.threadAmp,
         clearance: studSpecs.clearance,
-        textureAmp: capOptions.textureAmp || 0,
         radialSegments: 52,
         outerProfileFn: capOptions.outerProfileFn || null,
         knurlGrip: capOptions.knurlGrip !== false
@@ -1252,7 +1235,6 @@ import { setGeometryMaterial } from './geometry/material.js';
 
       const intensityNorm = (state.intensity - 15) / 80;
       const scaleFactor = state.scale / 100;
-      const texAmp = (state.texture / 100) * 0.14;
       const isScrewed = state.assemblyMode === 'screw';
       const splitKind = state.splitMode === 'split' ? getEffectiveSplitKind() : 'none';
       const isSplitLong = splitKind === 'longitudinal';
@@ -1407,8 +1389,7 @@ import { setGeometryMaterial } from './geometry/material.js';
 
             const cap = createScrewedTpuCapMesh(pillar.userData.anchors.end, stud, {
               outerRadius: tipRadius * 1.05,
-              capHeight: Math.max(stud.studLength + 0.52, tipRadius * 1.14),
-              textureAmp: texAmp
+              capHeight: Math.max(stud.studLength + 0.52, tipRadius * 1.14)
             });
             toolGroup.add(cap);
           } else {
@@ -1429,8 +1410,6 @@ import { setGeometryMaterial } from './geometry/material.js';
                 ],
                 tubularSegments: 60,
                 radialSegments: 52,
-                textureAmp: texAmp,
-                textureRange: [0.64, 0.98],
                 flatBaseY: pillarBaseY,
                 flatStartCap: true
               }
@@ -1506,8 +1485,6 @@ import { setGeometryMaterial } from './geometry/material.js';
               dorsalRibRange: [0.06, 0.84],
               flatZMin: flatZ,
               chamfer: 0.14,
-              textureAmp: isScrewed ? 0 : texAmp * 0.85,
-              textureRange: [0.45, 0.95],
               tubularSegments: 56,
               radialSegments: 52,
               endStud: stud
@@ -1520,8 +1497,7 @@ import { setGeometryMaterial } from './geometry/material.js';
           if (isScrewed) {
             const cap = createScrewedTpuCapMesh(prong.userData.anchors.end, stud, {
               outerRadius: tipR * 1.06,
-              capHeight: Math.max(stud.studLength + 0.48, tipR * 1.16),
-              textureAmp: texAmp * 0.9
+              capHeight: Math.max(stud.studLength + 0.48, tipR * 1.16)
             });
             toolGroup.add(cap);
           }
@@ -1574,8 +1550,6 @@ import { setGeometryMaterial } from './geometry/material.js';
             dorsalRibRange: [0.10, 0.86],
             flatZMin: flatZ,
             chamfer: 0.15,
-            textureAmp: isScrewed ? 0 : texAmp * 0.55,
-            textureRange: [0.36, 0.54],
             tubularSegments: 112,
             radialSegments: 52,
             endStud: stud
@@ -1606,8 +1580,7 @@ import { setGeometryMaterial } from './geometry/material.js';
         if (isScrewed) {
           const cap = createScrewedTpuCapMesh(cane.userData.anchors.end, stud, {
             outerRadius: tipR * 1.06,
-            capHeight: Math.max(stud.studLength + 0.48, tipR * 1.16),
-            textureAmp: texAmp * 0.85
+            capHeight: Math.max(stud.studLength + 0.48, tipR * 1.16)
           });
           toolGroup.add(cap);
         }
@@ -1708,7 +1681,7 @@ import { setGeometryMaterial } from './geometry/material.js';
             const tipCap = createScrewedTpuCapMesh(
               { point: new THREE.Vector3(0, ySeat, 0), axis: new THREE.Vector3(0, -1, 0), radius: tipR },
               stud,
-              { outerRadius: tipR * 1.06, capHeight: Math.max(stud.studLength + 0.50, tipR * 1.18), textureAmp: texAmp, attachedTo: 'halfB' }
+              { outerRadius: tipR * 1.06, capHeight: Math.max(stud.studLength + 0.50, tipR * 1.18), attachedTo: 'halfB' }
             );
             toolGroup.add(tipCap);
           } else {
@@ -1720,10 +1693,7 @@ import { setGeometryMaterial } from './geometry/material.js';
               ringsB.push({
                 y,
                 rFn: (phi) => {
-                  const rib = texAmp > 0 && u > 0.25
-                    ? Math.sin(u * Math.PI * 10) * (0.55 + 0.45 * Math.cos(phi * 8)) * texAmp * 0.85
-                    : 0;
-                  return Math.max(0.08, rBase + rib);
+                  return Math.max(0.08, rBase);
                 }
               });
             }
@@ -1813,7 +1783,7 @@ import { setGeometryMaterial } from './geometry/material.js';
             const tipCap = createScrewedTpuCapMesh(
               { point: new THREE.Vector3(0, ySeat, 0), axis: new THREE.Vector3(0, -1, 0), radius: tipR },
               stud,
-              { outerRadius: tipR * 1.06, capHeight: Math.max(stud.studLength + 0.50, tipR * 1.18), textureAmp: texAmp }
+              { outerRadius: tipR * 1.06, capHeight: Math.max(stud.studLength + 0.50, tipR * 1.18)}
             );
             toolGroup.add(tipCap);
           } else {
@@ -1825,10 +1795,7 @@ import { setGeometryMaterial } from './geometry/material.js';
               rings.push({
                 y,
                 rFn: (phi) => {
-                  const rib = texAmp > 0 && u > 0.25
-                    ? Math.sin(u * Math.PI * 10) * (0.55 + 0.45 * Math.cos(phi * 8)) * texAmp * 0.85
-                    : 0;
-                  return Math.max(0.08, rBase + rib);
+                  return Math.max(0.08, rBase);
                 }
               });
             }
@@ -1924,7 +1891,6 @@ import { setGeometryMaterial } from './geometry/material.js';
             }, {
               outerRadius: peakRadius,
               capHeight: lobeLength,
-              textureAmp: texAmp,
               outerProfileFn: lobeOuterFn,
               knurlGrip: false
             });
@@ -1961,8 +1927,7 @@ import { setGeometryMaterial } from './geometry/material.js';
                 y,
                 rFn: (phi) => {
                   const flute = Math.cos(phi * 14) * 0.024 * fade;
-                  const wave = texAmp > 0 ? Math.sin(u * Math.PI * 8) * (0.55 + 0.45 * Math.cos(phi * 8)) * texAmp * 0.80 * fade : 0;
-                  return Math.max(0.45, rBase + collar + flute + wave);
+                  return Math.max(0.45, rBase + collar + flute);
                 }
               });
             }
@@ -1979,10 +1944,7 @@ import { setGeometryMaterial } from './geometry/material.js';
                 y,
                 rFn: (phi) => {
                   const flute = Math.cos(phi * 14) * 0.020 * fade;
-                  const wave = texAmp > 0 && a < Math.PI * 0.38
-                    ? Math.sin((a / (Math.PI * 0.38)) * Math.PI * 4) * (0.55 + 0.45 * Math.cos(phi * 8)) * texAmp * 0.72 * fade
-                    : 0;
-                  return Math.max(0.02, rBase + flute + wave);
+                  return Math.max(0.02, rBase + flute);
                 }
               });
             }
@@ -2045,10 +2007,7 @@ import { setGeometryMaterial } from './geometry/material.js';
               y,
               rFn: (phi) => {
                 const tractionFlute = Math.cos(phi * 14) * 0.024 * fluteFade;
-                const wave = texAmp > 0
-                  ? Math.sin(u * Math.PI * 16) * (0.55 + 0.45 * Math.cos(phi * 8)) * texAmp * 0.80 * fluteFade
-                  : 0;
-                return Math.max(0.45, rBase + collar + tractionFlute + wave);
+                return Math.max(0.45, rBase + collar + tractionFlute);
               }
             });
           }
@@ -2145,8 +2104,6 @@ import { setGeometryMaterial } from './geometry/material.js';
             dorsalRibRange: [0.06, 0.94],
             flatZMin: flatZ,
             chamfer: 0.15,
-            textureAmp: isScrewed ? 0 : texAmp * 0.9,
-            textureRange: [0.22, 0.78],
             tubularSegments: 96,
             radialSegments: 52
           },
@@ -2213,7 +2170,7 @@ import { setGeometryMaterial } from './geometry/material.js';
             const padMesh = createScrewedTpuCapMesh(
               { point: new THREE.Vector3(xPos, anchorY, 0), axis: new THREE.Vector3(0, -1, 0), radius: padRadius },
               stud,
-              { outerRadius: padRadius, capHeight: Math.max(stud.studLength + 0.46, 0.94), textureAmp: texAmp }
+              { outerRadius: padRadius, capHeight: Math.max(stud.studLength + 0.46, 0.94)}
             );
             toolGroup.add(padMesh);
           });
@@ -2266,7 +2223,6 @@ import { setGeometryMaterial } from './geometry/material.js';
             threadPitch,
             threadAmp,
             clearance,
-            textureAmp: texAmp,
             radialSegments: 56
           });
           const sleeveMesh = new THREE.Mesh(sleeveGeo, tpuMaterial);
@@ -2290,7 +2246,6 @@ import { setGeometryMaterial } from './geometry/material.js';
             threadPitch,
             threadAmp,
             clearance,
-            textureAmp: 0,
             radialSegments: 56,
             knurlGrip: false,
             outerProfileFn: (u, maxR, totalH) => {
@@ -2350,10 +2305,7 @@ import { setGeometryMaterial } from './geometry/material.js';
                 y,
                 rFn: (phi) => {
                   const flute = Math.cos(phi * 14) * 0.028 * fade;
-                  const rib = texAmp > 0
-                    ? Math.sin(u * Math.PI * 16) * (0.58 + 0.42 * Math.cos(phi * 7)) * texAmp * 0.92 * fade
-                    : 0;
-                  return Math.max(0.60, rBase + flute + rib);
+                  return Math.max(0.60, rBase + flute);
                 }
               });
             }
@@ -2439,10 +2391,7 @@ import { setGeometryMaterial } from './geometry/material.js';
               y,
               rFn: (phi) => {
                 const flute = Math.cos(phi * 14) * 0.028 * fade;
-                const rib = texAmp > 0
-                  ? Math.sin(u * Math.PI * 16) * (0.58 + 0.42 * Math.cos(phi * 7)) * texAmp * 0.92 * fade
-                  : 0;
-                return Math.max(0.60, rBase + flute + rib);
+                return Math.max(0.60, rBase + flute);
               }
             });
           }
@@ -2524,8 +2473,6 @@ import { setGeometryMaterial } from './geometry/material.js';
             dorsalRibRange: [0.22, 0.78],
             flatZMin: flatZ,
             chamfer: 0.14,
-            textureAmp: isScrewed ? 0 : texAmp * 0.8,
-            textureRange: [0.26, 0.74],
             tubularSegments: 88,
             radialSegments: 52,
             startStud,
@@ -2537,13 +2484,11 @@ import { setGeometryMaterial } from './geometry/material.js';
         if (isScrewed) {
           toolGroup.add(createScrewedTpuCapMesh(wand.userData.anchors.start, startStud, {
             outerRadius: heelR * 1.06,
-            capHeight: Math.max(startStud.studLength + 0.50, heelR * 1.12),
-            textureAmp: texAmp * 0.75
+            capHeight: Math.max(startStud.studLength + 0.50, heelR * 1.12)
           }));
           toolGroup.add(createScrewedTpuCapMesh(wand.userData.anchors.end, endStud, {
             outerRadius: archR * 1.06,
-            capHeight: Math.max(endStud.studLength + 0.46, archR * 1.18),
-            textureAmp: texAmp * 0.75
+            capHeight: Math.max(endStud.studLength + 0.46, archR * 1.18)
           }));
         }
 
@@ -2590,8 +2535,6 @@ import { setGeometryMaterial } from './geometry/material.js';
             dorsalRibRange: [0.12, 0.88],
             flatZMin: flatZ,
             chamfer: 0.14,
-            textureAmp: isScrewed ? 0 : texAmp * 0.8,
-            textureRange: [0.18, 0.82],
             tubularSegments: 96,
             radialSegments: 52,
             startStud: stud,
@@ -2604,13 +2547,11 @@ import { setGeometryMaterial } from './geometry/material.js';
           const padRadius = 0.88 + intensityNorm * 0.16;
           toolGroup.add(createScrewedTpuCapMesh(cClamp.userData.anchors.start, stud, {
             outerRadius: padRadius,
-            capHeight: Math.max(stud.studLength + 0.46, padRadius * 1.06),
-            textureAmp: texAmp * 0.85
+            capHeight: Math.max(stud.studLength + 0.46, padRadius * 1.06)
           }));
           toolGroup.add(createScrewedTpuCapMesh(cClamp.userData.anchors.end, stud, {
             outerRadius: padRadius,
-            capHeight: Math.max(stud.studLength + 0.46, padRadius * 1.06),
-            textureAmp: texAmp * 0.85
+            capHeight: Math.max(stud.studLength + 0.46, padRadius * 1.06)
           }));
         }
 
@@ -2664,8 +2605,6 @@ import { setGeometryMaterial } from './geometry/material.js';
             dorsalRibRange: [0.14, 0.86],
             flatZMin: flatZ,
             chamfer: 0.14,
-            textureAmp: isScrewed ? 0 : texAmp * 0.85,
-            textureRange: [0.18, 0.82],
             tubularSegments: 88,
             radialSegments: 52,
             startStud: stud,
@@ -2677,13 +2616,11 @@ import { setGeometryMaterial } from './geometry/material.js';
         if (isScrewed) {
           toolGroup.add(createScrewedTpuCapMesh(saddle.userData.anchors.start, stud, {
             outerRadius: tipR * 1.06,
-            capHeight: Math.max(stud.studLength + 0.48, tipR * 1.14),
-            textureAmp: texAmp
+            capHeight: Math.max(stud.studLength + 0.48, tipR * 1.14)
           }));
           toolGroup.add(createScrewedTpuCapMesh(saddle.userData.anchors.end, stud, {
             outerRadius: tipR * 1.06,
-            capHeight: Math.max(stud.studLength + 0.48, tipR * 1.14),
-            textureAmp: texAmp
+            capHeight: Math.max(stud.studLength + 0.48, tipR * 1.14)
           }));
         }
 
@@ -2722,8 +2659,6 @@ import { setGeometryMaterial } from './geometry/material.js';
           dorsalRibRange: [0.20, 0.80],
           flatZMin: flatZ,
           chamfer: 0.14,
-          textureAmp: isScrewed ? 0 : texAmp * 0.75,
-          textureRange: [0.25, 0.75],
           tubularSegments: 112,
           radialSegments: 52,
           startStud: stud,
@@ -2734,13 +2669,11 @@ import { setGeometryMaterial } from './geometry/material.js';
           const capR = contactR * 0.92;
           toolGroup.add(createScrewedTpuCapMesh(stick.userData.anchors.start, stud, {
             outerRadius: capR,
-            capHeight: Math.max(stud.studLength + 0.44, capR * 1.08),
-            textureAmp: texAmp * 0.75
+            capHeight: Math.max(stud.studLength + 0.44, capR * 1.08)
           }));
           toolGroup.add(createScrewedTpuCapMesh(stick.userData.anchors.end, stud, {
             outerRadius: capR,
-            capHeight: Math.max(stud.studLength + 0.44, capR * 1.08),
-            textureAmp: texAmp * 0.75
+            capHeight: Math.max(stud.studLength + 0.44, capR * 1.08)
           }));
         }
 
@@ -2777,8 +2710,6 @@ import { setGeometryMaterial } from './geometry/material.js';
           dorsalRibRange: [0.17, 0.83],
           flatZMin: flatZ,
           chamfer: 0.14,
-          textureAmp: isScrewed ? 0 : texAmp * 0.8,
-          textureRange: [0.16, 0.84],
           tubularSegments: 104,
           radialSegments: 52,
           startStud: stud,
@@ -2788,13 +2719,11 @@ import { setGeometryMaterial } from './geometry/material.js';
         if (isScrewed) {
           toolGroup.add(createScrewedTpuCapMesh(headTool.userData.anchors.start, stud, {
             outerRadius: tipR * 1.05,
-            capHeight: Math.max(stud.studLength + 0.46, tipR * 1.12),
-            textureAmp: texAmp * 0.85
+            capHeight: Math.max(stud.studLength + 0.46, tipR * 1.12)
           }));
           toolGroup.add(createScrewedTpuCapMesh(headTool.userData.anchors.end, stud, {
             outerRadius: tipR * 1.05,
-            capHeight: Math.max(stud.studLength + 0.46, tipR * 1.12),
-            textureAmp: texAmp * 0.85
+            capHeight: Math.max(stud.studLength + 0.46, tipR * 1.12)
           }));
         }
       }
@@ -3034,7 +2963,6 @@ import { setGeometryMaterial } from './geometry/material.js';
     function syncAllStepSlidersUI() {
       syncStepSliderUI('intensity');
       syncStepSliderUI('scale');
-      syncStepSliderUI('texture');
       syncStepSliderUI('clearance');
     }
 

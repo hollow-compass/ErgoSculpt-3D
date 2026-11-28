@@ -6,7 +6,7 @@ import { SOCKET_RIM_STEPS } from './dowel-specs.js';
 
 /**
  * Corps principal : tube sculpté balayé (section variable, rainures, colliers,
- * textures, coupe longitudinale et logements de goupilles).
+ * coupe longitudinale et logements de goupilles).
  */
 
 /**
@@ -14,7 +14,7 @@ import { SOCKET_RIM_STEPS } from './dowel-specs.js';
  * Supports:
  *  - Planar XY frame (zero Frenet twist) with optional flatZMin coplanar print bed face + exact 45° bottom chamfers
  *  - Asymmetric left/right width profiles (finger grooves on one or both sides)
- *  - Sculpted dorsal structural rib (+Z crown), functional collar rings, and enhanced contact textures
+ *  - Sculpted dorsal structural rib (+Z crown) and functional collar rings
  *  - Support-free rounded nose caps (45° front chamfer) or rigid male helical screws (flush with flatZMin when flat-lying)
  */
 export function createSculptedTube(points, opts = {}) {
@@ -25,8 +25,6 @@ export function createSculptedTube(points, opts = {}) {
     topHeightFn = null,
     tubularSegments = 80,
     radialSegments = 52,
-    textureAmp = 0,
-    textureRange = [0.15, 0.85],
     flatZMin = null, // When set (negative number), tube lies in XY plane with dead-flat print face at z = flatZMin + 45° chamfers
     splitHalf = null, // null | 'top' (z >= 0) | 'bottom' (z <= 0) — analytical 360° split
     sockets = [], // Array of { x, y, radius, depth } — alignment dowel sockets drilled in the joint face
@@ -173,7 +171,7 @@ export function createSculptedTube(points, opts = {}) {
    * therefore keeps a fixed subdivision and morphs continuously between "plain face"
    * and "full socket" as the plane sweeps the cylinder.
    */
-  const evalHalfCrossSection = (v, wL, wR, hTop, ribH, texVal, socket) => {
+  const evalHalfCrossSection = (v, wL, wR, hTop, ribH, socket) => {
     if (v <= Math.PI) {
       const cs = Math.cos(v);
       const sn = Math.sin(v);
@@ -181,8 +179,7 @@ export function createSculptedTube(points, opts = {}) {
       const s = wSide * cs;
       const uBase = hTop * Math.pow(Math.max(0, sn), 0.90);
       const rib = ribH > 0 ? ribH * Math.pow(Math.max(0, sn), 6) : 0;
-      const tex = texVal !== 0 ? texVal * Math.pow(Math.max(0, sn), 1.35) : 0;
-      return { s, u: splitSign * (uBase + rib + tex) };
+      return { s, u: splitSign * (uBase + rib) };
     }
     const a = (v - Math.PI) / Math.PI; // 0..1 from (-wL, 0) -> (+wR, 0)
     if (!socket) {
@@ -232,7 +229,7 @@ export function createSculptedTube(points, opts = {}) {
     };
   };
 
-  const evalFlatCrossSection = (v, wL, wR, hTop, D, chSize, ribH, texVal) => {
+  const evalFlatCrossSection = (v, wL, wR, hTop, D, chSize, ribH) => {
     if (v <= Math.PI) {
       const cs = Math.cos(v);
       const sn = Math.sin(v);
@@ -240,8 +237,7 @@ export function createSculptedTube(points, opts = {}) {
       const s = wSide * cs;
       const uBase = hTop * Math.pow(Math.max(0, sn), 0.88);
       const rib = ribH > 0 ? ribH * Math.pow(Math.max(0, sn), 6) : 0;
-      const tex = texVal !== 0 ? texVal * Math.pow(Math.max(0, sn), 1.35) : 0;
-      return { s, u: uBase + rib + tex };
+      return { s, u: uBase + rib };
     }
     const a = (v - Math.PI) / Math.PI; // 0..1 from (-wL, 0) -> bottom flat -> (+wR, 0)
     const chL = Math.min(chSize, D * 0.48, wL * 0.42);
@@ -451,10 +447,6 @@ export function createSculptedTube(points, opts = {}) {
     const ribEnv = (dorsalRib > 0 && t > dorsalRibRange[0] && t < dorsalRibRange[1])
       ? Math.sin(((t - dorsalRibRange[0]) / (dorsalRibRange[1] - dorsalRibRange[0])) * Math.PI)
       : 0;
-    const inTex = textureAmp > 0 && t > textureRange[0] && t < textureRange[1];
-    const texEnv = inTex
-      ? Math.sin(((t - textureRange[0]) / (textureRange[1] - textureRange[0])) * Math.PI)
-      : 0;
 
     const ring = [];
     if (isSplit) {
@@ -464,10 +456,7 @@ export function createSculptedTube(points, opts = {}) {
       const socket = evalSocket(fr, wL, wR);
       for (let j = 0; j < effRadial; j++) {
         const v = (j / effRadial) * Math.PI * 2;
-        const texVal = inTex
-          ? Math.sin(t * Math.PI * 20) * (0.60 + 0.40 * Math.cos(v * 6)) * textureAmp * texEnv
-          : 0;
-        const pt = evalHalfCrossSection(v, wL, wR, hT, dorsalRib * ribEnv, texVal, socket);
+        const pt = evalHalfCrossSection(v, wL, wR, hT, dorsalRib * ribEnv, socket);
         ring.push(new THREE.Vector3(
           fr.P.x + pt.s * fr.S.x + pt.u * fr.U.x,
           fr.P.y + pt.s * fr.S.y + pt.u * fr.U.y,
@@ -480,10 +469,7 @@ export function createSculptedTube(points, opts = {}) {
       const hT = Math.max(0.10, (topHeightFn ? topHeightFn(t) : radiusFn(t)) + collar);
       for (let j = 0; j < effRadial; j++) {
         const v = (j / effRadial) * Math.PI * 2;
-        const texVal = inTex
-          ? Math.sin(t * Math.PI * 20) * (0.60 + 0.40 * Math.cos(v * 6)) * textureAmp * texEnv
-          : 0;
-        const pt = evalFlatCrossSection(v, wL, wR, hT, D, chamfer, dorsalRib * ribEnv, texVal);
+        const pt = evalFlatCrossSection(v, wL, wR, hT, D, chamfer, dorsalRib * ribEnv);
         ring.push(new THREE.Vector3(
           fr.P.x + pt.s * fr.S.x + pt.u * fr.U.x,
           fr.P.y + pt.s * fr.S.y + pt.u * fr.U.y,
@@ -493,10 +479,7 @@ export function createSculptedTube(points, opts = {}) {
     } else {
       for (let j = 0; j < effRadial; j++) {
         const v = (j / effRadial) * Math.PI * 2;
-        const ribWave = inTex
-          ? Math.sin(t * Math.PI * 18) * (0.60 + 0.40 * Math.cos(v * 6)) * textureAmp * texEnv
-          : 0;
-        const r = Math.max(0.04, baseR + ribWave);
+        const r = Math.max(0.04, baseR);
         const p = new THREE.Vector3(
           fr.P.x + r * (Math.cos(v) * fr.S.x + Math.sin(v) * fr.U.x),
           fr.P.y + r * (Math.cos(v) * fr.S.y + Math.sin(v) * fr.U.y),

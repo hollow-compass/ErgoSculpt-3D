@@ -4,6 +4,28 @@ export const APP_VERSION = pkg.version;
 
 export const CHANGELOG = [
   {
+    version: '3.3.0',
+    date: '28 novembre 2026',
+    title: 'Texture de surface retirée : lisse uniquement',
+    sections: [
+      {
+        heading: 'Réglages',
+        items: [
+          'Le curseur **Texture de surface** et ses deux crans `Lisse` · `Texturée` sont **supprimés** : la texture imprimée n’était pas viable (rugosité au contact, temps d’impression, rendu irrégulier selon la buse).',
+          'La géométrie est désormais **toujours lisse** : les ondulations de contact sont retirées du tube, des embouts TPU et des manchons. Les cannelures de préhension et la nervure dorsale sont conservées.',
+          'Un ancien réglage `texture` enregistré est ignoré ; aucune autre modification des exports.',
+        ],
+      },
+      {
+        heading: 'Nettoyage',
+        items: [
+          'Clés de traduction mortes supprimées en anglais, espagnol et allemand.',
+          'Test de non-régression `tests/texture-removed.test.js` : l’interface, l’état et la géométrie ne doivent plus exposer de texture.',
+        ],
+      },
+    ],
+  },
+  {
     version: '3.2.0',
     date: '28 novembre 2026',
     title: 'Nuque : embouts TPU obligatoires et mode d’emploi adapté',

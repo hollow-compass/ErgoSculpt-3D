@@ -20,7 +20,7 @@ Ce document suit les évolutions d'**ErgoSculpt 3D** jusqu'à la version **v3.2.
 
 - [x] **Identité & Sécurité juridique :** Nom `ErgoSculpt 3D`, bandeau permanent bien-être, encart de précautions et modale de validation obligatoire (3 engagements) avant tout téléchargement.
 - [x] **Moteur 3D paramétrique temps réel :** 12 morphologies distinctes (6 zones × 2 modes : *Auto-massage* vs *Par un proche / Détente à deux*).
-- [x] **Personnalisation en direct :** Arrondi des points de contact, gabarit anatomique (S / M / L), texture de surface (lisse, texturée) et aperçu couleur de filament.
+- [x] **Personnalisation en direct :** Arrondi des points de contact, gabarit anatomique (S / M / L) et aperçu couleur de filament. *(La texture de surface a été retirée en v3.3.0 : lisse uniquement.)*
 - [x] **Recommandation dynamique de matériaux :** Bascule automatique singulier/pluriel (*« Matériau recommandé »* vs *« Matériaux recommandés »*) après génération + libre choix du filament par l'utilisateur.
 - [x] **Export `.STL` universel :** Convention de nommage `ErgoSculpt_3D_<Zone>.stl` + modale récapitulative des paramètres manuels à saisir dans le slicer (taux/motif de remplissage, nombre de périmètres, hauteur de couche, supports) avec bouton de copie en 1 clic.
 - [x] **Export `.3MF` :** Modale de sélection et archive avec géométrie millimétrique et mémo indicatif. Aucun réglage de slicer n’est annoncé comme appliqué automatiquement.
@@ -38,7 +38,7 @@ Ce document suit les évolutions d'**ErgoSculpt 3D** jusqu'à la version **v3.2.
 ## 1.2 Zone Jambes (v1.7.0)
 
 - [x] Ajout du choix **Jambes (cuisses & mollets)** avec deux variantes paramétriques : bâton manuel à deux poignées et contact central fixe arrondi; outil à manche avec tête double arrondie pour un proche.
-- [x] Compatibilité des deux formes avec les réglages de gabarit, d’arrondi, de texture, les embouts TPU vissés et la coupe longitudinale à clavette.
+- [x] Compatibilité des deux formes avec les réglages de gabarit et d'arrondi, les embouts TPU vissés et la coupe longitudinale à clavette.
 - [x] Instructions limitées aux muscles des cuisses et mollets, avec genoux exclus et recommandations de fabrication non certifiées.
 
 ---

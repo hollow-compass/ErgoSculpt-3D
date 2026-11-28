@@ -119,7 +119,6 @@ test('auto-intersection : les moitiés réelles des outils ne se traversent pas'
     dorsalRib: 0.11,
     dorsalRibRange: [0.06, 0.84],
     chamfer: 0.14,
-    textureAmp: 0,
     tubularSegments: 56,
     radialSegments: 52,
     endStud: stud,

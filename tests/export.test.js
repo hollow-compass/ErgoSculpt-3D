@@ -87,7 +87,6 @@ test('split half of a screwed tool keeps a watertight, non-degenerate mesh', () 
     dorsalRib: 0.11,
     dorsalRibRange: [0.06, 0.84],
     chamfer: 0.14,
-    textureAmp: 0,
     tubularSegments: 56,
     radialSegments: 52,
     endStud: stud,
@@ -263,8 +262,6 @@ test('les 2 moitiés d’un outil coupé en longueur sont le miroir exact l’un
     dorsalRib: 0.10,
     dorsalRibRange: [0.10, 0.86],
     chamfer: 0.15,
-    textureAmp: 0.08,
-    textureRange: [0.36, 0.54],
     tubularSegments: 112,
     radialSegments: 52,
   };
