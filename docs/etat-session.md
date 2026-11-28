@@ -125,7 +125,7 @@ incidents et le retour arrière, [`runbook.md`](./runbook.md).
 ## 4. Ce qui reste ouvert
 
 ### P0 — actionnable tout de suite
-- **Retest nuque 3.4.0** (TPU + surface lisse) : **bloqué**, aucun filament TPU en stock ; prévoir un échantillon avant toute session de 1–2 min.
+- **Retest nuque 3.5.1** (TPU + surface lisse) : **bloqué**, aucun filament TPU en stock ; prévoir un échantillon avant toute session de 1–2 min.
 - **Recette LAN TrueNAS** : déployer, vérifier console, exports, licence, langues, en-têtes.
 - **Contact commercial** (adresse ou page) pour les demandes de licence.
 - **URL PayPal** → `DONATION_URL` dans `src/app.js` active le bouton de don.

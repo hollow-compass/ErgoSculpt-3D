@@ -24,7 +24,10 @@
     "src/changelog.js": "Historique des versions affiché dans le modal changelog.",
     "src/bootstrap.js": "Point d’entrée ESM : injecte `window.ERGO_APP_VERSION` et `window.ERGO_CHANGELOG`.",
     "src/style.css": "Styles : utilitaires Tailwind + CSS custom.",
-    "index.html": "DOM complet : 1 id par contrôle UI (contrat avec `src/app.js`).",
+    "index.html": "Page de présentation statique servie à `/` (i18n FR/EN/ES/DE, liens exe et don) : ne charge pas l'application.",
+    "app/index.html": "DOM de l'application (127 ids contractuels avec `src/app.js`) : contrôles, modales, canevas 3D.",
+    "src/landing/main.js": "Présentation : dictionnaires FR/EN/ES/DE, langue partagée `ergosculpt.locale`, lien de téléchargement Windows.",
+    "src/i18n/index.js": "i18n : `t()`, `translateTree()`, `watchTranslations()`, `fmtNum()`, langue initiale depuis `navigator.languages`.",
     "electron/main.cjs": "Fenêtre Electron : menu, sauvegarde portable, dialogues natifs.",
     "electron/preload.cjs": "Pont contexteIsolation (`ergoSculptStorage`).",
     "tests/export.test.js": "Tests `node:test` : exports, zones, géométrie, regex electron.",
@@ -168,7 +171,7 @@
   "invariants": [
     {
       "title": "UI en français (1 exception connue)",
-      "detail": "Libellés FR dans `index.html` + `src/app.js`. Exception : badge `Open Source` de la carte OrcaSlicer (`src/app.js:4572`)."
+      "detail": "Libellés FR dans `app/index.html` + `src/app.js`. Exception : badge `Open Source` de la carte OrcaSlicer (`SLICERS`, `src/app.js`)."
     },
     {
       "title": "Jamais `alert()` / `confirm()`",
@@ -192,11 +195,11 @@
     },
     {
       "title": "Bump de version en lockstep",
-      "detail": "package.json → src/changelog.js → CHANGELOG.md → RELEASE_NOTES_v<x>.md → `<title>` de index.html."
+      "detail": "package.json → package-lock.json → src/changelog.js → CHANGELOG.md → nouveau `## v<version>` en tête de RELEASE_NOTES.md → `<title>` de app/index.html → README.md."
     },
     {
       "title": "Titre de fenêtre = 3 sources",
-      "detail": "`index.html` `<title>` (secours), `document.title` (runtime, `renderChangelog()`), `BrowserWindow.title` (main.cjs, version réelle)."
+      "detail": "`app/index.html` `<title>` (secours), `document.title` (runtime, `renderChangelog()`), `BrowserWindow.title` (main.cjs, version réelle)."
     },
     {
       "title": "Dépôt Git local (branche `main`, sans remote)",
