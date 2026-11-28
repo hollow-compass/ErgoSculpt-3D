@@ -45,7 +45,7 @@ ergosculpt-3d/
 │   └── i18n/             index.js, fr.js, en.js, es.js, de.js
 ├── tests/                export.test.js, plate.test.js, i18n.test.js…
 ├── CHANGELOG.md  README.md  AGENTS.md  CLAUDE.md  GEMINI.md
-├── RELEASE_NOTES_v*.md   (une par version publiée)
+├── RELEASE_NOTES.md      (notes de toutes les versions, fichier unique)
 ├── index.html  package.json  package-lock.json  vite.config.js  tailwind.config.js  postcss.config.js
 └── (généré, non versionné) codemap.md, dist/, release/, build/, node_modules/
 ```
@@ -59,7 +59,7 @@ versionné ; `git ls-files` comparé à cette liste blanche.
 | --- | --- |
 | `kebab-case.js` pour les modules | `mesh-validation.js`, `self-intersection.js` |
 | `*.test.js` pour les tests, un fichier par domaine | `export.test.js`, `plate.test.js`, `i18n.test.js` |
-| `RELEASE_NOTES_v<semver>.md` à la racine, une par version du CHANGELOG | `RELEASE_NOTES_v2.7.0.md` |
+| `RELEASE_NOTES.md` à la racine : **un seul fichier**, une section `## v<semver>` par version du CHANGELOG | `## v3.1.1` |
 | `plan-<sujet>.md` dans `docs/` | `plan-i18n.md` |
 | Pas d'accents, pas d'espaces, pas de majuscules dans les noms versionnés | `zones.i18n.js`, pas `Zones I18N.js` |
 | Scripts en `.cjs` (CommonJS) dans `scripts/` | `release-check.cjs` |
@@ -71,7 +71,7 @@ versionné ; `git ls-files` comparé à cette liste blanche.
 ## 3. Documentation
 
 - [ ] `CHANGELOG.md` = **source de vérité des versions** ; `src/changelog.js` = affichage in-app, entrées **identiques** (titre + version + date) — contrôle automatique.
-- [ ] Une `RELEASE_NOTES_v<x>` par version du CHANGELOG, aucune orpheline.
+- [ ] Une section `## v<x>` par version du CHANGELOG dans `RELEASE_NOTES.md`, aucun fichier `RELEASE_NOTES_v*.md` résiduel.
 - [ ] `README.md` : fonctionnalités réelles, version, commandes, taille du bundle, liens résolus.
 - [ ] `docs/roadmap.md` : chaque case cochée correspond à un commit identifiable (`git log --grep`).
 - [ ] Plans terminés marqués ✅ avec leur version ; aucun plan « en cours » fantôme.

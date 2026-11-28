@@ -196,7 +196,7 @@ Ce document suit les évolutions d'**ErgoSculpt 3D** jusqu'à la version **v2.14
 
 ### 7.1 Arborescence & noms de fichiers
 - [ ] `git ls-files` comparé à la liste blanche documentée : aucun fichier inattendu, aucun dossier vide, aucun fichier > 1 Mo.
-- [ ] Conventions vérifiées : `kebab-case`, `*.test.js`, `RELEASE_NOTES_v<semver>.md`, `plan-<sujet>.md`, scripts en `.cjs`, aucun accent ni espace dans un nom versionné.
+- [ ] Conventions vérifiées : `kebab-case`, `*.test.js`, `RELEASE_NOTES.md` unique (sections `## v<semver>`), `plan-<sujet>.md`, scripts en `.cjs`, aucun accent ni espace dans un nom versionné.
 - [ ] Aucun reste d’artefact (`.bak`, `.old`, `.tmp`, `~`, `TEMP-DEBUG`, `console.log`, `TODO`).
 
 ### 7.2 Documentation

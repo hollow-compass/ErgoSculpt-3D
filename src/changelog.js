@@ -4,6 +4,27 @@ export const APP_VERSION = pkg.version;
 
 export const CHANGELOG = [
   {
+    version: '3.1.1',
+    date: '28 novembre 2026',
+    title: 'Licence rendue visible dans l’interface',
+    sections: [
+      {
+        heading: 'Interface',
+        items: [
+          'Pastille **CC BY-NC-SA** dans l’en-tête, à côté du numéro de version, pour ouvrir la licence en un clic.',
+          'Ligne de licence et lien **« Licence des modèles »** dans les modales `.STL` et `.3MF`, à l’endroit où l’export se décide.',
+          'Encadré lisible sous les boutons d’export : mention CC BY-NC-SA 4.0, lien vers la licence et rappel des conditions de sécurité.',
+        ],
+      },
+      {
+        heading: 'Sans changement',
+        items: [
+          'Aucune modification de la licence elle‑même, de la géométrie ni des formats d’export.',
+        ],
+      },
+    ],
+  },
+  {
     version: '3.1.0',
     date: '28 novembre 2026',
     title: 'Licence des modèles générés (CC BY-NC-SA 4.0)',

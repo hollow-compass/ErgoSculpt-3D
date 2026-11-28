@@ -93,13 +93,18 @@ try {
 try {
   const changelog = read('CHANGELOG.md');
   const published = [...changelog.matchAll(/^## \[(\d+\.\d+\.\d+)\]/gm)].map((m) => m[1]);
-  const missing = published.filter((v) => v.localeCompare('1.8.1', 'en', { numeric: true }) >= 0 && !exists(`RELEASE_NOTES_v${v}.md`));
-  const notes = tracked.filter((file) => /^RELEASE_NOTES_v\d+\.\d+\.\d+\.md$/.test(file));
-  const orphan = notes.filter((file) => !published.includes(file.replace(/^RELEASE_NOTES_v|\.md$/g, '')));
+  const merged = exists('RELEASE_NOTES.md') ? read('RELEASE_NOTES.md') : '';
+  const sections = new Set([...merged.matchAll(/^## v(\d+\.\d+\.\d+)\b/gm)].map((m) => m[1]));
+  const required = published.filter((v) => v.localeCompare('1.8.1', 'en', { numeric: true }) >= 0);
+  const missing = required.filter((v) => !sections.has(v));
+  const unknown = [...sections].filter((v) => !published.includes(v));
+  const stray = tracked.filter((file) => /^RELEASE_NOTES_v\d+\.\d+\.\d+\.md$/.test(file));
   if (!published.length) fail('Notes de version', 'aucune version détectée dans CHANGELOG.md');
-  else if (orphan.length) fail('Notes de version', `notes orphelines : ${orphan.join(', ')}`);
-  else if (missing.length) warn('Notes de version', `${missing.length} version(s) sans notes : ${missing.slice(-4).join(', ')}${missing.length > 4 ? '…' : ''}`);
-  else pass('Notes de version', `${notes.length} notes pour ${published.length} versions`);
+  else if (!exists('RELEASE_NOTES.md')) fail('Notes de version', 'RELEASE_NOTES.md absent');
+  else if (stray.length) fail('Notes de version', `fichiers par version à fusionner : ${stray.join(', ')}`);
+  else if (missing.length) warn('Notes de version', `${missing.length} version(s) sans section : ${missing.slice(-4).join(', ')}${missing.length > 4 ? '…' : ''}`);
+  else if (unknown.length) warn('Notes de version', `section(s) sans entrée de CHANGELOG : ${unknown.join(', ')}`);
+  else pass('Notes de version', `fichier unique, ${sections.size} sections pour ${published.length} versions`);
 } catch (err) {
   fail('Notes de version', err.message);
 }

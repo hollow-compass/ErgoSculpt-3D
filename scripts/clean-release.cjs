@@ -34,8 +34,8 @@ if (fs.existsSync(iconSrc)) {
   fs.copyFileSync(iconSrc, iconDst);
 }
 
-// 3. Copy root README.md and CHANGELOG.md into release/
-for (const fileName of ['README.md', 'CHANGELOG.md', 'LICENSE', 'LICENSE-MODELS.md']) {
+// 3. Copy root documents into release/
+for (const fileName of ['README.md', 'CHANGELOG.md', 'RELEASE_NOTES.md', 'LICENSE', 'LICENSE-MODELS.md']) {
   const src = path.join(rootDir, fileName);
   const dst = path.join(releaseDir, fileName);
   if (fs.existsSync(src)) {
@@ -43,17 +43,11 @@ for (const fileName of ['README.md', 'CHANGELOG.md', 'LICENSE', 'LICENSE-MODELS.
   }
 }
 
-// 4. Populate release/documentation/ with the current release notes + docs/
-// (CHANGELOG.md lives at the root of release/ only: no duplicate copy here)
+// 4. Populate release/documentation/ with docs/
+// (CHANGELOG.md and RELEASE_NOTES.md live at the root of release/ only: no duplicate copy here)
 const docDir = path.join(releaseDir, 'documentation');
 fs.rmSync(docDir, { recursive: true, force: true });
 fs.mkdirSync(docDir, { recursive: true });
-
-// Release notes of the current version (single file, updated on every compilation)
-const notesFile = path.join(rootDir, `RELEASE_NOTES_v${version}.md`);
-if (fs.existsSync(notesFile)) {
-  fs.copyFileSync(notesFile, path.join(docDir, `RELEASE_NOTES_v${version}.md`));
-}
 
 const projectDocsDir = path.join(rootDir, 'docs');
 if (fs.existsSync(projectDocsDir)) {

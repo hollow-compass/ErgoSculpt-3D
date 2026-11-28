@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="description" content="Accessoires de bien-être et détente musculaire imprimables en 3D : 6 zones, 2 modes, exports .STL / .3MF prêts pour votre slicer." />
-  <title>ErgoSculpt 3D v3.1.0 — Générateur d'Accessoires de Bien-être & Massage 3D</title>
+  <title>ErgoSculpt 3D v3.1.1 — Générateur d'Accessoires de Bien-être & Massage 3D</title>
   <link rel="icon" type="image/png" href="./icon.png" />
   <script type="module" src="/src/bootstrap.js"></script>
 </head>
@@ -53,7 +53,12 @@
         </div>
 
         <p id="slicer-hint" class="text-[11px] text-slate-500 dark:text-slate-400 leading-relaxed">
-          Le fichier transporte la géométrie en millimètres et des recommandations lisibles. Les réglages de fabrication restent à saisir dans le slicer : leur import automatique n’est pas garanti.
+          Le fichier transporte la géométrie en millimètres et des recommandations lisibles. Les réglages de fabrication restent à saisir dans le slicer : leur import automatique n'est pas garanti.
+        </p>
+
+        <p class="text-[11px] text-slate-500 dark:text-slate-400 leading-relaxed border-t border-slate-200/80 dark:border-slate-700 pt-3">
+          <span>Modèles exportés sous licence CC BY-NC-SA 4.0 : partage autorisé à des fins non commerciales, attribution requise.</span>
+          <button type="button" data-action="openLicenseModal" class="underline font-semibold text-slate-700 dark:text-slate-200 hover:text-brand-700 dark:hover:text-brand-300 cursor-pointer">Licence des modèles</button>
         </p>
       </div>
 
@@ -144,6 +149,11 @@
             <span>Copier ces réglages</span>
           </button>
         </div>
+
+        <p class="text-[11px] text-slate-500 dark:text-slate-400 leading-relaxed border-t border-slate-200/80 dark:border-slate-700 pt-3">
+          <span>Modèles exportés sous licence CC BY-NC-SA 4.0 : partage autorisé à des fins non commerciales, attribution requise.</span>
+          <button type="button" data-action="openLicenseModal" class="underline font-semibold text-slate-700 dark:text-slate-200 hover:text-brand-700 dark:hover:text-brand-300 cursor-pointer">Licence des modèles</button>
+        </p>
 
         <!-- Individual Separated STL Parts List (shown whenever model has > 1 independent object) -->
         <div id="stl-parts-list-box" class="hidden rounded-2xl border border-brand-200/80 dark:border-brand-800/60 bg-brand-50/50 dark:bg-brand-950/30 p-3.5 space-y-2.5">
@@ -384,6 +394,7 @@
             <div class="flex items-center gap-2">
               <h1 class="font-extrabold text-slate-900 dark:text-white text-base sm:text-lg tracking-tight">ErgoSculpt 3D</h1>
               <button id="btn-version-badge" type="button" data-action="openChangelogModal" class="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold font-mono bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200/90 dark:border-slate-700 hover:bg-brand-50 dark:hover:bg-brand-900/50 hover:text-brand-700 dark:hover:text-brand-300 hover:border-brand-300 dark:hover:border-brand-700 transition-colors cursor-pointer" title="Voir les notes de version (Changelog)">v1.5.1</button>
+              <button id="btn-license-badge" type="button" data-action="openLicenseModal" class="hidden sm:inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold font-mono bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200/90 dark:border-slate-700 hover:bg-brand-50 dark:hover:bg-brand-900/50 hover:text-brand-700 dark:hover:text-brand-300 hover:border-brand-300 dark:hover:border-brand-700 transition-colors cursor-pointer" title="Licence des modèles exportés" aria-haspopup="dialog">CC BY-NC-SA</button>
             </div>
             <p class="text-xs text-slate-500 dark:text-slate-400 hidden sm:block">Générateur d'accessoires de détente musculaire imprimables en 3D</p>
           </div>
@@ -796,12 +807,16 @@
               </button>
             </div>
 
-            <p class="text-[11px] text-slate-400 text-center mt-2.5 leading-snug">
-              <span>Modèles exportés sous licence CC BY-NC-SA 4.0 : partage autorisé à des fins non commerciales, attribution requise.</span>
-              <button type="button" data-action="openLicenseModal" class="underline text-slate-300 hover:text-white cursor-pointer">Licence des modèles</button>
-              <span class="mx-1" aria-hidden="true">·</span>
-              <button type="button" data-action="scrollToSafetySection" class="underline text-slate-300 hover:text-white cursor-pointer">Relire les conditions de sécurité</button>.
-            </p>
+            <div class="mt-3 rounded-xl border border-slate-700/80 bg-slate-800/60 px-3 py-2.5 text-[11px] leading-relaxed text-slate-300">
+              <p class="text-center">
+                <span>Modèles exportés sous licence CC BY-NC-SA 4.0 : partage autorisé à des fins non commerciales, attribution requise.</span>
+              </p>
+              <div class="mt-1.5 flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-center">
+                <button type="button" data-action="openLicenseModal" class="underline font-semibold text-white hover:text-brand-300 cursor-pointer">Licence des modèles</button>
+                <span class="text-slate-600" aria-hidden="true">·</span>
+                <button type="button" data-action="scrollToSafetySection" class="underline text-slate-400 hover:text-white cursor-pointer">Relire les conditions de sécurité</button>
+              </div>
+            </div>
           </section>
         </div>
 

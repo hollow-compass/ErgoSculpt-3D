@@ -4,6 +4,18 @@ Toutes les évolutions notables d'**ErgoSculpt 3D** sont documentées dans ce fi
 
 ---
 
+## [3.1.1] — 2026-11-28 — Licence rendue visible dans l'interface
+
+### Interface
+- Pastille **CC BY-NC-SA** dans l'en-tête (à côté de la version) ouvrant la licence.
+- Ligne de licence + lien « Licence des modèles » dans les modales `.STL` et `.3MF`.
+- Encadré lisible sous les boutons d'export : mention, lien et rappel sécurité.
+
+### Sans changement
+- Licence, géométrie et formats d'export inchangés.
+
+---
+
 ## [3.1.0] — 2026-11-28 — Licence des modèles générés (CC BY-NC-SA 4.0)
 
 ### Licence

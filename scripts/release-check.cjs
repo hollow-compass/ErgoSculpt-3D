@@ -47,7 +47,7 @@ const changelogApp = (read('src/changelog.js').match(/version:\s*'([^']+)'/) || 
 const changelogMd = (read('CHANGELOG.md').match(/^##\s*\[([^\]]+)\]/m) || [])[1];
 const htmlTitle = (read('index.html').match(/ErgoSculpt 3D v([0-9]+\.[0-9]+\.[0-9]+)/) || [])[1];
 const readmeTitle = (read('README.md').match(/^#\s*ErgoSculpt 3D v([0-9]+\.[0-9]+\.[0-9]+)/m) || [])[1];
-const notesFile = `RELEASE_NOTES_v${version}.md`;
+const notesFile = 'RELEASE_NOTES.md';
 
 const lockstep = [
   ['package.json', version],
@@ -100,13 +100,13 @@ if (divergent.length) {
   }
 }
 
-// Notes de version de la version courante
+// Notes de version : un seul fichier fusionné, section de la version courante en tête
 if (!exists(notesFile)) {
   fail('Notes de version', `${notesFile} manquant (créer le fichier à la racine)`);
 } else {
   const notes = read(notesFile);
-  if (notes.includes(`v${version}`)) pass(`Notes de version ${notesFile}`);
-  else fail('Notes de version', `${notesFile} ne mentionne pas v${version}`);
+  if (notes.includes(`## v${version}`)) pass(`Notes de version ${notesFile}`);
+  else fail('Notes de version', `${notesFile} n’a pas de section « ## v${version} »`);
 }
 
 // Le README doit pointer vers les notes de la version courante
@@ -122,19 +122,27 @@ if (!readme.includes(notesFile)) {
   pass('Liens du README', 'notes + exe de la version courante, liens relatifs résolus');
 }
 
-// Chaque notes de version doit avoir son entrée dans le CHANGELOG (pas de note orpheline)
+// Notes de version fusionnées : une section `## v<version>` par version du CHANGELOG
+// (depuis 1.8.1) et aucun fichier `RELEASE_NOTES_v*.md` ne doit réapparaître.
 const changelogVersions = new Set(
   [...read('CHANGELOG.md').matchAll(/^##\s*\[([^\]]+)\]/gm)].map((m) => m[1])
 );
-const notesVersions = fs
-  .readdirSync(root)
-  .map((n) => (n.match(/^RELEASE_NOTES_v(.+)\.md$/) || [])[1])
-  .filter(Boolean);
-const orphanNotes = notesVersions.filter((v) => !changelogVersions.has(v));
-if (orphanNotes.length) {
-  fail('Notes sans entrée de CHANGELOG', orphanNotes.map((v) => `RELEASE_NOTES_v${v}.md`).join(', '));
+const mergedNotes = read(notesFile);
+const noteSections = new Set(
+  [...mergedNotes.matchAll(/^##\s+v(\d+\.\d+\.\d+)\b/gm)].map((m) => m[1])
+);
+const requiredNotes = [...changelogVersions].filter((v) => v.localeCompare('1.8.1', 'en', { numeric: true }) >= 0);
+const missingNotes = requiredNotes.filter((v) => !noteSections.has(v));
+const unknownNotes = [...noteSections].filter((v) => !changelogVersions.has(v));
+const strayNotes = fs.readdirSync(root).filter((n) => /^RELEASE_NOTES_v.+\.md$/.test(n));
+if (strayNotes.length) {
+  fail('Notes de version', `fichiers par version à fusionner : ${strayNotes.join(', ')}`);
+} else if (missingNotes.length) {
+  fail('Notes de version', `section(s) absente(s) : ${missingNotes.join(', ')}`);
+} else if (unknownNotes.length) {
+  fail('Notes de version', `section(s) sans entrée de CHANGELOG : ${unknownNotes.join(', ')}`);
 } else {
-  pass('Notes de version ↔ CHANGELOG', `${notesVersions.length} version(s) documentée(s)`);
+  pass('Notes de version ↔ CHANGELOG', `${noteSections.size} section(s) fusionnée(s)`);
 }
 
 // --- 1b. Suite des versions --------------------------------------------------
@@ -485,20 +493,23 @@ if (wantRelease) {
     }
 
     const docDir = 'release/documentation';
-    const expected = [`RELEASE_NOTES_v${version}.md`, 'roadmap.md'];
+    const expected = ['roadmap.md'];
     if (!exists(docDir)) {
       fail('release/documentation/', 'absent — lancer scripts/clean-release.cjs');
     } else {
       const present = fs.readdirSync(rel(docDir));
       const missing = expected.filter((n) => !present.includes(n));
-      const staleNotes = present.filter((n) => /^RELEASE_NOTES_v.+\.md$/.test(n) && n !== `RELEASE_NOTES_v${version}.md`);
+      const staleNotes = present.filter((n) => /^RELEASE_NOTES/.test(n));
       if (missing.length) fail('release/documentation/', `manquant : ${missing.join(', ')}`);
-      else if (staleNotes.length) fail('release/documentation/', `notes d’une autre version : ${staleNotes.join(', ')}`);
+      else if (staleNotes.length) fail('release/documentation/', `notes de version en double : ${staleNotes.join(', ')}`);
       else pass('release/documentation/', expected.join(', '));
     }
 
-    for (const copy of ['CHANGELOG.md', 'README.md']) {
+    for (const copy of ['CHANGELOG.md', 'README.md', 'RELEASE_NOTES.md', 'LICENSE', 'LICENSE-MODELS.md']) {
       if (!exists(`release/${copy}`)) fail('Copies dans release/', `${copy} manquant`);
+    }
+    if (exists('release/RELEASE_NOTES.md') && !read('release/RELEASE_NOTES.md').includes(`## v${version}`)) {
+      fail('Copies dans release/', `RELEASE_NOTES.md ne contient pas la section v${version}`);
     }
 
     // Le README livré doit résoudre ses liens relatifs dans release/ (notes dans documentation/)
