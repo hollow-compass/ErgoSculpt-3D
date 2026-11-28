@@ -3,6 +3,9 @@
 Test à petite échelle, sur le réseau local. Le bundle est **100 % statique** : aucun
 serveur applicatif, aucune base, aucune requête sortante.
 
+Cible : **TrueNAS SCALE 25.10** (Apps sous Docker). Le dataset utilisé ici est
+`Pool1/AppData/ErgoSculpt3D` ; adapter si le pool change.
+
 ## 1. Construire le bundle (poste de développement)
 
 ```powershell
@@ -15,10 +18,16 @@ Le dossier à publier est **`dist/`** (son contenu, pas le dossier lui-même) :
 
 ## 2. Préparer le dataset TrueNAS
 
-Créer un dataset, par exemple `tank/apps/ergosculpt`, avec :
+Créer le dataset `Pool1/AppData/ErgoSculpt3D`, puis en SSH sur TrueNAS :
+
+```bash
+mkdir -p /mnt/Pool1/AppData/ErgoSculpt3D/www
+```
+
+Arborescence attendue :
 
 ```text
-/mnt/tank/apps/ergosculpt/
+/mnt/Pool1/AppData/ErgoSculpt3D/
 ├── www/            ← contenu de dist/
 └── nginx.conf      ← deploy/truenas/nginx.conf
 ```
@@ -26,14 +35,14 @@ Créer un dataset, par exemple `tank/apps/ergosculpt`, avec :
 Copie depuis Windows (SSH activé sur TrueNAS) :
 
 ```powershell
-scp -r .\dist\* admin@truenas:/mnt/tank/apps/ergosculpt/www/
-scp .\deploy\truenas\nginx.conf admin@truenas:/mnt/tank/apps/ergosculpt/nginx.conf
+scp -r .\dist\* admin@truenas:/mnt/Pool1/AppData/ErgoSculpt3D/www/
+scp .\deploy\truenas\nginx.conf admin@truenas:/mnt/Pool1/AppData/ErgoSculpt3D/nginx.conf
 ```
 
-Puis, en SSH sur TrueNAS :
+Puis :
 
 ```bash
-chmod -R a+rX /mnt/tank/apps/ergosculpt
+chmod -R a+rX /mnt/Pool1/AppData/ErgoSculpt3D
 ```
 
 > Si le dataset a des ACL restrictives : Dataset → **Edit Permissions** → mode `755`,
@@ -41,13 +50,12 @@ chmod -R a+rX /mnt/tank/apps/ergosculpt
 
 ## 3. Créer l'application
 
-TrueNAS SCALE 24.10+ (Apps sous Docker) : **Apps → Discover → ⋮ → Install via YAML**
-(selon la version : *Custom App → Install via YAML*).
+TrueNAS SCALE 25.10 : **Apps → Discover → Custom App** (selon la version : menu ⋮ →
+*Install via YAML*).
 
-Colle le contenu de [`docker-compose.yml`](./docker-compose.yml) après avoir remplacé :
-
-- `/mnt/tank/apps/ergosculpt` par ton chemin réel ;
-- `8088` par un port libre sur TrueNAS.
+Coller le contenu de [`docker-compose.yml`](./docker-compose.yml). Les chemins sont déjà
+ceux de `Pool1/AppData/ErgoSculpt3D` ; seul le port `8088` est à ajuster s'il est déjà
+pris (l'interface TrueNAS occupe 80 et 443).
 
 Puis **Install**. Le conteneur `nginx:stable-alpine` sert `www/` en lecture seule avec
 `nginx.conf`.
@@ -71,12 +79,13 @@ Ouvrir `http://<ip-truenas>:8088/` depuis un autre poste du réseau.
 
 ```powershell
 node node_modules/vite/bin/vite.js build
-scp -r .\dist\* admin@truenas:/mnt/tank/apps/ergosculpt/www/
+scp -r .\dist\* admin@truenas:/mnt/Pool1/AppData/ErgoSculpt3D/www/
 ```
 
-Supprimer d'abord l'ancien contenu (`rm -rf www/*` côté TrueNAS) pour ne pas accumuler
-les anciens `assets/index-*.js`. Aucun redémarrage du conteneur n'est nécessaire : le
-montage est direct. `index.html` est servi en `no-cache`, les assets hachés en cache long.
+Supprimer d'abord l'ancien contenu (`rm -rf /mnt/Pool1/AppData/ErgoSculpt3D/www/*` côté
+TrueNAS) pour ne pas accumuler les anciens `assets/index-*.js`. Aucun redémarrage du
+conteneur n'est nécessaire : le montage est direct. `index.html` est servi en `no-cache`,
+les assets hachés en cache long.
 
 ## 6. Limites de ce test
 
