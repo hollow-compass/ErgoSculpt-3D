@@ -12,7 +12,7 @@
 - **Mode `1 pièce (direct) | 2 moitiés à coller` (coupe et pose à plat proposées; à vérifier dans le slicer)** :
   - **Coupe longitudinale + goupilles d’alignement Ø 6 mm** proposée sur les outils manuels coplanaires (2 extrémités + milieu, **4ᵉ goupille dans la base de la Canne J-Hook** ; logements percés dans les deux plans de joint : aucun sens de montage possible). Les goupilles font **2 × la profondeur du logement − 1 mm** (9 mm pour un logement de 5 mm) : ce jeu axial laisse les 2 faces de collage se plaquer, sans jour visible.
   - **Coupe transversale + goupille cannelée 45°** proposée sur certains modèles de révolution.
-  - Conservation automatique en 1 pièce sur les modèles déjà optimaux (*Berceau Sous-Occipital* et rouleaux vissés TPU).
+  - Conservation automatique **sans découpe en 2 moitiés** sur les modèles déjà optimaux (*Berceau Sous-Occipital* — corps + 2 embouts TPU vissés — et rouleaux vissés TPU).
 - **Réglages rapides** :
   - *Arrondi des points de contact* sur 3 crans (`Large & Doux` · `Équilibré` · `Ciblé & Ferme`)
   - *Gabarit anatomique* sur 3 crans (`Compact (S)` · `Standard (M)` · `Large (L)`)

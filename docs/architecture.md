@@ -70,6 +70,10 @@ scripts/*.cjs         icône, codemap, release, nettoyage, audit (Node natif)
   du `.STL`. `src/license/models.js` est l'unique source : interface, exports et
   documentation lisent le même texte, en quatre langues. Le code reste
   propriétaire (`LICENSE`).
+- **Nuque / auto-massage** : seul modèle **sans option monobloc**. `isScrewOnlyModel()`
+  (`src/data/zones.js`) force les embouts TPU vissés, `enforceAssemblyMode()`
+  (`src/app.js`) verrouille aussi un réglage persisté. Ne pas réintroduire le monobloc :
+  un appui rigide direct est mal toléré (vertiges, nausées).
 - **Noms de fichiers** : `fileSlug(texteFR)` = `t()` puis translittération ASCII,
   ≤ 48 caractères, séparateurs propres.
 
