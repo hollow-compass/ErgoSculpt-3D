@@ -579,7 +579,7 @@ import { setGeometryMaterial } from './geometry/material.js';
       if (btn3mf) {
         btn3mf.disabled = !allValid;
         btn3mf.className = allValid
-          ? 'py-3 px-3.5 rounded-xl bg-gradient-to-r from-brand-500 to-brand-600 hover:from-brand-400 hover:to-brand-500 active:scale-[0.99] text-white shadow-lg shadow-brand-900/40 transition-all flex items-center justify-center gap-2.5 text-left cursor-pointer'
+          ? 'py-3 px-3.5 rounded-xl bg-linear-to-r from-brand-500 to-brand-600 hover:from-brand-400 hover:to-brand-500 active:scale-[0.99] text-white shadow-lg shadow-brand-900/40 transition-all flex items-center justify-center gap-2.5 text-left cursor-pointer'
           : 'py-3 px-3.5 rounded-xl bg-slate-800/60 text-slate-400 border border-slate-700/80 opacity-60 cursor-not-allowed transition-all flex items-center justify-center gap-2.5 text-left';
       }
 
@@ -690,8 +690,8 @@ import { setGeometryMaterial } from './geometry/material.js';
           const isTpu = u.materialRole === 'tpu';
           const dims = formatUnitSize(u);
           const matTag = isTpu
-            ? '<span class="px-1.5 py-0.5 rounded text-[10px] font-bold bg-clay-400/20 text-clay-600 dark:text-clay-400 shrink-0">TPU 95A</span>'
-            : `<span class="px-1.5 py-0.5 rounded text-[10px] font-bold bg-slate-200/80 dark:bg-slate-700 text-slate-700 dark:text-slate-200 shrink-0">${escapeXml(rigidMatLabel)}</span>`;
+            ? '<span class="px-1.5 py-0.5 rounded-sm text-[10px] font-bold bg-clay-400/20 text-clay-600 dark:text-clay-400 shrink-0">TPU 95A</span>'
+            : `<span class="px-1.5 py-0.5 rounded-sm text-[10px] font-bold bg-slate-200/80 dark:bg-slate-700 text-slate-700 dark:text-slate-200 shrink-0">${escapeXml(rigidMatLabel)}</span>`;
           return `
             <button type="button" data-action="confirmSingleUnitStlExport" data-value="${idx}" class="flex items-center justify-between gap-2 px-3 py-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-700 hover:border-brand-400 dark:hover:border-brand-500 text-left transition-colors cursor-pointer group">
               <div class="min-w-0">
@@ -3018,7 +3018,7 @@ import { setGeometryMaterial } from './geometry/material.js';
           return `
             <button type="button" data-action="selectZone" data-value="${z.id}" class="flex items-center gap-2.5 p-2.5 rounded-xl border text-left transition-all cursor-pointer ${
               active
-                ? 'bg-brand-50 dark:bg-brand-900/50 border-brand-500 text-brand-900 dark:text-brand-100 shadow-sm'
+                ? 'bg-brand-50 dark:bg-brand-900/50 border-brand-500 text-brand-900 dark:text-brand-100 shadow-xs'
                 : 'bg-white dark:bg-slate-800/80 border-slate-200/80 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:border-slate-300 dark:hover:border-slate-600 hover:bg-slate-50 dark:hover:bg-slate-800'
             }">
               <div class="w-8 h-8 rounded-lg flex items-center justify-center shrink-0 ${
@@ -3045,15 +3045,15 @@ import { setGeometryMaterial } from './geometry/material.js';
       const pillCanvas = document.getElementById('mode-pill-canvas');
 
       if (state.mode === 'self') {
-        btnSelf.className = 'flex flex-col items-center justify-center text-center p-3 rounded-lg transition-all bg-white dark:bg-slate-900 text-slate-900 dark:text-white shadow-sm border border-brand-500/40 cursor-pointer';
+        btnSelf.className = 'flex flex-col items-center justify-center text-center p-3 rounded-lg transition-all bg-white dark:bg-slate-900 text-slate-900 dark:text-white shadow-xs border border-brand-500/40 cursor-pointer';
         btnPartner.className = 'flex flex-col items-center justify-center text-center p-3 rounded-lg transition-all text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white cursor-pointer';
         pillCanvas.textContent = 'Mode Auto-Massage';
-        pillCanvas.className = 'px-2.5 py-1 rounded-lg bg-brand-600/90 backdrop-blur-sm text-[11px] font-semibold text-white shadow-sm';
+        pillCanvas.className = 'px-2.5 py-1 rounded-lg bg-brand-600/90 backdrop-blur-xs text-[11px] font-semibold text-white shadow-xs';
       } else {
-        btnPartner.className = 'flex flex-col items-center justify-center text-center p-3 rounded-lg transition-all bg-white dark:bg-slate-900 text-slate-900 dark:text-white shadow-sm border border-clay-500/40 cursor-pointer';
+        btnPartner.className = 'flex flex-col items-center justify-center text-center p-3 rounded-lg transition-all bg-white dark:bg-slate-900 text-slate-900 dark:text-white shadow-xs border border-clay-500/40 cursor-pointer';
         btnSelf.className = 'flex flex-col items-center justify-center text-center p-3 rounded-lg transition-all text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white cursor-pointer';
         pillCanvas.textContent = 'Mode Par un proche';
-        pillCanvas.className = 'px-2.5 py-1 rounded-lg bg-clay-500/90 backdrop-blur-sm text-[11px] font-semibold text-white shadow-sm';
+        pillCanvas.className = 'px-2.5 py-1 rounded-lg bg-clay-500/90 backdrop-blur-xs text-[11px] font-semibold text-white shadow-xs';
       }
 
       const activeMat = profile.materials[0];
@@ -3159,7 +3159,7 @@ import { setGeometryMaterial } from './geometry/material.js';
       const splitKind = isSplitRequested ? getEffectiveSplitKind() : 'none';
       const isSplitActive = splitKind !== 'none';
       const canExplode = isScrewed || isSplitActive;
-      const activeCls = 'px-3 py-2 rounded-lg text-xs font-bold transition-all bg-white dark:bg-slate-900 text-slate-900 dark:text-white shadow-sm cursor-pointer';
+      const activeCls = 'px-3 py-2 rounded-lg text-xs font-bold transition-all bg-white dark:bg-slate-900 text-slate-900 dark:text-white shadow-xs cursor-pointer';
       const inactiveCls = 'px-3 py-2 rounded-lg text-xs font-bold transition-all text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white cursor-pointer';
 
       const btnGroup = document.getElementById('assembly-mode-buttons');
@@ -3230,7 +3230,7 @@ import { setGeometryMaterial } from './geometry/material.js';
         rigidSpecEl.textContent = `${rigidMat} • ${profile.perimeters || 4} parois • 0,16–0,20 mm`;
       }
 
-      const expActive = 'inline-flex items-center gap-1 px-2.5 py-1 rounded-md text-xs font-semibold transition-all bg-white dark:bg-slate-700 text-slate-900 dark:text-white shadow-sm cursor-pointer';
+      const expActive = 'inline-flex items-center gap-1 px-2.5 py-1 rounded-md text-xs font-semibold transition-all bg-white dark:bg-slate-700 text-slate-900 dark:text-white shadow-xs cursor-pointer';
       const expInactive = 'inline-flex items-center gap-1 px-2.5 py-1 rounded-md text-xs font-semibold transition-all text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white cursor-pointer';
       const btnPoseUsage = document.getElementById('btn-pose-usage');
       const btnPosePrint = document.getElementById('btn-pose-print');
@@ -3294,7 +3294,7 @@ import { setGeometryMaterial } from './geometry/material.js';
       }
       const btnSolid = document.getElementById('btn-view-solid');
       const btnWire = document.getElementById('btn-view-wireframe');
-      const activeCls = 'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-semibold transition-all bg-white dark:bg-slate-700 text-slate-900 dark:text-white shadow-sm cursor-pointer';
+      const activeCls = 'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-semibold transition-all bg-white dark:bg-slate-700 text-slate-900 dark:text-white shadow-xs cursor-pointer';
       const inactiveCls = 'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-semibold transition-all text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white cursor-pointer';
 
       if (btnSolid) {
@@ -3366,7 +3366,7 @@ import { setGeometryMaterial } from './geometry/material.js';
       const viewConcept = document.getElementById('view-concept');
       const tabStudio = document.getElementById('tab-studio');
       const tabConcept = document.getElementById('tab-concept');
-      const activeTabCls = 'px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all bg-white dark:bg-slate-900 text-slate-900 dark:text-white shadow-sm';
+      const activeTabCls = 'px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all bg-white dark:bg-slate-900 text-slate-900 dark:text-white shadow-xs';
       const inactiveTabCls = 'px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white';
 
       if (tab === 'studio') {
@@ -3524,16 +3524,16 @@ import { setGeometryMaterial } from './geometry/material.js';
         return `
           <button type="button" data-action="selectSlicer" data-value="${s.id}" class="flex items-center gap-3 p-3 rounded-2xl border text-left transition-all cursor-pointer ${
             active
-              ? 'bg-brand-50/90 dark:bg-brand-900/40 border-brand-500 ring-1 ring-brand-500/30 shadow-sm'
+              ? 'bg-brand-50/90 dark:bg-brand-900/40 border-brand-500 ring-1 ring-brand-500/30 shadow-xs'
               : 'bg-white dark:bg-slate-800/80 border-slate-200/90 dark:border-slate-700 hover:border-slate-300 dark:hover:border-slate-600 hover:bg-slate-50 dark:hover:bg-slate-800'
           }">
-            <div class="w-10 h-10 rounded-xl ${s.accent} text-white font-extrabold text-xs flex items-center justify-center shrink-0 shadow-sm">
+            <div class="w-10 h-10 rounded-xl ${s.accent} text-white font-extrabold text-xs flex items-center justify-center shrink-0 shadow-xs">
               ${s.shortCode}
             </div>
             <div class="min-w-0 flex-1">
               <div class="flex items-center justify-between gap-1.5">
                 <span class="text-xs sm:text-sm font-bold text-slate-900 dark:text-white truncate">${t(s.name)}</span>
-                <span class="text-[10px] font-semibold px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-700 text-slate-600 dark:text-slate-200 shrink-0">${t(s.badge)}</span>
+                <span class="text-[10px] font-semibold px-1.5 py-0.5 rounded-sm bg-slate-100 dark:bg-slate-700 text-slate-600 dark:text-slate-200 shrink-0">${t(s.badge)}</span>
               </div>
               <p class="text-[11px] text-slate-500 dark:text-slate-400 truncate mt-0.5">${t(s.printers)}</p>
             </div>
