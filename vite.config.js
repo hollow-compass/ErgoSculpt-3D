@@ -47,8 +47,10 @@ export default defineConfig({
   build: {
     rollupOptions: {
       output: {
-        manualChunks: {
-          three: ['three'],
+        // Rolldown (Vite 8) n'accepte plus la forme objet : le chunk `three` est
+        // isolé par prédicat pour rester hors du chunk applicatif.
+        manualChunks(id) {
+          return id.includes('node_modules/three') ? 'three' : undefined;
         },
       },
     },
