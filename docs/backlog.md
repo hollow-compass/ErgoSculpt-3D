@@ -33,11 +33,11 @@ Ce fichier est la file d'attente opérationnelle. La feuille de route
 
 | ID | Élément | Pourquoi | État | Prêt quand / bloqué par | Effort |
 |---|---|---|---|---|---|
-| B11 | **Migration `three` 0.128 → r18x** | version de 2021 ; bloque les évolutions 3D | 🔜 | branche isolée, captures avant/après, 61 tests | L |
+| B11 | **Migration `three` 0.128 → r18x** | version de 2021 ; bloque les évolutions 3D | 🔜 | branche isolée, captures avant/après, 67 tests | L |
 | B12 | **Budget bundle** (1,21 Mo → 800 Ko) | temps de chargement web | 🔜 | après B11 (tree-shaking three) | M |
 | B13 | **Lighthouse performance** | seul score non mesuré (CLI absent hors ligne) | 🔜 | accès réseau ou CLI installé | S |
 | B14 | **Runbook incident + rollback** | release reproductible sans improvisation | 🔜 | rédaction depuis les scripts existants | S |
-| B15 | **Veille dépendances trimestrielle** | `release-check --deps`, CVE | 💤 | prochaine revue | S |
+| B15 | **Veille dépendances trimestrielle** | `release-check --deps` (obsolescence + CVE) | 💤 | prochaine revue | S |
 
 ## P2 — Produit
 

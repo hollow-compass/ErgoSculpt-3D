@@ -92,6 +92,7 @@ node --test                                      # Tests unitaires (67)
 node node_modules/electron-builder/out/cli/cli.js --win portable  # exe portable
 node scripts/clean-release.cjs                   # Prépare release/ (docs, SHA-256, settings/)
 node scripts/release-check.cjs --web --i18n --strict  # Contrôles avant/après build
+node scripts/release-check.cjs --deps            # Veille dépendances (versions + CVE, avertissements)
 node scripts/audit-final.cjs                     # Rapport d'audit (docs/audit-final-<version>.md)
 node scripts/generate-codemap.cjs                # Régénère codemap.md
 ```

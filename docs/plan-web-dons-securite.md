@@ -46,7 +46,7 @@ calculés dans le navigateur, sans backend, sans compte, sans upload.
 | C.2 — en-têtes, consentement, légal | T13, T16, T18–T22 | v2.9.0 | en attente hébergeur / domaine |
 | B — dons | T7–T10 | **v2.8.0** | ✅ livré (URL PayPal à fournir) |
 | D — socle | T23, T24 | v2.10.0 | à faire |
-| T15 (`--deps`) | reste de T15 | — | à faire avec le lot D |
+| T15 (`--deps`) | reste de T15 | **v3.3.0** | ✅ livré |
 
 
 
@@ -144,9 +144,9 @@ calculés dans le navigateur, sans backend, sans compte, sans upload.
 - `webRequest.onBeforeRequest` : bloquer toute requête hors `file://` (garantit « 100 % hors-ligne »).
 - **Recette** : app démarre, exports et `settings.json` OK, clic sur le lien Dons → navigateur système, onglet Réseau des DevTools vide.
 
-### T15. `release-check` : deux nouveaux modes — `--web` ✅ v2.6.0, `--deps` à faire
+### T15. `release-check` : deux nouveaux modes — `--web` ✅ v2.6.0, `--deps` ✅ v3.3.0
 - `--web` : meta CSP présente, `_headers`, `security.txt`, zéro `on*=` inline, zéro `http://` dans les bundles, zéro `eval(`/`new Function`.
-- `--deps` : `npm.cmd outdated --json` + `npm.cmd audit --omit=dev --json` (npm bloqué en direct sous PowerShell, mais `npm.cmd` fonctionne via `spawnSync`), avec liste d'exceptions justifiées.
+- `--deps` : `npm.cmd outdated --json` + `npm.cmd audit --omit=dev --json` (npm bloqué en direct sous PowerShell, mais `npm.cmd` fonctionne via `spawnSync`). Versions en retard et montées disponibles → **avertissements** ; vulnérabilités critiques/élevées → **échec** ; poste hors ligne → contrôle ignoré (avertissement, code retour inchangé).
 - **Recette** : les deux modes échouent volontairement quand on retire un artefact, puis passent une fois rétabli.
 
 ### T16. Légal & RGPD — éditeur **particulier**

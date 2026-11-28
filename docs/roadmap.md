@@ -311,4 +311,4 @@ fragment (titre et phrase), ce qui conserve gras, couleurs et `<code>`.
 - [x] Configuration **TrueNAS SCALE** dans `deploy/truenas/` : compose nginx, en-têtes, cache, procédure de mise à jour.
 - [ ] Déploiement effectif sur `Pool1/AppData/ErgoSculpt3D` + recette LAN (console, exports, licence, langues, en-têtes).
 - [ ] TLS, domaine, HSTS, mentions légales et RGPD : dépendent de l'hébergeur, du domaine et de l'éditeur.
-- [ ] Impression réelle du pont de 12,6 mm des empreintes de patins (phase 8.1).
+- [x] Impression réelle du pont de 12,6 mm des empreintes de patins (phase 8.1) — test du 28/11 concluant, voir §8.1 et backlog B1.

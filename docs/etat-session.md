@@ -39,17 +39,10 @@ file d'attente, [`backlog.md`](./backlog.md) ; pour le code, `codemap.md`.
 ### v3.1.1 — Licence visible + notes fusionnées
 - Pastille `CC BY-NC-SA` dans l'en-tête, ligne de licence dans les modales `.STL` / `.3MF`,
   encadré sous les boutons d'export ; modale accessible (focus piégé, `Échap`).
-- Les **24 notes de version** sont fusionnées dans **`RELEASE_NOTES.md`** (sections
-  `## v<semver>`, plus récente en tête). Plus aucun `RELEASE_NOTES_v*.md`.
+- Les **notes de version** sont fusionnées dans **`RELEASE_NOTES.md`** (sections
+  `## v<semver>`, plus récente en tête ; 24 sections à la v3.1.1, 27 aujourd'hui).
+  Plus aucun `RELEASE_NOTES_v*.md`.
 - `release-check`, `audit-final`, `clean-release`, README, AGENTS, plans alignés.
-
-### v3.3.0 — Texture retirée (lisse uniquement)
-- Curseur **Texture de surface** et crans `Lisse` / `Texturée` **supprimés** : la texture
-  imprimée n'était pas viable.
-- Géométrie **toujours lisse** : ondulations retirées du tube, des embouts TPU et des
-  manchons ; cannelures et nervure dorsale conservées.
-- Ancien réglage `texture` ignoré ; clés i18n mortes supprimées ; test de non-régression
-  `tests/texture-removed.test.js`.
 
 ### v3.2.0 — Nuque : TPU obligatoire et mode d'emploi
 - **Retour d'impression** : les 4 logements de patins et le pont de 12,6 mm sont
@@ -63,6 +56,14 @@ file d'attente, [`backlog.md`](./backlog.md) ; pour le code, `codemap.md`.
   ou serviette sans patins ; arrêt immédiat en cas de vertige, nausée ou douleur.
 - Précaution générale **« Écoutez votre corps »** ajoutée.
 - Tests dédiés : `tests/neck.test.js` (3 tests).
+
+### v3.3.0 — Texture retirée (lisse uniquement)
+- Curseur **Texture de surface** et crans `Lisse` / `Texturée` **supprimés** : la texture
+  imprimée n'était pas viable.
+- Géométrie **toujours lisse** : ondulations retirées du tube, des embouts TPU et des
+  manchons ; cannelures et nervure dorsale conservées.
+- Ancien réglage `texture` ignoré ; clés i18n mortes supprimées ; test de non-régression
+  `tests/texture-removed.test.js`.
 
 ### Documentation et hébergement
 - **`deploy/truenas/`** : compose nginx + `nginx.conf` + procédure, chemins
