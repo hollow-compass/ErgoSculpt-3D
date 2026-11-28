@@ -41,7 +41,7 @@ incidents et le retour arrière, [`runbook.md`](./runbook.md).
 - Pastille `CC BY-NC-SA` dans l'en-tête, ligne de licence dans les modales `.STL` / `.3MF`,
   encadré sous les boutons d'export ; modale accessible (focus piégé, `Échap`).
 - Les **notes de version** sont fusionnées dans **`RELEASE_NOTES.md`** (sections
-  `## v<semver>`, plus récente en tête ; 24 sections à la v3.1.1, 27 aujourd'hui).
+  `## v<semver>`, plus récente en tête ; 30 sections aujourd'hui).
   Plus aucun `RELEASE_NOTES_v*.md`.
 - `release-check`, `audit-final`, `clean-release`, README, AGENTS, plans alignés.
 
@@ -136,7 +136,7 @@ incidents et le retour arrière, [`runbook.md`](./runbook.md).
 
 ### Dette technique
 - ~~Migration `three` 0.128 → r18x~~ : faite (0.187) sur branche dédiée, à livrer en 3.4.0.
-- Budget bundle : tree-shaking puis polices réduites (1,26 → **1,10 Mo**, polices 118 Ko) ; cible 800 Ko abandonnée.
+- Budget bundle : tree-shaking puis polices réduites (polices 118 Ko) ; total **1,18 Mo** avec la page de présentation, cible 800 Ko abandonnée.
 - Lighthouse : accessibilité / bonnes pratiques / SEO à 1,0 ; performance toujours non mesurée.
 - Runbook incident/rollback : rédigé ([`runbook.md`](./runbook.md)).
 

@@ -16,18 +16,20 @@
 ## What it is
 Electron portable app generating 3D print assets (.STL/.3MF) for "bien-être / détente musculaire" accessories; 6 zones (neck, shoulders, lumbar, foot, forearm, legs) x 2 modes (self / partner).
 
+The same UI ships twice: `app/index.html` is the application (loaded by Electron from `dist/app/index.html`), and the repository-root `index.html` is the static presentation page served at `/` (`src/landing/main.js`), with a two-entry Vite build (`main` → `/`, `app` → `/app/`). Shared code stays in `src/`; the presentation only links to it.
+
 ## Run commands (invoke `node` directly — `npm` is blocked by the PowerShell execution policy here)
-- `node --test` — tests (**67** ; `src/export/*` dont le planificateur de plateau et l'analyseur d'auto-intersection, `src/data/zones.js`, les générateurs de `src/geometry/*` ré-exportés par `src/app.js`, les unités mm/in, les slugs de fichiers, les empreintes du berceau, la licence des modèles, et une regex sur `electron/main.cjs`).
+- `node --test` — tests (**74** ; `src/export/*` dont le planificateur de plateau et l'analyseur d'auto-intersection, `src/data/zones.js`, les générateurs de `src/geometry/*` ré-exportés par `src/app.js`, les unités mm/in, les slugs de fichiers, les empreintes du berceau, le verrou nuque, la non-régression texture, la sélection de langue, la licence des modèles, et une regex sur `electron/main.cjs`).
 - `node scripts/audit-final.cjs` — **rapport d'audit en lecture seule** : écrit `docs/audit-final-<version>.md` (versions en lockstep, arborescence, liens `.md`, encodage, restes de debug, bundle, tags Git, livrable). Sort en erreur s'il reste un point rouge.
 - `node scripts/generate-codemap.cjs` — regenerate `codemap.md` (navigation index; run after structural edits).
 - Curated overrides live in `codemap.config.json` (roles, anchor table, invariants) — the engine re-locates every anchor on each run, so the map cannot silently drift.
 - `node node_modules/vite/bin/vite.js` — dev server (port 5173).
-- `node node_modules/vite/bin/vite.js build` — production build into `dist/` (chunks: `index-*.js`, `index-*.css`, `three-*.js`).
+- `node node_modules/vite/bin/vite.js build` — production build into `dist/` (chunks: `main-*.js` / `main-*.css` for the presentation, `app-*.js` / `app-*.css` plus the shared `three-*.js`, `fonts-*.css`).
 - `node scripts/generate-icon.cjs` — regenerate `build/icon.png`, `public/icon.png`, `build/icon.ico`.
 - `node node_modules/electron-builder/out/cli/cli.js --win portable` — build `release/ErgoSculpt-3D-v<version>-Portable.exe` (needs fresh `dist/`).
 - `node scripts/clean-release.cjs` — finalize `release/` (copies `CHANGELOG.md`, `RELEASE_NOTES.md` and the licence files at the root of `release/`, writes `SHA256SUMS.txt`, and `docs/*` — dont `roadmap.md` — into `release/documentation/`, which never receives a second copy of the changelog or the release notes; preserves existing `settings/`).
-- `node scripts/release-check.cjs` — **run before and after every rebuild**: version lockstep (package.json / changelog / index.html / README / notes), `package-lock.json` + cohérence de la version d'Electron, script syntax, `codemap.md` freshness, stray temp files (`--fix` deletes them), `dist/` freshness (toutes les sources de `src/`), and the test suite (`--no-tests` to skip). Add `--release` after packaging to also verify the exe name/size and `release/documentation/`; add `--web` to verify the web bundle (strict CSP, zero inline `on*=`, relative asset paths, no `eval`, no external URL); add `--i18n` to validate the dictionaries (`src/i18n/en|es|de.js`), the `<html lang>`, the absence of locale read from the URL and of hard-coded decimal separators; add `--deps` for the quarterly dependency review (`npm outdated` + `npm audit --omit=dev`, warnings only, ignored offline). Wired into `build:exe` on both sides of the build.
-- `node scripts/check-lan.cjs http://<hote>:8088` — recette LAN en lecture seule (16 contrôles : en-têtes de sécurité, CSP, cache, gzip, 404 réels, assets référencés). Code de sortie 1 si un contrôle échoue.
+- `node scripts/release-check.cjs` — **run before and after every rebuild**: version lockstep (package.json / changelog / index.html / README / notes), `package-lock.json` + cohérence de la version d'Electron, script syntax, `codemap.md` freshness, stray temp files (`--fix` deletes them), `dist/` freshness (toutes les sources de `src/`), and the test suite (`--no-tests` to skip). Add `--release` after packaging to also verify the exe name/size and `release/documentation/`; add `--web` to verify the web bundle (strict CSP, zero inline `on*=`, relative asset paths, no `eval`, no external URL); add `--i18n` to validate the dictionaries (`src/i18n/en|es|de.js`), the `<html lang>`, the absence of locale read from the URL and of hard-coded decimal separators; add `--deps` for the quarterly dependency review (`npm outdated` + `npm audit --omit=dev`, warnings only, ignored offline); add `--strict` so every literal passed to `t()` must exist in the three dictionaries. Wired into `build:exe` on both sides of the build.
+- `node scripts/check-lan.cjs http://<hote>:8088` — recette LAN en lecture seule (19 contrôles : en-têtes de sécurité, CSP, cache, gzip, 404 réels, assets référencés, page `/app/`). Code de sortie 1 si un contrôle échoue.
 
 ## Current state — read before changing behaviour
 `docs/etat-session.md` records the delivered version, the decisions not to reopen, the open
@@ -35,7 +37,7 @@ items and the exact release order. `docs/backlog.md` holds the prioritised queue
 holds the history. Update the handoff file at the end of any session that changes direction.
 
 ## Version bumps (per release, in lockstep)
-`package.json` → `src/changelog.js` → `CHANGELOG.md` → new section at the top of `RELEASE_NOTES.md` → `<title>` of `index.html` (fallback title; the runtime title is set by `renderChangelog()` and `BrowserWindow.title`). Then run the build pipeline; `dist/` should be regenerated (hashes change when version changes).
+`package.json` → `src/changelog.js` → `CHANGELOG.md` → new section at the top of `RELEASE_NOTES.md` → `<title>` of `app/index.html` (the version-bearing fallback title; the runtime title is set by `renderChangelog()` and `BrowserWindow.title`; the presentation page title has no version). Then run the build pipeline; `dist/` should be regenerated (hashes change when version changes).
 
 `node scripts/release-check.cjs` must be green **before** the build (docs, scripts, temp files, tests) and again with `--release --no-tests` after `scripts/clean-release.cjs` (exe + `release/documentation/`). It fails on any divergence, so a forgotten doc is caught at build time instead of at release time.
 

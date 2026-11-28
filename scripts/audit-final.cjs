@@ -213,7 +213,6 @@ try {
   // le rendrait obsolète à chaque exécution. Il reste visible dans la console.
   const last = git(['log', '-1', '--format=%h %s']).trim();
   console.log(`  · dernier commit : ${last}`);
-  pass('Git', 'arbre propre');
 
   const tags = git(['tag', '--list']).split('\n').filter(Boolean);
   const recent = [...read('CHANGELOG.md').matchAll(/^## \[(\d+\.\d+\.\d+)\]/gm)]

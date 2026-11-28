@@ -13,7 +13,9 @@ Interface en français par défaut, traduite en anglais, espagnol et allemand.
 ## Modules
 
 ```
-index.html            DOM complet (UI, modales, id contractuels)
+app/index.html        DOM de l'application (UI, modales, id contractuels)
+index.html            page de présentation statique servie à `/`
+src/landing/main.js   présentation : i18n, choix de langue partagé, liens exe
 src/bootstrap.js      démarrage : monte l'i18n puis importe app.js
 src/app.js            état, thème, sécurité, scène Three.js, rebuild3DModel(),
                       12 branches de géométrie, exports, modales
@@ -29,8 +31,13 @@ src/i18n/index.js     t(), translateTree(), watchTranslations(), fmtNum(),
 src/i18n/{en,es,de}.js dictionnaires — la clé EST le texte français exact
 src/i18n/{units,slug}.js unités d'affichage (mm/in) et slug ASCII des fichiers
 electron/main.cjs     fenêtre, CSP, navigation verrouillée, sauvegarde settings
-scripts/*.cjs         icône, codemap, release, nettoyage, audit (Node natif)
+scripts/*.cjs         icône, codemap, release, nettoyage, audit, recette LAN
+deploy/truenas/       compose nginx + conf + procédure pour l'hébergement local
 ```
+
+Le build Vite a **deux entrées** : `index.html` (présentation, chunk `main-*`) et
+`app/index.html` (application, chunk `app-*` partageant `three-*`). L'exe Electron charge
+`dist/app/index.html` ; rien du bundle ne dépend de la racine.
 
 ## Flux d'un export
 
@@ -92,7 +99,7 @@ scripts/*.cjs         icône, codemap, release, nettoyage, audit (Node natif)
 
 | Commande | Rôle |
 | --- | --- |
-| `node --test` | tests unitaires (67) : export, plateau, i18n, unités, slug, licence |
+| `node --test` | tests unitaires (74) : export, plateau, auto-intersection, i18n et langues, unités, slug, nuque, empreintes, licence |
 | `node scripts/release-check.cjs` | syntaxe, versions, codemap, tests (CSP et bundle web avec `--web`) |
 | `node scripts/release-check.cjs --release` | exe, documentation, notes |
 | `node scripts/release-check.cjs --i18n --strict` | chaque littéral `t()` présent dans les 3 dictionnaires |
@@ -102,7 +109,7 @@ scripts/*.cjs         icône, codemap, release, nettoyage, audit (Node natif)
 ## Construction
 
 ```
-vite build            → dist/ (index-*.js, index-*.css, three-*.js, polices)
+vite build            → dist/ (main-*.js|css, app-*.js|css, three-*.js, fonts-*.css, polices)
 electron-builder      → release/ErgoSculpt-3D-v<version>-Portable.exe
 clean-release.cjs     → documentation/, SHA256SUMS.txt, settings/ préservé
 ```

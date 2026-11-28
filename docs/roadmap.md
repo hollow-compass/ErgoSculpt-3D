@@ -224,12 +224,12 @@ Ce document suit les évolutions d'**ErgoSculpt 3D** jusqu'à la version **v3.3.
 - [x] Lighthouse accessibilité **1,00**, bonnes pratiques **1,00**, SEO **1,00** (clair et sombre).
 - [x] Matrice Chromium **48 états** (4 langues × 6 zones × 2 modes), 0 erreur console ; Edge rend le modèle.
 - [ ] HSTS / TLS / SSL Labs A+ : dépend de l'hébergeur et du domaine.
-- [ ] Lighthouse performance : non mesuré hors ligne ; bundle **1,21 Mo** (three.js), au-dessus du budget 800 Ko.
+- [ ] Lighthouse performance : non mesuré hors ligne ; bundle ramené à **1,18 Mo** en 3.5.x (three.js 0,187 + polices réduites), cible 800 Ko abandonnée.
 - [ ] Firefox bureau et Safari : Firefox headless sans WebGL, Safari non testable sous Windows.
-- [ ] Runbook d'incident et procédure de rollback écrits.
+- [x] Runbook d'incident et procédure de rollback écrits ([`runbook.md`](./runbook.md)).
 
 ### 7.6 Livrable
-- [x] `scripts/audit-final.cjs` → `docs/audit-final-<version>.md` : dernier rapport **v3.3.0**, 0 erreur, 0 avertissement.
+- [x] `scripts/audit-final.cjs` → `docs/audit-final-<version>.md` : dernier rapport **v3.5.1**, 0 erreur, 0 avertissement.
 
 ---
 
@@ -311,3 +311,47 @@ fragment (titre et phrase), ce qui conserve gras, couleurs et `<code>`.
 - [ ] Déploiement effectif sur `Pool1/AppData/ErgoSculpt3D` + recette LAN (console, exports, licence, langues, en-têtes).
 - [ ] TLS, domaine, HSTS, mentions légales et RGPD : dépendent de l'hébergeur, du domaine et de l'éditeur.
 - [x] Impression réelle du pont de 12,6 mm des empreintes de patins (phase 8.1) — test du 28/11 concluant, voir §8.1 et backlog B1.
+
+---
+
+## 10. Matière, dépendances et publication web (v3.2.0 → v3.5.1) ✅
+
+> Détail par version : [`CHANGELOG.md`](../CHANGELOG.md) et [`RELEASE_NOTES.md`](../RELEASE_NOTES.md).
+> Points ouverts correspondants : [`backlog.md`](./backlog.md) (B3, B10, B27, B29).
+
+### 10.1 Nuque : contact souple obligatoire (v3.2.0)
+- [x] Test d'impression du 28/11 : les 4 logements de patins et le pont de 12,6 mm sont conformes.
+- [x] L'appui rigide direct provoque des **nausées** : le berceau sous-occipital (`neck` / `self`) devient le seul modèle **sans option monobloc**.
+- [x] `isScrewOnlyModel()` (`src/data/zones.js`) et `enforceAssemblyMode()` (`src/app.js`) forcent les **embouts TPU vissés** ; le sélecteur est remplacé par « Contact souple obligatoire » et le choix précédent est restauré en quittant le modèle.
+- [x] Deux modes d'emploi selon l'option empreintes (sol dur lisse avec patins / tapis ou serviette sans patins) et précaution générale « Écoutez votre corps ».
+- [ ] Retest complet en TPU et surface lisse : **bloqué** faute de filament (B27).
+
+### 10.2 Surface lisse uniquement (v3.3.0)
+- [x] Curseur *Texture de surface* et crans `Lisse` / `Texturée` supprimés : la texture imprimée n'était pas viable.
+- [x] Ondulations retirées du tube, des embouts TPU et des manchons ; cannelures et nervure dorsale conservées ; ancien réglage `texture` ignoré.
+- [x] Clés i18n mortes supprimées, test de non-régression `tests/texture-removed.test.js` (tests : 67/67).
+
+### 10.3 Dette technique : three 0.187, Vite 8, Tailwind 4 (v3.4.0)
+- [x] **three** 0.128 → **0.187** : imports nommés, garde `typeof THREE` remplacée par un `try/catch` autour de `initThree()`, étalonnage visuel revérifié (exposition 1,08 → 4, captures avant/après, thèmes clair et sombre).
+- [x] **Vite** 6 → **8** (Rolldown, `manualChunks` en prédicat) et **Tailwind CSS** 3 → **4** (`@theme`, `@source`, `autoprefixer` retiré).
+- [x] Bundle : tree-shaking marginal (`WebGLRenderer` tire l'essentiel), polices réduites à 5 woff2 latin (270 → 118 Ko), total 1,26 → 1,12 Mo.
+- [x] Runbook d'exploitation (publication, vérification, rollback exe/site, incidents).
+
+### 10.4 Page de présentation et application sous `/app/` (v3.5.0)
+- [x] `/` : présentation statique en FR/EN/ES/DE (promesse, 3 étapes, 6 zones, réglages d'impression, sécurité, licence), choix de langue mémorisé.
+- [x] `/app/` : l'application, inchangée ; l'exe Electron charge `dist/app/index.html`.
+- [x] Build Vite à deux entrées ; `release-check --web` et `check-lan` (**19 contrôles**) couvrent les deux pages ; `clean-release` copie aussi `deploy/`.
+- [x] Téléchargement Windows masqué tant que l'exe n'est pas hébergé (B29).
+
+### 10.5 Langue du navigateur et deux versions en vitrine (v3.5.1)
+- [x] Langue au premier lancement : `navigator.languages` (FR/EN/ES/DE, repli FR), un choix enregistré restant prioritaire ; `tests/locale.test.js` verrouille l'ordre.
+- [x] Clé `ergosculpt.locale` partagée entre la présentation et l'application.
+- [x] Section « Deux façons de l'utiliser » : navigateur (sans installation) vs application Windows portable (hors-ligne, Linux annoncé).
+
+### 10.6 Bilan des tests
+- [x] 67 tests (v3.3.0) → 68 (v3.5.0, entrée Electron sous `dist/app/`) → **74** (v3.5.1 : langue du navigateur, présentation).
+
+### 10.7 Reste ouvert
+- [ ] Recette LAN réelle sur TrueNAS (B3) ; domaine, TLS, mentions légales et RGPD (B6–B9).
+- [ ] Hébergement de l'exécutable (B29), puis build Linux.
+- [ ] Firefox bureau et Safari (B10) ; Lighthouse performance toujours non mesuré (B13).
