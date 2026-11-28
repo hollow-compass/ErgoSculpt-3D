@@ -35,8 +35,9 @@ node scripts/release-check.cjs --release --web --i18n --no-tests
 
 ## 2. Publier une version (ordre imposé)
 
-1. **Version en lockstep** : `package.json` → `src/changelog.js` → `CHANGELOG.md` →
-   nouvelle section en tête de `RELEASE_NOTES.md` → `<title>` de `index.html`.
+1. **Version en lockstep** (sept emplacements, tous contrôlés par `release-check`) :
+   `package.json` → `package-lock.json` → `src/changelog.js` → `CHANGELOG.md` → nouvelle
+   section en tête de `RELEASE_NOTES.md` → `<title>` de `app/index.html` → `README.md`.
 2. `node scripts/generate-codemap.cjs` (si `src/app.js` ou son arborescence a changé).
 3. `node scripts/release-check.cjs` — doit être **vert avant** le build.
 4. Pipeline `build:exe` ci-dessus.
@@ -89,7 +90,7 @@ générés et écrasés au build suivant.
 
 | Symptôme | Diagnostic | Action |
 |---|---|---|
-| `release-check` : « version en lockstep » | un des cinq emplacements de version n'a pas suivi | aligner `package.json`, `src/changelog.js`, `CHANGELOG.md`, `RELEASE_NOTES.md`, `index.html` |
+| `release-check` : « version en lockstep » | un des sept emplacements de version n'a pas suivi | aligner `package.json`, `package-lock.json`, `src/changelog.js`, `CHANGELOG.md`, `RELEASE_NOTES.md`, `app/index.html`, `README.md` |
 | `release-check` : « notes ↔ CHANGELOG » | section ajoutée d'un seul côté | une section `## v<semver>` dans les deux fichiers |
 | `release-check` : « codemap.md périmé » | modification structurelle non régénérée | `node scripts/generate-codemap.cjs` |
 | `release-check` : « dist/ postérieur » | bundle plus ancien que les sources | rebuild `vite build` |

@@ -40,6 +40,8 @@ Ce fichier est la file d'attente opérationnelle. La feuille de route
 | B13 | **Lighthouse performance** | seul score non mesuré (CLI absent hors ligne) | 🔜 | audit intégré : accessibilité / bonnes pratiques / SEO = **1,0** ; la performance n'est pas couverte par cet outil, CLI toujours nécessaire | S |
 | B14 | **Runbook incident + rollback** | release reproductible sans improvisation | ✅ | rédigé : [`runbook.md`](./runbook.md) (release, vérification, rollback, incidents) | S |
 | B15 | **Veille dépendances trimestrielle** | `release-check --deps` (obsolescence + CVE) | ✅ | revue du 28/11 : aucun CVE de production ; patches appliqués (`autoprefixer` retiré avec Tailwind 4, `postcss` 8.5.34), majeures traitées (`tailwindcss` 4.3, `vite` 8.4) | S |
+| B30 | **Parité des traductions de la présentation** | `src/landing/main.js` porte 75 clés × EN/ES/DE sans contrôle automatique ; une clé oubliée laisse du français | 🔜 | contrôle manuel du 28/11 : 0 clé manquante ; à figer dans `release-check --i18n` (ou un test) | S |
+| B31 | **Parité `CHANGELOG.md` ↔ `src/changelog.js`** | `release-check` ne compare que la dernière version ; les 41 entrées pourraient diverger sans alerte | 🔜 | comparaison des jeux de versions (41 = 41 au 28/11) à ajouter au contrôle | S |
 
 ## P2 — Produit
 
