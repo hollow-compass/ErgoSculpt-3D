@@ -14,7 +14,7 @@ Ce fichier est la file d'attente opérationnelle. La feuille de route
 | ID | Élément | Pourquoi | État | Prêt quand / bloqué par | Effort |
 |---|---|---|---|---|---|
 | B1 | **Test d'impression du pont de 12,6 mm** (berceau + empreintes) | valide ou invalide la géométrie livrée | ✅ | test du 28/11 : emplacements conformes ; appui rigide mal toléré → TPU obligatoire (v3.2.0) | S |
-| B27 | **Retester la nuque en v3.3.0** (embouts TPU, surface lisse) | valider que la gêne disparaît et que le confort est acceptable | 🔜 | quelques sessions de 1–2 min, arrêt au moindre vertige | S |
+| B27 | **Retester la nuque en 3.4.0** (embouts TPU, surface lisse) | valider que la gêne disparaît et que le confort est acceptable | ⛔ | **bloqué : aucun filament TPU en stock** ; il faut une bobine ou un échantillon (50–100 g) pour imprimer les embouts | S |
 | B3 | **Recette LAN TrueNAS** (`Pool1/AppData/ErgoSculpt3D`) | valide l'hébergement web réel | 🔜 | config livrée dans `deploy/truenas/` | S |
 | B4 | **Contact pour autorisations commerciales** | la licence CC BY-NC-SA interdit la vente aux tiers ; il faut une porte de sortie | ⛔ | adresse e-mail ou page à publier | S |
 | B5 | **URL PayPal** (`DONATION_URL`) | active le bouton de don, masqué aujourd'hui | ⛔ | lien PayPal fourni | S |
@@ -67,7 +67,7 @@ pixels sociaux, tag manager. Ces éléments ne sont pas « en attente » : ils s
 
 ## Ordre recommandé
 
-1. **B27** (retest nuque TPU/lisse) → si la gêne persiste, arrêter ce modèle.
+1. **B27** (retest nuque TPU/lisse) — **bloqué faute de filament TPU** ; dès qu'un échantillon est disponible, quelques sessions de 1–2 min, arrêt au moindre vertige. Si la gêne persiste, arrêter ce modèle.
 2. **B3** (recette LAN) → **B5/B4** (dons, contact) dès que les informations existent.
 3. **B6/B7/B8** avant toute URL publique.
 4. **B11** fait (three 0.187) ; les évolutions 3D sont débloquées.
