@@ -75,6 +75,15 @@ Ouvrir `http://<ip-truenas>:8088/` depuis un autre poste du réseau.
 | 7 | Langues | FR → EN → ES → DE (la page se recharge) |
 | 8 | En-têtes | `curl -I http://<ip>:8088/` → `X-Content-Type-Options`, `X-Frame-Options`, `Referrer-Policy` |
 
+Recette automatisée (16 contrôles : en-têtes, CSP, cache, gzip, 404 réels, assets) :
+
+```powershell
+node scripts/check-lan.cjs http://<ip-truenas>:8088
+```
+
+Code de sortie `0` = bundle servi conformément ; `1` = au moins un contrôle en échec,
+avec la ligne fautive. Le script est en lecture seule et ne contacte que l'URL fournie.
+
 ## 5. Mettre à jour
 
 ```powershell

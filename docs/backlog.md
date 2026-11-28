@@ -15,7 +15,7 @@ Ce fichier est la file d'attente opérationnelle. La feuille de route
 |---|---|---|---|---|---|
 | B1 | **Test d'impression du pont de 12,6 mm** (berceau + empreintes) | valide ou invalide la géométrie livrée | ✅ | test du 28/11 : emplacements conformes ; appui rigide mal toléré → TPU obligatoire (v3.2.0) | S |
 | B27 | **Retester la nuque en 3.4.0** (embouts TPU, surface lisse) | valider que la gêne disparaît et que le confort est acceptable | ⛔ | **bloqué : aucun filament TPU en stock** ; il faut une bobine ou un échantillon (50–100 g) pour imprimer les embouts | S |
-| B3 | **Recette LAN TrueNAS** (`Pool1/AppData/ErgoSculpt3D`) | valide l'hébergement web réel | 🔜 | config livrée dans `deploy/truenas/` | S |
+| B3 | **Recette LAN TrueNAS** (`Pool1/AppData/ErgoSculpt3D`) | valide l'hébergement web réel | 🔜 | `deploy/truenas/` + recette automatisée `scripts/check-lan.cjs` (16 contrôles) ; déploiement et exécution sur le NAS à faire | S |
 | B4 | **Contact pour autorisations commerciales** | la licence CC BY-NC-SA interdit la vente aux tiers ; il faut une porte de sortie | ⛔ | adresse e-mail ou page à publier | S |
 | B5 | **URL PayPal** (`DONATION_URL`) | active le bouton de don, masqué aujourd'hui | ⛔ | lien PayPal fourni | S |
 
