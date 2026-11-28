@@ -1,6 +1,6 @@
 # Backlog priorisé — ErgoSculpt 3D
 
-**État :** v3.3.0 — 28 novembre 2026
+**État :** v3.5.1 — 28 novembre 2026
 
 Ce fichier est la file d'attente opérationnelle. La feuille de route
 ([`roadmap.md`](./roadmap.md)) raconte l'histoire et les décisions ; ici, seuls les
@@ -14,9 +14,10 @@ Ce fichier est la file d'attente opérationnelle. La feuille de route
 | ID | Élément | Pourquoi | État | Prêt quand / bloqué par | Effort |
 |---|---|---|---|---|---|
 | B1 | **Test d'impression du pont de 12,6 mm** (berceau + empreintes) | valide ou invalide la géométrie livrée | ✅ | test du 28/11 : emplacements conformes ; appui rigide mal toléré → TPU obligatoire (v3.2.0) | S |
-| B27 | **Retester la nuque en 3.4.0** (embouts TPU, surface lisse) | valider que la gêne disparaît et que le confort est acceptable | ⛔ | **bloqué : aucun filament TPU en stock** ; il faut une bobine ou un échantillon (50–100 g) pour imprimer les embouts | S |
+| B27 | **Retester la nuque en 3.5.1** (embouts TPU, surface lisse) | valider que la gêne disparaît et que le confort est acceptable | ⛔ | **bloqué : aucun filament TPU en stock** ; il faut une bobine ou un échantillon (50–100 g) pour imprimer les embouts | S |
 | B3 | **Recette LAN TrueNAS** (`Pool1/AppData/ErgoSculpt3D`) | valide l'hébergement web réel | 🔜 | `deploy/truenas/` + recette automatisée `scripts/check-lan.cjs` (19 contrôles, présentation + application) ; déploiement et exécution sur le NAS à faire | S |
-| B28 | **Page de présentation publique** (`/` + app sous `/app/`) | expliquer l'objet avant d'ouvrir l'outil ; URL crédible | ✅ | livrée en 3.5.0 (FR/EN/ES/DE) ; téléchargement Windows à activer quand l'exe sera hébergé | M |
+| B28 | **Page de présentation publique** (`/` + app sous `/app/`) | expliquer l'objet avant d'ouvrir l'outil ; URL crédible | ✅ | livrée en 3.5.0 ; **deux versions présentées** en 3.5.1 (navigateur / Windows portable, Linux annoncé) | M |
+| B29 | **Héberger l'exécutable** (Windows maintenant, Linux ensuite) | active le bouton « Télécharger » de la présentation | ⛔ | décision d'hébergement (volume TrueNAS exposé ou service de fichiers) ; l'URL se règle dans `WINDOWS_URL` (`src/landing/main.js`) | M |
 | B4 | **Contact pour autorisations commerciales** | la licence CC BY-NC-SA interdit la vente aux tiers ; il faut une porte de sortie | ⛔ | adresse e-mail ou page à publier | S |
 | B5 | **URL PayPal** (`DONATION_URL`) | active le bouton de don, masqué aujourd'hui | ⛔ | lien PayPal fourni | S |
 
@@ -34,8 +35,8 @@ Ce fichier est la file d'attente opérationnelle. La feuille de route
 
 | ID | Élément | Pourquoi | État | Prêt quand / bloqué par | Effort |
 |---|---|---|---|---|---|
-| B11 | **Migration `three` 0.128 → r18x** | version de 2021 ; bloque les évolutions 3D | ✅ | fait : three 0.187.0, exposition recalibrée (1,08 → 4), captures avant/après, 67 tests | L |
-| B12 | **Budget bundle** (1,21 Mo → 800 Ko) | temps de chargement web | ✅ | 1,10 Mo : imports nommés (tree-shaking) puis polices réduites à 5 woff2 (270 → 118 Ko). Cible 800 Ko inatteignable sans retirer des fonctionnalités ; reste `index.html` (89 Ko) | M |
+| B11 | **Migration `three` 0.128 → r18x** | version de 2021 ; bloque les évolutions 3D | ✅ | fait : three 0.187.0, exposition recalibrée (1,08 → 4), captures avant/après | L |
+| B12 | **Budget bundle** (1,21 Mo → 800 Ko) | temps de chargement web | ✅ | 1,18 Mo au total : imports nommés, polices réduites à 5 woff2 (270 → 118 Ko), présentation séparée (19 Ko CSS). Cible 800 Ko inatteignable sans retirer des fonctionnalités | M |
 | B13 | **Lighthouse performance** | seul score non mesuré (CLI absent hors ligne) | 🔜 | audit intégré : accessibilité / bonnes pratiques / SEO = **1,0** ; la performance n'est pas couverte par cet outil, CLI toujours nécessaire | S |
 | B14 | **Runbook incident + rollback** | release reproductible sans improvisation | ✅ | rédigé : [`runbook.md`](./runbook.md) (release, vérification, rollback, incidents) | S |
 | B15 | **Veille dépendances trimestrielle** | `release-check --deps` (obsolescence + CVE) | ✅ | revue du 28/11 : aucun CVE de production ; patches appliqués (`autoprefixer` retiré avec Tailwind 4, `postcss` 8.5.34), majeures traitées (`tailwindcss` 4.3, `vite` 8.4) | S |
@@ -69,7 +70,7 @@ pixels sociaux, tag manager. Ces éléments ne sont pas « en attente » : ils s
 ## Ordre recommandé
 
 1. **B27** (retest nuque TPU/lisse) — **bloqué faute de filament TPU** ; dès qu'un échantillon est disponible, quelques sessions de 1–2 min, arrêt au moindre vertige. Si la gêne persiste, arrêter ce modèle.
-2. **B3** (recette LAN) → **B5/B4** (dons, contact) dès que les informations existent.
-3. **B6/B7/B8** avant toute URL publique.
-4. **B11** fait (three 0.187) ; les évolutions 3D sont débloquées.
-5. **B16/B17** si l'usage grand public devient l'objectif.
+2. **B3** (recette LAN sur le NAS) → **B6/B7/B8** (domaine, mentions légales, mesure d'audience) avant toute URL publique.
+3. **B29** (héberger l'exe) dès que l'hébergement est choisi ; renseigner `WINDOWS_URL`, puis build Linux.
+4. **B10** (Firefox bureau / Safari) quand les machines sont disponibles.
+5. **B16/B17** (body map, assistant) si l'usage grand public devient l'objectif ; B13 reste le seul indicateur non mesuré.
