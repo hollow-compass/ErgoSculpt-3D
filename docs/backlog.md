@@ -33,11 +33,11 @@ Ce fichier est la file d'attente opérationnelle. La feuille de route
 
 | ID | Élément | Pourquoi | État | Prêt quand / bloqué par | Effort |
 |---|---|---|---|---|---|
-| B11 | **Migration `three` 0.128 → r18x** | version de 2021 ; bloque les évolutions 3D | 🔜 | branche isolée, captures avant/après, 67 tests | L |
-| B12 | **Budget bundle** (1,21 Mo → 800 Ko) | temps de chargement web | 🔜 | après B11 (tree-shaking three) | M |
-| B13 | **Lighthouse performance** | seul score non mesuré (CLI absent hors ligne) | 🔜 | accès réseau ou CLI installé | S |
-| B14 | **Runbook incident + rollback** | release reproductible sans improvisation | 🔜 | rédaction depuis les scripts existants | S |
-| B15 | **Veille dépendances trimestrielle** | `release-check --deps` (obsolescence + CVE) | 💤 | prochaine revue | S |
+| B11 | **Migration `three` 0.128 → r18x** | version de 2021 ; bloque les évolutions 3D | ✅ | fait : three 0.187.0, exposition recalibrée (1,08 → 4), captures avant/après, 67 tests | L |
+| B12 | **Budget bundle** (1,21 Mo → 800 Ko) | temps de chargement web | 🔜 | tree-shaking fait (imports nommés) mais gain marginal : `WebGLRenderer` tire l'essentiel. Reste : polices (~270 Ko, dont ~150 Ko de `.woff` redondants) et `index.html` (89 Ko) ; cible 800 Ko à réévaluer | M |
+| B13 | **Lighthouse performance** | seul score non mesuré (CLI absent hors ligne) | 🔜 | audit intégré : accessibilité / bonnes pratiques / SEO = **1,0** ; la performance n'est pas couverte par cet outil, CLI toujours nécessaire | S |
+| B14 | **Runbook incident + rollback** | release reproductible sans improvisation | ✅ | rédigé : [`runbook.md`](./runbook.md) (release, vérification, rollback, incidents) | S |
+| B15 | **Veille dépendances trimestrielle** | `release-check --deps` (obsolescence + CVE) | ✅ | revue du 28/11 : aucun CVE de production ; patches `autoprefixer`/`postcss`, majeures `tailwindcss` 4.x et `vite` 8.x à décider | S |
 
 ## P2 — Produit
 
@@ -70,5 +70,5 @@ pixels sociaux, tag manager. Ces éléments ne sont pas « en attente » : ils s
 1. **B27** (retest nuque TPU/lisse) → si la gêne persiste, arrêter ce modèle.
 2. **B3** (recette LAN) → **B5/B4** (dons, contact) dès que les informations existent.
 3. **B6/B7/B8** avant toute URL publique.
-4. **B11** avant toute nouvelle fonctionnalité 3D.
+4. **B11** fait (three 0.187) ; les évolutions 3D sont débloquées.
 5. **B16/B17** si l'usage grand public devient l'objectif.

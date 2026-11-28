@@ -5,7 +5,8 @@ arbre propre.
 
 Ce fichier est le point de reprise : il résume l'état livré, les décisions prises et ce
 qui reste ouvert. Pour le détail historique, voir [`roadmap.md`](./roadmap.md) ; pour la
-file d'attente, [`backlog.md`](./backlog.md) ; pour le code, `codemap.md`.
+file d'attente, [`backlog.md`](./backlog.md) ; pour le code, `codemap.md` ; pour les
+incidents et le retour arrière, [`runbook.md`](./runbook.md).
 
 ---
 
@@ -69,7 +70,19 @@ file d'attente, [`backlog.md`](./backlog.md) ; pour le code, `codemap.md`.
 - **`deploy/truenas/`** : compose nginx + `nginx.conf` + procédure, chemins
   `/mnt/Pool1/AppData/ErgoSculpt3D`, port `8088`, réseau local sans TLS.
 - **`docs/backlog.md`** : P0 → P3, états prêt/bloqué, efforts, ordre recommandé.
+- **`docs/runbook.md`** : publication, vérification de livraison, rollback exe/site,
+  incidents typiques.
 - `roadmap.md` remis à jour (v3.2.0, phase 7 recadrée, section 9 licence/dépôt/hébergement).
+
+### Dette technique — three 0.187 (à livrer en 3.4.0)
+- **`three` 0.128 → 0.187** : imports nommés dans `src/app.js`, `src/geometry/*` et les
+  tests ; garde `typeof THREE` remplacée par un `try/catch` autour de `initThree()`.
+- **Étalonnage visuel** : `toneMappingExposure` 1,08 → 4. La gestion des couleurs sRGB et
+  l'éclairage physique rendaient la scène plus sombre ; captures avant/après à l'appui
+  (luminance de l'objet 147 → 150, saturation accentuée, aucun pixel saturé), thèmes clair
+  et sombre vérifiés.
+- **Bundle** : tree-shaking réel mais gain marginal (`WebGLRenderer` tire l'essentiel) ;
+  les polices restent le principal levier.
 
 ---
 
@@ -102,9 +115,10 @@ file d'attente, [`backlog.md`](./backlog.md) ; pour le code, `codemap.md`.
 - Firefox bureau et Safari (non testables ici : WebGL headless / Windows).
 
 ### Dette technique
-- Migration `three` **0.128 → r18x** (dette principale, à faire avant les évolutions 3D).
-- Budget bundle 800 Ko (actuel 1,21 Mo) ; Lighthouse performance non mesuré hors ligne.
-- Runbook incident/rollback.
+- ~~Migration `three` 0.128 → r18x~~ : faite (0.187) sur branche dédiée, à livrer en 3.4.0.
+- Budget bundle : tree-shaking fait, cible 800 Ko à réévaluer ; polices = prochain levier.
+- Lighthouse : accessibilité / bonnes pratiques / SEO à 1,0 ; performance toujours non mesurée.
+- Runbook incident/rollback : rédigé ([`runbook.md`](./runbook.md)).
 
 ### Produit (P2/P3)
 Body map, assistant 3 questions, gravure, lestage/thermo, calibration plateau, PWA,

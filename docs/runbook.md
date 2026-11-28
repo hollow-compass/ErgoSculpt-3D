@@ -1,0 +1,112 @@
+# Runbook — incident et rollback
+
+**Périmètre :** publication d'une version (web + `.exe` portable), vérification d'une
+livraison, retour arrière. Les procédures s'appuient uniquement sur les scripts du dépôt.
+
+**Principe :** une release est **reproductible depuis un tag** ; on ne « répare » jamais une
+livraison à la main, on reconstruit depuis une source identifiée.
+
+---
+
+## 1. Commandes de référence
+
+`npm` est bloqué par la politique PowerShell de la machine : appeler `node` directement.
+
+```bash
+node --test                                    # suite de tests (67)
+node scripts/release-check.cjs                 # contrôles avant build (docs, scripts, dist, tests)
+node node_modules/vite/bin/vite.js build       # bundle web dans dist/
+node scripts/generate-codemap.cjs              # régénère codemap.md (jamais commité)
+node scripts/audit-final.cjs                   # rapport d'audit lecture seule
+```
+
+Pipeline complet (défini dans `package.json`, script `build:exe`) :
+
+```bash
+node scripts/generate-icon.cjs
+node scripts/release-check.cjs
+node node_modules/vite/bin/vite.js build
+node node_modules/electron-builder/out/cli/cli.js --win portable
+node scripts/clean-release.cjs
+node scripts/release-check.cjs --release --web --i18n --no-tests
+```
+
+---
+
+## 2. Publier une version (ordre imposé)
+
+1. **Version en lockstep** : `package.json` → `src/changelog.js` → `CHANGELOG.md` →
+   nouvelle section en tête de `RELEASE_NOTES.md` → `<title>` de `index.html`.
+2. `node scripts/generate-codemap.cjs` (si `src/app.js` ou son arborescence a changé).
+3. `node scripts/release-check.cjs` — doit être **vert avant** le build.
+4. Pipeline `build:exe` ci-dessus.
+5. `git commit` puis tag annoté : `git tag -a v<version> -m "v<version>"`.
+6. `node scripts/audit-final.cjs` — signale tout tag manquant.
+7. Vérifier `release/SHA256SUMS.txt` et la taille de
+   `release/ErgoSculpt-3D-v<version>-Portable.exe`.
+
+Un `release-check` rouge **arrête** la publication : le message nomme le contrôle fautif.
+
+---
+
+## 3. Vérifier une livraison
+
+```powershell
+Get-FileHash release\ErgoSculpt-3D-v<version>-Portable.exe -Algorithm SHA256
+Get-Content release\SHA256SUMS.txt
+```
+
+L'empreinte du fichier doit correspondre à la ligne du `.exe` ; `release/documentation/`
+doit contenir `CHANGELOG.md`, `RELEASE_NOTES.md`, la licence et `docs/*` — sans doublon
+des notes de version. Un écart = livraison non conforme, on reconstruit.
+
+---
+
+## 4. Rollback
+
+### Exécutable portable
+
+1. `git checkout v<version-précédente>` (tag annoté, jamais un commit nu).
+2. `node scripts/release-check.cjs` — le dépôt d'un tag doit être vert.
+3. Reconstruire : pipeline `build:exe`.
+4. Redistribuer le nouvel `.exe` et **régénérer** `SHA256SUMS.txt` (fait par
+   `clean-release.cjs`).
+
+### Site web
+
+1. Revenir au commit du tag précédent sur la copie servie par nginx.
+2. `node node_modules/vite/bin/vite.js build` puis recopier `dist/` dans le volume
+   `/mnt/Pool1/AppData/ErgoSculpt3D` (voir `deploy/truenas/`).
+3. Vider le cache navigateur n'est pas nécessaire (noms de bundle hachés) ; vérifier que
+   `index.html` référence bien les nouveaux hachages.
+
+**Ne jamais** éditer un fichier de `dist/` ou de `release/` à la main : ces dossiers sont
+générés et écrasés au build suivant.
+
+---
+
+## 5. Incidents typiques
+
+| Symptôme | Diagnostic | Action |
+|---|---|---|
+| `release-check` : « version en lockstep » | un des cinq emplacements de version n'a pas suivi | aligner `package.json`, `src/changelog.js`, `CHANGELOG.md`, `RELEASE_NOTES.md`, `index.html` |
+| `release-check` : « notes ↔ CHANGELOG » | section ajoutée d'un seul côté | une section `## v<semver>` dans les deux fichiers |
+| `release-check` : « codemap.md périmé » | modification structurelle non régénérée | `node scripts/generate-codemap.cjs` |
+| `release-check` : « dist/ postérieur » | bundle plus ancien que les sources | rebuild `vite build` |
+| `release-check` : fichiers temporaires | reste de `.tmp`, brouillons | `node scripts/release-check.cjs --fix` |
+| `node --test` rouge | régression géométrie / export / unités | lire le test nommé ; ne pas relancer le build avant correction |
+| Build Electron rouge | `dist/` absent ou `electron-builder` bloqué | rebuild `dist/`, vérifier `release/` non verrouillé (fermer l'exe) |
+| Exe trop volumineux / nom inattendu | `clean-release` non exécuté après packaging | relancer `clean-release.cjs` puis `release-check --release` |
+| Page blanche côté web | CSP ou chemin d'asset | `release-check --web` (CSP stricte, chemins relatifs) ; inspecter la console |
+| « Moteur 3D indisponible » | échec d'initialisation WebGL (pilote, contexte refusé) | `initThree()` est sous `try/catch` : lire la console ; tester un autre navigateur |
+| Port 8088 injoignable (LAN) | conteneur nginx arrêté | `deploy/truenas/` : relancer le compose, vérifier le volume monté |
+| Modèle exporté refusé | `validateExportUnits` / `validateTriangleMesh` | mesh ouvert, non-manifold ou dégénéré : identifier la zone/mode et le réglage fautif |
+
+---
+
+## 6. Après l'incident
+
+- Mettre à jour `docs/etat-session.md` (décision, état, prochaine étape).
+- Si un défaut est structurel, ouvrir un item dans `docs/backlog.md` avec sa condition de
+  démarrage — pas de correctif « au passage » sans trace.
+- Vérifier que `git status` est propre et que `codemap.md` n'est pas commité.
