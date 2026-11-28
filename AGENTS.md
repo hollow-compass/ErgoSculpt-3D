@@ -17,7 +17,7 @@
 Electron portable app generating 3D print assets (.STL/.3MF) for "bien-être / détente musculaire" accessories; 6 zones (neck, shoulders, lumbar, foot, forearm, legs) x 2 modes (self / partner).
 
 ## Run commands (invoke `node` directly — `npm` is blocked by the PowerShell execution policy here)
-- `node --test` — tests (**61** ; `src/export/*` dont le planificateur de plateau et l'analyseur d'auto-intersection, `src/data/zones.js`, les générateurs de `src/geometry/*` ré-exportés par `src/app.js`, les unités mm/in, les slugs de fichiers, les empreintes du berceau, la licence des modèles, et une regex sur `electron/main.cjs`).
+- `node --test` — tests (**64** ; `src/export/*` dont le planificateur de plateau et l'analyseur d'auto-intersection, `src/data/zones.js`, les générateurs de `src/geometry/*` ré-exportés par `src/app.js`, les unités mm/in, les slugs de fichiers, les empreintes du berceau, la licence des modèles, et une regex sur `electron/main.cjs`).
 - `node scripts/audit-final.cjs` — **rapport d'audit en lecture seule** : écrit `docs/audit-final-<version>.md` (versions en lockstep, arborescence, liens `.md`, encodage, restes de debug, bundle, tags Git, livrable). Sort en erreur s'il reste un point rouge.
 - `node scripts/generate-codemap.cjs` — regenerate `codemap.md` (navigation index; run after structural edits).
 - Curated overrides live in `codemap.config.json` (roles, anchor table, invariants) — the engine re-locates every anchor on each run, so the map cannot silently drift.

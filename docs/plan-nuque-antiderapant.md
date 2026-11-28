@@ -97,3 +97,29 @@ aucune régression sur les 11 autres variantes.
 1. **v2.10.x — option A** : textes + métadonnées + notes (0,2 j, aucun risque).
 2. **v2.11.0 — option B** : heightfield de fond + 4 cuvettes, tests, recette d'impression (0,75–1 j).
 3. Si le pont n'est pas fiable : bascule sur **C** (pattes rapportées) sans changer l'avertissement.
+
+---
+
+## 7. Retour d'impression et décision (v3.2.0 — 28 novembre 2026)
+
+**Test réel** : berceau `neck` / `self` avec empreintes, pont de 12,6 mm.
+
+- [x] **Emplacements des logements validés** — les quatre patins tombent juste, la semelle reste plane.
+- [ ] Repli en pattes rapportées : **non nécessaire** pour l'instant.
+- [x] **Sensibilité** : le modèle provoque des **nausées** chez l'utilisateur testé, avec un appui rigide.
+
+**Décision** : le berceau sous-occipital est le **seul modèle sans option monobloc**. Il est
+généré uniquement avec **embouts TPU vissés** (`isScrewOnlyModel()`, `src/data/zones.js`) :
+
+- le sélecteur Monobloc / Embouts TPU est **masqué** sur `neck` / `self` et remplacé par une
+  note « contact souple obligatoire » ;
+- `setAssemblyMode('monobloc')` est ignoré sur ce modèle, y compris via un réglage persisté ;
+- le choix précédent est restauré en quittant le modèle.
+
+**Textes** : deux variantes d'utilisation, selon l'option « empreintes pour patins »
+(sol dur et lisse avec patins ; tapis ou serviette sans patins), toutes deux avec l'arrêt
+immédiat en cas de vertige, de nausée ou de douleur. Un avertissement « Écoutez votre corps »
+est ajouté aux précautions générales.
+
+**Limite** : ce retour est celui d'une personne ; il ne remplace pas un avis médical.
+

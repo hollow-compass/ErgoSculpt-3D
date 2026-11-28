@@ -4,6 +4,35 @@ export const APP_VERSION = pkg.version;
 
 export const CHANGELOG = [
   {
+    version: '3.2.0',
+    date: '28 novembre 2026',
+    title: 'Nuque : embouts TPU obligatoires et mode d’emploi adapté',
+    sections: [
+      {
+        heading: 'Berceau sous-occipital',
+        items: [
+          'L’option **Monobloc est supprimée** pour `Nuque & Cervicales` / `Auto-massage` : ce modèle n’est généré qu’avec des **embouts TPU vissés**. Un appui rigide direct sur la nuque est mal toléré (vertiges, nausées) après le test d’impression.',
+          'Le sélecteur est remplacé par une note **« Contact souple obligatoire »** ; toute tentative de monobloc est ignorée, y compris depuis un réglage persisté. Le choix précédent est restauré en quittant le modèle.',
+          'Test d’impression du 28/11 : les **quatre logements** de patins et le pont de 12,6 mm sont conformes — le repli en pattes rapportées n’est pas nécessaire.',
+        ],
+      },
+      {
+        heading: 'Mode d’emploi',
+        items: [
+          'Deux explications pour la nuque en auto-massage : **avec** empreintes (sol dur et lisse, patins adhésifs, sans tapis) et **sans** (tapis ou serviette non glissante).',
+          'Les deux textes rappellent la position (sous la base du crâne, jamais sur les vertèbres), la durée (1 à 2 minutes) et l’arrêt immédiat en cas de **vertige, nausée ou douleur**.',
+          'Nouvelle précaution générale : **« Écoutez votre corps »** dans le panneau des avertissements.',
+        ],
+      },
+      {
+        heading: 'Sans changement',
+        items: [
+          'Géométrie du berceau et des 11 autres variantes inchangée ; licence et exports inchangés.',
+        ],
+      },
+    ],
+  },
+  {
     version: '3.1.1',
     date: '28 novembre 2026',
     title: 'Licence rendue visible dans l’interface',

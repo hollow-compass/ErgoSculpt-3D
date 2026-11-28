@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="description" content="Accessoires de bien-être et détente musculaire imprimables en 3D : 6 zones, 2 modes, exports .STL / .3MF prêts pour votre slicer." />
-  <title>ErgoSculpt 3D v3.1.1 — Générateur d'Accessoires de Bien-être & Massage 3D</title>
+  <title>ErgoSculpt 3D v3.2.0 — Générateur d'Accessoires de Bien-être & Massage 3D</title>
   <link rel="icon" type="image/png" href="./icon.png" />
   <script type="module" src="/src/bootstrap.js"></script>
 </head>
@@ -610,13 +610,18 @@
                 </span>
               </div>
 
-              <div class="grid grid-cols-2 gap-1.5 p-1 bg-slate-100 dark:bg-slate-800 rounded-xl border border-slate-200/70 dark:border-slate-700" role="group" aria-label="Mode d'assemblage des points d'appui">
+              <div id="assembly-mode-buttons" class="grid grid-cols-2 gap-1.5 p-1 bg-slate-100 dark:bg-slate-800 rounded-xl border border-slate-200/70 dark:border-slate-700" role="group" aria-label="Mode d'assemblage des points d'appui">
                 <button id="btn-assembly-monobloc" type="button" data-action="setAssemblyMode" data-value="monobloc" aria-pressed="true" class="px-3 py-2 rounded-lg text-xs font-bold transition-all bg-white dark:bg-slate-900 text-slate-900 dark:text-white shadow-sm cursor-pointer">
                   Monobloc
                 </button>
                 <button id="btn-assembly-screw" type="button" data-action="setAssemblyMode" data-value="screw" aria-pressed="false" class="px-3 py-2 rounded-lg text-xs font-bold transition-all text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white cursor-pointer">
                   Embouts vissés (TPU)
                 </button>
+              </div>
+
+              <div id="assembly-locked-note" class="hidden rounded-xl border border-clay-400/40 dark:border-clay-500/40 bg-clay-400/10 dark:bg-clay-500/15 p-3 text-[11px] leading-snug text-slate-700 dark:text-slate-200">
+                <strong class="text-slate-900 dark:text-white">Contact souple obligatoire.</strong>
+                Le berceau sous-occipital n'existe qu'avec des embouts TPU vissés : un appui rigide direct sur la nuque est mal toléré (vertiges, nausées). Le mode monobloc n'est pas proposé pour ce modèle.
               </div>
 
               <!-- Screwed TPU Options (shown only when assemblyMode === 'screw') -->
@@ -966,6 +971,7 @@
                 <ul class="list-disc pl-4 space-y-0.5 text-amber-900/90 dark:text-amber-100/85 leading-snug">
                   <li><strong>Réservé au bien-être :</strong> Cet objet n'est pas un dispositif médical. Seuls les professionnels de santé (kinésithérapeutes, médecins) sont habilités à réaliser des soins thérapeutiques.</li>
                   <li><strong>Zones interdites :</strong> N'appuyez jamais directement sur la colonne vertébrale, les os, l'avant du cou, une blessure récente ou une zone inflammée.</li>
+                  <li><strong>Écoutez votre corps :</strong> arrêtez immédiatement en cas de vertige, de nausée ou de douleur, et relevez-vous doucement.</li>
                   <li><strong>Solidité d'impression :</strong> Respectez impérativement le taux de remplissage indiqué (≥ 30–45 %) et au moins 4 périmètres de paroi afin d'éviter toute casse sous contrainte.</li>
                 </ul>
               </div>

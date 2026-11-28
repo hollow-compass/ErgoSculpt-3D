@@ -1,3 +1,6 @@
+/** Zones plus exposées : un appui rigide y est mal toléré (vertiges, nausées). */
+export const isScrewOnlyModel = (zoneId, mode) => zoneId === 'neck' && mode === 'self';
+
 /** Zone profiles used by the UI, model generator and export recommendations. */
 export const ZONES = [
       {
@@ -7,7 +10,8 @@ export const ZONES = [
         self: {
           title: 'Berceau Sous-Occipital Autonome',
           subtitle: 'Semelle 100 % plate au sol • Piliers collerettes & gorge vertébrale',
-          instructions: 'Allongez-vous sur le dos sur un tapis et placez la semelle plate du berceau sous la base du crâne (jamais sur les vertèbres). Laissez le poids de la tête relâcher les tensions pendant 2 minutes sans forcer. Posez toujours le berceau sur une surface non glissante (tapis, serviette).',
+          instructions: 'Allongez-vous sur le dos, genoux légèrement fléchis, sur un tapis ou une serviette non glissante. Placez la semelle plate sous la base du crâne, jamais sur les vertèbres ; les deux piliers encadrent la nuque. Laissez le poids de la tête reposer 1 à 2 minutes en respirant lentement, sans forcer ni rouler. Arrêtez immédiatement en cas de vertige, de nausée ou de douleur, et relevez-vous doucement.',
+          instructionsWithPads: 'Allongez-vous sur le dos, genoux légèrement fléchis. Posez le berceau sur un sol dur et lisse : les quatre patins adhésifs maintiennent la semelle sans tapis. Engagez la base du crâne entre les deux piliers, jamais sur les vertèbres. Laissez le poids de la tête reposer 1 à 2 minutes, sans forcer ni rouler. Arrêtez immédiatement en cas de vertige, de nausée ou de douleur, et relevez-vous doucement.',
           materials: ['PLA+', 'TPU 95A'],
           infill: '30% Gyroïde',
           perimeters: 4,

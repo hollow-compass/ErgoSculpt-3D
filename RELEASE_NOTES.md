@@ -7,6 +7,38 @@ antérieures à la version 1.8.1 n'ont pas de notes séparées : voir le
 Ce fichier est mis à jour à chaque version : la nouvelle section est ajoutée en tête,
 juste après ce préambule.
 
+## v3.2.0 — 28 novembre 2026
+
+**Distribution :** application Windows portable x64 + bundle web statique.
+
+Test d'impression et retour d'usage sur le berceau sous-occipital : les logements de patins
+sont bons, mais l'appui rigide direct provoque des nausées. Le modèle change de nature.
+
+### Berceau sous-occipital
+
+- **Option monobloc supprimée** : `Nuque & Cervicales` / `Auto-massage` n'existe qu'avec des
+  **embouts TPU vissés**.
+- Le sélecteur est remplacé par une note **« Contact souple obligatoire »** ; un réglage
+  monobloc persisté est ignoré, et le choix précédent revient en quittant le modèle.
+- Les **quatre logements** et le **pont de 12,6 mm** sont validés à l'impression : pas de
+  pattes rapportées.
+
+### Mode d'emploi
+
+- Deux textes selon l'option **empreintes pour patins** : sol dur et lisse sans tapis avec
+  patins, tapis ou serviette non glissante sans patins.
+- Position, durée (1 à 2 minutes) et **arrêt immédiat en cas de vertige, nausée ou douleur**
+  rappelés dans les deux variantes.
+- Nouvelle précaution générale **« Écoutez votre corps »**.
+
+### Vérifications
+
+- `node --test` — **64/64**, dont `tests/neck.test.js` (verrou monobloc, variantes de texte,
+  câblage UI).
+- Parcours Chromium : sélecteur masqué, TPU forcé, note visible, texte qui change avec les
+  patins, retour au monobloc sur une autre zone, 0 erreur console.
+- Géométrie des 11 autres variantes, licence et exports inchangés.
+
 ## v3.1.1 — 28 novembre 2026
 
 **Distribution :** application Windows portable x64 + bundle web statique.

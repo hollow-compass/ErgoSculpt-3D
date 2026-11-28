@@ -4,6 +4,22 @@ Toutes les évolutions notables d'**ErgoSculpt 3D** sont documentées dans ce fi
 
 ---
 
+## [3.2.0] — 2026-11-28 — Nuque : embouts TPU obligatoires et mode d'emploi adapté
+
+### Berceau sous-occipital
+- Option **Monobloc supprimée** sur `neck` / `self` : uniquement **embouts TPU vissés** (appui rigide mal toléré : vertiges, nausées).
+- Note « Contact souple obligatoire » à la place du sélecteur ; monobloc ignoré, y compris depuis un réglage persisté ; choix précédent restauré en quittant le modèle.
+- Test d'impression : logements de patins et pont de 12,6 mm **conformes** ; repli en pattes rapportées inutile.
+
+### Mode d'emploi
+- Deux variantes pour la nuque auto-massage : **avec patins** (sol dur et lisse) et **sans** (tapis/serviette non glissante).
+- Arrêt immédiat en cas de vertige, nausée ou douleur dans les deux textes ; nouvelle précaution « Écoutez votre corps ».
+
+### Sans changement
+- Géométrie des 11 autres variantes, licence et exports inchangés. Tests : **64/64**.
+
+---
+
 ## [3.1.1] — 2026-11-28 — Licence rendue visible dans l'interface
 
 ### Interface

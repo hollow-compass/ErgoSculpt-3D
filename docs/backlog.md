@@ -13,8 +13,8 @@ Ce fichier est la file d'attente opérationnelle. La feuille de route
 
 | ID | Élément | Pourquoi | État | Prêt quand / bloqué par | Effort |
 |---|---|---|---|---|---|
-| B1 | **Test d'impression du pont de 12,6 mm** (berceau + empreintes) | valide ou invalide la géométrie livrée | 🔜 | une imprimante + 2 h | S |
-| B2 | **Repli : 4 pattes rapportées à coller** | si B1 échoue, sauve l'option sans refaire la semelle | ⛔ | résultat de B1 | M |
+| B1 | **Test d'impression du pont de 12,6 mm** (berceau + empreintes) | valide ou invalide la géométrie livrée | ✅ | test du 28/11 : emplacements conformes ; appui rigide mal toléré → B2 | S |
+| B2 | **Repli : 4 pattes rapportées à coller** | si B1 échoue, sauve l'option sans refaire la semelle | 💤 | inutile après B1 ; ne rouvrir que si une autre machine affaisse le pont | M |
 | B3 | **Recette LAN TrueNAS** (`Pool1/AppData/ErgoSculpt3D`) | valide l'hébergement web réel | 🔜 | config livrée dans `deploy/truenas/` | S |
 | B4 | **Contact pour autorisations commerciales** | la licence CC BY-NC-SA interdit la vente aux tiers ; il faut une porte de sortie | ⛔ | adresse e-mail ou page à publier | S |
 | B5 | **URL PayPal** (`DONATION_URL`) | active le bouton de don, masqué aujourd'hui | ⛔ | lien PayPal fourni | S |

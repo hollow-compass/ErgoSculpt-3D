@@ -5,7 +5,7 @@ import { slug } from './i18n/slug.js';
 
 /** Nom de fichier exporté : libellé localisé puis translittéré en ASCII. */
 const fileSlug = (frText) => slug(t(frText));
-import { ZONES } from './data/zones.js';
+import { ZONES, isScrewOnlyModel } from './data/zones.js';
 import { validateTriangleMesh } from './export/mesh-validation.js';
 import { buildBinaryStl } from './export/stl.js';
 import { buildZip } from './export/zip.js';
@@ -196,6 +196,7 @@ import { setGeometryMaterial } from './geometry/material.js';
       if (typeof raw.padPockets === 'boolean') {
         state.padPockets = raw.padPockets;
       }
+      enforceAssemblyMode();
       if (typeof raw.color === 'string' && /^#[0-9a-fA-F]{6}$/.test(raw.color)) {
         state.color = raw.color;
       }
@@ -1226,8 +1227,27 @@ import { setGeometryMaterial } from './geometry/material.js';
     }
 
 
+    /**
+     * Le berceau sous-occipital (nuque, auto-massage) n'existe qu'avec des embouts
+     * TPU vissés : un appui rigide direct sur cette zone est mal toléré (vertiges,
+     * nausées). Le mode monobloc y est donc interdit, quel que soit le réglage
+     * persisté ou un ancien état restauré. Le choix précédent est rendu en quittant
+     * ce modèle.
+     */
+    let assemblyModeBeforeScrewOnly = null;
+    function enforceAssemblyMode() {
+      if (isScrewOnlyModel(state.zoneId, state.mode)) {
+        if (assemblyModeBeforeScrewOnly === null) assemblyModeBeforeScrewOnly = state.assemblyMode;
+        state.assemblyMode = 'screw';
+      } else if (assemblyModeBeforeScrewOnly !== null) {
+        state.assemblyMode = assemblyModeBeforeScrewOnly;
+        assemblyModeBeforeScrewOnly = null;
+      }
+    }
+
     function rebuild3DModel() {
       if (!toolGroup) return;
+      enforceAssemblyMode();
       clearToolGroup();
 
       const intensityNorm = (state.intensity - 15) / 80;
@@ -2978,6 +2998,7 @@ import { setGeometryMaterial } from './geometry/material.js';
 
     function selectZone(zoneId) {
       state.zoneId = zoneId;
+      enforceAssemblyMode();
       syncUI();
       rebuild3DModel();
       scheduleSaveSettings();
@@ -3063,7 +3084,11 @@ import { setGeometryMaterial } from './geometry/material.js';
 
       document.getElementById('model-title').textContent = profile.title;
       document.getElementById('model-subtitle').textContent = profile.subtitle;
-      document.getElementById('usage-instructions').textContent = profile.instructions;
+      // Nuque / auto-massage : l'explication change selon le support (patins ou tapis).
+      const instructionsText = (state.zoneId === 'neck' && state.mode === 'self' && state.padPockets && profile.instructionsWithPads)
+        ? profile.instructionsWithPads
+        : profile.instructions;
+      document.getElementById('usage-instructions').textContent = instructionsText;
 
       const btnSelf = document.getElementById('mode-self');
       const btnPartner = document.getElementById('mode-partner');
@@ -3131,18 +3156,21 @@ import { setGeometryMaterial } from './geometry/material.js';
       if (!(state.zoneId === 'neck' && state.mode === 'self')) return;
       state.padPockets = !state.padPockets;
       syncPadPocketsUI();
+      syncUI();
       rebuild3DModel();
       scheduleSaveSettings();
     }
 
     function setUsageMode(mode) {
       state.mode = mode;
+      enforceAssemblyMode();
       syncUI();
       rebuild3DModel();
       scheduleSaveSettings();
     }
 
     function setAssemblyMode(mode) {
+      if (isScrewOnlyModel(state.zoneId, state.mode) && mode !== 'screw') return;
       state.assemblyMode = mode === 'screw' ? 'screw' : 'monobloc';
       const canExplode = state.assemblyMode === 'screw' || (state.splitMode === 'split' && getEffectiveSplitKind() !== 'none');
       if (!canExplode) {
@@ -3176,12 +3204,18 @@ import { setGeometryMaterial } from './geometry/material.js';
 
     function syncAssemblyUI() {
       const isScrewed = state.assemblyMode === 'screw';
+      const screwOnly = isScrewOnlyModel(state.zoneId, state.mode);
       const isSplitRequested = state.splitMode === 'split';
       const splitKind = isSplitRequested ? getEffectiveSplitKind() : 'none';
       const isSplitActive = splitKind !== 'none';
       const canExplode = isScrewed || isSplitActive;
       const activeCls = 'px-3 py-2 rounded-lg text-xs font-bold transition-all bg-white dark:bg-slate-900 text-slate-900 dark:text-white shadow-sm cursor-pointer';
       const inactiveCls = 'px-3 py-2 rounded-lg text-xs font-bold transition-all text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white cursor-pointer';
+
+      const btnGroup = document.getElementById('assembly-mode-buttons');
+      if (btnGroup) btnGroup.classList.toggle('hidden', screwOnly);
+      const lockedNote = document.getElementById('assembly-locked-note');
+      if (lockedNote) lockedNote.classList.toggle('hidden', !screwOnly);
 
       const btnMono = document.getElementById('btn-assembly-monobloc');
       const btnScrew = document.getElementById('btn-assembly-screw');
