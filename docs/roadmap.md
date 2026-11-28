@@ -2,6 +2,9 @@
 
 Ce document suit les évolutions d'**ErgoSculpt 3D** jusqu'à la version **v3.1.1**, dans le respect du positionnement bien-être et des précautions de fabrication.
 
+> File d'attente opérationnelle, priorités et conditions de démarrage :
+> [`docs/backlog.md`](./backlog.md).
+
 ---
 
 ## 0. Socle Réglementaire Non Négociable

@@ -1,0 +1,74 @@
+# Backlog priorisé — ErgoSculpt 3D
+
+**État :** v3.1.1 — 28 novembre 2026
+
+Ce fichier est la file d'attente opérationnelle. La feuille de route
+([`roadmap.md`](./roadmap.md)) raconte l'histoire et les décisions ; ici, seuls les
+éléments **actionnables**, avec leur condition de démarrage.
+
+**Légende** — `✅` fait · `🔜` prêt à démarrer · `⛔` bloqué par une dépendance ·
+`💤` veille (pas avant un déclencheur) · effort `S` < 0,5 j · `M` 0,5–2 j · `L` > 2 j.
+
+## P0 — À trancher maintenant
+
+| ID | Élément | Pourquoi | État | Prêt quand / bloqué par | Effort |
+|---|---|---|---|---|---|
+| B1 | **Test d'impression du pont de 12,6 mm** (berceau + empreintes) | valide ou invalide la géométrie livrée | 🔜 | une imprimante + 2 h | S |
+| B2 | **Repli : 4 pattes rapportées à coller** | si B1 échoue, sauve l'option sans refaire la semelle | ⛔ | résultat de B1 | M |
+| B3 | **Recette LAN TrueNAS** (`Pool1/AppData/ErgoSculpt3D`) | valide l'hébergement web réel | 🔜 | config livrée dans `deploy/truenas/` | S |
+| B4 | **Contact pour autorisations commerciales** | la licence CC BY-NC-SA interdit la vente aux tiers ; il faut une porte de sortie | ⛔ | adresse e-mail ou page à publier | S |
+| B5 | **URL PayPal** (`DONATION_URL`) | active le bouton de don, masqué aujourd'hui | ⛔ | lien PayPal fourni | S |
+
+## P1 — Mise en ligne publique
+
+| ID | Élément | Pourquoi | État | Prêt quand / bloqué par | Effort |
+|---|---|---|---|---|---|
+| B6 | **Domaine + TLS + HSTS + 301** | condition d'une URL publique crédible | ⛔ | hébergeur, domaine | M |
+| B7 | **Mentions légales + confidentialité** | obligation légale, éditeur particulier | ⛔ | nom/contact éditeur, hébergeur | M |
+| B8 | **Mesure d'audience + bandeau RGPD** | pages vues sans traceur tiers | ⛔ | choix Umami/Matomo/Plausible (ou « aucune ») | M |
+| B9 | **`security.txt` + en-têtes serveur** | contact sécurité, politique restrictive | ⛔ | domaine + contact | S |
+| B10 | **Recette Firefox bureau / Safari** | deux moteurs non couverts aujourd'hui | 🔜 | poste Firefox ; Mac/iPad pour Safari | S |
+
+## P1 — Dette technique
+
+| ID | Élément | Pourquoi | État | Prêt quand / bloqué par | Effort |
+|---|---|---|---|---|---|
+| B11 | **Migration `three` 0.128 → r18x** | version de 2021 ; bloque les évolutions 3D | 🔜 | branche isolée, captures avant/après, 61 tests | L |
+| B12 | **Budget bundle** (1,21 Mo → 800 Ko) | temps de chargement web | 🔜 | après B11 (tree-shaking three) | M |
+| B13 | **Lighthouse performance** | seul score non mesuré (CLI absent hors ligne) | 🔜 | accès réseau ou CLI installé | S |
+| B14 | **Runbook incident + rollback** | release reproductible sans improvisation | 🔜 | rédaction depuis les scripts existants | S |
+| B15 | **Veille dépendances trimestrielle** | `release-check --deps`, CVE | 💤 | prochaine revue | S |
+
+## P2 — Produit
+
+| ID | Élément | Pourquoi | État | Prêt quand / bloqué par | Effort |
+|---|---|---|---|---|---|
+| B16 | **Body map cliquable** | choisir la zone sans lire 12 cartes ; montrer les zones à éviter | 🔜 | maquette validée | M |
+| B17 | **Assistant 3 questions** | sensibilité, huile/à sec, gabarit → réglages | ⛔ | B16 (parcours d'entrée) | M |
+| B18 | **Gravure de traçabilité** sous la base | usage bien-être visible sur l'objet imprimé | 💤 | décision de marquage | M |
+| B19 | **Lestage sable + cavité chaud/froid** | stabilité au sol, récupération | 💤 | demande utilisateur | L |
+| B20 | **Calibration plateau par imprimante** | éviter les faux « ça rentre » | ⛔ | liste d'imprimantes cibles | M |
+| B21 | **PWA** (manifest + service worker) | installation mobile, hors-ligne | 💤 | trafic mobile significatif **et** B6 fait | M |
+| B22 | **Liberapay / Stripe** | second canal de don | ⛔ | B5 puis compte marchand | S |
+
+## P3 — Long terme
+
+| ID | Élément | Pourquoi | État | Prêt quand / bloqué par | Effort |
+|---|---|---|---|---|---|
+| B23 | **Calibrage morphologique par photo** | ajustement poignée/nuque/voûte | 💤 | B16/B17 livrés | L |
+| B24 | **Click & Print** (réseau de makers) | usage sans imprimante | 💤 | modèle économique + B7 | L |
+| B25 | **Partenariats B2B** (sport, spas, coachs) | diffusion hors médical | 💤 | B7 + plaquette | M |
+| B26 | **SEO multilingue** (`/en/`, `hreflang`) + RTL | visibilité internationale | 💤 | B6 + traductions docs | M |
+
+## Explicitement hors périmètre
+
+Comptes utilisateurs, paiement in-app, backend de partage de modèles, Google Analytics,
+pixels sociaux, tag manager. Ces éléments ne sont pas « en attente » : ils sont écartés.
+
+## Ordre recommandé
+
+1. **B1** (impression) → décision **B2**.
+2. **B3** (recette LAN) → **B5/B4** (dons, contact) dès que les informations existent.
+3. **B6/B7/B8** avant toute URL publique.
+4. **B11** avant toute nouvelle fonctionnalité 3D.
+5. **B16/B17** si l'usage grand public devient l'objectif.
