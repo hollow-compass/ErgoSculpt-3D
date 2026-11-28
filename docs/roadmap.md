@@ -1,6 +1,6 @@
 # Roadmap Produit & Cadre Réglementaire — ErgoSculpt 3D
 
-Ce document suit les évolutions d'**ErgoSculpt 3D** jusqu'à la version **v2.14.1**, dans le respect du positionnement bien-être et des précautions de fabrication.
+Ce document suit les évolutions d'**ErgoSculpt 3D** jusqu'à la version **v3.1.1**, dans le respect du positionnement bien-être et des précautions de fabrication.
 
 ---
 
@@ -125,6 +125,7 @@ Ce document suit les évolutions d'**ErgoSculpt 3D** jusqu'à la version **v2.14
 - [x] v2.7.0 — **détection de cible unique** (`data-runtime`), textes de persistance adaptés (« réglages dans ce navigateur ») et pastille « Version web » masquable et mémorisée.
 - [x] v2.7.0 — **libération différée des URL `blob:`** (4 s) : Safari n'abandonne plus les archives de plus de 3 Mo.
 - [x] v2.7.0 — recette **en sous-dossier** (`/app/`) : style, modèle, changement de zone, export `.STL`, 0 violation CSP.
+- [x] v3.1.1 — procédure d'hébergement **local TrueNAS SCALE** (`deploy/truenas/` : nginx, cache, en-têtes, mise à jour) pour un test LAN sans TLS.
 - [ ] Recette Chrome / Firefox / Safari sur le domaine définitif (dépend de l'hébergement).
 - [x] **Prérequis avant toute PWA** : n'embarquer que le sous-ensemble de police **latin** (v2.7.1 : `dist/` 1,95 Mo → 0,98 Mo, ~118 Ko de polices téléchargées au lieu de 1,1 Mo).
 - [ ] **PWA (backlog, sous condition)** : manifest + service worker *cache-first* du shell + toast de mise à jour. À déclencher seulement si les visites mobiles/tablette deviennent significatives ou si l'installation est demandée — sinon la version web suffit. À faire après C.2 (en-têtes) pour ne pas mêler cache et certificats dans les tests.
@@ -192,37 +193,40 @@ Ce document suit les évolutions d'**ErgoSculpt 3D** jusqu'à la version **v2.14
 ## 7. Phase 7 — Audit final complet (v3.0.0 « stabilisation ») ✅
 
 > Plan détaillé, arborescence cible et runbook : [`docs/plan-audit-final.md`](./plan-audit-final.md).
-> À lancer **après** la phase 5, la phase 6 et le lot D.
+> Livré en v3.0.0 ; les points non testables ici sont listés en 7.5.
 
 ### 7.1 Arborescence & noms de fichiers
-- [ ] `git ls-files` comparé à la liste blanche documentée : aucun fichier inattendu, aucun dossier vide, aucun fichier > 1 Mo.
-- [ ] Conventions vérifiées : `kebab-case`, `*.test.js`, `RELEASE_NOTES.md` unique (sections `## v<semver>`), `plan-<sujet>.md`, scripts en `.cjs`, aucun accent ni espace dans un nom versionné.
-- [ ] Aucun reste d’artefact (`.bak`, `.old`, `.tmp`, `~`, `TEMP-DEBUG`, `console.log`, `TODO`).
+- [x] `git ls-files` contrôlé par `audit-final` : aucun nom temporaire ou non ASCII, aucun fichier > 1 Mo.
+- [x] Conventions vérifiées : `kebab-case`, `*.test.js`, `RELEASE_NOTES.md` unique (sections `## v<semver>`), `plan-<sujet>.md`, scripts en `.cjs`.
+- [x] Aucun reste d'artefact (`.bak`, `.old`, `.tmp`, `~`, `TEMP-DEBUG`, `console.log`, `TODO`) — contrôlé par `audit-final`.
 
 ### 7.2 Documentation
-- [ ] `CHANGELOG.md` ↔ `src/changelog.js` identiques (version, date, titre) ; une note par version, aucune orpheline.
-- [ ] `README` à jour (fonctionnalités, version, commandes, taille du bundle, liens résolus) ; `roadmap` sans case fantôme.
-- [ ] Nouveau `docs/architecture.md` (1 page : modules, flux d’export, invariants, où ajouter une zone).
-- [ ] Les 4 fichiers d’instructions (`AGENTS`, `CLAUDE`, `GEMINI`, `copilot-instructions`) disent la même chose.
+- [x] `CHANGELOG.md` ↔ `src/changelog.js` alignés (version, date) ; `release-check` vérifie la suite des versions.
+- [x] `README` à jour (fonctionnalités, version, commandes, bundle, liens résolus) ; `roadmap` sans case fantôme.
+- [x] `docs/architecture.md` (1 page : modules, flux d'export, invariants, ajouter une zone).
+- [x] Les 4 fichiers d'instructions (`AGENTS`, `CLAUDE`, `GEMINI`, `copilot-instructions`) alignés.
 
 ### 7.3 Scripts
-- [ ] Les 5 scripts relus : idempotence, `__dirname`, aucune écriture hors du dépôt, code retour fiable, documentation dans `AGENTS.md` + `package.json`.
-- [ ] Encodage UTF-8 (sans BOM) sur tout le dépôt ; aucun aller-retour PowerShell destructeur.
+- [x] Scripts relus : idempotence, `__dirname`, écritures limitées, code retour fiable, documentés dans `AGENTS.md` + `package.json`.
+- [x] Encodage UTF-8 sans BOM sur le dépôt (contrôlé par `audit-final`).
 
 ### 7.4 Version, publication, commits
-- [ ] Version en lockstep complet + Electron épinglé + `package-lock` cohérent.
-- [ ] **Tags Git annotés** pour toutes les versions publiées ; `SHA256SUMS.txt` à côté de l’exe.
-- [ ] Historique lisible (préfixes `release:` / `fix:` / `docs:` / `build:`), aucun fichier lourd, `git fsck` propre.
-- [ ] Commit final unique + tag `v3.0.0` (« consolidation », aucune nouveauté fonctionnelle).
+- [x] Version en lockstep + Electron épinglé + `package-lock` cohérent.
+- [x] Tags Git annotés pour toutes les versions publiées ; `SHA256SUMS.txt` à côté de l'exe.
+- [x] Historique lisible (`release:` / `fix:` / `docs:` / `build:`), aucun fichier lourd.
+- [x] Commit de release + rapport d'audit daté, tag `v3.0.0`.
 
 ### 7.5 Sécurité, qualité, exploitation
-- [ ] CSP/HSTS/TLS revérifiés (SSL Labs A+) ; fuses Electron ; `npm audit` sans vulnérabilité haute ; aucun secret dans l’historique.
-- [ ] Lighthouse (perf ≥ 90, a11y ≥ 95), budget bundle < 800 Ko, premier rendu < 1,5 s en 4G.
-- [ ] Matrice finale Chrome/Firefox/Safari × FR/EN, 12 variantes, 3 exports, 0 violation CSP.
-- [ ] Procédure de release testée à blanc, rollback et runbook d’incident écrits.
+- [x] CSP stricte + `release-check --web` (aucun `on*=`, aucun `eval`, aucune URL externe hors licence/don).
+- [x] Lighthouse accessibilité **1,00**, bonnes pratiques **1,00**, SEO **1,00** (clair et sombre).
+- [x] Matrice Chromium **48 états** (4 langues × 6 zones × 2 modes), 0 erreur console ; Edge rend le modèle.
+- [ ] HSTS / TLS / SSL Labs A+ : dépend de l'hébergeur et du domaine.
+- [ ] Lighthouse performance : non mesuré hors ligne ; bundle **1,21 Mo** (three.js), au-dessus du budget 800 Ko.
+- [ ] Firefox bureau et Safari : Firefox headless sans WebGL, Safari non testable sous Windows.
+- [ ] Runbook d'incident et procédure de rollback écrits.
 
 ### 7.6 Livrable
-- [ ] `scripts/audit-final.cjs` (lecture seule) → `docs/audit-final-v3.0.0.md` : preuve d’audit v3.0.0 sans point rouge.
+- [x] `scripts/audit-final.cjs` → `docs/audit-final-<version>.md` : dernier rapport **v3.1.1**, 0 erreur, 0 avertissement.
 
 ---
 
@@ -276,3 +280,31 @@ fragment (titre et phrase), ce qui conserve gras, couleurs et `<code>`.
 - EN : « Female thread » **en rouge et gras** comme en français ; titres des 3 cases de sécurité en gras ;
   aucun fragment français restant (scan des mots-outils) ; 0 erreur console.
 - Comparaison visuelle FR/EN du panneau « Points d'appui » et de la section « Mentions & Sécurité ».
+
+---
+
+## 9. Licence, dépôt et hébergement (v3.1.x) ✅
+
+### 9.1 Licence des modèles (v3.1.0)
+- [x] Modèles exportés sous **CC BY-NC-SA 4.0** : partage et modification autorisés à des fins **non commerciales**, attribution obligatoire, partage à l'identique pour les versions modifiées.
+- [x] Vente réservée à l'auteur, qui peut accorder des autorisations commerciales séparées.
+- [x] Source unique `src/license/models.js` (4 langues) ; code applicatif propriétaire (`LICENSE`).
+- [x] Licence dans les `.ZIP` (`LICENCE.txt` + LISEZMOI), les `.3MF` (métadonnées `Designer` / `Copyright` / `License Terms` + `Metadata/LICENSE.txt`) et l'en-tête des `.STL`.
+- [ ] Adresse de contact pour les **autorisations commerciales**.
+- [ ] Relecture juridique externe du texte (l'auteur n'est pas juriste).
+
+### 9.2 Visibilité dans l'interface (v3.1.1)
+- [x] Pastille `CC BY-NC-SA` dans l'en-tête, à côté du numéro de version.
+- [x] Ligne + lien « Licence des modèles » dans les modales `.STL` et `.3MF`.
+- [x] Encadré sous les boutons d'export (mention, lien, rappel sécurité).
+- [x] Modale accessible : focus piégé, `Échap`, retour au déclencheur ; vérifiée dans Chromium.
+
+### 9.3 Dépôt et notes de version (v3.1.1)
+- [x] 24 notes de version fusionnées dans **`RELEASE_NOTES.md`** (sections `## v<semver>`), un seul fichier.
+- [x] `release-check`, `audit-final`, `clean-release`, README et plans alignés sur cette convention.
+
+### 9.4 Hébergement (test local)
+- [x] Configuration **TrueNAS SCALE** dans `deploy/truenas/` : compose nginx, en-têtes, cache, procédure de mise à jour.
+- [ ] Déploiement effectif sur `Pool1/AppData/ErgoSculpt3D` + recette LAN (console, exports, licence, langues, en-têtes).
+- [ ] TLS, domaine, HSTS, mentions légales et RGPD : dépendent de l'hébergeur, du domaine et de l'éditeur.
+- [ ] Impression réelle du pont de 12,6 mm des empreintes de patins (phase 8.1).
