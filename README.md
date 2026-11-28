@@ -105,5 +105,6 @@ node scripts/generate-codemap.cjs                # Régénère codemap.md
 - `documentation/roadmap.md` — feuille de route produit (livrée dans le dossier portable ; source `docs/roadmap.md` dans le dépôt).
 - `docs/architecture.md` (livré dans `documentation/`) — vue d'ensemble en une page : modules, flux d'export, invariants, ajouter une zone.
 - `docs/audit-final-3.1.1.md` — dernier rapport d'audit (versions, liens, encodage, bundle, tags, livrable), généré par `node scripts/audit-final.cjs`.
-- [LICENSE-MODELS.md](./LICENSE-MODELS.md) — licence des modèles exportés (CC BY-NC-SA 4.0) en quatre langues, avec la forme d'attribution.
+- [LICENSE-MODELS.md](./LICENSE-MODELS.md) - licence des modèles exportés (CC BY-NC-SA 4.0) en quatre langues, avec la forme d'attribution.
+- `deploy/truenas/README.md` - héberger le bundle web sur TrueNAS SCALE (Docker, nginx, réseau local), avec la procédure de mise à jour.
 - `codemap.md` — index de navigation du code (ancres `fichier:ligne`, sections de `src/app.js` et `src/geometry/`, 12 variantes zone × mode, contrat DOM). Généré par `node scripts/generate-codemap.cjs` ; présent dans le dépôt uniquement, non livré avec l'exe.

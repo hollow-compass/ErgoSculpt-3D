@@ -1,0 +1,15 @@
+# bundle statique ErgoSculpt 3D
+# Adapter les deux chemins absolus et le port avant de coller ce fichier dans
+# TrueNAS SCALE : Apps → ⋮ → Install via YAML.
+services:
+  ergosculpt-web:
+    image: nginx:stable-alpine
+    container_name: ergosculpt-web
+    restart: unless-stopped
+    ports:
+      - "8088:80"
+    volumes:
+      - /mnt/tank/apps/ergosculpt/www:/usr/share/nginx/html:ro
+      - /mnt/tank/apps/ergosculpt/nginx.conf:/etc/nginx/conf.d/default.conf:ro
+    security_opt:
+      - no-new-privileges:true
