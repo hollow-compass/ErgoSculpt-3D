@@ -12,6 +12,10 @@ Toutes les évolutions notables d'**ErgoSculpt 3D** sont documentées dans ce fi
 - **Imports nommés** dans `src/app.js`, `src/geometry/*` et les tests : le namespace empêchait le tree-shaking (gain mesuré modeste, le renderer tire l'essentiel de la bibliothèque).
 - Garde `typeof THREE` remplacée par un `try/catch` autour de `initThree()` : le message « Moteur 3D indisponible » ne s'affiche plus que sur un échec réel d'initialisation WebGL.
 
+### Bundle
+- **Polices** : seuls les 5 woff2 latin sont livrés (270 → **118 Ko**) ; les `.woff` de secours n'étaient téléchargés par aucun navigateur ciblé (Chromium/Electron, Firefox, Safari ≥ 10).
+- Bundle web : **1,26 → 1,10 Mo**, transfert compressé autour de 260 Ko.
+
 ### Documentation
 - **`docs/runbook.md`** : publication dans l'ordre imposé, vérification d'une livraison (`SHA256SUMS.txt`), rollback exe/site, incidents typiques → diagnostic → action.
 - Backlog : dette technique soldée, budget bundle réévalué (les polices sont le prochain levier).

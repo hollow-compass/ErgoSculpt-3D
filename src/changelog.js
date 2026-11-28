@@ -17,6 +17,13 @@ export const CHANGELOG = [
         ],
       },
       {
+        heading: 'Bundle',
+        items: [
+          'Polices : seuls les **5 fichiers woff2 latin** sont livrés (270 → 118 Ko) ; les `.woff` de secours n\'étaient téléchargés par aucun navigateur ciblé.',
+          'Bundle web : **1,26 → 1,10 Mo** (dont 118 Ko de polices), transfert compressé autour de 260 Ko.',
+        ],
+      },
+      {
         heading: 'Documentation',
         items: [
           'Nouveau **runbook** (`docs/runbook.md`) : publication, vérification d\'une livraison, retour arrière, incidents typiques.',

@@ -23,6 +23,12 @@ s'affichent évolue, recalibrée pour rester fidèle.
 - Le message « Moteur 3D indisponible » ne s'affiche plus que si l'initialisation WebGL
   échoue réellement.
 
+### Bundle
+
+- **Polices** : seuls les **5 woff2 latin** sont livrés (270 → **118 Ko**) ; les `.woff` de
+  secours n'étaient téléchargés par aucun navigateur ciblé.
+- Bundle web : **1,26 → 1,10 Mo** (dont 118 Ko de polices), transfert compressé ~260 Ko.
+
 ### Documentation
 
 - Nouveau **runbook** (`docs/runbook.md`) : publier, vérifier une livraison, revenir en

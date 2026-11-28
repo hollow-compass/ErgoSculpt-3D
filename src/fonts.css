@@ -1,0 +1,52 @@
+/*
+ * Polices : sous-ensemble LATIN uniquement, en woff2 seul.
+ *
+ * Le CSS fourni par `@fontsource/inter/latin-<graisse>.css` déclare deux sources
+ * (woff2 puis woff) : Vite émet les deux fichiers, alors qu'aucun navigateur ciblé
+ * (Chromium/Electron, Firefox, Safari >= 10) ne télécharge le .woff de secours.
+ * Ces règles reprennent le même contrat (famille, graisse, font-display: swap) en
+ * ne gardant que le woff2 : 5 fichiers, environ 121 Ko au lieu de 270 Ko.
+ *
+ * Pour ajouter une langue hors Latin-1 (polonais, tchèque…), ajouter des règles
+ * pointant vers les fichiers latin-ext-<graisse>-normal.woff2 du même paquet.
+ */
+
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400;
+  src: url('../node_modules/@fontsource/inter/files/inter-latin-400-normal.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 500;
+  src: url('../node_modules/@fontsource/inter/files/inter-latin-500-normal.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 600;
+  src: url('../node_modules/@fontsource/inter/files/inter-latin-600-normal.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 700;
+  src: url('../node_modules/@fontsource/inter/files/inter-latin-700-normal.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 800;
+  src: url('../node_modules/@fontsource/inter/files/inter-latin-800-normal.woff2') format('woff2');
+}

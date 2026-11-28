@@ -21,7 +21,7 @@ incidents et le retour arrière, [`runbook.md`](./runbook.md).
 | Tests | `node --test` — **67/67** |
 | Contrôles | `release-check --release --web --i18n --strict` — **26/26** |
 | Audit | `docs/audit-final-3.3.0.md` — **0 erreur / 0 avertissement** |
-| Bundle web | `dist/` 1,21 Mo, 16 fichiers ; CSP stricte validée |
+| Bundle web | `dist/` 1,09 Mo, 11 fichiers ; CSP stricte validée |
 | Dépôt | local, branche `main`, **aucun remote**, arbre propre |
 | En préparation | **3.4.0** (three 0.187) : code et documentation prêts sur `main`, **pas encore taguée**, exe à reconstruire |
 
@@ -75,15 +75,15 @@ incidents et le retour arrière, [`runbook.md`](./runbook.md).
   incidents typiques.
 - `roadmap.md` remis à jour (v3.2.0, phase 7 recadrée, section 9 licence/dépôt/hébergement).
 
-### Dette technique — three 0.187 (à livrer en 3.4.0)
+### Dette technique — three 0.187 (livré en 3.4.0)
 - **`three` 0.128 → 0.187** : imports nommés dans `src/app.js`, `src/geometry/*` et les
   tests ; garde `typeof THREE` remplacée par un `try/catch` autour de `initThree()`.
 - **Étalonnage visuel** : `toneMappingExposure` 1,08 → 4. La gestion des couleurs sRGB et
   l'éclairage physique rendaient la scène plus sombre ; captures avant/après à l'appui
   (luminance de l'objet 147 → 150, saturation accentuée, aucun pixel saturé), thèmes clair
   et sombre vérifiés.
-- **Bundle** : tree-shaking réel mais gain marginal (`WebGLRenderer` tire l'essentiel) ;
-  les polices restent le principal levier.
+- **Bundle** : tree-shaking réel mais gain marginal (`WebGLRenderer` tire l'essentiel) ; les
+  polices ont été réduites aux 5 woff2 latin (270 → 118 Ko), soit 1,26 → 1,10 Mo au total.
 
 ---
 
@@ -117,7 +117,7 @@ incidents et le retour arrière, [`runbook.md`](./runbook.md).
 
 ### Dette technique
 - ~~Migration `three` 0.128 → r18x~~ : faite (0.187) sur branche dédiée, à livrer en 3.4.0.
-- Budget bundle : tree-shaking fait, cible 800 Ko à réévaluer ; polices = prochain levier.
+- Budget bundle : tree-shaking puis polices réduites (1,26 → **1,10 Mo**, polices 118 Ko) ; cible 800 Ko abandonnée.
 - Lighthouse : accessibilité / bonnes pratiques / SEO à 1,0 ; performance toujours non mesurée.
 - Runbook incident/rollback : rédigé ([`runbook.md`](./runbook.md)).
 
