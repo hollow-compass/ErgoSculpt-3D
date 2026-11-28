@@ -1,6 +1,6 @@
 # Backlog priorisé — ErgoSculpt 3D
 
-**État :** v3.2.0 — 28 novembre 2026
+**État :** v3.3.0 — 28 novembre 2026
 
 Ce fichier est la file d'attente opérationnelle. La feuille de route
 ([`roadmap.md`](./roadmap.md)) raconte l'histoire et les décisions ; ici, seuls les

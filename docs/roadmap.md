@@ -1,6 +1,6 @@
 # Roadmap Produit & Cadre Réglementaire — ErgoSculpt 3D
 
-Ce document suit les évolutions d'**ErgoSculpt 3D** jusqu'à la version **v3.2.0**, dans le respect du positionnement bien-être et des précautions de fabrication.
+Ce document suit les évolutions d'**ErgoSculpt 3D** jusqu'à la version **v3.3.0**, dans le respect du positionnement bien-être et des précautions de fabrication.
 
 > File d'attente opérationnelle, priorités et conditions de démarrage :
 > [`docs/backlog.md`](./backlog.md).
@@ -77,7 +77,7 @@ Ce document suit les évolutions d'**ErgoSculpt 3D** jusqu'à la version **v3.2.
 ### 2.3 Assistant de confort guidé (3 questions)
 - [ ] Proposer un parcours rapide avant la génération :
   1. *Sensibilité souhaitée* (détente douce vs pression ferme post-sport).
-  2. *Usage avec huile de massage ou à sec* (ajuste automatiquement la texture et conseille le PETG lavable).
+  2. *Usage avec huile de massage ou à sec* (conseille le PETG lavable et une finition lisse).
   3. *Gabarit utilisateur* (ajuste l'échelle et les rayons de courbure minimaux).
 
 ---
@@ -229,7 +229,7 @@ Ce document suit les évolutions d'**ErgoSculpt 3D** jusqu'à la version **v3.2.
 - [ ] Runbook d'incident et procédure de rollback écrits.
 
 ### 7.6 Livrable
-- [x] `scripts/audit-final.cjs` → `docs/audit-final-<version>.md` : dernier rapport **v3.2.0**, 0 erreur, 0 avertissement.
+- [x] `scripts/audit-final.cjs` → `docs/audit-final-<version>.md` : dernier rapport **v3.3.0**, 0 erreur, 0 avertissement.
 
 ---
 
