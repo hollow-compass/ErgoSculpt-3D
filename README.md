@@ -1,4 +1,4 @@
-# ErgoSculpt 3D v3.0.0
+# ErgoSculpt 3D v3.1.0
 
 **ErgoSculpt 3D** est un générateur paramétrique 3D d'accessoires de **bien-être, détente musculaire et récupération sportive** imprimables en 3D (`.STL` et `.3MF`), livré sous forme d'exécutable Windows portable **100 % hors-ligne**.
 
@@ -39,7 +39,7 @@ Les réglages et matériaux affichés sont des recommandations indicatives. La g
 
 ## Utilisation rapide (Windows Portable)
 
-1. Ouvrez le dossier `release/` et double-cliquez sur **`ErgoSculpt-3D-v3.0.0-Portable.exe`**.
+1. Ouvrez le dossier `release/` et double-cliquez sur **`ErgoSculpt-3D-v3.1.0-Portable.exe`**.
 2. Aucune installation ni connexion Internet n'est nécessaire.
 3. Vos préférences d'interface et de configuration sont enregistrées automatiquement dans `settings/settings.json` (les 3 cases de sécurité restent toujours à confirmer avant téléchargement).
 
@@ -47,11 +47,13 @@ Les réglages et matériaux affichés sont des recommandations indicatives. La g
 
 ```text
 release/
-├── ErgoSculpt-3D-v3.0.0-Portable.exe   # Application portable Windows (x64)
+├── ErgoSculpt-3D-v3.1.0-Portable.exe   # Application portable Windows (x64)
 ├── SHA256SUMS.txt                      # Empreinte SHA-256 de l'exécutable
 ├── ErgoSculpt-3D.ico                   # Icône Windows dédiée
 ├── README.md                           # Ce guide rapide
 ├── CHANGELOG.md                        # Historique complet des versions
+├── LICENSE                             # Licence du code (propriétaire)
+├── LICENSE-MODELS.md                   # Licence des modèles (CC BY-NC-SA 4.0)
 ├── documentation/                      # Notes de la version courante & feuille de route
 └── settings/
     └── settings.json                   # Préférences utilisateur sauvegardées localement
@@ -60,11 +62,21 @@ release/
 **Vérifier l'intégrité du téléchargement** (PowerShell, depuis `release/`) :
 
 ```powershell
-Get-FileHash .\ErgoSculpt-3D-v3.0.0-Portable.exe -Algorithm SHA256
+Get-FileHash .\ErgoSculpt-3D-v3.1.0-Portable.exe -Algorithm SHA256
 Get-Content .\SHA256SUMS.txt
 ```
 
 Les deux empreintes doivent être identiques.
+
+---
+
+## Licence
+
+- **Modèles générés** (`.STL`, `.3MF` exportés et objets imprimés) : [CC BY-NC-SA 4.0](./LICENSE-MODELS.md) — partage et modification autorisés à des fins **non commerciales**, **attribution** obligatoire, partage à l'identique pour les versions modifiées. La **vente** des fichiers et des impressions reste réservée à l'auteur.
+- **Code de l'application** : propriétaire, tous droits réservés — voir [LICENSE](./LICENSE).
+- Aucun droit n'est concédé sur le nom, le logo ou les marques ErgoSculpt 3D.
+
+La licence est rappelée dans l'interface, dans le fichier `LICENCE.txt` des archives `.ZIP`, dans les métadonnées `.3MF` et dans l'en-tête des `.STL`.
 
 ---
 
@@ -76,7 +88,7 @@ ci-dessous appellent Node directement.
 ```bash
 node node_modules/vite/bin/vite.js              # Serveur de développement Vite
 node node_modules/vite/bin/vite.js build        # Build de production hors-ligne (dist/)
-node --test                                      # Tests unitaires (52)
+node --test                                      # Tests unitaires (61)
 node node_modules/electron-builder/out/cli/cli.js --win portable  # exe portable
 node scripts/clean-release.cjs                   # Prépare release/ (docs, SHA-256, settings/)
 node scripts/release-check.cjs --web --i18n --strict  # Contrôles avant/après build
@@ -88,9 +100,10 @@ node scripts/generate-codemap.cjs                # Régénère codemap.md
 
 ## Documentation
 
-- [CHANGELOG.md](./CHANGELOG.md) — historique complet (`v1.0.0` → `v3.0.0`).
-- `RELEASE_NOTES_v3.0.0.md` — détail des nouveautés de la version `3.0.0` : à la racine du dépôt, ou dans `documentation/` du dossier portable.
+- [CHANGELOG.md](./CHANGELOG.md) — historique complet (`v1.0.0` → `v3.1.0`).
+- `RELEASE_NOTES_v3.1.0.md` — détail des nouveautés de la version `3.1.0` : à la racine du dépôt, ou dans `documentation/` du dossier portable.
 - `documentation/roadmap.md` — feuille de route produit (livrée dans le dossier portable ; source `docs/roadmap.md` dans le dépôt).
 - `docs/architecture.md` (livré dans `documentation/`) — vue d'ensemble en une page : modules, flux d'export, invariants, ajouter une zone.
-- `docs/audit-final-3.0.0.md` — dernier rapport d'audit (versions, liens, encodage, bundle, tags, livrable), généré par `node scripts/audit-final.cjs`.
+- `docs/audit-final-3.1.0.md` — dernier rapport d'audit (versions, liens, encodage, bundle, tags, livrable), généré par `node scripts/audit-final.cjs`.
+- [LICENSE-MODELS.md](./LICENSE-MODELS.md) — licence des modèles exportés (CC BY-NC-SA 4.0) en quatre langues, avec la forme d'attribution.
 - `codemap.md` — index de navigation du code (ancres `fichier:ligne`, sections de `src/app.js` et `src/geometry/`, 12 variantes zone × mode, contrat DOM). Généré par `node scripts/generate-codemap.cjs` ; présent dans le dépôt uniquement, non livré avec l'exe.

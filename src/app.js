@@ -11,6 +11,7 @@ import { buildBinaryStl } from './export/stl.js';
 import { buildZip } from './export/zip.js';
 import { build3mfObjectXml as build3mfMeshObjectXml, escapeXml as escapeXmlValue } from './export/three-mf.js';
 import { DEFAULT_PLATE_MARGIN_MM, DEFAULT_ROW_WIDTH_MM, evaluatePlateFit, getUsablePlateArea, packUnitsOnPlate } from './export/plate.js';
+import { attributionLine, licenseFileName, licenseLegalUrl, licenseMetadata, modelLicenseText, stlHeader } from './license/models.js';
 import { threadWave, threadEnvelope, getThreadSpecs as buildThreadSpecs } from './geometry/threads.js';
 import { createSculptedRevolutionGeometry, createSculptedBasePlate, createThreadedCapGeometry, createRigidThreadedBossGeometry, createThreadedSleeveGeometry } from './geometry/shells.js';
 import { createSculptedTube } from './geometry/tube.js';
@@ -357,10 +358,38 @@ import { setGeometryMaterial } from './geometry/material.js';
     }
 
     /**
+     * Licence des modèles exportés (CC BY-SA 4.0). Le texte vient de
+     * `src/license/models.js`, seule source de vérité — jamais dupliqué en HTML.
+     */
+    function renderLicenseModalText() {
+      const el = document.getElementById('license-modal-text');
+      if (el) {
+        const zone = ZONES.find((z) => z.id === state.zoneId) || ZONES[0];
+        const profile = zone[state.mode];
+        el.textContent = modelLicenseText(getLocale(), { title: t(profile.title) });
+      }
+      const link = document.getElementById('license-modal-link');
+      if (link) link.href = licenseLegalUrl(getLocale());
+    }
+
+    function openLicenseModal() {
+      renderLicenseModalText();
+      openDialogById('license-modal');
+    }
+
+    function closeLicenseModal() {
+      const modal = document.getElementById('license-modal');
+      if (modal) {
+        modal.classList.add('hidden');
+        onDialogClose(modal);
+      }
+    }
+
+    /**
      * Accessibilité des modales : focus déplacé à l'ouverture, piège de tabulation,
      * retour du focus sur l'élément déclencheur à la fermeture.
      */
-    const DIALOG_IDS = ['slicer-modal', 'stl-params-modal', 'changelog-modal', 'donate-modal', 'plate-modal'];
+    const DIALOG_IDS = ['slicer-modal', 'stl-params-modal', 'changelog-modal', 'donate-modal', 'plate-modal', 'license-modal'];
     let dialogReturnFocus = null;
 
     function dialogFocusables(modal) {
@@ -379,7 +408,15 @@ import { setGeometryMaterial } from './geometry/material.js';
       if (!anotherOpen) dialogReturnFocus = document.activeElement;
       modal.classList.remove('hidden');
       const focusables = dialogFocusables(modal);
-      if (focusables.length) requestAnimationFrame(() => focusables[0].focus({ preventScroll: true }));
+      if (focusables.length) {
+        const target = focusables[0];
+        target.focus({ preventScroll: true });
+        // Repli si le navigateur n'a pas encore recalculé la mise en page (ou si
+        // requestAnimationFrame est suspendu dans un onglet en arrière-plan).
+        if (document.activeElement !== target) {
+          requestAnimationFrame(() => target.focus({ preventScroll: true }));
+        }
+      }
       return modal;
     }
 
@@ -4186,10 +4223,14 @@ import { setGeometryMaterial } from './geometry/material.js';
         ? (splitKind === 'transverse' ? '2_Moities_Transversal_Goupille' : '2_Moities_Longitudinal_Goupilles_Alignement')
         : '1_Piece_Direct';
 
+      const licenseMetaXml = licenseMetadata()
+        .map(({ name, value }) => `  <metadata name="${escapeXml(name)}">${escapeXml(value)}</metadata>`)
+        .join('\n');
+
       const modelXml = `<?xml version="1.0" encoding="UTF-8"?>
 <model unit="millimeter" xml:lang="${LOCALES[getLocale()].intl}" xmlns="http://schemas.microsoft.com/3dmanufacturing/core/2015/02">
   <metadata name="Title">${escapeXml(baseName)}</metadata>
-  <metadata name="Designer">ErgoSculpt 3D</metadata>
+${licenseMetaXml}
   <metadata name="Description">${escapeXml(t(profile.title))} - ${escapeXml(t('Usage bien-etre non medical'))}</metadata>
   <metadata name="SelectedSlicerLabel">${escapeXml(slicer.name)}</metadata>
   <metadata name="AssemblyMode">${isScrewed ? `Embouts_Visses_TPU_Jeu_${clearText}` : 'Monobloc'}</metadata>
@@ -4230,7 +4271,10 @@ ${buildItemsXml.join('\n')}
         t('Motif de remplissage indicatif : {pattern}', { pattern: infillPattern }),
         t('Matériau recommandé : {material}', { material: activeMat }),
         t('Ces valeurs ne sont pas des réglages de slicer et doivent être confirmées manuellement.'),
-        t('Supports : à vérifier dans le slicer selon l’orientation et la machine.')
+        t('Supports : à vérifier dans le slicer selon l’orientation et la machine.'),
+        '',
+        attributionLine(getLocale(), baseName),
+        t('Licence : partage et modification autorisés à des fins non commerciales, attribution requise. Voir {file}.', { file: licenseFileName(getLocale()) })
       ].join('\n');
 
       const splitTag = isSplitActive ? `${fileSlug('2 moitiés')}_` : '';
@@ -4248,7 +4292,8 @@ ${buildItemsXml.join('\n')}
           { path: '[Content_Types].xml', content: contentTypesXml },
           { path: '_rels/.rels', content: relsXml },
           { path: '3D/3dmodel.model', content: modelXml },
-          { path: 'Metadata/ErgoSculpt-Recommandations.txt', content: recommendationsText }
+          { path: 'Metadata/ErgoSculpt-Recommandations.txt', content: recommendationsText },
+          { path: `Metadata/${licenseFileName(getLocale())}`, content: modelLicenseText(getLocale(), { title: baseName }) }
         ]
       };
     }
@@ -4283,7 +4328,7 @@ ${buildItemsXml.join('\n')}
     }
 
     function buildStlExport(solidName, triangles) {
-      return buildBinaryStl(solidName, triangles);
+      return buildBinaryStl(stlHeader(solidName), triangles);
     }
 
 
@@ -4422,9 +4467,19 @@ ${buildItemsXml.join('\n')}
         ``,
         t('Liste des fichiers inclus :'),
         ...units.map((u, idx) => `${String(idx + 1).padStart(2, '0')}_${baseName}${u.nameSuffix}.stl — ${u.label} (${u.materialRole === 'tpu' ? 'TPU 95A' : materials[0]})`)
-      ].filter((line) => line !== null).join('\n');
+      ].filter((line) => line !== null);
 
-      zipEntries.push({ path: `${fileSlug(t('LISEZMOI Réglages impression'))}.txt`, content: readmeLines });
+      const licenseName = licenseFileName(getLocale());
+      readmeLines.push(
+        '',
+        attributionLine(getLocale(), baseName),
+        t('Licence : partage et modification autorisés à des fins non commerciales, attribution requise. Voir {file}.', { file: licenseName })
+      );
+
+      const readmeContent = readmeLines.join('\n');
+
+      zipEntries.push({ path: `${fileSlug(t('LISEZMOI Réglages impression'))}.txt`, content: readmeContent });
+      zipEntries.push({ path: licenseName, content: modelLicenseText(getLocale(), { title: baseName }) });
 
       const splitTag = isSplitActive ? `_${fileSlug('2 moitiés')}` : '';
       const biTag = isScrewed ? `_${fileSlug('Bi-matière')}` : '';
@@ -4599,6 +4654,7 @@ ${buildItemsXml.join('\n')}
         closeStlParamsModal();
         closePlateModal();
         closeDonateModal();
+        closeLicenseModal();
       });
 
       // Piège de tabulation : le focus reste dans la modale ouverte.
@@ -4690,6 +4746,7 @@ const UI_ACTIONS = {
   changeUnitSystem,
   closeChangelogModal,
   closeDonateModal,
+  closeLicenseModal,
   closePlateModal,
   closeSlicerModal,
   closeStlParamsModal,
@@ -4702,6 +4759,7 @@ const UI_ACTIONS = {
   handleExportClick,
   openChangelogModal,
   openDonateModal,
+  openLicenseModal,
   openPlateModal,
   refreshPlateReportFromInputs,
   resetCamera,

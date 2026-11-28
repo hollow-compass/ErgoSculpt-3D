@@ -16,6 +16,8 @@ const keepEntries = new Set([
   'ErgoSculpt-3D.ico',
   'README.md',
   'CHANGELOG.md',
+  'LICENSE',
+  'LICENSE-MODELS.md',
   'documentation',
   'settings',
 ]);
@@ -33,7 +35,7 @@ if (fs.existsSync(iconSrc)) {
 }
 
 // 3. Copy root README.md and CHANGELOG.md into release/
-for (const fileName of ['README.md', 'CHANGELOG.md']) {
+for (const fileName of ['README.md', 'CHANGELOG.md', 'LICENSE', 'LICENSE-MODELS.md']) {
   const src = path.join(rootDir, fileName);
   const dst = path.join(releaseDir, fileName);
   if (fs.existsSync(src)) {

@@ -398,4 +398,10 @@ export default {
   "largeur +{n} mm": "ancho +{n} mm",
   "profondeur +{n} mm": "fondo +{n} mm",
   "hauteur +{n} mm": "altura +{n} mm",
+
+  // — Licencia de los modelos (CC BY-NC-SA 4.0) —
+  "Licence des modèles": "Licencia de los modelos",
+  "Modèles exportés sous licence CC BY-NC-SA 4.0 : partage autorisé à des fins non commerciales, attribution requise.": "Modelos publicados bajo CC BY-NC-SA 4.0: se permite compartirlos con fines no comerciales, con atribución obligatoria.",
+  "Licence : partage et modification autorisés à des fins non commerciales, attribution requise. Voir {file}.": "Licencia: se permite compartir y modificar con fines no comerciales, con atribución obligatoria. Véase {file}.",
+  "Texte juridique": "Texto legal",
 };

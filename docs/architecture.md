@@ -22,6 +22,8 @@ src/data/zones.js     catalogue 6 zones × 2 modes (titres, instructions, cotes)
 src/geometry/*        géométrie pure : tubes, coques, filetages, goupilles, noyaux
 src/export/*          validation de maillage, plateau (packing 2D), STL, 3MF, ZIP,
                       auto-intersection
+src/license/models.js licence des modèles exportés (CC BY-NC-SA 4.0, 4 langues) :
+                      attribution, texte, métadonnées 3MF, en-tête STL
 src/i18n/index.js     t(), translateTree(), watchTranslations(), fmtNum(),
                       findMissingTranslations()
 src/i18n/{en,es,de}.js dictionnaires — la clé EST le texte français exact
@@ -62,6 +64,12 @@ scripts/*.cjs         icône, codemap, release, nettoyage, audit (Node natif)
 - **Traduction par fragments** : les textes à balises (gras, couleurs) sont
   passés à `t()` par morceau ; `data-t` reste l'exception. Une clé absente
   retombe sur le français.
+- **Licence** : chaque export porte la licence **CC BY-NC-SA 4.0** des modèles —
+  `LICENCE.txt` dans le `.ZIP`, métadonnées `Designer` / `Copyright` /
+  `License Terms` et `Metadata/LICENSE.txt` dans le `.3MF`, en-tête de 80 octets
+  du `.STL`. `src/license/models.js` est l'unique source : interface, exports et
+  documentation lisent le même texte, en quatre langues. Le code reste
+  propriétaire (`LICENSE`).
 - **Noms de fichiers** : `fileSlug(texteFR)` = `t()` puis translittération ASCII,
   ≤ 48 caractères, séparateurs propres.
 
@@ -80,7 +88,7 @@ scripts/*.cjs         icône, codemap, release, nettoyage, audit (Node natif)
 
 | Commande | Rôle |
 | --- | --- |
-| `node --test` | tests unitaires (52) : export, plateau, i18n, unités, slug |
+| `node --test` | tests unitaires (61) : export, plateau, i18n, unités, slug, licence |
 | `node scripts/release-check.cjs` | syntaxe, versions, codemap, tests, CSP web |
 | `node scripts/release-check.cjs --release` | exe, documentation, notes |
 | `node scripts/release-check.cjs --i18n --strict` | chaque littéral `t()` présent dans les 3 dictionnaires |

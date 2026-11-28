@@ -441,4 +441,10 @@ export default {
   "largeur +{n} mm": "width +{n} mm",
   "profondeur +{n} mm": "depth +{n} mm",
   "hauteur +{n} mm": "height +{n} mm",
+
+  // — Licence des modèles (CC BY-NC-SA 4.0) —
+  "Licence des modèles": "Model license",
+  "Modèles exportés sous licence CC BY-NC-SA 4.0 : partage autorisé à des fins non commerciales, attribution requise.": "Models are released under CC BY-NC-SA 4.0: sharing is allowed for non-commercial purposes, attribution required.",
+  "Licence : partage et modification autorisés à des fins non commerciales, attribution requise. Voir {file}.": "License: sharing and adaptation allowed for non-commercial purposes, attribution required. See {file}.",
+  "Texte juridique": "Legal text",
 };

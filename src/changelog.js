@@ -4,6 +4,36 @@ export const APP_VERSION = pkg.version;
 
 export const CHANGELOG = [
   {
+    version: '3.1.0',
+    date: '28 novembre 2026',
+    title: 'Licence des modèles générés (CC BY-NC-SA 4.0)',
+    sections: [
+      {
+        heading: 'Licence',
+        items: [
+          'Les **modèles exportés** (`.STL`, `.3MF` et objets imprimés) sont désormais distribués sous **CC BY-NC-SA 4.0** : partage et modification autorisés à des fins non commerciales, attribution obligatoire, partage à l’identique pour les versions modifiées.',
+          '**La vente des fichiers et des impressions reste réservée à l’auteur**, qui peut accorder des autorisations commerciales séparées.',
+          'Source unique dans `src/license/models.js`, en **quatre langues** : interface, archive `.ZIP`, `.3MF` et en-tête `.STL` lisent le même texte. Le code de l’application reste propriétaire (`LICENSE`).',
+        ],
+      },
+      {
+        heading: 'Fichiers exportés',
+        items: [
+          'Archive `.ZIP` : fichier `LICENCE.txt` (nom localisé) et ligne d’attribution dans le LISEZMOI.',
+          '`.3MF` : métadonnées `Designer`, `Copyright` et `License Terms`, plus `Metadata/LICENSE.txt` dans l’archive.',
+          '`.STL` binaire : en-tête de 80 octets avec l’attribution (informatif, selon le logiciel).',
+        ],
+      },
+      {
+        heading: 'Interface',
+        items: [
+          'Nouvelle modale **« Licence des modèles »** (clavier, piège de focus, `Échap`) et mention sous les boutons d’export.',
+          'Nouveaux textes traduits en anglais, espagnol et allemand ; `release-check` vérifie la présence de la licence dans le module, la documentation, les exports et l’interface.',
+        ],
+      },
+    ],
+  },
+  {
     version: '3.0.0',
     date: '27 novembre 2026',
     title: 'Consolidation : accessibilité, SEO et recette finale',

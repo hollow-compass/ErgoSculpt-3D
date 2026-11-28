@@ -4,6 +4,25 @@ Toutes les évolutions notables d'**ErgoSculpt 3D** sont documentées dans ce fi
 
 ---
 
+## [3.1.0] — 2026-11-28 — Licence des modèles générés (CC BY-NC-SA 4.0)
+
+### Licence
+- Les modèles exportés (`.STL`, `.3MF`, objets imprimés) passent sous **CC BY-NC-SA 4.0** : partage et modification autorisés à des fins non commerciales, attribution obligatoire, partage à l'identique pour les versions modifiées.
+- La **vente** des fichiers et des impressions reste réservée à l'auteur, qui peut accorder des autorisations commerciales séparées.
+- Source unique `src/license/models.js` en quatre langues ; le code de l'application reste propriétaire (`LICENSE`).
+
+### Exports
+- `.ZIP` : `LICENCE.txt` localisé + attribution dans le LISEZMOI.
+- `.3MF` : métadonnées `Designer`, `Copyright`, `License Terms` + `Metadata/LICENSE.txt`.
+- `.STL` : en-tête 80 octets avec attribution (informatif).
+
+### Interface et contrôles
+- Modale « Licence des modèles » accessible au clavier ; mention sous les boutons d'export.
+- Textes traduits (EN/ES/DE) ; nouvelle vérification `release-check` sur la licence.
+- Tests : **61/61**.
+
+---
+
 ## [3.0.0] — 2026-11-27 — Consolidation : accessibilité, SEO et recette finale
 
 ### Accessibilité

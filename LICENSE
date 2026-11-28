@@ -1,0 +1,32 @@
+# Licence du code de l'application — ErgoSculpt 3D
+
+Copyright © 2026 **ErgoSculpt 3D**. Tous droits réservés.
+
+Le **code source** de l'application (dossiers `src/`, `electron/`, `scripts/`, `tests/`,
+`index.html`, fichiers de configuration et de build) est la propriété de l'auteur.
+Aucune licence n'est accordée sur ce code : il ne peut pas être copié, modifié ni
+redistribué sans autorisation écrite.
+
+Les **modèles générés** par l'application — fichiers `.STL` / `.3MF` exportés et objets
+imprimés à partir d'eux — sont distribués sous **Creative Commons
+Attribution - Pas d'Utilisation Commerciale - Partage dans les mêmes conditions 4.0
+International (CC BY-NC-SA 4.0)**. Voir [`LICENSE-MODELS.md`](./LICENSE-MODELS.md).
+
+Aucune licence n'est accordée sur le nom, le logo ou les marques **ErgoSculpt 3D**.
+
+---
+
+# Application source code license — ErgoSculpt 3D
+
+Copyright © 2026 **ErgoSculpt 3D**. All rights reserved.
+
+The **source code** of the application (`src/`, `electron/`, `scripts/`, `tests/`,
+`index.html`, configuration and build files) is the property of the author. No license
+is granted on this code: it may not be copied, modified or redistributed without
+written permission.
+
+The **generated models** — exported `.STL` / `.3MF` files and objects printed from them —
+are released under **Creative Commons Attribution-NonCommercial-ShareAlike 4.0
+International (CC BY-NC-SA 4.0)**. See [`LICENSE-MODELS.md`](./LICENSE-MODELS.md).
+
+No license is granted on the **ErgoSculpt 3D** name, logo or trademarks.

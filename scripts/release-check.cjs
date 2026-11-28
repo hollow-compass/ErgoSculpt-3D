@@ -313,14 +313,15 @@ if (wantWeb) {
     // réseau (contraire au « 100 % hors-ligne » et à connect-src 'self').
     const NAMESPACE_OK = /^https?:\/\/(www\.w3\.org|schemas\.(microsoft|openxmlformats|xmlsoap)\.(com|org))\//;
     const DONATION_LINK_OK = /^https:\/\/(www\.)?(paypal\.com|paypal\.me|liberapay\.com|buy\.stripe\.com)\//;
+    const LICENSE_LINK_OK = /^https:\/\/creativecommons\.org\/(licenses|licences)\//;
     const external = new Set();
     for (const { s } of bundleSource) {
       for (const m of s.matchAll(/https?:\/\/[^\s"'`)<]+/g)) {
-        if (!NAMESPACE_OK.test(m[0]) && !DONATION_LINK_OK.test(m[0])) external.add(m[0]);
+        if (!NAMESPACE_OK.test(m[0]) && !DONATION_LINK_OK.test(m[0]) && !LICENSE_LINK_OK.test(m[0])) external.add(m[0]);
       }
     }
     if (external.size) fail('Dépendances externes', [...external].slice(0, 4).join(', '));
-    else pass('Aucune URL externe', 'espaces de noms XML + liens de don uniquement');
+    else pass('Aucune URL externe', 'espaces de noms XML, liens de don et licence Creative Commons uniquement');
 
     // Fichiers de serveur facultatifs (lot C.2) : vérifiés seulement s'ils existent.
     if (exists('public/_headers')) {
@@ -438,6 +439,31 @@ if (wantI18n) {
     fail('Nombres formatés à la main', `${commaHacks.join(', ')} — utiliser fmtNum()`);
   } else {
     pass('Nombres formatés', 'aucun séparateur décimal codé en dur');
+  }
+}
+
+// --- 5quater. Licence des modèles ------------------------------------------
+// La licence CC BY-NC-SA 4.0 est une promesse faite à l'utilisateur : elle doit être
+// présente dans le module, la documentation, les exports et l'interface, en 4 langues.
+{
+  const licenseFiles = ['src/license/models.js', 'LICENSE', 'LICENSE-MODELS.md'];
+  const missingLicense = licenseFiles.filter((p) => !exists(p));
+  if (missingLicense.length) {
+    fail('Licence des modèles', `fichier(s) absent(s) : ${missingLicense.join(', ')}`);
+  } else {
+    const models = read('src/license/models.js');
+    const licenseDoc = read('LICENSE-MODELS.md');
+    const problems = [];
+    if (!/CC-BY-NC-SA-4\.0/.test(models)) problems.push('identifiant CC-BY-NC-SA-4.0 absent du module');
+    if (!/creativecommons\.org\/licenses\/by-nc-sa\/4\.0\//.test(models)) problems.push('URL Creative Commons absente');
+    if (/\bTODO\b|<AUTEUR>/.test(models + licenseDoc)) problems.push('gabarit non résolu');
+    for (const locale of ['fr', 'en', 'es', 'de']) {
+      if (!licenseDoc.includes(`deed.${locale}`)) problems.push(`section ${locale} absente de LICENSE-MODELS.md`);
+    }
+    if (!/data-action="openLicenseModal"/.test(read('index.html'))) problems.push('aucun déclencheur dans index.html');
+    if (!/licenseFileName\(/.test(read('src/app.js'))) problems.push('les exports ne joignent pas la licence');
+    if (problems.length) fail('Licence des modèles', problems.join(' ; '));
+    else pass('Licence des modèles', 'CC BY-NC-SA 4.0 — module, documentation, exports, interface');
   }
 }
 
