@@ -2625,42 +2625,29 @@ import { setGeometryMaterial } from './geometry/material.js';
           addPlateUnit([p], qIdentity);
         });
 
-        // Disposition en grille 2D compacte sans chevauchement (adaptée aux plateaux 220×220 / 256×256 mm)
-        const gap = 0.72;
-        const maxRowW = 13.5; // ≈ 243 mm
-        const rows = [];
-        let currentRow = [];
-        let currentRowW = 0;
-        let currentRowD = 0;
-
-        unitGroups.forEach((u) => {
-          const addedW = currentRow.length > 0 ? (gap + u.width) : u.width;
-          if (currentRow.length > 0 && (currentRowW + addedW) > maxRowW) {
-            rows.push({ items: currentRow, width: currentRowW, depth: currentRowD });
-            currentRow = [u];
-            currentRowW = u.width;
-            currentRowD = u.depth;
-          } else {
-            currentRow.push(u);
-            currentRowW += addedW;
-            currentRowD = Math.max(currentRowD, u.depth);
-          }
-        });
-        if (currentRow.length) {
-          rows.push({ items: currentRow, width: currentRowW, depth: currentRowD });
-        }
-
-        const totalD = rows.reduce((acc, r, idx) => acc + r.depth + (idx > 0 ? gap : 0), 0);
-        let cursorZ = -totalD * 0.5;
-        rows.forEach((row) => {
-          let cursorX = -row.width * 0.5;
-          const rowCenterZ = cursorZ + row.depth * 0.5;
-          row.items.forEach((u) => {
-            u.pivot.position.x += cursorX + u.width * 0.5;
-            u.pivot.position.z += rowCenterZ;
-            cursorX += u.width + gap;
-          });
-          cursorZ += row.depth + gap;
+        // Même rangement que l'export `.3MF` : une seule règle pour l'aperçu et le
+        // fichier livré (`packUnitsOnPlate`). Frontière d'unités : la scène travaille en
+        // unités (1 = 18 mm au gabarit 100 %), le planificateur en millimètres.
+        const mmUnit = 18 * scaleFactor;
+        const placements = packUnitsOnPlate(
+          unitGroups.map((u) => ({
+            width: u.width * mmUnit,
+            depth: u.depth * mmUnit,
+            bounds: {
+              minX: (-u.width / 2) * mmUnit,
+              maxX: (u.width / 2) * mmUnit,
+              minY: (-u.depth / 2) * mmUnit,
+              maxY: (u.depth / 2) * mmUnit,
+              minZ: 0,
+              maxZ: 0
+            },
+            pivot: u.pivot
+          })),
+          { gapMm: 10, maxRowWidthMm: getPlatePackingWidthMm() }
+        );
+        placements.forEach(({ unit, tx, ty }) => {
+          unit.pivot.position.x += tx / mmUnit;
+          unit.pivot.position.z += ty / mmUnit;
         });
       }
 
