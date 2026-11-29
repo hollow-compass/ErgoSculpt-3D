@@ -55,40 +55,22 @@ sont restés dans `app.js`, et l'ordre d'ajout dans `toolGroup` est inchangé.
 
 ---
 
-## 3. Étape 6 — le pipeline d'export → `src/export/pipeline.js`
+## 3. Étape 6 — le pipeline d'export → `src/export/*` ✅
 
-**Cible.** `collectExportUnits()` `src/app.js:3399`, `packPlateUnits2D` 3917,
-`build3MFArchiveData` 3963, `validateExportUnits` 4191, `exportSeparatedStlZip` 4292,
-`exportSTL` 4346 — soit ~470 lignes mêlant lecture de `toolGroup`, unités, licence, noms de
-fichiers et déclenchement du téléchargement.
+**Fait.** L'assemblage est sorti d'`app.js` ; seul le **téléchargement** y reste, comme prévu.
 
-**Contrat.** Un module qui reçoit tout ce qui vient de l'application :
+| Brique | Module | Vérification |
+|---|---|---|
+| `collectExportUnits` | `src/export/units.js` | 24 digestes d'unités identiques |
+| `findInvalidUnits` | `src/export/validation.js` | `tests/export-validation.test.js` |
+| `build3MFArchiveData` | `src/export/pipeline.js` | 6 archives 3MF identiques (nom, 5 entrées, métadonnées) |
+| `buildSeparatedStlZipData` | `src/export/zip-pipeline.js` | 4 archives ZIP identiques |
 
-```js
-exportUnits({ toolGroup, ... }) → units
-buildExport({ units, plate, locale, license, fileName }) → { blob, fileName }
-```
+`src/app.js` : 3 535 → **3 232 lignes**. Suite : **104 tests**.
 
-Le téléchargement reste dans `app.js` (ou reçoit une fonction `deliver(blob, name)`), parce
-qu'il touche au DOM.
+**Reste hors étape 6** : `export3MF` / `exportSTL` / `exportSeparatedStlZip` gardent le
+téléchargement (Blob + ancre), ce qui est leur place ; aucune donnée n'y est construite.
 
-**Déjà testé, ne pas redouter** : `src/export/{stl,zip,three-mf,plate,mesh-validation}.js`.
-Ce qui bouge est **l'orchestration**, pas la fabrication.
-
-**Ordre conseillé** : sortir d'abord `collectExportUnits` + `validateExportUnits` (lecture),
-puis le placement, puis les assembleurs. Un commit par fonction, empreintes inchangées.
-
-**Fait** : `collectExportUnits` (243 lignes) est sortie dans **`src/export/units.js`** ;
-l'application l'appelle via une enveloppe qui injecte `scalePercent`, `assemblyMode`,
-`t` et `fileSlug`. Vérifié par **24 digestes d'unités** (unités, nombre de triangles,
-boîtes englobantes) avant/après : identiques. Restent `validateExportUnits`, le placement
-et les assembleurs.
-
-**Acceptation mesurable.** Avant chaque déplacement, exporter un `.STL` vissé depuis l'app
-réelle (épaules / auto-massage, ≈ 4,5 Mo) et **garder son SHA-256** ; après le déplacement,
-refaire l'export et comparer l'empreinte. Un fichier identique au bit près prouve que la
-collecte d'unités et l'orientation d'impression n'ont pas bougé, ce que les tests Node ne
-couvrent pas (ils n'appellent pas `collectExportUnits`).
 
 **Acceptation supplémentaire** (non automatisable) : export `.STL` et `.3MF` d'une variante
 vissée, ouverts dans un slicer, identiques à avant le déplacement (nombre d'objets, placement,
