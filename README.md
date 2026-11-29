@@ -96,7 +96,9 @@ La licence est rappelée dans l'interface, dans le fichier `LICENCE.txt` des arc
 ## Développement & Compilation
 
 `npm` peut être bloqué par la politique d'exécution PowerShell : les commandes
-ci-dessous appellent Node directement.
+ci-dessous appellent Node directement. Node **26** est requis (`engines.node` :
+`>=26 <27`) : une montée majeure décale les empreintes figées de
+`tests/variant-smoke.test.js` (V8 recalcule `Math.sin`/`Math.cos`).
 
 ```bash
 node node_modules/vite/bin/vite.js              # Serveur de développement Vite

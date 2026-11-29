@@ -6,6 +6,9 @@
   "description": "ErgoSculpt 3D — Générateur paramétrique d'accessoires de bien-être et détente musculaire imprimables en 3D (.STL / .3MF)",
   "author": "ErgoSculpt 3D",
   "type": "module",
+  "engines": {
+    "node": ">=26 <27"
+  },
   "main": "electron/main.cjs",
   "scripts": {
     "dev": "vite",
@@ -47,7 +50,7 @@
     }
   },
   "dependencies": {
-    "@fontsource/inter": "^5.1.0",
+    "@fontsource/inter": "^5.3.0",
     "three": "^0.187.0"
   },
   "devDependencies": {
