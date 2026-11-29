@@ -76,6 +76,12 @@ Ce qui bouge est **l'orchestration**, pas la fabrication.
 **Ordre conseillé** : sortir d'abord `collectExportUnits` + `validateExportUnits` (lecture),
 puis le placement, puis les assembleurs. Un commit par fonction, empreintes inchangées.
 
+**Acceptation mesurable.** Avant chaque déplacement, exporter un `.STL` vissé depuis l'app
+réelle (épaules / auto-massage, ≈ 4,5 Mo) et **garder son SHA-256** ; après le déplacement,
+refaire l'export et comparer l'empreinte. Un fichier identique au bit près prouve que la
+collecte d'unités et l'orientation d'impression n'ont pas bougé, ce que les tests Node ne
+couvrent pas (ils n'appellent pas `collectExportUnits`).
+
 **Acceptation supplémentaire** (non automatisable) : export `.STL` et `.3MF` d'une variante
 vissée, ouverts dans un slicer, identiques à avant le déplacement (nombre d'objets, placement,
 taille de fichier à quelques octets près).
