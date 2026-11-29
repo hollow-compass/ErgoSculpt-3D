@@ -163,6 +163,7 @@ incidents et le retour arrière, [`runbook.md`](./runbook.md).
 
 ### P0 — actionnable tout de suite
 - **Retest nuque 3.5.3** (TPU + surface lisse) : **bloqué**, aucun filament TPU en stock ; prévoir un échantillon avant toute session de 1–2 min.
+- **Recette manuelle** : [`recette-manuelle-3.5.4.md`](./recette-manuelle-3.5.4.md) — navigateur vérifié le 29/11 (12 variantes, verrou nuque, pose plateau 220 mm, exports vissés) ; restent le repli WebGL en navigateur de bureau, l'impression, le slicer, le LAN et Lighthouse hébergé.
 - **Recette LAN TrueNAS** : déployer, vérifier console, exports, licence, langues, en-têtes.
 - **Contact commercial** (adresse ou page) pour les demandes de licence.
 - **URL PayPal** → `DONATION_URL` dans `src/app.js` active le bouton de don.
