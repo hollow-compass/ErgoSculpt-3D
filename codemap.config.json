@@ -115,6 +115,7 @@
     ],
     "src/export/units.js": ["collectExportUnits"],
     "src/export/validation.js": ["findInvalidUnits"],
+    "src/export/pipeline.js": ["build3mfArchive"],
     "src/geometry/mesh-builders.js": [
       "ensureOutwardWinding",
       "buildClosedRingMeshGeometry",
