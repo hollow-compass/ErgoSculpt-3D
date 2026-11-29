@@ -31,7 +31,7 @@ import { ZONES, isScrewOnlyModel } from './data/zones.js';
 import { buildBinaryStl } from './export/stl.js';
 import { buildZip } from './export/zip.js';
 import { build3mfObjectXml as build3mfMeshObjectXml, escapeXml as escapeXmlValue } from './export/three-mf.js';
-import { DEFAULT_PLATE_MARGIN_MM, DEFAULT_ROW_WIDTH_MM, evaluatePlateFit, getUsablePlateArea, packUnitsOnPlate } from './export/plate.js';
+import { DEFAULT_PLATE_MARGIN_MM, DEFAULT_ROW_WIDTH_MM, DEFAULT_UNIT_GAP_MM, evaluatePlateFit, getUsablePlateArea, packUnitsOnPlate } from './export/plate.js';
 import { attributionLine, licenseFileName, licenseLegalUrl, licenseMetadata, modelLicenseText, stlHeader } from './license/models.js';
 import { getThreadSpecs as buildThreadSpecs } from './geometry/threads.js';
 import { createSculptedRevolutionGeometry, createThreadedCapGeometry, createRigidThreadedBossGeometry } from './geometry/shells.js';
@@ -40,7 +40,7 @@ import { createSculptedTube } from './geometry/tube.js';
 import { flatKeyProfileFn, createAlignmentDowelMesh, appendSocketRings, rayHitsSolid, findBlockedDowelsInPieces } from './geometry/dowels.js';
 import { DOWEL_DIAMETER_MM, DOWEL_BORE_DEPTH_MM, DOWEL_CLEARANCE_MM, TRANSVERSE_KEY_FLAT_FRAC, KEY_AZIMUTH_HALF_A, KEY_AZIMUTH_HALF_B } from './geometry/dowel-specs.js';
 import { setGeometryMaterial } from './geometry/material.js';
-import { collectExportUnits as collectNamedUnits } from './export/units.js';
+import { collectExportUnits as collectNamedUnits, addTriTo, makeBounds } from './export/units.js';
 import { findInvalidUnits } from './export/validation.js';
 import { build3mfArchive } from './export/pipeline.js';
 import { buildSeparatedZipArchive } from './export/zip-pipeline.js';
@@ -2587,25 +2587,20 @@ import { buildSeparatedZipArchive } from './export/zip-pipeline.js';
         return { triangles: [], bounds: { minX: 0, maxX: 0, minY: 0, maxY: 0, minZ: 0, maxZ: 0 } };
       }
 
-      const placements = packPlateUnits2D(units, 10, getPlatePackingWidthMm());
+      const placements = packPlateUnits2D(units, DEFAULT_UNIT_GAP_MM, getPlatePackingWidthMm());
       const triangles = [];
-      const bounds = { minX: Infinity, maxX: -Infinity, minY: Infinity, maxY: -Infinity, minZ: Infinity, maxZ: -Infinity };
+      const bounds = makeBounds();
 
       placements.forEach(({ unit, tx, ty }) => {
         for (let i = 0; i < unit.triangles.length; i++) {
           const [a, b, c] = unit.triangles[i];
-          const pa = new Vector3(a.x + tx, a.y + ty, a.z);
-          const pb = new Vector3(b.x + tx, b.y + ty, b.z);
-          const pc = new Vector3(c.x + tx, c.y + ty, c.z);
-          triangles.push([pa, pb, pc]);
-          for (const v of [pa, pb, pc]) {
-            if (v.x < bounds.minX) bounds.minX = v.x;
-            if (v.x > bounds.maxX) bounds.maxX = v.x;
-            if (v.y < bounds.minY) bounds.minY = v.y;
-            if (v.y > bounds.maxY) bounds.maxY = v.y;
-            if (v.z < bounds.minZ) bounds.minZ = v.z;
-            if (v.z > bounds.maxZ) bounds.maxZ = v.z;
-          }
+          addTriTo(
+            triangles,
+            bounds,
+            new Vector3(a.x + tx, a.y + ty, a.z),
+            new Vector3(b.x + tx, b.y + ty, b.z),
+            new Vector3(c.x + tx, c.y + ty, c.z)
+          );
         }
       });
 
@@ -2649,7 +2644,7 @@ import { buildSeparatedZipArchive } from './export/zip-pipeline.js';
         modelLicenseText,
         collectUnits: () => collectExportUnits('all'),
         validate: validateExportUnits,
-        packUnits: (units) => packPlateUnits2D(units, 10, getPlatePackingWidthMm())
+        packUnits: (units) => packPlateUnits2D(units, DEFAULT_UNIT_GAP_MM, getPlatePackingWidthMm())
       });
     }
 

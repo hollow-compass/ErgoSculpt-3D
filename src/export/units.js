@@ -12,6 +12,28 @@
  */
 import { Matrix4, Quaternion, Vector3 } from 'three';
 
+/** Boîte englobante « vide » (bornes infinies) pour l'accumulation des sommets. */
+export function makeBounds() {
+  return {
+    minX: Infinity, maxX: -Infinity,
+    minY: Infinity, maxY: -Infinity,
+    minZ: Infinity, maxZ: -Infinity
+  };
+}
+
+/** Ajoute un triangle et étend la boîte englobante (source unique de l'accumulation). */
+export function addTriTo(triangles, bounds, a, b, c) {
+  triangles.push([a, b, c]);
+  for (const v of [a, b, c]) {
+    if (v.x < bounds.minX) bounds.minX = v.x;
+    if (v.x > bounds.maxX) bounds.maxX = v.x;
+    if (v.y < bounds.minY) bounds.minY = v.y;
+    if (v.y > bounds.maxY) bounds.maxY = v.y;
+    if (v.z < bounds.minZ) bounds.minZ = v.z;
+    if (v.z > bounds.maxZ) bounds.maxZ = v.z;
+  }
+}
+
 export function collectExportUnits(toolGroup, {
   scalePercent = 100,
   assemblyMode = 'monobloc',
@@ -35,19 +57,6 @@ export function collectExportUnits(toolGroup, {
     : printQuat.clone();
   const splitKind = (toolGroup.userData && toolGroup.userData.splitKind) || 'none';
   const unitScale = new Vector3(1, 1, 1);
-
-  const makeBounds = () => ({ minX: Infinity, maxX: -Infinity, minY: Infinity, maxY: -Infinity, minZ: Infinity, maxZ: -Infinity });
-  const addTriTo = (triangles, bounds, a, b, c) => {
-    triangles.push([a, b, c]);
-    for (const v of [a, b, c]) {
-      if (v.x < bounds.minX) bounds.minX = v.x;
-      if (v.x > bounds.maxX) bounds.maxX = v.x;
-      if (v.y < bounds.minY) bounds.minY = v.y;
-      if (v.y > bounds.maxY) bounds.maxY = v.y;
-      if (v.z < bounds.minZ) bounds.minZ = v.z;
-      if (v.z > bounds.maxZ) bounds.maxZ = v.z;
-    }
-  };
 
   const finalizeUnit = (id, nameSuffix, label, materialRole, triangles, bounds) => {
     if (!triangles.length || !Number.isFinite(bounds.minX)) return null;
