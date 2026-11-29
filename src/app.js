@@ -2617,11 +2617,7 @@ import { buildSeparatedZipArchive } from './export/zip-pipeline.js';
     function build3MFArchiveData(slicer) {
       const zone = ZONES.find((z) => z.id === state.zoneId) || ZONES[0];
       const profile = zone[state.mode];
-      const zoneSlug = zone.name
-        .normalize('NFD')
-        .replace(/[\u0300-\u036f]/g, '')
-        .replace(/[^a-zA-Z0-9-]+/g, '_')
-        .replace(/^_+|_+$/g, '');
+      const zoneSlug = zoneNameSlug(zone);
       return build3mfArchive({
         slicer,
         zone,
@@ -2817,14 +2813,24 @@ import { buildSeparatedZipArchive } from './export/zip-pipeline.js';
       return fileSlug(zone.name);
     }
 
-    function buildSeparatedStlZipData() {
-      const zone = ZONES.find((z) => z.id === state.zoneId) || ZONES[0];
-      const profile = zone[state.mode];
-      const zoneSlug = zone.name
+    /**
+     * Slug ASCII du nom **français** de la zone, sans localisation ni plafond de longueur :
+     * base des noms d'objets `.3MF` et des entrées `.ZIP`. Volontairement distinct de
+     * `getZoneSlug()` (qui traduit via `fileSlug`) — ne pas les fusionner, cela renommerait
+     * les fichiers exportés.
+     */
+    function zoneNameSlug(zone) {
+      return zone.name
         .normalize('NFD')
         .replace(/[\u0300-\u036f]/g, '')
         .replace(/[^a-zA-Z0-9-]+/g, '_')
         .replace(/^_+|_+$/g, '');
+    }
+
+    function buildSeparatedStlZipData() {
+      const zone = ZONES.find((z) => z.id === state.zoneId) || ZONES[0];
+      const profile = zone[state.mode];
+      const zoneSlug = zoneNameSlug(zone);
       return buildSeparatedZipArchive({
         zone,
         profile,
