@@ -21,7 +21,7 @@ incidents et le retour arrière, [`runbook.md`](./runbook.md).
 | Tests | `node --test` — **74/74** |
 | Contrôles | `release-check --release --web --i18n --strict` — **27/27** |
 | Audit | `docs/audit-final-3.5.2.md` — **0 erreur / 0 avertissement** |
-| Bundle web | `dist/` 1,18 Mo, 16 fichiers : `/` présentation (19 Ko CSS), `/app/` application ; CSP stricte validée |
+| Bundle web | `dist/` 1,18 Mo, 16 fichiers : `/` présentation (20 Ko CSS), `/app/` application ; CSP stricte validée |
 | Dépôt | local, branche `main`, **aucun remote**, arbre propre |
 
 ---
@@ -51,7 +51,7 @@ incidents et le retour arrière, [`runbook.md`](./runbook.md).
 - Pastille `CC BY-NC-SA` dans l'en-tête, ligne de licence dans les modales `.STL` / `.3MF`,
   encadré sous les boutons d'export ; modale accessible (focus piégé, `Échap`).
 - Les **notes de version** sont fusionnées dans **`RELEASE_NOTES.md`** (sections
-  `## v<semver>`, plus récente en tête ; 30 sections aujourd'hui).
+  `## v<semver>`, plus récente en tête ; 31 sections aujourd'hui).
   Plus aucun `RELEASE_NOTES_v*.md`.
 - `release-check`, `audit-final`, `clean-release`, README, AGENTS, plans alignés.
 
@@ -137,7 +137,7 @@ incidents et le retour arrière, [`runbook.md`](./runbook.md).
 ## 4. Ce qui reste ouvert
 
 ### P0 — actionnable tout de suite
-- **Retest nuque 3.5.1** (TPU + surface lisse) : **bloqué**, aucun filament TPU en stock ; prévoir un échantillon avant toute session de 1–2 min.
+- **Retest nuque 3.5.2** (TPU + surface lisse) : **bloqué**, aucun filament TPU en stock ; prévoir un échantillon avant toute session de 1–2 min.
 - **Recette LAN TrueNAS** : déployer, vérifier console, exports, licence, langues, en-têtes.
 - **Contact commercial** (adresse ou page) pour les demandes de licence.
 - **URL PayPal** → `DONATION_URL` dans `src/app.js` active le bouton de don.
@@ -160,11 +160,18 @@ incidents et le retour arrière, [`runbook.md`](./runbook.md).
 - Parité des traductions de la présentation (B30) et du changelog applicatif
   `CHANGELOG.md` ↔ `src/changelog.js` (B31) : **figées dans `release-check`** —
   `i18n présentation` (78 clés × EN/ES/DE) et `Changelog applicatif ↔ CHANGELOG`
-  (41 versions).
+  (42 versions).
+- **Découpage de `src/app.js`** (B32, revue du 29/11) : le moteur est déjà sorti
+  (`src/geometry/*`, `src/export/*`, `src/data`, `src/i18n`, `src/license`), aucune
+  géométrie de pièce n'est construite à la main dans `app.js`, et le bundle est déjà
+  séparé par Vite (`main-*` / `app-*` / `three-*`). La dette restante est **interne** :
+  `rebuild3DModel()` (12 branches) et le pipeline d'export. Aucune classe dans `src/` et
+  aucune à ajouter : `state` unique + `UI_ACTIONS` conviennent. Prérequis avant tout
+  remaniement : smoke-test des 12 combinaisons zone × mode (absent aujourd'hui).
 
 ### Produit (P2/P3)
-Body map, assistant 3 questions, gravure, lestage/thermo, calibration plateau, PWA,
-Liberapay/Stripe, photo morphing, Click & Print, B2B, SEO multilingue. Détail et critères
+Body map, assistant 3 questions, gravure, lestage/thermo, PWA,
+Liberapay/Stripe, Click & Print, B2B, SEO multilingue. Détail et critères
 dans [`backlog.md`](./backlog.md).
 
 ---
@@ -228,6 +235,7 @@ node scripts/audit-final.cjs
 ## 7. Limites assumées
 
 - Safari non testable sous Windows ; Firefox headless sans WebGL (tester en bureau).
-- Lighthouse performance non mesuré (CLI absent hors ligne).
+- Lighthouse performance : mesuré le 29/11 (99 / 64, serveur local, mobile simulé) ; à
+  revérifier en conditions réelles après hébergement.
 - Licence : texte rédigé sans juriste ; l'auteur conserve les droits commerciaux.
 - Le retour « nausées » ne vaut pas avis médical : en cas de gêne persistante, arrêter.

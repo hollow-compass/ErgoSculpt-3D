@@ -114,7 +114,7 @@ node scripts/generate-codemap.cjs                # Régénère codemap.md
 
 ## Documentation
 
-- [CHANGELOG.md](./CHANGELOG.md) - historique complet (`v1.0.0` → `v3.5.1`).
+- [CHANGELOG.md](./CHANGELOG.md) - historique complet (`v1.0.0` → `v3.5.2`).
 - [RELEASE_NOTES.md](./RELEASE_NOTES.md) — toutes les notes de version, de la plus récente à la 1.8.1, dans un **fichier unique** (versions antérieures : voir le CHANGELOG) : à la racine du dépôt et du dossier portable.
 - `docs/roadmap.md` - feuille de route produit (livrée dans `documentation/` ; source du dossier portable).
 - `docs/backlog.md` - backlog priorisé : P0 à P3, état prêt/bloqué, effort et ordre recommandé.

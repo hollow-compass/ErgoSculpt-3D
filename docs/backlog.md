@@ -14,7 +14,7 @@ Ce fichier est la file d'attente opérationnelle. La feuille de route
 | ID | Élément | Pourquoi | État | Prêt quand / bloqué par | Effort |
 |---|---|---|---|---|---|
 | B1 | **Test d'impression du pont de 12,6 mm** (berceau + empreintes) | valide ou invalide la géométrie livrée | ✅ | test du 28/11 : emplacements conformes ; appui rigide mal toléré → TPU obligatoire (v3.2.0) | S |
-| B27 | **Retester la nuque en 3.5.1** (embouts TPU, surface lisse) | valider que la gêne disparaît et que le confort est acceptable | ⛔ | **bloqué : aucun filament TPU en stock** ; il faut une bobine ou un échantillon (50–100 g) pour imprimer les embouts | S |
+| B27 | **Retester la nuque en 3.5.2** (embouts TPU, surface lisse) | valider que la gêne disparaît et que le confort est acceptable | ⛔ | **bloqué : aucun filament TPU en stock** ; il faut une bobine ou un échantillon (50–100 g) pour imprimer les embouts | S |
 | B3 | **Recette LAN TrueNAS** (`Pool1/AppData/ErgoSculpt3D`) | valide l'hébergement web réel | 🔜 | `deploy/truenas/` + recette automatisée `scripts/check-lan.cjs` (19 contrôles, présentation + application) ; déploiement et exécution sur le NAS à faire | S |
 | B28 | **Page de présentation publique** (`/` + app sous `/app/`) | expliquer l'objet avant d'ouvrir l'outil ; URL crédible | ✅ | livrée en 3.5.0 ; **deux versions présentées** en 3.5.1 (navigateur / Windows portable, Linux annoncé) | M |
 | B29 | **Héberger l'exécutable** (Windows maintenant, Linux ensuite) | active le bouton « Télécharger » de la présentation | ⛔ | décision d'hébergement (volume TrueNAS exposé ou service de fichiers) ; l'URL se règle dans `WINDOWS_URL` (`src/landing/main.js`) | M |
@@ -36,12 +36,13 @@ Ce fichier est la file d'attente opérationnelle. La feuille de route
 | ID | Élément | Pourquoi | État | Prêt quand / bloqué par | Effort |
 |---|---|---|---|---|---|
 | B11 | **Migration `three` 0.128 → r18x** | version de 2021 ; bloque les évolutions 3D | ✅ | fait : three 0.187.0, exposition recalibrée (1,08 → 4), captures avant/après | L |
-| B12 | **Budget bundle** (1,21 Mo → 800 Ko) | temps de chargement web | ✅ | 1,18 Mo au total : imports nommés, polices réduites à 5 woff2 (270 → 118 Ko), présentation séparée (19 Ko CSS). Cible 800 Ko inatteignable sans retirer des fonctionnalités | M |
-| B13 | **Lighthouse performance** | dernier indicateur non mesuré | ✅ | 29/11, Lighthouse 12.8 + Edge headless, mobile simulé, serveur local : présentation **99**, application **64** (LCP 3,7 s, CLS 0,33) ; à revérifier après mise en ligne | S |
+| B12 | **Budget bundle** (1,21 Mo → 800 Ko) | temps de chargement web | ✅ | 1,18 Mo au total : imports nommés, polices réduites à 5 woff2 (270 → 118 Ko), présentation séparée (20 Ko CSS). Cible 800 Ko inatteignable sans retirer des fonctionnalités | M |
+| B13 | **Lighthouse performance** | mesurer la performance perçue des deux pages | ✅ | 29/11, Lighthouse 12.8 + Edge headless, mobile simulé, serveur local : présentation **99**, application **64** (LCP 3,7 s, CLS 0,33) ; à revérifier après mise en ligne | S |
 | B14 | **Runbook incident + rollback** | release reproductible sans improvisation | ✅ | rédigé : [`runbook.md`](./runbook.md) (release, vérification, rollback, incidents) | S |
 | B15 | **Veille dépendances trimestrielle** | `release-check --deps` (obsolescence + CVE) | ✅ | revue du 28/11 : aucun CVE de production ; patches appliqués (`autoprefixer` retiré avec Tailwind 4, `postcss` 8.5.34), majeures traitées (`tailwindcss` 4.3, `vite` 8.4) | S |
 | B30 | **Parité des traductions de la présentation** | `src/landing/main.js` porte 78 clés × EN/ES/DE sans contrôle automatique ; une clé oubliée laisse du français | ✅ | contrôle `i18n présentation` ajouté à `release-check --i18n` : clés utilisées dans `index.html` (dont `title` / `meta`), clés inutilisées, alignement EN/ES/DE ; clé manquante et dictionnaire désaligné vérifiés en négatif | S |
-| B31 | **Parité `CHANGELOG.md` ↔ `src/changelog.js`** | `release-check` ne comparait que la dernière version ; les 41 entrées pouvaient diverger sans alerte | ✅ | contrôle `Changelog applicatif ↔ CHANGELOG` ajouté au passage par défaut (41 = 41) ; version manquante vérifiée en négatif | S |
+| B31 | **Parité `CHANGELOG.md` ↔ `src/changelog.js`** | `release-check` ne comparait que la dernière version ; les 42 entrées pouvaient diverger sans alerte | ✅ | contrôle `Changelog applicatif ↔ CHANGELOG` ajouté au passage par défaut (42 = 42) ; version manquante vérifiée en négatif | S |
+| B32 | **Découpage résiduel de `src/app.js`** | `rebuild3DModel()` (12 branches) et le pipeline d'export pèsent l'essentiel des 4 845 lignes ; les profils d'anneaux de 4 branches sont en dur | 💤 | **prérequis : smoke-test des 12 combinaisons zone × mode** (matériau injecté, `validateTriangleMesh` + `findSelfIntersections()` vides) — aujourd'hui les 74 tests couvrent les générateurs, aucune combinaison complète. Ensuite, par ordre de risque : helper `addPart()`, profils inline → `src/geometry/profiles.js`, variantes → `src/geometry/variants.js`, boucle de filetage dédoublonnée, pose plateau alignée sur `packUnitsOnPlate()` | L |
 
 ## P2 — Produit
 
@@ -73,4 +74,4 @@ pixels sociaux, tag manager. Ces éléments ne sont pas « en attente » : ils s
 2. **B3** (recette LAN sur le NAS) → **B6/B7/B8** (domaine, mentions légales, mesure d'audience) avant toute URL publique.
 3. **B29** (héberger l'exe) dès que l'hébergement est choisi ; renseigner `WINDOWS_URL`, puis build Linux.
 4. **B10** (Firefox bureau / Safari) quand les machines sont disponibles.
-5. **B16/B17** (body map, assistant) si l'usage grand public devient l'objectif ; B13 reste le seul indicateur non mesuré.
+5. **B16/B17** (body map, assistant) si l'usage grand public devient l'objectif.

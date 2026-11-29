@@ -57,9 +57,12 @@ Get-FileHash release\ErgoSculpt-3D-v<version>-Portable.exe -Algorithm SHA256
 Get-Content release\SHA256SUMS.txt
 ```
 
-L'empreinte du fichier doit correspondre à la ligne du `.exe` ; `release/documentation/`
-doit contenir `CHANGELOG.md`, `RELEASE_NOTES.md`, la licence et `docs/*` — sans doublon
-des notes de version. Un écart = livraison non conforme, on reconstruit.
+L'empreinte du fichier doit correspondre à la ligne du `.exe`. À la racine de `release/` :
+`ErgoSculpt-3D-v<version>-Portable.exe`, `SHA256SUMS.txt`, `CHANGELOG.md`,
+`RELEASE_NOTES.md`, `LICENSE`, `LICENSE-MODELS.md`, `README.md`, `deploy/`, `documentation/`,
+`settings/`. `release/documentation/` ne contient que `docs/*` (changelog, notes de version et
+licences restent **à la racine**, sans second exemplaire). Un écart = livraison non conforme,
+on reconstruit.
 
 ---
 

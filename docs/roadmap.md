@@ -1,6 +1,6 @@
 # Roadmap Produit & Cadre Réglementaire — ErgoSculpt 3D
 
-Ce document suit les évolutions d'**ErgoSculpt 3D** jusqu'à la version **v3.3.0**, dans le respect du positionnement bien-être et des précautions de fabrication.
+Ce document suit les évolutions d'**ErgoSculpt 3D** jusqu'à la version **v3.5.2**, dans le respect du positionnement bien-être et des précautions de fabrication.
 
 > File d'attente opérationnelle, priorités et conditions de démarrage :
 > [`docs/backlog.md`](./backlog.md).
@@ -100,16 +100,17 @@ Ce document suit les évolutions d'**ErgoSculpt 3D** jusqu'à la version **v3.3.
 - [x] Bouton **« Plateau »** dans l'en-tête : largeur × profondeur × hauteur en millimètres, retour au mode automatique, cotes persistées dans `settings/settings.json`.
 - [x] Diagnostic en direct séparant l'**export groupé** (`.3MF` / `.STL`) de la **plus grande pièce** (`.ZIP`), marge de sécurité de 5 mm par bord, dépassement chiffré et pastille verte / ambre / rouge.
 - [x] Alerte dans les deux modals d'export et **placement des fichiers réellement contraint** par la zone utile du plateau (planificateur unique dans `src/export/plate.js`, 11 tests dédiés).
-- [ ] Calibration fine par modèle d'imprimante (plateau utile réel, zone d'amorçage et de purge, clips) : dépend du slicer et de la machine, à vérifier dans chaque logiciel cible.
+- ~~Calibration fine par modèle d'imprimante (plateau utile réel, zone d'amorçage et de purge, clips)~~ : **retiré du backlog en v3.5.2** — la saisie manuelle du plateau suffit et le slicer reste l'autorité.
 
 ---
 
 ## 4. Phase 4 — Morphologie & Écosystème (Long terme)
 
-### 4.1 Calibrage morphologique par photo
-- [ ] Utiliser la caméra du smartphone avec une référence d'échelle standard (carte bancaire ou feuille A4) :
-  * *Mode Détente à deux :* mesure de la largeur de paume pour ajuster la poignée.
-  * *Mode Auto-massage :* estimation de la courbe de la nuque ou de la voûte plantaire.
+### 4.1 Calibrage morphologique par photo — **retiré (v3.5.2)**
+Aucune méthode fiable ni cadre de confidentialité : abandonné, conservé ici comme trace.
+- ~~Utiliser la caméra du smartphone avec une référence d'échelle standard (carte bancaire ou feuille A4) :~~
+  * ~~*Mode Détente à deux :* mesure de la largeur de paume pour ajuster la poignée.~~
+  * ~~*Mode Auto-massage :* estimation de la courbe de la nuque ou de la voûte plantaire.~~
 
 ### 4.2 Écosystème Sport, Bien-être & Fabrication à la demande
 - [ ] **Passerelle Click & Print :** Permettre aux utilisateurs sans imprimante 3D de commander l'impression auprès d'un réseau de makers locaux ou de services d'impression à la demande.
@@ -136,11 +137,11 @@ Ce document suit les évolutions d'**ErgoSculpt 3D** jusqu'à la version **v3.3.
 ### 5.2 Bouton « Dons »
 - [x] v2.8.0 — **trois points d’entrée** (icône ♥ dans l’en-tête, carte « Soutenir le projet », modal) vers **un seul lien statique `https://`** : aucun SDK, aucun cookie, aucun script tiers ; masqués tant qu’aucune URL n’est configurée (`DONATION_URL`).
 - [x] v2.8.0 — modal de cadrage : don libre **sans contrepartie**, aucun reçu fiscal (éditeur particulier), paiement hors application, aucune donnée collectée.
-- [ ] Fournir l’**URL PayPal** (`DONATION_URL`) → activation immédiate (v2.8.1).
+- [ ] Fournir l'**URL PayPal** (`DONATION_URL`) → activation immédiate, sans nouvelle version.
 - [ ] Backlog : Liberapay / Stripe (mise en page prévue pour plusieurs liens).
 
 ### 5.3 Durcissement sécurité
-- [x] v2.6.0 — **CSP stricte** injectée au build (`script-src 'self'`, `connect-src 'self'`, `object-src 'none'`) : les 71 gestionnaires inline remplacés par un dispatcher `data-action` (32 actions), condition d'une politique sans `'unsafe-inline'`.
+- [x] v2.6.0 — **CSP stricte** injectée au build (`script-src 'self'`, `connect-src 'self'`, `object-src 'none'`) : les 71 gestionnaires inline remplacés par un dispatcher `data-action` (32 actions à l'époque, 37 aujourd'hui), condition d'une politique sans `'unsafe-inline'`.
 - [x] v2.6.0 — **Electron verrouillé** : sandbox globale, permissions refusées par défaut, `webview` désactivée, contenu mixte interdit, liens sortants limités à `https:`, aucune requête réseau hors `file:`/`blob:`/`data:`.
 - [x] v2.6.0 — contrôle `release-check --web` (CSP, zéro `on*=`, chemins relatifs, aucun `eval`, aucune URL externe).
 - [ ] En-têtes HTTP : HSTS, CSP côté serveur, `nosniff`, `no-referrer`, `Permissions-Policy`, `frame-ancestors 'none'`.
@@ -224,12 +225,12 @@ Ce document suit les évolutions d'**ErgoSculpt 3D** jusqu'à la version **v3.3.
 - [x] Lighthouse accessibilité **1,00**, bonnes pratiques **1,00**, SEO **1,00** (clair et sombre).
 - [x] Matrice Chromium **48 états** (4 langues × 6 zones × 2 modes), 0 erreur console ; Edge rend le modèle.
 - [ ] HSTS / TLS / SSL Labs A+ : dépend de l'hébergeur et du domaine.
-- [ ] Lighthouse performance : non mesuré hors ligne ; bundle ramené à **1,18 Mo** en 3.5.x (three.js 0,187 + polices réduites), cible 800 Ko abandonnée.
+- [x] Lighthouse performance : mesuré le 29/11 (Lighthouse 12.8, Edge headless, mobile simulé) — présentation **99**, application **64** ; bundle à **1,18 Mo** en 3.5.x (three.js 0,187 + polices réduites), cible 800 Ko abandonnée.
 - [ ] Firefox bureau et Safari : Firefox headless sans WebGL, Safari non testable sous Windows.
 - [x] Runbook d'incident et procédure de rollback écrits ([`runbook.md`](./runbook.md)).
 
 ### 7.6 Livrable
-- [x] `scripts/audit-final.cjs` → `docs/audit-final-<version>.md` : dernier rapport **v3.5.1**, 0 erreur, 0 avertissement.
+- [x] `scripts/audit-final.cjs` → `docs/audit-final-<version>.md` : dernier rapport **v3.5.2**, 0 erreur, 0 avertissement.
 
 ---
 
@@ -314,7 +315,7 @@ fragment (titre et phrase), ce qui conserve gras, couleurs et `<code>`.
 
 ---
 
-## 10. Matière, dépendances et publication web (v3.2.0 → v3.5.1) ✅
+## 10. Matière, dépendances et publication web (v3.2.0 → v3.5.2) ✅
 
 > Détail par version : [`CHANGELOG.md`](../CHANGELOG.md) et [`RELEASE_NOTES.md`](../RELEASE_NOTES.md).
 > Points ouverts correspondants : [`backlog.md`](./backlog.md) (B3, B10, B27, B29).

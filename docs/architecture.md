@@ -39,6 +39,25 @@ Le build Vite a **deux entrées** : `index.html` (présentation, chunk `main-*`)
 `app/index.html` (application, chunk `app-*` partageant `three-*`). L'exe Electron charge
 `dist/app/index.html` ; rien du bundle ne dépend de la racine.
 
+### Découpage acquis et dette restante
+
+- **Déjà séparé** : `src/geometry/*` (pur, sans `state`/`document`/`window`, matériau
+  injecté), `src/export/*`, `src/data/zones.js`, `src/i18n/*`, `src/license/models.js`,
+  `src/landing/main.js`. `src/app.js` ne construit **aucune géométrie de pièce** : les
+  12 variantes de `rebuild3DModel()` appellent `src/geometry/*` et assemblent un
+  `THREE.Group` ; seuls les objets de scène (caméra, lumières, plan d'ombre) sont créés
+  localement.
+- **Encore dans `src/app.js`** : l'état unique (`const state`), la scène Three (`initThree`),
+  `rebuild3DModel()` (12 branches, environ un tiers du fichier), le pipeline d'export
+  `collectExportUnits()` → `exportSTL()`. Quatre branches portent des profils d'anneaux
+  écrits en dur (épaules partenaire, lombaire solo, pied solo).
+- **Instanciation** : aucune classe, et c'est volontaire — un objet `state` muté en place,
+  des fonctions à paramètres explicites et une table de délégation `UI_ACTIONS` pour le DOM.
+  Une fabrique ne se justifie que si elle supprime de l'état partagé (viewport :
+  caméra/renderer/contrôles) ; la convertir en POO ailleurs serait du remaniement sans gain.
+- **Bundle** : rien à découper côté build, Vite sépare déjà `main-*`, `app-*` et `three-*`.
+  La dette restante est donc **interne à `app.js`**, pas dans le chargement.
+
 ## Flux d'un export
 
 1. `state` (zone, mode, morphologie, assemblage, découpe, unités, plateau) pilote

@@ -94,7 +94,8 @@ scp -r .\dist\* admin@truenas:/mnt/Pool1/AppData/ErgoSculpt3D/www/
 ```
 
 Supprimer d'abord l'ancien contenu (`rm -rf /mnt/Pool1/AppData/ErgoSculpt3D/www/*` côté
-TrueNAS) pour ne pas accumuler les anciens `assets/index-*.js`. Aucun redémarrage du
+TrueNAS) pour ne pas accumuler les anciens `assets/main-*.js`, `assets/app-*.js` et
+`assets/three-*.js`. Aucun redémarrage du
 conteneur n'est nécessaire : le montage est direct. `index.html` est servi en `no-cache`,
 les assets hachés en cache long.
 
