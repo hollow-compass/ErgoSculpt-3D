@@ -19,7 +19,7 @@ incidents et le retour arrière, [`runbook.md`](./runbook.md).
 | SHA-256 | `daf318b55639f18148e6af574eee6858bc91302772197d0f6e11b7138192e5ae` |
 | Tag | `v3.5.2` (annoté) — 22 tags, `v2.6.0` → `v3.5.2` |
 | Tests | `node --test` — **74/74** |
-| Contrôles | `release-check --release --web --i18n --strict` — **27/27** |
+| Contrôles | `release-check --release --web --i18n --strict` — **28/28** (27 hors tests) |
 | Audit | `docs/audit-final-3.5.2.md` — **0 erreur / 0 avertissement** |
 | Bundle web | `dist/` 1,18 Mo, 16 fichiers : `/` présentation (20 Ko CSS), `/app/` application ; CSP stricte validée |
 | Dépôt | local, branche `main`, **aucun remote**, arbre propre |
