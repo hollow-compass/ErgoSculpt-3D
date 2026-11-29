@@ -17,8 +17,9 @@ le pipeline d'export. Les lignes citées bougent : `codemap.md` les re-localise,
 | Pose plateau de l'aperçu | `packUnitsOnPlate()` + `tests/plate-preview.test.js` | chevauchement nul, largeur utile |
 | **Variantes (12)** | **`src/geometry/variants.js`** | 127 empreintes identiques (12 combos × assemblage × intensité × échelle, + empreintes + éclaté) |
 | **Collecte des unités d'export** | **`src/export/units.js`** | 24 digestes d'unités identiques (12 combos × 2 assemblages : unités, triangles, boîtes) |
+| **Contrôle de maillage des unités** | **`src/export/validation.js`** | `tests/export-validation.test.js` (fermé → aucun rapport, arête ouverte → signalée) |
 
-`src/app.js` : 4 920 → **3 327** lignes. Suite : **101 tests**.
+`src/app.js` : 4 920 → **3 325** lignes. Suite : **104 tests**.
 
 ---
 

@@ -28,7 +28,6 @@ import { slug } from './i18n/slug.js';
 /** Nom de fichier exporté : libellé localisé puis translittéré en ASCII. */
 const fileSlug = (frText) => slug(t(frText));
 import { ZONES, isScrewOnlyModel } from './data/zones.js';
-import { validateTriangleMesh } from './export/mesh-validation.js';
 import { buildBinaryStl } from './export/stl.js';
 import { buildZip } from './export/zip.js';
 import { build3mfObjectXml as build3mfMeshObjectXml, escapeXml as escapeXmlValue } from './export/three-mf.js';
@@ -53,6 +52,7 @@ import { flatKeyProfileFn, createAlignmentDowelMesh, appendSocketRings, rayHitsS
 import { DOWEL_DIAMETER_MM, DOWEL_BORE_DEPTH_MM, DOWEL_CLEARANCE_MM, TRANSVERSE_KEY_FLAT_FRAC, KEY_AZIMUTH_HALF_A, KEY_AZIMUTH_HALF_B } from './geometry/dowel-specs.js';
 import { setGeometryMaterial } from './geometry/material.js';
 import { collectExportUnits as collectNamedUnits } from './export/units.js';
+import { findInvalidUnits } from './export/validation.js';
 
     /**
      * ============================================================================
@@ -2857,9 +2857,7 @@ ${buildItemsXml.join('\n')}
     }
 
     function validateExportUnits(units) {
-      const failures = units
-        .map((unit) => ({ label: unit.label, result: validateTriangleMesh(unit.triangles) }))
-        .filter(({ result }) => !result.ok);
+      const failures = findInvalidUnits(units);
       if (failures.length) {
         const summary = failures.slice(0, 3).map(({ label, result }) =>
           t('{label} : {open} arêtes ouvertes, {nonManifold} arêtes non-manifold, {degenerate} triangles dégénérés', {
