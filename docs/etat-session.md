@@ -121,6 +121,7 @@ incidents et le retour arrière, [`runbook.md`](./runbook.md).
 | --- | --- |
 | Licence des modèles | **CC BY-NC-SA 4.0** (choix explicite après hésitation avec BY-SA). Auteur crédité « ErgoSculpt 3D », **aucune URL** pour l'instant. |
 | Licence du code | **Freeware explicite** (v3.5.2) : usage gratuit (personnel et professionnel), exécutable officiel **redistribuable à l'identique**, **code source non licencié**. Remplace l'ancien modèle propriétaire. |
+| Calibration plateau / morphologie photo | **Retirés du backlog** (v3.5.2) : la saisie manuelle du plateau suffit et le slicer reste l'autorité ; la morphologie par photo n'a pas de méthode fiable ni de cadre de confidentialité. |
 | Nuque auto-massage | **Pas de monobloc**, uniquement embouts TPU vissés (retour nausées). |
 | Texture de surface | **Lisse uniquement** : le réglage et la texture imprimée sont supprimés (v3.3.0). |
 | Notes de version | **Un seul fichier** `RELEASE_NOTES.md`, nouvelle section en tête. |

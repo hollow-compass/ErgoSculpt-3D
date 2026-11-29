@@ -51,7 +51,6 @@ Ce fichier est la file d'attente opérationnelle. La feuille de route
 | B17 | **Assistant 3 questions** | sensibilité, huile/à sec, gabarit → réglages | ⛔ | B16 (parcours d'entrée) | M |
 | B18 | **Gravure de traçabilité** sous la base | usage bien-être visible sur l'objet imprimé | 💤 | décision de marquage | M |
 | B19 | **Lestage sable + cavité chaud/froid** | stabilité au sol, récupération | 💤 | demande utilisateur | L |
-| B20 | **Calibration plateau par imprimante** | éviter les faux « ça rentre » | ⛔ | liste d'imprimantes cibles | M |
 | B21 | **PWA** (manifest + service worker) | installation mobile, hors-ligne | 💤 | trafic mobile significatif **et** B6 fait | M |
 | B22 | **Liberapay / Stripe** | second canal de don | ⛔ | B5 puis compte marchand | S |
 
@@ -59,7 +58,6 @@ Ce fichier est la file d'attente opérationnelle. La feuille de route
 
 | ID | Élément | Pourquoi | État | Prêt quand / bloqué par | Effort |
 |---|---|---|---|---|---|
-| B23 | **Calibrage morphologique par photo** | ajustement poignée/nuque/voûte | 💤 | B16/B17 livrés | L |
 | B24 | **Click & Print** (réseau de makers) | usage sans imprimante | 💤 | modèle économique + B7 | L |
 | B25 | **Partenariats B2B** (sport, spas, coachs) | diffusion hors médical | 💤 | B7 + plaquette | M |
 | B26 | **SEO multilingue** (`/en/`, `hreflang`) + RTL | visibilité internationale | 💤 | B6 + traductions docs | M |
