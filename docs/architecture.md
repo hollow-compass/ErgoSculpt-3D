@@ -49,7 +49,7 @@ Le build Vite a **deux entrées** : `index.html` (présentation, chunk `main-*`)
   localement.
 - **Encore dans `src/app.js`** : l'état unique (`const state`), la scène Three (`initThree`),
   `rebuild3DModel()` (12 branches, environ un tiers du fichier), le pipeline d'export
-  `collectExportUnits()` → `exportSTL()`. Quatre branches portent des profils d'anneaux
+  `collectExportUnits()` → `exportSTL()`. Trois branches portent des profils d'anneaux
   écrits en dur (épaules partenaire, lombaire solo, pied solo).
 - **Instanciation** : aucune classe, et c'est volontaire — un objet `state` muté en place,
   des fonctions à paramètres explicites et une table de délégation `UI_ACTIONS` pour le DOM.

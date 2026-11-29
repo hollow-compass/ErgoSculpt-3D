@@ -1287,6 +1287,21 @@ import { setGeometryMaterial } from './geometry/material.js';
     // géométrie produite reste identique.
     let headlessBuild = false;
 
+    /**
+     * Ajoute une pièce au groupe d'outils : ombres, rôle matière et groupe d'assemblage.
+     * Accepte un `BufferGeometry` (enveloppé dans un `Mesh` avec le matériau fourni) ou un
+     * `Mesh` déjà construit par `src/geometry/*`.
+     */
+    const addPart = (geometryOrMesh, { role = 'body', partGroup = null, material = null } = {}) => {
+      const mesh = geometryOrMesh.isMesh ? geometryOrMesh : new Mesh(geometryOrMesh, material);
+      mesh.castShadow = true;
+      mesh.receiveShadow = true;
+      mesh.userData.role = role;
+      if (partGroup !== null) mesh.userData.partGroup = partGroup;
+      toolGroup.add(mesh);
+      return mesh;
+    };
+
     function rebuild3DModel() {
       if (!toolGroup) return;
       enforceAssemblyMode();
@@ -1383,12 +1398,7 @@ import { setGeometryMaterial } from './geometry/material.js';
           radialSegments: 72,
           padPockets
         });
-        const baseMesh = new Mesh(baseGeo, filamentMaterial);
-        baseMesh.castShadow = true;
-        baseMesh.receiveShadow = true;
-        baseMesh.userData.role = 'body';
-        baseMesh.userData.partGroup = 'main';
-        toolGroup.add(baseMesh);
+        const baseMesh = addPart(baseGeo, { partGroup: 'main', material: filamentMaterial });
 
         const bridgePts = [
           new Vector3(-1.82, -1.96, 0),
@@ -1678,12 +1688,7 @@ import { setGeometryMaterial } from './geometry/material.js';
           }
           const endSocketA = appendSocketRings(ringsA, yCut, 2.12, socketR, socketDepth, +1, keyCfg);
           const geoA = createSculptedRevolutionGeometry(yCut + domeH, ringsA, endSocketA, 64);
-          const meshA = new Mesh(geoA, filamentMaterial);
-          meshA.castShadow = true;
-          meshA.receiveShadow = true;
-          meshA.userData.role = 'body';
-          meshA.userData.partGroup = 'halfA';
-          toolGroup.add(meshA);
+          const meshA = addPart(geoA, { partGroup: 'halfA', material: filamentMaterial });
 
           // Moitié B : logement conique 45° au plan yCut + couronne tri-lobe + cône <= 40° + sonde ou vis mâle verticale
           const ringsB = [];
@@ -1765,12 +1770,7 @@ import { setGeometryMaterial } from './geometry/material.js';
           }
 
           const geoB = createSculptedRevolutionGeometry(startSocketB, ringsB, endY, 64);
-          const meshB = new Mesh(geoB, filamentMaterial);
-          meshB.castShadow = true;
-          meshB.receiveShadow = true;
-          meshB.userData.role = 'body';
-          meshB.userData.partGroup = 'halfB';
-          toolGroup.add(meshB);
+          const meshB = addPart(geoB, { partGroup: 'halfB', material: filamentMaterial });
 
           // Goupille centrale chanfreinée cannelée, à clé anti-rotation en D
           const dowel = createAlignmentDowelMesh(socketR, socketDepth, scaleFactor, 0.22, keyCfg);
@@ -1832,12 +1832,7 @@ import { setGeometryMaterial } from './geometry/material.js';
             endY = ySeat - stud.studLength - 0.04;
 
             const domeGeo = createSculptedRevolutionGeometry(yTop, rings, endY, 64);
-            const domeMesh = new Mesh(domeGeo, filamentMaterial);
-            domeMesh.castShadow = true;
-            domeMesh.receiveShadow = true;
-            domeMesh.userData.role = 'body';
-            domeMesh.userData.partGroup = 'main';
-            toolGroup.add(domeMesh);
+            const domeMesh = addPart(domeGeo, { partGroup: 'main', material: filamentMaterial });
 
             const tipCap = createScrewedTpuCapMesh(
               { point: new Vector3(0, ySeat, 0), axis: new Vector3(0, -1, 0), radius: tipR },
@@ -1866,12 +1861,7 @@ import { setGeometryMaterial } from './geometry/material.js';
             endY = yTipStart - tipDomeH;
 
             const domeGeo = createSculptedRevolutionGeometry(yTop, rings, endY, 64);
-            const domeMesh = new Mesh(domeGeo, filamentMaterial);
-            domeMesh.castShadow = true;
-            domeMesh.receiveShadow = true;
-            domeMesh.userData.role = 'body';
-            domeMesh.userData.partGroup = 'main';
-            toolGroup.add(domeMesh);
+            const domeMesh = addPart(domeGeo, { partGroup: 'main', material: filamentMaterial });
           }
         }
 
@@ -1905,13 +1895,8 @@ import { setGeometryMaterial } from './geometry/material.js';
             radialSegments: 52
           });
           coreGeo.rotateZ(-Math.PI / 2); // +Y -> +X
-          const coreMesh = new Mesh(coreGeo, filamentMaterial);
+          const coreMesh = addPart(coreGeo, { partGroup: 'main', material: filamentMaterial });
           coreMesh.position.y = -1.6;
-          coreMesh.castShadow = true;
-          coreMesh.receiveShadow = true;
-          coreMesh.userData.role = 'body';
-          coreMesh.userData.partGroup = 'main';
-          toolGroup.add(coreMesh);
 
           const lobeLength = studLen + 0.82;
           const lobeOuterFn = (u, maxR, totalH) => {
@@ -2012,23 +1997,13 @@ import { setGeometryMaterial } from './geometry/material.js';
 
           const geoRight = buildPeanutHalfGeo(KEY_AZIMUTH_HALF_A);
           geoRight.rotateZ(-Math.PI / 2); // +Y -> +X
-          const meshA = new Mesh(geoRight, filamentMaterial);
+          const meshA = addPart(geoRight, { partGroup: 'halfA', material: filamentMaterial });
           meshA.position.y = -1.6;
-          meshA.castShadow = true;
-          meshA.receiveShadow = true;
-          meshA.userData.role = 'body';
-          meshA.userData.partGroup = 'halfA';
-          toolGroup.add(meshA);
 
           const geoLeft = buildPeanutHalfGeo(KEY_AZIMUTH_HALF_B);
           geoLeft.rotateZ(Math.PI / 2); // +Y -> -X
-          const meshB = new Mesh(geoLeft, filamentMaterial);
+          const meshB = addPart(geoLeft, { partGroup: 'halfB', material: filamentMaterial });
           meshB.position.y = -1.6;
-          meshB.castShadow = true;
-          meshB.receiveShadow = true;
-          meshB.userData.role = 'body';
-          meshB.userData.partGroup = 'halfB';
-          toolGroup.add(meshB);
 
           // Les 2 moitiés sont pivotées de ±90° autour de Z : le plat de la clé est donc
           // miroir sur la moitié gauche (azimut π) pour que les 2 boss plats restent
@@ -2079,13 +2054,8 @@ import { setGeometryMaterial } from './geometry/material.js';
 
           const peanutGeo = createSculptedRevolutionGeometry(-halfLen, rings, halfLen, 64);
           peanutGeo.rotateZ(-Math.PI / 2);
-          const peanutMesh = new Mesh(peanutGeo, filamentMaterial);
+          const peanutMesh = addPart(peanutGeo, { partGroup: 'main', material: filamentMaterial });
           peanutMesh.position.y = -1.6;
-          peanutMesh.castShadow = true;
-          peanutMesh.receiveShadow = true;
-          peanutMesh.userData.role = 'body';
-          peanutMesh.userData.partGroup = 'main';
-          toolGroup.add(peanutMesh);
         }
 
       } else if (state.zoneId === 'lumbar' && state.mode === 'partner') {
@@ -2216,14 +2186,12 @@ import { setGeometryMaterial } from './geometry/material.js';
                 flatZMin: half ? null : flatZ,
                 splitHalf: half
               });
-              const bossMesh = new Mesh(bossGeo, filamentMaterial);
+              const bossMesh = addPart(bossGeo, {
+                partGroup: half === 'top' ? 'halfA' : half === 'bottom' ? 'halfB' : 'main',
+                material: filamentMaterial
+              });
               bossMesh.quaternion.setFromAxisAngle(new Vector3(0, 0, 1), Math.PI);
               bossMesh.position.set(xPos, anchorY, 0);
-              bossMesh.castShadow = true;
-              bossMesh.receiveShadow = true;
-              bossMesh.userData.role = 'body';
-              bossMesh.userData.partGroup = half === 'top' ? 'halfA' : half === 'bottom' ? 'halfB' : 'main';
-              toolGroup.add(bossMesh);
             });
 
             const padMesh = createScrewedTpuCapMesh(
@@ -2267,13 +2235,8 @@ import { setGeometryMaterial } from './geometry/material.js';
             radialSegments: 56
           });
           coreGeo.rotateZ(-Math.PI / 2);
-          const coreMesh = new Mesh(coreGeo, filamentMaterial);
+          const coreMesh = addPart(coreGeo, { partGroup: 'main', material: filamentMaterial });
           coreMesh.position.y = -2.0;
-          coreMesh.castShadow = true;
-          coreMesh.receiveShadow = true;
-          coreMesh.userData.role = 'body';
-          coreMesh.userData.partGroup = 'main';
-          toolGroup.add(coreMesh);
 
           const sleeveGeo = createThreadedSleeveGeometry({
             halfLen: sleeveHalf - 0.02,
@@ -2284,17 +2247,13 @@ import { setGeometryMaterial } from './geometry/material.js';
             clearance,
             radialSegments: 56
           });
-          const sleeveMesh = new Mesh(sleeveGeo, tpuMaterial);
+          const sleeveMesh = addPart(sleeveGeo, { role: 'pad', material: tpuMaterial });
           const xQuat = new Quaternion().setFromUnitVectors(new Vector3(0, 1, 0), new Vector3(1, 0, 0));
           sleeveMesh.quaternion.copy(xQuat);
           sleeveMesh.position.set(state.explodedView ? 1.85 : 0, -2.0, 0);
-          sleeveMesh.castShadow = true;
-          sleeveMesh.receiveShadow = true;
-          sleeveMesh.userData.role = 'pad';
           sleeveMesh.userData.assembledPosition = new Vector3(0, -2.0, 0);
           sleeveMesh.userData.assembledQuaternion = xQuat.clone();
           sleeveMesh.userData.flatLocalUp = new Vector3(0, 1, 0);
-          toolGroup.add(sleeveMesh);
 
           const nutLen = (halfLen + bevel) - sleeveHalf;
           const nutGeo = createThreadedCapGeometry({
@@ -2320,17 +2279,13 @@ import { setGeometryMaterial } from './geometry/material.js';
               return { r: maxR, y: (totalH - bevel) * (1 - f) + 0.04 * f };
             }
           });
-          const nutMesh = new Mesh(nutGeo, filamentMaterial);
+          const nutMesh = addPart(nutGeo, { material: filamentMaterial });
           nutMesh.quaternion.copy(xQuat);
           nutMesh.position.set(sleeveHalf + (state.explodedView ? 3.85 : 0), -2.0, 0);
-          nutMesh.castShadow = true;
-          nutMesh.receiveShadow = true;
-          nutMesh.userData.role = 'body';
           nutMesh.userData.detachedRigid = true;
           nutMesh.userData.assembledPosition = new Vector3(sleeveHalf, -2.0, 0);
           nutMesh.userData.assembledQuaternion = xQuat.clone();
           nutMesh.userData.flatLocalUp = new Vector3(0, 1, 0);
-          toolGroup.add(nutMesh);
         } else if (isSplitTrans) {
           // 2 demi-rouleaux symétriques coupés au centre (x = 0) : hauteur divisée par 2 + goupille centrale 45° !
           halfAPrintQuaternion = qUprightPosX.clone();
@@ -2388,23 +2343,13 @@ import { setGeometryMaterial } from './geometry/material.js';
 
           const geoRight = buildFootHalfGeo(KEY_AZIMUTH_HALF_A);
           geoRight.rotateZ(-Math.PI / 2);
-          const meshA = new Mesh(geoRight, filamentMaterial);
+          const meshA = addPart(geoRight, { partGroup: 'halfA', material: filamentMaterial });
           meshA.position.y = -2.0;
-          meshA.castShadow = true;
-          meshA.receiveShadow = true;
-          meshA.userData.role = 'body';
-          meshA.userData.partGroup = 'halfA';
-          toolGroup.add(meshA);
 
           const geoLeft = buildFootHalfGeo(KEY_AZIMUTH_HALF_B);
           geoLeft.rotateZ(Math.PI / 2);
-          const meshB = new Mesh(geoLeft, filamentMaterial);
+          const meshB = addPart(geoLeft, { partGroup: 'halfB', material: filamentMaterial });
           meshB.position.y = -2.0;
-          meshB.castShadow = true;
-          meshB.receiveShadow = true;
-          meshB.userData.role = 'body';
-          meshB.userData.partGroup = 'halfB';
-          toolGroup.add(meshB);
 
           // Clé anti-rotation : le plat est miroir sur la moitié gauche (azimut π) car les
           // 2 moitiés sont pivotées de ±90° autour de Z.
@@ -2473,13 +2418,8 @@ import { setGeometryMaterial } from './geometry/material.js';
 
           const footGeo = createSculptedRevolutionGeometry(yBot, rings, yTop, 64);
           footGeo.rotateZ(-Math.PI / 2);
-          const footMesh = new Mesh(footGeo, filamentMaterial);
+          const footMesh = addPart(footGeo, { partGroup: 'main', material: filamentMaterial });
           footMesh.position.y = -2.0;
-          footMesh.castShadow = true;
-          footMesh.receiveShadow = true;
-          footMesh.userData.role = 'body';
-          footMesh.userData.partGroup = 'main';
-          toolGroup.add(footMesh);
         }
 
       } else if (state.zoneId === 'foot' && state.mode === 'partner') {
