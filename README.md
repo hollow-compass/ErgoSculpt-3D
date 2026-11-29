@@ -1,4 +1,4 @@
-# ErgoSculpt 3D v3.5.3
+# ErgoSculpt 3D v3.5.4
 
 **ErgoSculpt 3D** est un générateur paramétrique 3D d'accessoires de **bien-être, détente musculaire et récupération sportive** imprimables en 3D (`.STL` et `.3MF`), livré sous forme d'exécutable Windows portable **100 % hors-ligne**.
 
@@ -39,7 +39,7 @@ Les réglages et matériaux affichés sont des recommandations indicatives. La g
 
 ## Utilisation rapide (Windows Portable)
 
-1. Ouvrez le dossier `release/` et double-cliquez sur **`ErgoSculpt-3D-v3.5.3-Portable.exe`**.
+1. Ouvrez le dossier `release/` et double-cliquez sur **`ErgoSculpt-3D-v3.5.4-Portable.exe`**.
 2. Aucune installation ni connexion Internet n'est nécessaire.
 3. Vos préférences d'interface et de configuration sont enregistrées automatiquement dans `settings/settings.json` (les 3 cases de sécurité restent toujours à confirmer avant téléchargement).
 
@@ -59,7 +59,7 @@ site. Déploiement et recette : [`deploy/truenas/README.md`](./deploy/truenas/RE
 
 ```text
 release/
-├── ErgoSculpt-3D-v3.5.3-Portable.exe   # Application portable Windows (x64)
+├── ErgoSculpt-3D-v3.5.4-Portable.exe   # Application portable Windows (x64)
 ├── SHA256SUMS.txt                      # Empreinte SHA-256 de l'exécutable
 ├── ErgoSculpt-3D.ico                   # Icône Windows dédiée
 ├── README.md                           # Ce guide rapide
@@ -75,7 +75,7 @@ release/
 **Vérifier l'intégrité du téléchargement** (PowerShell, depuis `release/`) :
 
 ```powershell
-Get-FileHash .\ErgoSculpt-3D-v3.5.3-Portable.exe -Algorithm SHA256
+Get-FileHash .\ErgoSculpt-3D-v3.5.4-Portable.exe -Algorithm SHA256
 Get-Content .\SHA256SUMS.txt
 ```
 
@@ -101,7 +101,7 @@ ci-dessous appellent Node directement.
 ```bash
 node node_modules/vite/bin/vite.js              # Serveur de développement Vite
 node node_modules/vite/bin/vite.js build        # Build de production hors-ligne (dist/)
-node --test                                      # Tests unitaires (98)
+node --test                                      # Tests unitaires (101)
 node node_modules/electron-builder/out/cli/cli.js --win portable  # exe portable
 node scripts/clean-release.cjs                   # Prépare release/ (docs, SHA-256, settings/)
 node scripts/release-check.cjs --web --i18n --strict  # Contrôles avant/après build
@@ -114,13 +114,13 @@ node scripts/generate-codemap.cjs                # Régénère codemap.md
 
 ## Documentation
 
-- [CHANGELOG.md](./CHANGELOG.md) - historique complet (`v1.0.0` → `v3.5.3`).
+- [CHANGELOG.md](./CHANGELOG.md) - historique complet (`v1.0.0` → `v3.5.4`).
 - [RELEASE_NOTES.md](./RELEASE_NOTES.md) — toutes les notes de version, de la plus récente à la 1.8.1, dans un **fichier unique** (versions antérieures : voir le CHANGELOG) : à la racine du dépôt et du dossier portable.
 - `docs/roadmap.md` - feuille de route produit (livrée dans `documentation/` ; source du dossier portable).
 - `docs/backlog.md` - backlog priorisé : P0 à P3, état prêt/bloqué, effort et ordre recommandé.
 - `docs/etat-session.md` - état livré, décisions, points ouverts et ordre de release : point de reprise d'une session.
 - `docs/architecture.md` (livré dans `documentation/`) — vue d'ensemble en une page : modules, flux d'export, invariants, ajouter une zone.
-- `docs/audit-final-3.5.3.md` - dernier rapport d'audit (versions, liens, encodage, bundle, tags, livrable), généré par `node scripts/audit-final.cjs`.
+- `docs/audit-final-3.5.4.md` - dernier rapport d'audit (versions, liens, encodage, bundle, tags, livrable), généré par `node scripts/audit-final.cjs`.
 - [LICENSE-MODELS.md](./LICENSE-MODELS.md) - licence des modèles exportés (CC BY-NC-SA 4.0) en quatre langues, avec la forme d'attribution.
 - `deploy/truenas/README.md` - héberger le bundle web sur TrueNAS SCALE (Docker, nginx, réseau local), avec la procédure de mise à jour.
 - `codemap.md` — index de navigation du code (ancres `fichier:ligne`, sections de `src/app.js` et `src/geometry/`, 12 variantes zone × mode, contrat DOM). Généré par `node scripts/generate-codemap.cjs` ; présent dans le dépôt uniquement, non livré avec l'exe.

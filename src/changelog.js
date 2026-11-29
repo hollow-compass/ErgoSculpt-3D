@@ -4,6 +4,32 @@ export const APP_VERSION = pkg.version;
 
 export const CHANGELOG = [
   {
+    version: '3.5.4',
+    date: '29 novembre 2026',
+    title: 'Pose plateau fidèle et app.js dégraissé',
+    sections: [
+      {
+        heading: 'Correctif',
+        items: [
+          '**Pose « plateau » de l\'aperçu** : elle rangeait les pièces avec ses propres constantes (12,96 mm d\'écartement, rangées de 243 mm) au lieu du planificateur d\'export — jusqu\'à 237,5 mm de large pour 225 mm utiles. Elle appelle désormais `packUnitsOnPlate()` avec les options de l\'export : une seule règle pour l\'image et le fichier.',
+        ],
+      },
+      {
+        heading: 'Interne',
+        items: [
+          'Helper `addPart()` pour les 16 poses de pièce ; profils de pièces sortis dans `src/geometry/profiles.js` ; filetage mâle réuni dans `appendThreadedStudRings()`.',
+          'Les 12 empreintes de variantes sont **identiques au bit près** : aucune géométrie, aucun export ne change.',
+        ],
+      },
+      {
+        heading: 'Tests',
+        items: [
+          '98 → **101** : contrôle de la pose plateau (aucun chevauchement, largeur utile respectée).',
+        ],
+      },
+    ],
+  },
+  {
     version: '3.5.3',
     date: '29 novembre 2026',
     title: 'Export vissé réparé et modèle sans WebGL',

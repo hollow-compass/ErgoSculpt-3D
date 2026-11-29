@@ -4,6 +4,26 @@ Toutes les évolutions notables d'**ErgoSculpt 3D** sont documentées dans ce fi
 
 ---
 
+## [3.5.4] — 2026-11-29 — Pose plateau fidèle et `app.js` dégraissé
+
+### Correctif
+- **Pose « plateau » de l'aperçu** : elle rangeait les pièces avec ses propres constantes (12,96 mm d'écartement, rangées de 243 mm) au lieu du planificateur d'export. Sur un plateau de 220 mm, l'aperçu montrait des pièces hors plateau alors que le `.3MF` les répartissait correctement (237,5 mm de large pour 225 mm utiles, mesuré par le nouveau test).
+- L'aperçu appelle désormais `packUnitsOnPlate()` avec les options de l'export (écartement 10 mm, largeur utile du plateau saisi) : **une seule règle de rangement** pour l'image et pour le fichier.
+
+### Interne — aucun changement de géométrie
+- Helper `addPart()` : les 16 blocs identiques de pose d'une pièce (ombres, rôle, groupe d'assemblage) sont remplacés par un appel.
+- Profils de pièces sortis dans **`src/geometry/profiles.js`** : demi-peanut, demi-rouleau plantaire, dôme thumb-saver (moitié A, sortie de logement, couronne, cône, collerette, extrémité vissée ou pointue).
+- Filetage : `appendThreadedStudRings()` remplace deux boucles dupliquées (`src/geometry/threads.js`).
+- Les 12 empreintes de variantes sont **identiques au bit près** : aucune surface, aucun maillage et aucun fichier exporté ne change.
+
+### Tests
+- 98 → **101** : `tests/plate-preview.test.js` vérifie qu'aucune pièce ne se chevauche et que la pose tient dans la largeur utile.
+
+### Vérifications
+- Tests : **101/101**. `release-check --release --web --i18n --strict` et `audit-final` verts.
+
+---
+
 ## [3.5.3] — 2026-11-29 — Export vissé réparé et modèle sans WebGL
 
 ### Correctif

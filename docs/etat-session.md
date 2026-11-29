@@ -1,6 +1,6 @@
 # État de session et reprise — ErgoSculpt 3D
 
-**Dernière mise à jour :** 29 novembre 2026 — **version 3.5.3**, tag annoté `v3.5.3`,
+**Dernière mise à jour :** 29 novembre 2026 — **version 3.5.4**, tag annoté `v3.5.4`,
 arbre propre.
 
 Ce fichier est le point de reprise : il résume l'état livré, les décisions prises et ce
@@ -14,11 +14,11 @@ incidents et le retour arrière, [`runbook.md`](./runbook.md).
 
 | Élément | Valeur |
 | --- | --- |
-| Version | **3.5.3** (lockstep : package.json, lock, changelog.js, CHANGELOG, app/index.html, README, notes) |
-| Exe | `release/ErgoSculpt-3D-v3.5.3-Portable.exe` — 109,9 Mo |
-| SHA-256 | `f64c7dabca27bb0d9026b8b45b88928d5dba9a9a0df08e72e8723e927ba25589` |
-| Tag | `v3.5.3` (annoté) — 23 tags, `v2.6.0` → `v3.5.3` |
-| Tests | `node --test` — **98/98** |
+| Version | **3.5.4** (lockstep : package.json, lock, changelog.js, CHANGELOG, app/index.html, README, notes) |
+| Exe | `release/ErgoSculpt-3D-v3.5.4-Portable.exe` — 109,9 Mo |
+| SHA-256 | `8be47693a789ee8264e48d73ced0b16127777a640bce89f9986bb06b36cac8cc` |
+| Tag | `v3.5.4` (annoté) — 24 tags, `v2.6.0` → `v3.5.4` |
+| Tests | `node --test` — **101/101** |
 | Contrôles | `release-check --release --web --i18n --strict` — **28/28** (27 hors tests) |
 | Audit | `docs/audit-final-3.5.3.md` — **0 erreur / 0 avertissement** |
 | Bundle web | `dist/` 1,18 Mo, 16 fichiers : `/` présentation (20 Ko CSS), `/app/` application ; CSP stricte validée |
@@ -27,6 +27,17 @@ incidents et le retour arrière, [`runbook.md`](./runbook.md).
 ---
 
 ## 2. Ce qui a été fait récemment
+
+### v3.5.4 — Pose plateau fidèle et `app.js` dégraissé
+- **Pose « plateau » de l'aperçu** alignée sur le planificateur d'export : elle rangeait sur
+  ses propres constantes (12,96 mm d'écartement, rangées de 243 mm) et dépassait la largeur
+  utile (237,5 mm mesurés pour 225 mm). Elle appelle désormais `packUnitsOnPlate()` comme
+  le `.3MF`.
+- **Découpage interne** (B32, sans effet sur la géométrie) : `addPart()` pour les 16 poses,
+  profils de pièces → `src/geometry/profiles.js`, filetage mâle → `appendThreadedStudRings()`.
+  Les 12 empreintes sont **identiques au bit près**.
+- **101 tests** (98 avant) : `tests/plate-preview.test.js` contrôle chevauchement et largeur
+  utile de la pose plateau.
 
 ### v3.5.3 — Export vissé réparé et modèle sans WebGL
 - **Recette des 12 variantes** (`tests/variant-smoke.test.js`) : `buildVariantScene()`

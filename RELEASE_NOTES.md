@@ -7,6 +7,41 @@ antérieures à la version 1.8.1 n'ont pas de notes séparées : voir le
 Ce fichier est mis à jour à chaque version : la nouvelle section est ajoutée en tête,
 juste après ce préambule.
 
+## v3.5.4 — 29 novembre 2026
+
+**Distribution :** application Windows portable x64 + bundle web statique.
+
+Version de correctif : l'aperçu « Pose plateau » range maintenant les pièces exactement
+comme le fichier exporté. Aucun modèle ne change.
+
+### Pose plateau fidèle
+
+- L'aperçu utilisait son propre rangement (12,96 mm d'écartement, rangées de 243 mm) au lieu
+  du planificateur de l'export. Avec un plateau de 220 mm, des pièces apparaissaient **hors
+  du plateau** alors que le `.3MF` les plaçait correctement : jusqu'à **237,5 mm de large
+  pour 225 mm utiles**.
+- L'aperçu appelle désormais le même planificateur que l'export (`packUnitsOnPlate`,
+  écartement 10 mm, largeur utile du plateau saisi). Une seule règle pour l'image et le
+  fichier.
+
+### Intérieur : `app.js` dégraissé, géométrie inchangée
+
+- Les 16 blocs identiques de pose d'une pièce passent par un helper `addPart()`.
+- Les profils de pièces quittent `app.js` pour **`src/geometry/profiles.js`** : demi-peanut,
+  demi-rouleau plantaire et dôme thumb-saver (calotte, sortie de logement, couronne, cône,
+  collerette, extrémité vissée ou pointue).
+- La construction du filetage mâle, dupliquée entre les moitiés et la pièce d'un seul tenant,
+  est réunie dans `appendThreadedStudRings()`.
+- **Vérification** : les 12 empreintes de variantes sont identiques au bit près avant et
+  après. Aucune cote, aucune surface, aucun fichier exporté ne change.
+
+### Recette
+
+- **101 tests** (98 auparavant) : nouveau contrôle de la pose plateau — chevauchement 2D
+  nul et largeur totale dans la largeur utile.
+
+---
+
 ## v3.5.3 — 29 novembre 2026
 
 **Distribution :** application Windows portable x64 + bundle web statique.

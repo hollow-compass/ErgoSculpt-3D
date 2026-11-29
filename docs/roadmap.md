@@ -1,6 +1,6 @@
 # Roadmap Produit & Cadre Réglementaire — ErgoSculpt 3D
 
-Ce document suit les évolutions d'**ErgoSculpt 3D** jusqu'à la version **v3.5.3**, dans le respect du positionnement bien-être et des précautions de fabrication.
+Ce document suit les évolutions d'**ErgoSculpt 3D** jusqu'à la version **v3.5.4**, dans le respect du positionnement bien-être et des précautions de fabrication.
 
 > File d'attente opérationnelle, priorités et conditions de démarrage :
 > [`docs/backlog.md`](./backlog.md).
@@ -315,7 +315,7 @@ fragment (titre et phrase), ce qui conserve gras, couleurs et `<code>`.
 
 ---
 
-## 10. Matière, dépendances et publication web (v3.2.0 → v3.5.3) ✅
+## 10. Matière, dépendances et publication web (v3.2.0 → v3.5.4) ✅
 
 > Détail par version : [`CHANGELOG.md`](../CHANGELOG.md) et [`RELEASE_NOTES.md`](../RELEASE_NOTES.md).
 > Points ouverts correspondants : [`backlog.md`](./backlog.md) (B3, B10, B27, B29).
@@ -355,7 +355,7 @@ fragment (titre et phrase), ce qui conserve gras, couleurs et `<code>`.
 - [x] Aucun changement de code, de géométrie ni d'export ; tests 74/74.
 
 ### 10.7 Bilan des tests
-- [x] 67 tests (v3.3.0) → 68 (v3.5.0, entrée Electron sous `dist/app/`) → 74 (v3.5.1 : langue du navigateur, présentation) → **98** (v3.5.3 : recette des 12 variantes).
+- [x] 67 tests (v3.3.0) → 68 (v3.5.0, entrée Electron sous `dist/app/`) → 74 (v3.5.1 : langue du navigateur, présentation) → 98 (v3.5.3 : recette des 12 variantes) → **101** (v3.5.4 : pose plateau de l'aperçu).
 
 ### 10.8 Export vissé réparé et modèle sans WebGL (v3.5.3)
 - [x] Recette des **12 variantes** : `buildVariantScene()` rejoue `rebuild3DModel()` sans navigateur ; 24 cas (monobloc + vissé) vérifient des maillages fermés et figent une empreinte par combinaison.
@@ -363,7 +363,13 @@ fragment (titre et phrase), ce qui conserve gras, couleurs et `<code>`.
 - [x] Le **modèle ne dépend plus de WebGL** : `ensureModelGraph()` précède le renderer ; contexte refusé → aperçu remplacé par un message, réglage et export inchangés.
 - [x] Message d'erreur corrigé (il invoquait la connexion Internet alors que three est embarqué), en quatre langues.
 
-### 10.9 Reste ouvert
+### 10.9 Pose plateau fidèle et `app.js` dégraissé (v3.5.4)
+- [x] **Pose « plateau » de l'aperçu** : elle utilisait un rangement local (12,96 mm d'écartement, rangées de 243 mm) et dépassait la largeur utile — 237,5 mm mesurés pour 225 mm. Elle appelle maintenant `packUnitsOnPlate()`, le planificateur du `.3MF` : une seule règle pour l'image et le fichier.
+- [x] Nouveau test `tests/plate-preview.test.js` : chevauchement 2D nul et largeur totale dans la largeur utile, sur trois combinaisons.
+- [x] **Découpage interne** (B32) sans effet géométrique : helper `addPart()` (16 poses), profils de pièces → `src/geometry/profiles.js` (peanut, plantaire, dôme), filetage mâle → `appendThreadedStudRings()`. Empreintes des 12 variantes identiques au bit près.
+- [ ] Reste de B32 : variantes → `src/geometry/variants.js` (~1 400 lignes) et pipeline d'export → `src/export/pipeline.js`.
+
+### 10.10 Reste ouvert
 - [ ] Recette LAN réelle sur TrueNAS (B3) ; domaine, TLS, mentions légales et RGPD (B6–B9).
 - [ ] Hébergement de l'exécutable (B29), puis build Linux.
 - [ ] Firefox bureau et Safari (B10).
