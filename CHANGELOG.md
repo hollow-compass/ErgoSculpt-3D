@@ -4,6 +4,22 @@ Toutes les évolutions notables d'**ErgoSculpt 3D** sont documentées dans ce fi
 
 ---
 
+## [3.5.5] — 2026-11-29 — Intérieur : `app.js` dégraissé (aucun changement visible)
+
+### Interne
+- Les **12 variantes** (6 zones × 2 modes) sortent de `app.js` dans **`src/geometry/variants.js`**, indexées par `VARIANTS['zone/mode']` ; `rebuild3DModel()` ne garde que l'aiguillage et l'épilogue commun. `app.js` : 4 920 → **3 535 lignes** depuis le début du chantier.
+- Les builders sont **purs** : ils ne lisent ni `state`, ni `document`, ni `window` ; matériaux, outils d'ajout et cotes calculées arrivent par un contexte explicite.
+- Aucun calcul de profil, aucune géométrie de pièce ne reste dans `app.js`.
+
+### Vérifications
+- Tests : **101/101**.
+- **127 empreintes** relevées avant et après le déplacement (12 combinaisons × 2 assemblages × 3 intensités × 3 échelles, plus empreintes antidérapantes et vue éclatée) : **0 différence**.
+- Navigateur : 12 états rendus, **0 erreur console**.
+- `release-check --release --web --i18n --strict` et `audit-final` verts.
+- **Aucun changement** de géométrie, d'export, de licence ni d'interface.
+
+---
+
 ## [3.5.4] — 2026-11-29 — Pose plateau fidèle et `app.js` dégraissé
 
 ### Correctif

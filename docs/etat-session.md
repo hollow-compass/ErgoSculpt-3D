@@ -1,6 +1,6 @@
 # État de session et reprise — ErgoSculpt 3D
 
-**Dernière mise à jour :** 29 novembre 2026 — **version 3.5.4**, tag annoté `v3.5.4`,
+**Dernière mise à jour :** 29 novembre 2026 — **version 3.5.5**, tag annoté `v3.5.5`,
 arbre propre.
 
 Ce fichier est le point de reprise : il résume l'état livré, les décisions prises et ce
@@ -14,10 +14,10 @@ incidents et le retour arrière, [`runbook.md`](./runbook.md).
 
 | Élément | Valeur |
 | --- | --- |
-| Version | **3.5.4** (lockstep : package.json, lock, changelog.js, CHANGELOG, app/index.html, README, notes) |
-| Exe | `release/ErgoSculpt-3D-v3.5.4-Portable.exe` — 109,9 Mo |
-| SHA-256 | `8be47693a789ee8264e48d73ced0b16127777a640bce89f9986bb06b36cac8cc` |
-| Tag | `v3.5.4` (annoté) — 24 tags, `v2.6.0` → `v3.5.4` |
+| Version | **3.5.5** (lockstep : package.json, lock, changelog.js, CHANGELOG, app/index.html, README, notes) |
+| Exe | `release/ErgoSculpt-3D-v3.5.5-Portable.exe` — 109,9 Mo |
+| SHA-256 | `5f8c67bb41bd82a7e83d65d771102c05b13031c9e05508e068c2c3a709895720` |
+| Tag | `v3.5.5` (annoté) — 25 tags, `v2.6.0` → `v3.5.5` |
 | Tests | `node --test` — **101/101** |
 | Contrôles | `release-check --release --web --i18n --strict` — **28/28** (27 hors tests) |
 | Audit | `docs/audit-final-3.5.3.md` — **0 erreur / 0 avertissement** |
@@ -27,6 +27,13 @@ incidents et le retour arrière, [`runbook.md`](./runbook.md).
 ---
 
 ## 2. Ce qui a été fait récemment
+
+### v3.5.5 — Intérieur : `app.js` dégraissé (aucun changement visible)
+- Les **12 variantes** sortent dans `src/geometry/variants.js` (`VARIANTS['zone/mode']`) ;
+  `rebuild3DModel()` ne garde que l'aiguillage et l'épilogue. `app.js` : 4 920 → **3 535** lignes.
+- Builders purs (ni `state`, ni `document`, ni `window`) : matériaux et outils par contexte.
+- Vérifié par **127 empreintes** avant/après (combos × assemblage × intensité × échelle,
+  empreintes antidérapantes et vue éclatée) : 0 différence. 12 états en navigateur, 0 erreur.
 
 ### v3.5.4 — Pose plateau fidèle et `app.js` dégraissé
 - **Pose « plateau » de l'aperçu** alignée sur le planificateur d'export : elle rangeait sur

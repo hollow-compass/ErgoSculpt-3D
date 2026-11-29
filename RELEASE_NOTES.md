@@ -7,6 +7,32 @@ antérieures à la version 1.8.1 n'ont pas de notes séparées : voir le
 Ce fichier est mis à jour à chaque version : la nouvelle section est ajoutée en tête,
 juste après ce préambule.
 
+## v3.5.5 — 29 novembre 2026
+
+**Distribution :** application Windows portable x64 + bundle web statique.
+
+Version d'entretien : **rien ne change pour vous**. Aucune cote, aucun maillage, aucun
+fichier exporté ni libellé d'interface ne bouge — c'est vérifié, pas supposé.
+
+### Ce qui a été fait
+
+- Le code des **12 variantes** (6 zones × 2 modes) quitte le fichier principal pour
+  `src/geometry/variants.js`. Le fichier de l'application passe de 4 920 à **3 535 lignes**
+  depuis le début du chantier : il redevient un fichier d'orchestration, pas un catalogue
+  de géométrie.
+- Les builders de variantes sont **purs** : ils ne lisent ni l'état de l'interface, ni le DOM.
+  C'est ce qui permet de les rejouer hors navigateur dans les tests.
+
+### Comment c'est vérifié
+
+- **127 empreintes** de maillages relevées avant et après le déplacement — 12 combinaisons
+  × 2 assemblages × 3 intensités × 3 échelles, plus les empreintes antidérapantes et la vue
+  éclatée : **aucune différence**, pas même un sommet.
+- 12 états rendus en navigateur, **0 erreur console**.
+- **101 tests** au vert.
+
+---
+
 ## v3.5.4 — 29 novembre 2026
 
 **Distribution :** application Windows portable x64 + bundle web statique.

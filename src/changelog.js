@@ -4,6 +4,32 @@ export const APP_VERSION = pkg.version;
 
 export const CHANGELOG = [
   {
+    version: '3.5.5',
+    date: '29 novembre 2026',
+    title: 'Intérieur : app.js dégraissé',
+    sections: [
+      {
+        heading: 'Rien ne change pour vous',
+        items: [
+          'Version d\'entretien : **aucune cote, aucun maillage, aucun fichier exporté ni libellé** ne change — c\'est vérifié par 127 empreintes avant/après.',
+        ],
+      },
+      {
+        heading: 'Interne',
+        items: [
+          'Les **12 variantes** sortent dans `src/geometry/variants.js`, indexées par `VARIANTS[\'zone/mode\']` ; `app.js` passe de 4 920 à **3 535 lignes**.',
+          'Les builders sont purs : ni `state`, ni `document`, ni `window` — matériaux et outils arrivent par contexte.',
+        ],
+      },
+      {
+        heading: 'Tests',
+        items: [
+          '**101** tests au vert ; 12 états rendus en navigateur sans erreur console.',
+        ],
+      },
+    ],
+  },
+  {
     version: '3.5.4',
     date: '29 novembre 2026',
     title: 'Pose plateau fidèle et app.js dégraissé',

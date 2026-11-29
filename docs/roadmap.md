@@ -1,6 +1,6 @@
 # Roadmap Produit & Cadre Réglementaire — ErgoSculpt 3D
 
-Ce document suit les évolutions d'**ErgoSculpt 3D** jusqu'à la version **v3.5.4**, dans le respect du positionnement bien-être et des précautions de fabrication.
+Ce document suit les évolutions d'**ErgoSculpt 3D** jusqu'à la version **v3.5.5**, dans le respect du positionnement bien-être et des précautions de fabrication.
 
 > File d'attente opérationnelle, priorités et conditions de démarrage :
 > [`docs/backlog.md`](./backlog.md).
@@ -315,7 +315,7 @@ fragment (titre et phrase), ce qui conserve gras, couleurs et `<code>`.
 
 ---
 
-## 10. Matière, dépendances et publication web (v3.2.0 → v3.5.4) ✅
+## 10. Matière, dépendances et publication web (v3.2.0 → v3.5.5) ✅
 
 > Détail par version : [`CHANGELOG.md`](../CHANGELOG.md) et [`RELEASE_NOTES.md`](../RELEASE_NOTES.md).
 > Points ouverts correspondants : [`backlog.md`](./backlog.md) (B3, B10, B27, B29).
@@ -369,8 +369,13 @@ fragment (titre et phrase), ce qui conserve gras, couleurs et `<code>`.
 - [x] **Découpage interne** (B32) sans effet géométrique : helper `addPart()` (16 poses), profils de pièces → `src/geometry/profiles.js` (peanut, plantaire, dôme), filetage mâle → `appendThreadedStudRings()`. Empreintes des 12 variantes identiques au bit près.
 - [ ] Reste de B32 : variantes → `src/geometry/variants.js` (~1 400 lignes) et pipeline d'export → `src/export/pipeline.js`.
 
-### 10.10 Reste ouvert
-- [ ] Recette LAN réelle sur TrueNAS (B3) ; domaine, TLS, mentions légales et RGPD (B6–B9).
+### 10.10 Intérieur : variantes sorties de `app.js` (v3.5.5)
+- [x] Les **12 variantes** déplacées dans `src/geometry/variants.js` (`VARIANTS['zone/mode']`) ; `app.js` 4 920 → **3 535** lignes, sans un seul sommet déplacé.
+- [x] Vérification par **127 empreintes** avant/après (12 combinaisons × 2 assemblages × 3 intensités × 3 échelles, + empreintes antidérapantes + vue éclatée) : 0 différence.
+- [x] Builders purs : plus aucune lecture de `state` / `document` / `window` dans la géométrie.
+- [ ] Reste de B32 : pipeline d'export → `src/export/pipeline.js` (voir `docs/plan-b32.md` §3).
+
+### 10.11 Reste ouvert- [ ] Recette LAN réelle sur TrueNAS (B3) ; domaine, TLS, mentions légales et RGPD (B6–B9).
 - [ ] Hébergement de l'exécutable (B29), puis build Linux.
 - [ ] Firefox bureau et Safari (B10).
 - [x] Lighthouse performance mesuré le 29/11 (Lighthouse 12.8, Edge headless, mobile simulé) : présentation **99**, application **64** (LCP 3,7 s, CLS 0,33) — à revérifier après mise en ligne.
