@@ -7,11 +7,11 @@
 ## Conformité
 
 - ✓ **Versions** — 3.5.5 en lockstep sur 7 emplacements
-- ✓ **Arborescence** — 104 fichiers versionnés, aucun nom temporaire ou non ASCII
+- ✓ **Arborescence** — 105 fichiers versionnés, aucun nom temporaire ou non ASCII
 - ✓ **Arborescence** — aucun fichier versionné de plus de 1 Mo
 - ✓ **Notes de version** — fichier unique, 34 sections pour 45 versions
-- ✓ **Liens Markdown** — 35 fichiers, aucun lien relatif cassé
-- ✓ **Encodage** — 96 fichiers texte en UTF-8 sans BOM
+- ✓ **Liens Markdown** — 36 fichiers, aucun lien relatif cassé
+- ✓ **Encodage** — 97 fichiers texte en UTF-8 sans BOM
 - ✓ **Débogage** — 30 sources sans console.log, debugger ni marqueur TODO
 - ✓ **Bundle** — 1.19 Mo, 16 fichiers, plus gros : dist/assets/three-DhYlVZzT.js (534 Ko), 5 police(s) woff2
 - ✓ **Git** — arbre propre
