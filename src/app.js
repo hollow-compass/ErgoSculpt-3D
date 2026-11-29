@@ -36,6 +36,7 @@ import { DEFAULT_PLATE_MARGIN_MM, DEFAULT_ROW_WIDTH_MM, evaluatePlateFit, getUsa
 import { attributionLine, licenseFileName, licenseLegalUrl, licenseMetadata, modelLicenseText, stlHeader } from './license/models.js';
 import { appendThreadedStudRings, getThreadSpecs as buildThreadSpecs } from './geometry/threads.js';
 import { createSculptedRevolutionGeometry, createSculptedBasePlate, createThreadedCapGeometry, createRigidThreadedBossGeometry, createThreadedSleeveGeometry } from './geometry/shells.js';
+import { buildPeanutHalfGeometry, buildFootHalfGeometry } from './geometry/profiles.js';
 import { createSculptedTube } from './geometry/tube.js';
 import { flatKeyProfileFn, createAlignmentDowelMesh, appendSocketRings, rayHitsSolid, findBlockedDowelsInPieces } from './geometry/dowels.js';
 import { DOWEL_DIAMETER_MM, DOWEL_BORE_DEPTH_MM, DOWEL_CLEARANCE_MM, TRANSVERSE_KEY_FLAT_FRAC, KEY_AZIMUTH_HALF_A, KEY_AZIMUTH_HALF_B } from './geometry/dowel-specs.js';
@@ -1915,54 +1916,13 @@ import { setGeometryMaterial } from './geometry/material.js';
           const lobePeakY = 2.45;
           const tipEndY = halfLen + 0.10;
 
-          const buildPeanutHalfGeo = (keyAzimuth) => {
-            const rings = [];
-            const startSocket = appendSocketRings(rings, 0, cutR, socketR, socketDepth, +1, { flatFrac: TRANSVERSE_KEY_FLAT_FRAC, keyAzimuth });
-            rings.reverse();
-            rings.push({ y: 0, rFn: () => cutR });
-
-            // Montée C1 douce (<= 41°) de la gorge centrale (y = 0, r = 0.88) jusqu'au sommet du lobe (y = lobePeakY)
-            const riseSteps = 32;
-            for (let i = 1; i <= riseSteps; i++) {
-              const u = i / riseSteps;
-              const y = u * lobePeakY;
-              const rBase = cutR + (peakRadius - cutR) * 0.5 * (1 - Math.cos(u * Math.PI));
-              const collar = Math.exp(-Math.pow((y - 0.52) / 0.14, 2)) * 0.036;
-              const fade = Math.sin(u * Math.PI);
-              rings.push({
-                y,
-                rFn: (phi) => {
-                  const flute = Math.cos(phi * 14) * 0.024 * fade;
-                  return Math.max(0.45, rBase + collar + flute);
-                }
-              });
-            }
-
-            // Extrémité externe 100 % hémisphérique arrondie (zéro méplat car imprimée en haut !)
-            const domeH = tipEndY - lobePeakY;
-            const domeSteps = 22;
-            for (let i = 1; i < domeSteps; i++) {
-              const a = (i / domeSteps) * (Math.PI / 2);
-              const y = lobePeakY + domeH * Math.sin(a);
-              const rBase = Math.max(0.02, peakRadius * Math.cos(a));
-              const fade = Math.sin(Math.cos(a) * Math.PI);
-              rings.push({
-                y,
-                rFn: (phi) => {
-                  const flute = Math.cos(phi * 14) * 0.020 * fade;
-                  return Math.max(0.02, rBase + flute);
-                }
-              });
-            }
-            return createSculptedRevolutionGeometry(startSocket, rings, tipEndY, 64);
-          };
-
-          const geoRight = buildPeanutHalfGeo(KEY_AZIMUTH_HALF_A);
+          const halfGeoArgs = { cutR, socketR, socketDepth, lobePeakY, peakRadius, tipEndY };
+          const geoRight = buildPeanutHalfGeometry({ keyAzimuth: KEY_AZIMUTH_HALF_A, ...halfGeoArgs });
           geoRight.rotateZ(-Math.PI / 2); // +Y -> +X
           const meshA = addPart(geoRight, { partGroup: 'halfA', material: filamentMaterial });
           meshA.position.y = -1.6;
 
-          const geoLeft = buildPeanutHalfGeo(KEY_AZIMUTH_HALF_B);
+          const geoLeft = buildPeanutHalfGeometry({ keyAzimuth: KEY_AZIMUTH_HALF_B, ...halfGeoArgs });
           geoLeft.rotateZ(Math.PI / 2); // +Y -> -X
           const meshB = addPart(geoLeft, { partGroup: 'halfB', material: filamentMaterial });
           meshB.position.y = -1.6;
@@ -2264,51 +2224,13 @@ import { setGeometryMaterial } from './geometry/material.js';
           // Logement de 11 mm (échelle 100 %) : la goupille fait 22 mm, le double exact.
           const socketDepth = 11 / (18 * scaleFactor);
 
-          const buildFootHalfGeo = (keyAzimuth) => {
-            const rings = [];
-            const startSocket = appendSocketRings(rings, 0, rCut, socketR, socketDepth, +1, { flatFrac: TRANSVERSE_KEY_FLAT_FRAC, keyAzimuth });
-            rings.reverse();
-            rings.push({ y: 0, rFn: () => rCut });
-
-            const archSteps = 32;
-            for (let i = 1; i < archSteps; i++) {
-              const frac = i / archSteps; // 0 (center x=0) -> 1 (yArchEnd)
-              const u = 0.5 + frac * 0.5;
-              const y = frac * yArchEnd;
-              const rBase = archRadiusAt(u);
-              const fade = Math.sin(Math.min(1, (1 - frac) * 5) * (Math.PI / 2)) * Math.sin(Math.min(1, frac * 6) * (Math.PI / 2));
-              rings.push({
-                y,
-                rFn: (phi) => {
-                  const flute = Math.cos(phi * 14) * 0.028 * fade;
-                  return Math.max(0.60, rBase + flute);
-                }
-              });
-            }
-            for (let k = 0; k <= 7; k++) {
-              const u = k / 7;
-              rings.push({ y: yArchEnd + u * taperLen, rFn: () => rArchEdge * (1 - u) + flangeOuterR * u });
-            }
-            for (let k = 1; k <= 5; k++) {
-              const u = k / 5;
-              const y = (yArchEnd + taperLen) + u * rimLen;
-              const env = Math.sin(u * Math.PI);
-              rings.push({ y, rFn: (phi) => flangeOuterR + env * Math.cos(phi * 20) * 0.035 });
-            }
-            for (let k = 1; k <= 5; k++) {
-              const f = k / 5;
-              rings.push({ y: (yTop - bevel) + bevel * f, rFn: () => flangeOuterR - bevel * f });
-            }
-            rings.push({ y: yTop, rFn: () => (flangeOuterR - bevel) * 0.48 });
-            return createSculptedRevolutionGeometry(startSocket, rings, yTop, 64);
-          };
-
-          const geoRight = buildFootHalfGeo(KEY_AZIMUTH_HALF_A);
+          const footGeoArgs = { rCut, socketR, socketDepth, yArchEnd, taperLen, rimLen, rArchEdge, flangeOuterR, yTop, bevel, archRadiusAt };
+          const geoRight = buildFootHalfGeometry({ keyAzimuth: KEY_AZIMUTH_HALF_A, ...footGeoArgs });
           geoRight.rotateZ(-Math.PI / 2);
           const meshA = addPart(geoRight, { partGroup: 'halfA', material: filamentMaterial });
           meshA.position.y = -2.0;
 
-          const geoLeft = buildFootHalfGeo(KEY_AZIMUTH_HALF_B);
+          const geoLeft = buildFootHalfGeometry({ keyAzimuth: KEY_AZIMUTH_HALF_B, ...footGeoArgs });
           geoLeft.rotateZ(Math.PI / 2);
           const meshB = addPart(geoLeft, { partGroup: 'halfB', material: filamentMaterial });
           meshB.position.y = -2.0;

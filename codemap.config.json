@@ -80,14 +80,16 @@
       "getThreadSpecs",
       "getEffectiveSplitKind",
       "createScrewedTpuCapMesh",
-      "buildPeanutHalfGeo",
-      "buildFootHalfGeo",
       "collectExportUnits",
       "packPlateUnits2D",
       "validateExportUnits",
       "build3MFArchiveData",
       "exportSTL",
       "exportSeparatedStlZip"
+    ],
+    "src/geometry/profiles.js": [
+      "buildPeanutHalfGeometry",
+      "buildFootHalfGeometry"
     ],
     "src/geometry/mesh-builders.js": [
       "ensureOutwardWinding",
@@ -119,8 +121,6 @@
       "getThreadSpecs": "Wrapper : injecte le jeu de filetage choisi dans l’interface.",
       "getEffectiveSplitKind": "Décide du type de coupe effectif (none / longitudinal / transverse).",
       "createScrewedTpuCapMesh": "Assemblage embout TPU vissé sur le boss.",
-      "buildPeanutHalfGeo": "Helper local : demi-peanut avec plat anti-rotation.",
-      "buildFootHalfGeo": "Helper local : demi-rouleau plantaire avec plat anti-rotation.",
       "collectExportUnits": "Collecte les unités exportables (rôles + orientations).",
       "packPlateUnits2D": "Placement en grille compacte sur le plateau (3MF).",
       "validateExportUnits": "Blocage export si unités ou maillage invalides.",
@@ -136,7 +136,12 @@
     "src/geometry/threads.js": {
       "getThreadSpecs": "Jeu de filetage réglable (3 crans 0,15 / 0,25 / 0,40 mm) — jeu passé en paramètre.",
       "threadWave": "Profil hélicoïdal du filetage.",
-      "threadEnvelope": "Enveloppe conique du filetage (tip conique 45°)."
+      "threadEnvelope": "Enveloppe conique du filetage (tip conique 45°).",
+      "appendThreadedStudRings": "Anneaux de tige filetée mâle en bout de profil (raccord, racine, pas) — partagé par les moitiés et les pièces d’un seul tenant."
+    },
+    "src/geometry/profiles.js": {
+      "buildPeanutHalfGeometry": "Demi-peanut : gorge, lobe cannelé, dôme et logement de goupille à clé.",
+      "buildFootHalfGeometry": "Demi-rouleau plantaire : voûte, collerette cannelée, congé et logement de goupille."
     },
     "src/geometry/shells.js": {
       "createSculptedRevolutionGeometry": "Révolution générique (point polaire → anneaux).",
