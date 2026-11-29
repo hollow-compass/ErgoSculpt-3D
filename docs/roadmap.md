@@ -359,4 +359,5 @@ fragment (titre et phrase), ce qui conserve gras, couleurs et `<code>`.
 ### 10.8 Reste ouvert
 - [ ] Recette LAN réelle sur TrueNAS (B3) ; domaine, TLS, mentions légales et RGPD (B6–B9).
 - [ ] Hébergement de l'exécutable (B29), puis build Linux.
-- [ ] Firefox bureau et Safari (B10) ; Lighthouse performance toujours non mesuré (B13).
+- [ ] Firefox bureau et Safari (B10).
+- [x] Lighthouse performance mesuré le 29/11 (Lighthouse 12.8, Edge headless, mobile simulé) : présentation **99**, application **64** (LCP 3,7 s, CLS 0,33) — à revérifier après mise en ligne.

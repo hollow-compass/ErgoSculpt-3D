@@ -149,7 +149,13 @@ incidents et le retour arrière, [`runbook.md`](./runbook.md).
 ### Dette technique
 - ~~Migration `three` 0.128 → r18x~~ : faite (0.187) et livrée en 3.4.0.
 - Budget bundle : tree-shaking puis polices réduites (polices 118 Ko) ; total **1,18 Mo** avec la page de présentation, cible 800 Ko abandonnée.
-- Lighthouse : accessibilité / bonnes pratiques / SEO à 1,0 ; performance toujours non mesurée.
+- Lighthouse : accessibilité / bonnes pratiques / SEO à 1,0. Performance mesurée le
+  29/11 (Lighthouse 12.8, Edge headless, mobile simulé, serveur local) : présentation
+  **99**, application **64** (LCP 3,7 s, CLS 0,33, TBT 0, 398 Ko) ; à revérifier en
+  conditions réelles après hébergement.
+- Page `/app/` : LCP 3,7 s et CLS 0,33 en mobile simulé, dominés par le CSS bloquant
+  et le chunk `three` — optimisable (préchargement CSS, réservation du canevas), non
+  bloquant pour la publication.
 - Runbook incident/rollback : rédigé ([`runbook.md`](./runbook.md)).
 - Parité des traductions de la présentation (B30) et du changelog applicatif
   `CHANGELOG.md` ↔ `src/changelog.js` (B31) : **figées dans `release-check`** —
