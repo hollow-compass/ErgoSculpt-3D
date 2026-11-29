@@ -5,7 +5,8 @@
   "entryPoints": ["electron/main.cjs", "src/bootstrap.js", "src/app.js"],
   "domScan": ["src", "electron"],
   "roles": {
-    "src/app.js": "Application : état, thème, sécurité, scène Three.js, 12 variantes de `rebuild3DModel()`, exports STL/3MF.",
+    "src/app.js": "Application : état, thème, sécurité, scène Three.js, aiguillage des 12 variantes via `VARIANTS`, exports STL/3MF.",
+    "src/geometry/variants.js": "12 builders zone × mode (un par combinaison), exposés dans `VARIANTS` et branchés sur la scène par `src/app.js`.",
     "src/geometry/mesh-builders.js": "Briques de maillage fermé : winding extérieur, anneaux de révolution, tore.",
     "src/geometry/threads.js": "Filetage hélicoïdal imprimable : profil, enveloppe, jeu réglable.",
     "src/geometry/shells.js": "Enveloppes de révolution : plaques de base, capuchons vissés, boss mâles, manchons taraudés.",
@@ -37,8 +38,8 @@
     "scripts/generate-codemap.cjs": "Générateur de cette carte (copie du moteur partagé `I:\\IA Apps\\.codemap`)."
   },
   "jumpTable": [
-    { "task": "Modifier la géométrie d’une variante de zone", "file": "src/app.js", "token": "function rebuild3DModel()" },
-    { "task": "Branche d’une variante précise (12 variantes)", "file": "src/app.js", "token": "state.zoneId === 'neck' && state.mode === 'self'" },
+    { "task": "Aiguillage des 12 variantes zone × mode", "file": "src/app.js", "token": "const variant = VARIANTS[" },
+    { "task": "Géométrie d’une variante précise (12 variantes)", "file": "src/geometry/variants.js", "token": "export const VARIANTS = {" },
     { "task": "Moteur géométrique : tube sculpté (corps principal)", "file": "src/geometry/tube.js", "token": "export function createSculptedTube(" },
     { "task": "Moteur géométrique : révolution / plateau de base", "file": "src/geometry/shells.js", "token": "export function createSculptedRevolutionGeometry(" },
     { "task": "Moteur géométrique : base vissée rigide", "file": "src/geometry/shells.js", "token": "export function createSculptedBasePlate(" },
@@ -263,7 +264,7 @@
     "Chaîne géométrique : `rebuild3DModel()` (`src/app.js`) → `src/geometry/*` → `buildClosedRingMeshGeometry()` ; aucun module de `src/geometry/` ne lit l’état ni le DOM (matériau injecté via `setGeometryMaterial()`).",
     "Chaîne d’export réelle : `exportSTL()` → `buildStlExport()` → `buildBinaryStl()` · `exportSeparatedStlZip()` → `buildZipArchive()` → `buildZip()` · `export3MF()` → `build3MFArchiveData()` → `buildZipArchive()` → `buildZip()`.",
     "Garde-fou sécurité : `handleExportClick()` appelle **2 fonctions sœurs** — `validateSafetyCheckboxes()` (erreur + scroll) et `isSafetyValid()` (test des 3 cases) — avant toute écriture de fichier. `validateSafetyCheckboxes()` ne rappelle pas `isSafetyValid()`.",
-    "Les 12 variantes de `rebuild3DModel()` sont des blocs `if / else if` sur `state.zoneId` + `state.mode` — voir §6 de cette carte pour les plages de lignes exactes."
+    "`rebuild3DModel()` aiguille vers `VARIANTS['zone/mode']` — un builder par combinaison dans `src/geometry/variants.js` — voir §6 de cette carte pour les plages de lignes exactes."
   ],
   "notes": [
     "Les 12 titres produits de §6 sont lus dans `src/data/zones.js` (source unique) : ne pas les recopier dans la config."

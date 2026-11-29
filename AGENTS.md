@@ -1,7 +1,7 @@
 # ErgoSculpt 3D — Agent notes
 
 ## Read this first: `codemap.md`
-`codemap.md` is the navigation index for audits: task → `file:line` anchors, `src/app.js` section map, the 12 zone×mode geometry branches, the DOM id contract and the export validation chain. **Read it instead of grepping/exploring the repo.** Regenerate it after any structural change to `src/app.js`:
+`codemap.md` is the navigation index for audits: task → `file:line` anchors, `src/app.js` section map, the 12 zone×mode variant builders (`src/geometry/variants.js`), the DOM id contract and the export validation chain. **Read it instead of grepping/exploring the repo.** Regenerate it after any structural change to `src/app.js`:
 - `node scripts/generate-codemap.cjs` — rewrites `codemap.md` from the sources (fast, deterministic, no dependency). Line numbers and anchors are re-located on every run, so the map cannot silently drift.
 
 ## Git
@@ -20,6 +20,7 @@ The same UI ships twice: `app/index.html` is the application (loaded by Electron
 
 ## Run commands (invoke `node` directly — `npm` is blocked by the PowerShell execution policy here)
 - `node --test` — tests (**104** ; `src/export/*` dont le planificateur de plateau et l'analyseur d'auto-intersection, `src/data/zones.js`, les générateurs de `src/geometry/*` ré-exportés par `src/app.js`, **la recette des 12 variantes zone × mode via `buildVariantScene()`**, les unités mm/in, les slugs de fichiers, les empreintes du berceau, le verrou nuque, la non-régression texture, la sélection de langue, la licence des modèles, et une regex sur `electron/main.cjs`).
+- **Empreintes figées** (`tests/variant-smoke.test.js`) calculées sous **Node 26.13.1** : le hachage porte sur les tampons float32 bruts, donc une montée majeure de Node (V8 change `Math.sin`/`Math.cos`) décale certaines valeurs — 3 sur 12 au passage 22 → 26. Avant de conclure à une régression, rejouer la suite sur un worktree propre au commit précédent ; si l'écart vient du moteur, recaler les valeurs dans le même commit et noter la version de Node.
 - `node scripts/audit-final.cjs` — **rapport d'audit en lecture seule** : écrit `docs/audit-final-<version>.md` (versions en lockstep, arborescence, liens `.md`, encodage, restes de debug, bundle, tags Git, livrable). Sort en erreur s'il reste un point rouge.
 - `node scripts/generate-codemap.cjs` — regenerate `codemap.md` (navigation index; run after structural edits).
 - Curated overrides live in `codemap.config.json` (roles, anchor table, invariants) — the engine re-locates every anchor on each run, so the map cannot silently drift.
@@ -47,7 +48,7 @@ holds the history. Update the handoff file at the end of any session that change
 - **Numérotation** : `2.4.0` n'a jamais été utilisé (saut volontaire `2.3.0` → `2.5.0`), déclaré dans `ALLOWED_SKIPS` (`scripts/release-check.cjs`). Tout autre numéro manquant dans la suite des versions du `CHANGELOG.md` fait échouer le contrôle.
 
 ## Gotchas
-- `src/app.js` is ~4 800 lines (exact count in `codemap.md` §2): state, theme, safety, Three.js scene, the 12 `rebuild3DModel()` variants and the export flows. The geometry engine lives in `src/geometry/*` (pure, no DOM/state) and is re-exported by `app.js` so tests and imports keep working. Use `codemap.md` §3/§4/§5 instead of scrolling `app.js`.
+- `src/app.js` is the largest file, ~3 200 lines (exact count in `codemap.md` §2): state, theme, safety, Three.js scene, the `rebuild3DModel()` dispatch (the 12 variants live in `src/geometry/variants.js`) and the export flows. The geometry engine lives in `src/geometry/*` (pure, no DOM/state) and is re-exported by `app.js` so tests and imports keep working. Use `codemap.md` §3/§4/§5 instead of scrolling `app.js`.
 - `src/app.js` runs in the browser (`window`, `document`, `localStorage`); its `window` usages are guarded, so it can be imported by Node for geometry regression tests (it re-exports the geometry generators: `createSculptedTube`, `createAlignmentDowelMesh`, `appendSocketRings`, `findBlockedDowelsInPieces`… — see codemap §7 for the full list).
 - `src/geometry/*` must stay free of `state` / `document` / `window`: the rigid-body material is injected at runtime through `setGeometryMaterial()` (`src/geometry/material.js`), which is what keeps `node --test` able to build real meshes.
 - Exports are blocked by `validateExportUnits()` → `validateTriangleMesh()` (tolerance 1e-5 mm; open / non-manifold / degenerate triangles). `findSelfIntersections()` (`src/export/self-intersection.js`) is the independent self-intersection check used by the tests, not an export gate.

@@ -9,7 +9,7 @@
 ## Fonctionnalités clés
 
 - **12 variantes paramétriques** : 6 zones (*Nuque & Cervicales*, *Trapèzes & Épaules*, *Bas du dos / Lombaires*, *Voûte plantaire*, *Avant-bras & Poignets*, *Jambes — cuisses & mollets*) × 2 modes (*Auto-massage* et *Par un proche*). Les exports vérifient les triangles dégénérés, les arêtes ouvertes et l’orientation des arêtes; ce contrôle ne constitue pas une certification d’imprimabilité ni un contrôle des auto-intersections.
-- **Mode `1 pièce (direct) | 2 moitiés à coller` (coupe et pose à plat proposées; à vérifier dans le slicer)** :
+- **Découpe en `2 moitiés à coller` (coupe et pose à plat proposées; à vérifier dans le slicer)** :
   - **Coupe longitudinale + goupilles d’alignement Ø 6 mm** proposée sur les outils manuels coplanaires (2 extrémités + milieu, **4ᵉ goupille dans la base de la Canne J-Hook** ; logements percés dans les deux plans de joint : aucun sens de montage possible). Les goupilles font **2 × la profondeur du logement − 1 mm** (9 mm pour un logement de 5 mm) : ce jeu axial laisse les 2 faces de collage se plaquer, sans jour visible.
   - **Coupe transversale + goupille cannelée 45°** proposée sur certains modèles de révolution.
   - Conservation automatique **sans découpe en 2 moitiés** sur les modèles déjà optimaux (*Berceau Sous-Occipital* — corps + 2 embouts TPU vissés — et rouleaux vissés TPU).
@@ -101,7 +101,7 @@ ci-dessous appellent Node directement.
 ```bash
 node node_modules/vite/bin/vite.js              # Serveur de développement Vite
 node node_modules/vite/bin/vite.js build        # Build de production hors-ligne (dist/)
-node --test                                      # Tests unitaires (101)
+node --test                                      # Tests unitaires (104)
 node node_modules/electron-builder/out/cli/cli.js --win portable  # exe portable
 node scripts/clean-release.cjs                   # Prépare release/ (docs, SHA-256, settings/)
 node scripts/release-check.cjs --web --i18n --strict  # Contrôles avant/après build
@@ -123,4 +123,4 @@ node scripts/generate-codemap.cjs                # Régénère codemap.md
 - `docs/audit-final-3.5.6.md` - dernier rapport d'audit (versions, liens, encodage, bundle, tags, livrable), généré par `node scripts/audit-final.cjs`.
 - [LICENSE-MODELS.md](./LICENSE-MODELS.md) - licence des modèles exportés (CC BY-NC-SA 4.0) en quatre langues, avec la forme d'attribution.
 - `deploy/truenas/README.md` - héberger le bundle web sur TrueNAS SCALE (Docker, nginx, réseau local), avec la procédure de mise à jour.
-- `codemap.md` — index de navigation du code (ancres `fichier:ligne`, sections de `src/app.js` et `src/geometry/`, 12 variantes zone × mode, contrat DOM). Généré par `node scripts/generate-codemap.cjs` ; présent dans le dépôt uniquement, non livré avec l'exe.
+- `codemap.md` — index de navigation du code (ancres `fichier:ligne`, sections de `src/app.js` et `src/geometry/`, 12 variantes zone × mode, contrat DOM). Généré par `node scripts/generate-codemap.cjs` ; fichier local non versionné (`.gitignore`) et non livré avec l'exe.

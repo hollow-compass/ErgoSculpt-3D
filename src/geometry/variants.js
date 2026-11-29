@@ -28,12 +28,9 @@ import {
   createRigidThreadedBossGeometry,
   createThreadedSleeveGeometry
 } from './shells.js';
-import { appendSocketRings, createAlignmentDowelMesh } from './dowels.js';
+import { createAlignmentDowelMesh } from './dowels.js';
 import { createFootRigidCoreGeometry, createPeanutRigidCoreGeometry } from './cores.js';
 import {
-  DOWEL_BORE_DEPTH_MM,
-  DOWEL_CLEARANCE_MM,
-  DOWEL_DIAMETER_MM,
   KEY_AZIMUTH_HALF_A,
   KEY_AZIMUTH_HALF_B,
   TRANSVERSE_KEY_FLAT_FRAC

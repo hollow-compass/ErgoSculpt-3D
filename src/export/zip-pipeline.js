@@ -6,8 +6,6 @@
  * de licence arrivent par `ctx`.
  */
 
-import { buildBinaryStl } from './stl.js';
-
     export function buildSeparatedZipArchive(ctx) {
   const {
     zone, profile, isScrewed, zoneSlug, materials, locale, t, fileSlug,

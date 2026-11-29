@@ -66,7 +66,7 @@ Ouvrir `http://<ip-truenas>:8088/` depuis un autre poste du réseau.
 
 | # | Contrôle | Attendu |
 |---|---|---|
-| 1 | Page d'accueil | présentation en `/`, bouton « Ouvrir la version web » |
+| 1 | Page d'accueil | présentation en `/`, bouton « Utiliser dans le navigateur » |
 | 2 | Application | `/app/` : interface complète, thème clair |
 | 3 | Console `F12` | aucune erreur, aucun message CSP |
 | 4 | Modèle 3D | rendu WebGL, rotation, zoom |

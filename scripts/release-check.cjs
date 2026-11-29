@@ -695,8 +695,9 @@ if (wantDeps) {
 if (!skipTests) {
   const res = spawnSync(process.execPath, ['--test'], { cwd: root, encoding: 'utf8' });
   const out = `${res.stdout || ''}\n${res.stderr || ''}`;
-  const passed = (out.match(/^# pass (\d+)/m) || [])[1];
-  const failed = (out.match(/^# fail (\d+)/m) || [])[1];
+  // Résumé du lanceur : « # pass N » (TAP) ou « ℹ pass N » (rapport spec), selon la version de Node.
+  const passed = (out.match(/^(?:#|\u2139)\s*pass (\d+)/m) || [])[1];
+  const failed = (out.match(/^(?:#|\u2139)\s*fail (\d+)/m) || [])[1];
   if (res.status === 0 && failed === '0') pass(`Tests node --test (${passed}/${Number(passed) + Number(failed)})`);
   else fail('Tests node --test', `${failed || '?'} échec(s) — relancer : node --test`);
 }

@@ -35,17 +35,6 @@ import { DEFAULT_PLATE_MARGIN_MM, DEFAULT_ROW_WIDTH_MM, evaluatePlateFit, getUsa
 import { attributionLine, licenseFileName, licenseLegalUrl, licenseMetadata, modelLicenseText, stlHeader } from './license/models.js';
 import { getThreadSpecs as buildThreadSpecs } from './geometry/threads.js';
 import { createSculptedRevolutionGeometry, createThreadedCapGeometry, createRigidThreadedBossGeometry } from './geometry/shells.js';
-import {
-  buildPeanutHalfGeometry,
-  buildFootHalfGeometry,
-  buildDomeHalfGeometry,
-  appendDomeHalfSocketRings,
-  appendDomeRimRings,
-  appendDomeCrownRings,
-  appendDomeConeRings,
-  appendDomeCollarRings,
-  appendDomeTipRings
-} from './geometry/profiles.js';
 import { VARIANTS } from './geometry/variants.js';
 import { createSculptedTube } from './geometry/tube.js';
 import { flatKeyProfileFn, createAlignmentDowelMesh, appendSocketRings, rayHitsSolid, findBlockedDowelsInPieces } from './geometry/dowels.js';

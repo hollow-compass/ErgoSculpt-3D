@@ -18,7 +18,7 @@ index.html            page de présentation statique servie à `/`
 src/landing/main.js   présentation : i18n, choix de langue partagé, liens exe
 src/bootstrap.js      démarrage : monte l'i18n puis importe app.js
 src/app.js            état, thème, sécurité, scène Three.js, rebuild3DModel(),
-                      12 branches de géométrie, exports, modales
+                      aiguillage des 12 variantes, exports, modales
 src/changelog.js      historique affiché dans l'application (titres traduits)
 src/data/zones.js     catalogue 6 zones × 2 modes (titres, instructions, cotes)
 src/geometry/*        géométrie pure : tubes, coques, filetages, goupilles, noyaux,
@@ -48,13 +48,14 @@ Le build Vite a **deux entrées** : `index.html` (présentation, chunk `main-*`)
 - **Déjà séparé** : `src/geometry/*` (pur, sans `state`/`document`/`window`, matériau
   injecté), `src/export/*`, `src/data/zones.js`, `src/i18n/*`, `src/license/models.js`,
   `src/landing/main.js`. `src/app.js` ne construit **aucune géométrie de pièce** : les
-  12 variantes de `rebuild3DModel()` appellent `src/geometry/*` et assemblent un
+  12 variantes (`src/geometry/variants.js`) appellent `src/geometry/*` et assemblent un
   `THREE.Group` ; seuls les objets de scène (caméra, lumières, plan d'ombre) sont créés
   localement.
 - **Encore dans `src/app.js`** : l'état unique (`const state`), la scène Three (`initThree`),
-  `rebuild3DModel()` (12 branches, environ un tiers du fichier), le pipeline d'export
-  `collectExportUnits()` → `exportSTL()`. Trois branches portent des profils d'anneaux
-  écrits en dur (épaules partenaire, lombaire solo, pied solo).
+  `rebuild3DModel()` (aiguillage `VARIANTS['zone/mode']` + épilogue) et la synchro UI
+  (contrôles, vues, modales). Le pipeline d'export est réparti dans `src/export/*`
+  (`units`, `validation`, `pipeline`, `zip-pipeline`, `plate`, `stl`, `three-mf`) ; les
+  profils d'anneaux des demi-pièces sont dans `src/geometry/profiles.js`.
 - **Instanciation** : aucune classe, et c'est volontaire — un objet `state` muté en place,
   des fonctions à paramètres explicites et une table de délégation `UI_ACTIONS` pour le DOM.
   Une fabrique ne se justifie que si elle supprime de l'état partagé (viewport :
@@ -119,8 +120,9 @@ Le build Vite a **deux entrées** : `index.html` (présentation, chunk `main-*`)
 
 1. Ajouter l'entrée dans `src/data/zones.js` (2 modes : titres, instructions,
    supports, réglages d'impression).
-2. Ajouter la branche de géométrie dans `rebuild3DModel()` (`src/app.js`) et le
-   rendu de vignette de la carte de zone si nécessaire.
+2. Ajouter le builder de géométrie dans `src/geometry/variants.js` et l'entrée
+   `'zone/mode'` dans `VARIANTS` ; `rebuild3DModel()` (`src/app.js`) n'aiguille que ;
+   prévoir le rendu de vignette de la carte de zone si nécessaire.
 3. Ajouter les textes dans `src/i18n/{en,es,de}.js` (clé = texte FR).
 4. Ajouter un test de géométrie (au moins : maillage fermé, volume > 0) et
    régénérer `codemap.md`.

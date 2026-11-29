@@ -1,6 +1,6 @@
 # État de session et reprise — ErgoSculpt 3D
 
-**Dernière mise à jour :** 29 novembre 2026 — **version 3.5.5**, tag annoté `v3.5.5`,
+**Dernière mise à jour :** 29 novembre 2026 — **version 3.5.6**, tag annoté `v3.5.6`,
 arbre propre.
 
 Ce fichier est le point de reprise : il résume l'état livré, les décisions prises et ce
@@ -14,19 +14,26 @@ incidents et le retour arrière, [`runbook.md`](./runbook.md).
 
 | Élément | Valeur |
 | --- | --- |
-| Version | **3.5.5** (lockstep : package.json, lock, changelog.js, CHANGELOG, app/index.html, README, notes) |
-| Exe | `release/ErgoSculpt-3D-v3.5.5-Portable.exe` — 109,9 Mo |
-| SHA-256 | `5f8c67bb41bd82a7e83d65d771102c05b13031c9e05508e068c2c3a709895720` |
-| Tag | `v3.5.5` (annoté) — 25 tags, `v2.6.0` → `v3.5.5` |
+| Version | **3.5.6** (lockstep : package.json, lock, changelog.js, CHANGELOG, app/index.html, README, notes) |
+| Exe | `release/ErgoSculpt-3D-v3.5.6-Portable.exe` — 109,9 Mo |
+| SHA-256 | `ee4c58b84258112d8a358d67f5e7d19fbf3b515d2fa0001b38cbcdac78bb65a3` |
+| Tag | `v3.5.6` (annoté) — 26 tags, `v2.6.0` → `v3.5.6` |
 | Tests | `node --test` — **104/104** |
 | Contrôles | `release-check --release --web --i18n --strict` — **28/28** (27 hors tests) |
-| Audit | `docs/audit-final-3.5.3.md` — **0 erreur / 0 avertissement** |
-| Bundle web | `dist/` 1,18 Mo, 16 fichiers : `/` présentation (20 Ko CSS), `/app/` application ; CSP stricte validée |
+| Audit | `docs/audit-final-3.5.6.md` — **0 erreur / 0 avertissement** |
+| Bundle web | `dist/` 1,19 Mo, 16 fichiers : `/` présentation (20 Ko CSS), `/app/` application ; CSP stricte validée |
 | Dépôt | local, branche `main`, **aucun remote**, arbre propre |
 
 ---
 
 ## 2. Ce qui a été fait récemment
+
+### v3.5.6 — Le pipeline d'export sort de `app.js` (aucun changement visible)
+- Collecte des pièces → `src/export/units.js`, contrôle de maillage → `validation.js`,
+  assemblage `.3MF` → `pipeline.js`, archive `.ZIP` des `.STL` séparés → `zip-pipeline.js`.
+  Il ne reste dans `app.js` que le déclenchement du téléchargement. `app.js` : 3 535 → **3 231** lignes.
+- Vérifié par **24 digestes d'unités**, **6 archives `.3MF`** et **4 archives `.ZIP`**
+  identiques au bit près ; **104 tests** au vert.
 
 ### v3.5.5 — Intérieur : `app.js` dégraissé (aucun changement visible)
 - Les **12 variantes** sortent dans `src/geometry/variants.js` (`VARIANTS['zone/mode']`) ;
@@ -181,7 +188,7 @@ incidents et le retour arrière, [`runbook.md`](./runbook.md).
 
 ### Dette technique
 - ~~Migration `three` 0.128 → r18x~~ : faite (0.187) et livrée en 3.4.0.
-- Budget bundle : tree-shaking puis polices réduites (polices 118 Ko) ; total **1,18 Mo** avec la page de présentation, cible 800 Ko abandonnée.
+- Budget bundle : tree-shaking puis polices réduites (polices 118 Ko) ; total **1,19 Mo** avec la page de présentation, cible 800 Ko abandonnée.
 - Lighthouse : accessibilité / bonnes pratiques / SEO à 1,0. Performance mesurée le
   29/11 (Lighthouse 12.8, Edge headless, mobile simulé, serveur local) : présentation
   **99**, application **64** (LCP 3,7 s, CLS 0,33, TBT 0, 398 Ko) ; à revérifier en
@@ -193,15 +200,15 @@ incidents et le retour arrière, [`runbook.md`](./runbook.md).
 - Parité des traductions de la présentation (B30) et du changelog applicatif
   `CHANGELOG.md` ↔ `src/changelog.js` (B31) : **figées dans `release-check`** —
   `i18n présentation` (78 clés × EN/ES/DE) et `Changelog applicatif ↔ CHANGELOG`
-  (42 versions).
-- **Découpage de `src/app.js`** (B32, revue du 29/11) : le moteur est déjà sorti
+  (46 versions).
+- **Découpage de `src/app.js`** (B32, clos en 3.5.6) : le moteur est sorti
   (`src/geometry/*`, `src/export/*`, `src/data`, `src/i18n`, `src/license`), aucune
   géométrie de pièce n'est construite à la main dans `app.js`, et le bundle est déjà
   séparé par Vite (`main-*` / `app-*` / `three-*`). La dette restante est **interne** :
-  `rebuild3DModel()` (12 branches) et le pipeline d'export. Aucune classe dans `src/` et
-  aucune à ajouter : `state` unique + `UI_ACTIONS` conviennent. Le **prérequis est levé**
-  en 3.5.3 (recette des 12 combinaisons, empreintes figées) : le découpage peut avancer
-  sans filet manquant.
+  la synchro UI (contrôles, vues, modales) autour de l'état unique. Aucune classe dans
+  `src/` et aucune à ajouter : `state` unique + `UI_ACTIONS` conviennent. Le **prérequis
+  est levé** en 3.5.3 (recette des 12 combinaisons, empreintes figées) : le découpage peut
+  avancer sans filet manquant.
 
 ### Produit (P2/P3)
 Body map, assistant 3 questions, gravure, lestage/thermo, PWA,
@@ -241,6 +248,9 @@ node scripts/audit-final.cjs
 
 ### Pièges connus
 - Le hook `pre-commit` refuse un `codemap.md` périmé : régénérer, jamais `--no-verify`.
+- Empreintes de `tests/variant-smoke.test.js` : sensibles à la version majeure de Node (V8
+  `Math.sin`/`Math.cos`, hachage des float32 bruts). Recalées sous **Node 26.13.1** ; en cas
+  d'écart, rejouer sur un worktree propre au commit précédent avant de conclure à une régression.
 - `release-check` exige `RELEASE_NOTES.md` à la racine avec `## v<version>` et **aucun**
   fichier `RELEASE_NOTES_v*.md`.
 - Écritures de fichiers sous PowerShell : éviter `Get-Content`/`Set-Content` (BOM, accents).
@@ -254,7 +264,7 @@ node scripts/audit-final.cjs
 
 | Fichier | Rôle |
 | --- | --- |
-| `src/app.js` | état, UI, modales, 12 branches géométrie, exports, verrou nuque |
+| `src/app.js` | état, UI, modales, aiguillage des 12 variantes, exports, verrou nuque |
 | `src/data/zones.js` | 6 zones × 2 modes, instructions (2 variantes nuque), `isScrewOnlyModel()` |
 | `src/license/models.js` | licence CC BY-NC-SA 4.0, attribution, métadonnées 3MF, en-tête STL |
 | `src/geometry/*` | géométrie pure (aucun `state`/`document`) |

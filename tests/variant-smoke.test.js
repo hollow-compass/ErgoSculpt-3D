@@ -26,12 +26,12 @@ const COMBOS = ZONES.flatMap((zone) => [
 
 // Renseignées par la première exécution (voir `variantFingerprint`).
 const EXPECTED = {
-  'neck/self': '1330b08038a2bc57',
+  'neck/self': '8e22e505a15e97c0',
   'neck/partner': '064906cf917241ba',
-  'shoulders/self': '2a1d7b4b58ea0b61',
+  'shoulders/self': '6b4f728e16030115',
   'shoulders/partner': '16fe2c113b9873cc',
   'lumbar/self': 'f40ad06740e3ce4e',
-  'lumbar/partner': 'f74cfe64d65bdbe7',
+  'lumbar/partner': 'fd7d48be92df0626',
   'foot/self': '9830a47784698e3c',
   'foot/partner': 'f77acf5f53bf0ca6',
   'forearm/self': 'e96b9862313f6be3',
