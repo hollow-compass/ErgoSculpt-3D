@@ -1,6 +1,6 @@
 # Backlog priorisé — ErgoSculpt 3D
 
-**État :** v3.5.2 — 29 novembre 2026
+**État :** v3.5.3 — 29 novembre 2026
 
 Ce fichier est la file d'attente opérationnelle. La feuille de route
 ([`roadmap.md`](./roadmap.md)) raconte l'histoire et les décisions ; ici, seuls les
@@ -14,7 +14,7 @@ Ce fichier est la file d'attente opérationnelle. La feuille de route
 | ID | Élément | Pourquoi | État | Prêt quand / bloqué par | Effort |
 |---|---|---|---|---|---|
 | B1 | **Test d'impression du pont de 12,6 mm** (berceau + empreintes) | valide ou invalide la géométrie livrée | ✅ | test du 28/11 : emplacements conformes ; appui rigide mal toléré → TPU obligatoire (v3.2.0) | S |
-| B27 | **Retester la nuque en 3.5.2** (embouts TPU, surface lisse) | valider que la gêne disparaît et que le confort est acceptable | ⛔ | **bloqué : aucun filament TPU en stock** ; il faut une bobine ou un échantillon (50–100 g) pour imprimer les embouts | S |
+| B27 | **Retester la nuque en 3.5.3** (embouts TPU, surface lisse) | valider que la gêne disparaît et que le confort est acceptable | ⛔ | **bloqué : aucun filament TPU en stock** ; il faut une bobine ou un échantillon (50–100 g) pour imprimer les embouts | S |
 | B3 | **Recette LAN TrueNAS** (`Pool1/AppData/ErgoSculpt3D`) | valide l'hébergement web réel | 🔜 | `deploy/truenas/` + recette automatisée `scripts/check-lan.cjs` (19 contrôles, présentation + application) ; déploiement et exécution sur le NAS à faire | S |
 | B28 | **Page de présentation publique** (`/` + app sous `/app/`) | expliquer l'objet avant d'ouvrir l'outil ; URL crédible | ✅ | livrée en 3.5.0 ; **deux versions présentées** en 3.5.1 (navigateur / Windows portable, Linux annoncé) | M |
 | B29 | **Héberger l'exécutable** (Windows maintenant, Linux ensuite) | active le bouton « Télécharger » de la présentation | ⛔ | décision d'hébergement (volume TrueNAS exposé ou service de fichiers) ; l'URL se règle dans `WINDOWS_URL` (`src/landing/main.js`) | M |
@@ -42,7 +42,7 @@ Ce fichier est la file d'attente opérationnelle. La feuille de route
 | B15 | **Veille dépendances trimestrielle** | `release-check --deps` (obsolescence + CVE) | ✅ | revue du 28/11 : aucun CVE de production ; patches appliqués (`autoprefixer` retiré avec Tailwind 4, `postcss` 8.5.34), majeures traitées (`tailwindcss` 4.3, `vite` 8.4) | S |
 | B30 | **Parité des traductions de la présentation** | `src/landing/main.js` porte 78 clés × EN/ES/DE sans contrôle automatique ; une clé oubliée laisse du français | ✅ | contrôle `i18n présentation` ajouté à `release-check --i18n` : clés utilisées dans `index.html` (dont `title` / `meta`), clés inutilisées, alignement EN/ES/DE ; clé manquante et dictionnaire désaligné vérifiés en négatif | S |
 | B31 | **Parité `CHANGELOG.md` ↔ `src/changelog.js`** | `release-check` ne comparait que la dernière version ; les 42 entrées pouvaient diverger sans alerte | ✅ | contrôle `Changelog applicatif ↔ CHANGELOG` ajouté au passage par défaut (42 = 42) ; version manquante vérifiée en négatif | S |
-| B32 | **Découpage résiduel de `src/app.js`** | `rebuild3DModel()` (12 branches) et le pipeline d'export pèsent l'essentiel des 4 845 lignes ; les profils d'anneaux de 4 branches sont en dur | 💤 | **prérequis : smoke-test des 12 combinaisons zone × mode** (matériau injecté, `validateTriangleMesh` + `findSelfIntersections()` vides) — aujourd'hui les 74 tests couvrent les générateurs, aucune combinaison complète. Ensuite, par ordre de risque : helper `addPart()`, profils inline → `src/geometry/profiles.js`, variantes → `src/geometry/variants.js`, boucle de filetage dédoublonnée, pose plateau alignée sur `packUnitsOnPlate()` | L |
+| B32 | **Découpage résiduel de `src/app.js`** | `rebuild3DModel()` (12 branches) et le pipeline d'export pèsent l'essentiel des 4 900 lignes ; les profils d'anneaux de 4 branches sont en dur | 🔜 | **prérequis levé en 3.5.3** : `tests/variant-smoke.test.js` construit les 12 combinaisons (empreintes figées, maillages fermés en monobloc et en vissé). Étapes suivantes, par ordre de risque : helper `addPart()`, profils inline → `src/geometry/profiles.js`, variantes → `src/geometry/variants.js`, boucle de filetage dédoublonnée, pose plateau alignée sur `packUnitsOnPlate()` | L |
 
 ## P2 — Produit
 

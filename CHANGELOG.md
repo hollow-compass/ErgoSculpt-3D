@@ -4,6 +4,25 @@ Toutes les évolutions notables d'**ErgoSculpt 3D** sont documentées dans ce fi
 
 ---
 
+## [3.5.3] — 2026-11-29 — Export vissé réparé et modèle sans WebGL
+
+### Correctif
+- **Export en mode vissé** : trois combinaisons (*Épaules / Auto-massage*, *Nuque / Par un proche*, *Avant-bras / Par un proche*) portaient 2 à 6 triangles d'aire nulle sur la face de joint des parties taraudées, ce qui **bloquait le téléchargement** `.STL` / `.3MF`. Les sommets confondus sont écartés de 0,002 mm **dans le plan de la face** (`separateJointFacePoints`, `src/geometry/tube.js`) : le plan de collage reste exact et le maillage reste fermé.
+- Aucun autre changement de géométrie : les 12 variantes en monobloc gardent la même empreinte.
+
+### Robustesse
+- **Sans WebGL, le modèle reste utilisable** : scène logique, matériaux et groupe d'outils sont créés par `ensureModelGraph()` **avant** le renderer. Si le contexte graphique est refusé, l'aperçu est remplacé par un message tandis que le réglage et l'export continuent.
+- Message d'erreur corrigé : il invoquait une « connexion Internet » alors que `three` est embarqué ; il décrit désormais le contexte WebGL refusé, dans les quatre langues.
+
+### Tests
+- **Recette des 12 variantes** (`tests/variant-smoke.test.js`) : `buildVariantScene()` rejoue le vrai `rebuild3DModel()` sans navigateur — maillages fermés en monobloc et en vissé, empreintes figées. 74 → **98 tests**.
+- C'est cette recette qui a mis au jour le défaut d'export.
+
+### Vérifications
+- Tests : **98/98**. `release-check --release --web --i18n --strict` et `audit-final` verts.
+
+---
+
 ## [3.5.2] — 2026-11-29 — Licence freeware explicite
 
 ### Licence

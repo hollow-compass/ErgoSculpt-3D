@@ -448,4 +448,6 @@ export default {
   "Modèles exportés sous licence CC BY-NC-SA 4.0 : partage autorisé à des fins non commerciales, attribution requise.": "Models are released under CC BY-NC-SA 4.0: sharing is allowed for non-commercial purposes, attribution required.",
   "Licence : partage et modification autorisés à des fins non commerciales, attribution requise. Voir {file}.": "License: sharing and adaptation allowed for non-commercial purposes, attribution required. See {file}.",
   "Texte juridique": "Legal text",
+  "Aperçu 3D indisponible": "3D preview unavailable",
+  "Le contexte graphique WebGL n’a pas pu être créé sur cet appareil. Le modèle se règle et s’exporte normalement ; seul l’aperçu est masqué.": "The WebGL graphics context could not be created on this device. The model can still be adjusted and exported; only the preview is hidden.",
 };

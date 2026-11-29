@@ -4,6 +4,34 @@ export const APP_VERSION = pkg.version;
 
 export const CHANGELOG = [
   {
+    version: '3.5.3',
+    date: '29 novembre 2026',
+    title: 'Export vissé réparé et modèle sans WebGL',
+    sections: [
+      {
+        heading: 'Correctif',
+        items: [
+          '**Export en mode vissé** : trois combinaisons (Épaules / Auto-massage, Nuque / Par un proche, Avant-bras / Par un proche) portaient des triangles d\'aire nulle sur la face de joint des parties taraudées, ce qui **bloquait le téléchargement** `.STL` / `.3MF`. Les sommets confondus sont écartés de 0,002 mm dans le plan de la face : le plan de collage reste exact.',
+          'Aucun autre changement de géométrie : les 12 variantes en monobloc gardent la même empreinte.',
+        ],
+      },
+      {
+        heading: 'Robustesse',
+        items: [
+          '**Sans WebGL, le modèle reste utilisable** : la scène logique, les matériaux et le groupe d\'outils sont créés avant le renderer. Si le contexte graphique est refusé, l\'aperçu est remplacé par un message et l\'export continue de fonctionner.',
+          'Message d\'erreur corrigé : il invoquait une « connexion Internet » alors que three est embarqué ; il décrit désormais le contexte WebGL refusé.',
+        ],
+      },
+      {
+        heading: 'Tests',
+        items: [
+          'Nouvelle **recette des 12 variantes** (zone × mode) rejouant le vrai moteur sans navigateur, maillages fermés en monobloc comme en vissé, empreintes figées.',
+          '74 → **98 tests**.',
+        ],
+      },
+    ],
+  },
+  {
     version: '3.5.2',
     date: '29 novembre 2026',
     title: 'Licence freeware explicite',

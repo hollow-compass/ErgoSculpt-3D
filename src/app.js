@@ -830,6 +830,8 @@ import { setGeometryMaterial } from './geometry/material.js';
      * ============================================================================
      */
     let scene, camera, renderer, toolGroup, filamentMaterial, tpuMaterial, gridHelper, hemiLight, rimLight, shadowPlane;
+    // Vrai quand le contexte WebGL a été refusé : le modèle reste utilisable, l'aperçu non.
+    let viewportUnavailable = false;
     let viewportResizeObserver = null;
     let dimensionBoundsLocal = null;
     let dimensionsVisible = true;
@@ -874,13 +876,44 @@ import { setGeometryMaterial } from './geometry/material.js';
       scene.add(gridHelper);
     }
 
+    /**
+     * Scène logique, matériaux et groupe d'outils : créés **sans** WebGL, pour que
+     * le modèle se règle et s'exporte même quand l'aperçu 3D n'est pas disponible
+     * (contexte refusé, pilote absent). `initThree()` se contente d'ajouter le
+     * renderer, les lumières et les contrôles par-dessus.
+     */
+    function ensureModelGraph() {
+      if (!scene) scene = new Scene();
+      if (!filamentMaterial) {
+        filamentMaterial = new MeshStandardMaterial({
+          color: new Color(state.color),
+          roughness: 0.40,
+          metalness: 0.06,
+          wireframe: state.wireframe
+        });
+        setGeometryMaterial(filamentMaterial);
+      }
+      if (!tpuMaterial) {
+        tpuMaterial = new MeshStandardMaterial({
+          color: new Color(getTpuDisplayColor(state.color)),
+          roughness: 0.78,
+          metalness: 0.02,
+          wireframe: state.wireframe
+        });
+      }
+      if (!toolGroup) {
+        toolGroup = new Group();
+        scene.add(toolGroup);
+      }
+    }
+
     function initThree() {
       const container = document.getElementById('viewport-container');
       if (!container) return;
       const width = Math.max(2, container.clientWidth || 600);
       const height = Math.max(2, container.clientHeight || 460);
 
-      scene = new Scene();
+      ensureModelGraph();
       cameraTarget = new Vector3(0, -1.2, 0);
 
       camera = new PerspectiveCamera(40, width / height, 0.1, 1000);
@@ -938,26 +971,6 @@ import { setGeometryMaterial } from './geometry/material.js';
       // Build Plate Grid + Theme Lighting
       applyThreeTheme(state.theme === 'dark');
 
-      // Filament Material (Rigid Structural Body: PLA+ / PETG)
-      filamentMaterial = new MeshStandardMaterial({
-        color: new Color(state.color),
-        roughness: 0.40,
-        metalness: 0.06,
-        wireframe: state.wireframe
-      });
-      setGeometryMaterial(filamentMaterial);
-
-      // Soft Contact Material (Flexible Screwed Pads/Sleeves: TPU 95A / 85A)
-      tpuMaterial = new MeshStandardMaterial({
-        color: new Color(getTpuDisplayColor(state.color)),
-        roughness: 0.78,
-        metalness: 0.02,
-        wireframe: state.wireframe
-      });
-
-      toolGroup = new Group();
-      scene.add(toolGroup);
-
       setupViewportControls(renderer.domElement);
 
       window.addEventListener('resize', onWindowResize);
@@ -976,6 +989,19 @@ import { setGeometryMaterial } from './geometry/material.js';
       rebuild3DModel();
       resetCamera();
       animate();
+    }
+
+    /**
+     * WebGL refusé : l'aperçu est remplacé par un message, la scène logique et les
+     * matériaux sont créés quand même pour que le réglage et l'export continuent.
+     */
+    function showViewportFallback() {
+      viewportUnavailable = true;
+      const fallback = document.getElementById('viewport-fallback');
+      if (fallback) {
+        fallback.classList.remove('hidden');
+        fallback.classList.add('flex');
+      }
     }
 
     function updateCameraPosition() {
@@ -1075,6 +1101,7 @@ import { setGeometryMaterial } from './geometry/material.js';
     }
 
     function updateDimensionsOverlay() {
+      if (viewportUnavailable) return;
       const svg = document.getElementById('dimensions-overlay');
       const container = document.getElementById('viewport-container');
       if (!svg || !container || !camera || !toolGroup || !dimensionBoundsLocal) return;
@@ -1254,6 +1281,11 @@ import { setGeometryMaterial } from './geometry/material.js';
         assemblyModeBeforeScrewOnly = null;
       }
     }
+
+    // Recette hors navigateur : `true` pendant qu'un test Node construit une variante.
+    // Les mises à jour d'interface en fin de reconstruction sont alors sautées, la
+    // géométrie produite reste identique.
+    let headlessBuild = false;
 
     function rebuild3DModel() {
       if (!toolGroup) return;
@@ -2908,15 +2940,55 @@ import { setGeometryMaterial } from './geometry/material.js';
         const mmX = Math.round(size.x * 18);
         const mmY = Math.round(size.y * 18);
         const mmZ = Math.round(size.z * 18);
-        document.getElementById('dim-badge').textContent = `L × P × H : ${fmtPlateDims({ width: mmX, depth: mmZ, height: mmY })}`;
+        if (!headlessBuild) {
+          document.getElementById('dim-badge').textContent = `L × P × H : ${fmtPlateDims({ width: mmX, depth: mmZ, height: mmY })}`;
+        }
       }
       toolGroup.rotation.copy(savedRotation);
       toolGroup.updateMatrixWorld(true);
-      updateDimensionsOverlay();
 
-      updateRecommendedMaterialDisplay();
-      syncAssemblyUI();
-      schedulePlateFitRefresh();
+      if (!headlessBuild) {
+        updateDimensionsOverlay();
+        updateRecommendedMaterialDisplay();
+        syncAssemblyUI();
+        schedulePlateFitRefresh();
+      }
+    }
+
+    /**
+     * Construit la variante `zoneId` × `mode` demandée sans navigateur ni WebGL et
+     * renvoie ses maillages, pour les tests de non-régression des 12 combinaisons.
+     * La scène n'est pas modifiée durablement : l'état et le groupe d'outils sont
+     * rétablis avant de rendre la main.
+     */
+    function buildVariantScene(overrides = {}) {
+      const previous = { ...state };
+      const previousAssemblyMemory = assemblyModeBeforeScrewOnly;
+      const createdGroup = !toolGroup;
+      Object.assign(state, overrides);
+      // Même chemin que l'application quand WebGL n'est pas disponible : la scène
+      // logique et les matériaux sont créés sans renderer.
+      if (createdGroup) ensureModelGraph();
+      // Chaque combinaison repart d'une mémoire d'assemblage vide : le verrou nuque
+      // ne doit pas restaurer le mode d'une variante précédente.
+      assemblyModeBeforeScrewOnly = null;
+      headlessBuild = true;
+      try {
+        rebuild3DModel();
+        const meshes = [];
+        toolGroup.traverse((object) => {
+          if (object.isMesh && object.geometry) meshes.push(object);
+        });
+        return meshes;
+      } finally {
+        headlessBuild = false;
+        // En test, le groupe est jeté en bloc : les maillages rendus restent lisibles
+        // (pas de `dispose()` sur des géométries encore en cours d'inspection).
+        if (createdGroup) toolGroup = undefined;
+        else clearToolGroup();
+        assemblyModeBeforeScrewOnly = previousAssemblyMemory;
+        Object.assign(state, previous);
+      }
     }
 
     function getGeneratedPieceMaterials() {
@@ -4714,14 +4786,18 @@ ${buildItemsXml.join('\n')}
         // Première passe de traduction sur le DOM statique (sans effet en français).
         translateTree(document.body);
         // three est une dépendance statique (bundlée) : seul un échec d'initialisation
-        // WebGL (contexte refusé, pilote absent) justifie le message d'indisponibilité.
+        // WebGL (contexte refusé, pilote absent) justifie le repli. Le modèle est
+        // construit sans renderer, donc réglable et exportable.
         try {
           initThree();
         } catch (error) {
           console.error(error);
+          showViewportFallback();
+          ensureModelGraph();
+          rebuild3DModel();
           showToast(
-            'Moteur 3D indisponible',
-            'Impossible de charger la bibliothèque Three.js. Vérifiez votre connexion Internet.'
+            t('Aperçu 3D indisponible'),
+            t('Le contexte graphique WebGL n’a pas pu être créé sur cet appareil. Le modèle se règle et s’exporte normalement ; seul l’aperçu est masqué.')
           );
         }
       });
@@ -4841,4 +4917,4 @@ if (typeof window !== 'undefined') {
 }
 
 // Geometry generators exported for the Node regression tests (tests/export.test.js).
-export { createSculptedTube, createRigidThreadedBossGeometry, getThreadSpecs, createAlignmentDowelMesh, createSculptedRevolutionGeometry, appendSocketRings, flatKeyProfileFn, TRANSVERSE_KEY_FLAT_FRAC, KEY_AZIMUTH_HALF_A, KEY_AZIMUTH_HALF_B, findBlockedDowelsInPieces, rayHitsSolid };
+export { createSculptedTube, createRigidThreadedBossGeometry, getThreadSpecs, createAlignmentDowelMesh, createSculptedRevolutionGeometry, appendSocketRings, flatKeyProfileFn, TRANSVERSE_KEY_FLAT_FRAC, KEY_AZIMUTH_HALF_A, KEY_AZIMUTH_HALF_B, findBlockedDowelsInPieces, rayHitsSolid, buildVariantScene };

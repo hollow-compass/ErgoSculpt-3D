@@ -47,6 +47,8 @@ export function createSculptedTube(points, opts = {}) {
   // Two consecutive rings sharing that centre would then share one vertex and create
   // zero-area triangles, so the stud seating rings are nudged off the attachment plane.
   const studSeatOffset = usePlanarXY ? 0.004 : 0;
+  // Recul des sommets rabattus sur la face de joint des demi-pièces (voir pushStudRing).
+  const JOINT_FACE_SEPARATION = 1e-4;
   const frames = usePlanarXY ? null : curve.computeFrenetFrames(tubularSegments, false);
   const effRadial = Math.max(radialSegments, (startStud || endStud) ? 48 : 44);
   const capRings = 10;
@@ -276,9 +278,32 @@ export function createSculptedTube(points, opts = {}) {
   let endPole;
   const rings = [];
 
+  // Le filetage module le rayon : deux sommets voisins d'un même anneau peuvent se
+  // confondre sur la face de joint, ce qui produit un triangle d'aire nulle refusé à
+  // l'export. On les écarte de 1e-4 unité (≈ 0,002 mm) **dans le plan de la face** :
+  // le maillage reste fermé et le plan de collage reste exact.
+  const tooCloseOnJointFace = (a, b) => Math.hypot(a.s - b.s, a.u - b.u) < JOINT_FACE_SEPARATION;
+  const separateJointFacePoints = (planar) => {
+    const n = planar.length;
+    for (let j = 1; j < n; j++) {
+      const prev = planar[j - 1];
+      const cur = planar[j];
+      if (!tooCloseOnJointFace(prev, cur)) continue;
+      cur.s = prev.s + (cur.s >= prev.s ? JOINT_FACE_SEPARATION : -JOINT_FACE_SEPARATION);
+    }
+    const first = planar[0];
+    const last = planar[n - 1];
+    let guard = 0;
+    while (tooCloseOnJointFace(last, first) && guard < 4) {
+      const prev = planar[n - 2];
+      last.s = prev.s + (last.s >= prev.s ? JOINT_FACE_SEPARATION : -JOINT_FACE_SEPARATION);
+      guard++;
+    }
+  };
+
   const pushStudRing = (origin, axis, S, U, dist, rFn, clampFlat) => {
     const center = origin.clone().addScaledVector(axis, dist);
-    const ring = [];
+    const planar = [];
     for (let j = 0; j < effRadial; j++) {
       const v = (j / effRadial) * Math.PI * 2;
       if (isSplit) {
@@ -289,23 +314,21 @@ export function createSculptedTube(points, opts = {}) {
         let u = splitSign * r * Math.sin(v);
         if (splitHalf === 'top' && u < 0) u = 0;
         if (splitHalf === 'bottom' && u > 0) u = 0;
-        ring.push(new Vector3(
-          center.x + s * S.x + u * U.x,
-          center.y + s * S.y + u * U.y,
-          center.z + s * S.z + u * U.z
-        ));
+        planar.push({ s, u });
       } else {
         const r = Math.max(0.01, rFn(v));
         const s = r * Math.cos(v);
         let u = r * Math.sin(v);
         if (clampFlat && u < -D) u = -D;
-        ring.push(new Vector3(
-          center.x + s * S.x + u * U.x,
-          center.y + s * S.y + u * U.y,
-          center.z + s * S.z + u * U.z
-        ));
+        planar.push({ s, u });
       }
     }
+    if (isSplit) separateJointFacePoints(planar);
+    const ring = planar.map(({ s, u }) => new Vector3(
+      center.x + s * S.x + u * U.x,
+      center.y + s * S.y + u * U.y,
+      center.z + s * S.z + u * U.z
+    ));
     rings.push(ring);
   };
 

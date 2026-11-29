@@ -1,6 +1,6 @@
 # Roadmap Produit & Cadre Réglementaire — ErgoSculpt 3D
 
-Ce document suit les évolutions d'**ErgoSculpt 3D** jusqu'à la version **v3.5.2**, dans le respect du positionnement bien-être et des précautions de fabrication.
+Ce document suit les évolutions d'**ErgoSculpt 3D** jusqu'à la version **v3.5.3**, dans le respect du positionnement bien-être et des précautions de fabrication.
 
 > File d'attente opérationnelle, priorités et conditions de démarrage :
 > [`docs/backlog.md`](./backlog.md).
@@ -315,7 +315,7 @@ fragment (titre et phrase), ce qui conserve gras, couleurs et `<code>`.
 
 ---
 
-## 10. Matière, dépendances et publication web (v3.2.0 → v3.5.2) ✅
+## 10. Matière, dépendances et publication web (v3.2.0 → v3.5.3) ✅
 
 > Détail par version : [`CHANGELOG.md`](../CHANGELOG.md) et [`RELEASE_NOTES.md`](../RELEASE_NOTES.md).
 > Points ouverts correspondants : [`backlog.md`](./backlog.md) (B3, B10, B27, B29).
@@ -355,9 +355,15 @@ fragment (titre et phrase), ce qui conserve gras, couleurs et `<code>`.
 - [x] Aucun changement de code, de géométrie ni d'export ; tests 74/74.
 
 ### 10.7 Bilan des tests
-- [x] 67 tests (v3.3.0) → 68 (v3.5.0, entrée Electron sous `dist/app/`) → **74** (v3.5.1 : langue du navigateur, présentation).
+- [x] 67 tests (v3.3.0) → 68 (v3.5.0, entrée Electron sous `dist/app/`) → 74 (v3.5.1 : langue du navigateur, présentation) → **98** (v3.5.3 : recette des 12 variantes).
 
-### 10.8 Reste ouvert
+### 10.8 Export vissé réparé et modèle sans WebGL (v3.5.3)
+- [x] Recette des **12 variantes** : `buildVariantScene()` rejoue `rebuild3DModel()` sans navigateur ; 24 cas (monobloc + vissé) vérifient des maillages fermés et figent une empreinte par combinaison.
+- [x] Elle a mis au jour des **triangles d'aire nulle** sur la face de joint des parties taraudées en vissé (Épaules / Auto-massage, Nuque / Par un proche, Avant-bras / Par un proche), qui **bloquaient l'export** : sommets écartés de 0,002 mm dans le plan de joint.
+- [x] Le **modèle ne dépend plus de WebGL** : `ensureModelGraph()` précède le renderer ; contexte refusé → aperçu remplacé par un message, réglage et export inchangés.
+- [x] Message d'erreur corrigé (il invoquait la connexion Internet alors que three est embarqué), en quatre langues.
+
+### 10.9 Reste ouvert
 - [ ] Recette LAN réelle sur TrueNAS (B3) ; domaine, TLS, mentions légales et RGPD (B6–B9).
 - [ ] Hébergement de l'exécutable (B29), puis build Linux.
 - [ ] Firefox bureau et Safari (B10).

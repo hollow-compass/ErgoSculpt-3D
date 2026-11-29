@@ -7,6 +7,39 @@ antérieures à la version 1.8.1 n'ont pas de notes séparées : voir le
 Ce fichier est mis à jour à chaque version : la nouvelle section est ajoutée en tête,
 juste après ce préambule.
 
+## v3.5.3 — 29 novembre 2026
+
+**Distribution :** application Windows portable x64 + bundle web statique.
+
+Version de correctif : deux défauts corrigés, trouvés en écrivant une recette
+automatique des 12 variantes (6 zones × 2 modes).
+
+### Export vissé réparé
+
+- En **assemblage vissé**, trois combinaisons refusaient le téléchargement `.STL` / `.3MF` :
+  *Épaules / Auto-massage*, *Nuque / Par un proche* et *Avant-bras / Par un proche*.
+  Leur face de joint portait 2 à 6 **triangles d'aire nulle**, refusés par le validateur
+  de maillage avant export.
+- Ces sommets sont désormais écartés de **0,002 mm dans le plan de joint** : le plan de
+  collage reste exact, le maillage reste fermé, et aucun autre modèle ne change.
+
+### L'application fonctionne sans aperçu 3D
+
+- Le modèle, les réglages et les exports **ne dépendent plus du moteur graphique** : si le
+  contexte **WebGL** est refusé (pilote, GPU absent, machine virtuelle, navigateur headless),
+  l'aperçu est remplacé par un message et tout le reste continue de fonctionner.
+- Le message d'erreur ne parle plus d'une « connexion Internet » — la bibliothèque 3D est
+  embarquée — mais du contexte graphique refusé, dans les quatre langues.
+
+### Recette
+
+- Nouvelle recette des **12 variantes** (zone × mode) qui rejoue le vrai moteur sans
+  navigateur : maillages fermés en monobloc comme en vissé, et empreintes figées pour
+  détecter toute dérive de géométrie.
+- **98 tests** (74 auparavant).
+
+---
+
 ## v3.5.2 — 29 novembre 2026
 
 **Distribution :** application Windows portable x64 + bundle web statique.

@@ -84,6 +84,13 @@ Le build Vite a **deux entrées** : `index.html` (présentation, chunk `main-*`)
 - **Géométrie pure** : `src/geometry/*` n'utilise ni `state`, ni `document`, ni
   `window`. Le matériau Three.js est injecté par `setGeometryMaterial()` : c'est
   ce qui permet à `node --test` de construire de vrais maillages.
+- **Modèle sans WebGL** : `ensureModelGraph()` crée la scène logique, les matériaux et
+  `toolGroup` **avant** le renderer. Un contexte WebGL refusé masque l'aperçu
+  (`#viewport-fallback`) mais laisse le réglage et l'export fonctionner.
+- **Face de joint** : les sommets rabattus sur le plan de collage d'une demi-pièce qui
+  se confondent (filetage modulant le rayon) sont écartés de 1e-4 unité **dans le plan**
+  (`separateJointFacePoints`, `src/geometry/tube.js`) : le plan reste exact et le
+  maillage fermé.
 - **Sécurité** : trois cases (`chk-medical`, `chk-anatomy`, `chk-print`) et
   `isSafetyValid()` conditionnent tout téléchargement. Pas d'`alert()` ni de
   `confirm()` : modales + `showToast()`.
@@ -119,7 +126,7 @@ Le build Vite a **deux entrées** : `index.html` (présentation, chunk `main-*`)
 
 | Commande | Rôle |
 | --- | --- |
-| `node --test` | tests unitaires (74) : export, plateau, auto-intersection, i18n et langues, unités, slug, nuque, empreintes, licence |
+| `node --test` | tests unitaires (98) : export, plateau, auto-intersection, recette des 12 variantes, i18n et langues, unités, slug, nuque, empreintes, licence |
 | `node scripts/release-check.cjs` | syntaxe, versions, codemap, tests, parité `CHANGELOG.md` ↔ `src/changelog.js` (CSP et bundle web avec `--web`) |
 | `node scripts/release-check.cjs --release` | exe, documentation, notes |
 | `node scripts/release-check.cjs --i18n --strict` | chaque littéral `t()` présent dans les 3 dictionnaires + parité des dictionnaires de la présentation (`src/landing/main.js` ↔ `index.html`) |

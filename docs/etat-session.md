@@ -1,6 +1,6 @@
 # État de session et reprise — ErgoSculpt 3D
 
-**Dernière mise à jour :** 29 novembre 2026 — **version 3.5.2**, tag annoté `v3.5.2`,
+**Dernière mise à jour :** 29 novembre 2026 — **version 3.5.3**, tag annoté `v3.5.3`,
 arbre propre.
 
 Ce fichier est le point de reprise : il résume l'état livré, les décisions prises et ce
@@ -14,19 +14,33 @@ incidents et le retour arrière, [`runbook.md`](./runbook.md).
 
 | Élément | Valeur |
 | --- | --- |
-| Version | **3.5.2** (lockstep : package.json, lock, changelog.js, CHANGELOG, app/index.html, README, notes) |
-| Exe | `release/ErgoSculpt-3D-v3.5.2-Portable.exe` — 109,9 Mo |
-| SHA-256 | `daf318b55639f18148e6af574eee6858bc91302772197d0f6e11b7138192e5ae` |
-| Tag | `v3.5.2` (annoté) — 22 tags, `v2.6.0` → `v3.5.2` |
-| Tests | `node --test` — **74/74** |
+| Version | **3.5.3** (lockstep : package.json, lock, changelog.js, CHANGELOG, app/index.html, README, notes) |
+| Exe | `release/ErgoSculpt-3D-v3.5.3-Portable.exe` — 109,9 Mo |
+| SHA-256 | `f64c7dabca27bb0d9026b8b45b88928d5dba9a9a0df08e72e8723e927ba25589` |
+| Tag | `v3.5.3` (annoté) — 23 tags, `v2.6.0` → `v3.5.3` |
+| Tests | `node --test` — **98/98** |
 | Contrôles | `release-check --release --web --i18n --strict` — **28/28** (27 hors tests) |
-| Audit | `docs/audit-final-3.5.2.md` — **0 erreur / 0 avertissement** |
+| Audit | `docs/audit-final-3.5.3.md` — **0 erreur / 0 avertissement** |
 | Bundle web | `dist/` 1,18 Mo, 16 fichiers : `/` présentation (20 Ko CSS), `/app/` application ; CSP stricte validée |
 | Dépôt | local, branche `main`, **aucun remote**, arbre propre |
 
 ---
 
 ## 2. Ce qui a été fait récemment
+
+### v3.5.3 — Export vissé réparé et modèle sans WebGL
+- **Recette des 12 variantes** (`tests/variant-smoke.test.js`) : `buildVariantScene()`
+  rejoue le vrai `rebuild3DModel()` **sans navigateur ni WebGL**, en monobloc et en vissé,
+  avec une empreinte figée par combinaison. 74 → **98 tests**.
+- Elle a révélé un **défaut d'export** : en vissé, *Épaules / Auto-massage*,
+  *Nuque / Par un proche* et *Avant-bras / Par un proche* portaient des triangles d'aire
+  nulle sur la face de joint des parties taraudées, donc `.STL` / `.3MF` refusés.
+  Correctif : `separateJointFacePoints()` écarte de 0,002 mm les sommets confondus
+  **dans le plan de joint** ; surface et plan de collage inchangés.
+- **Modèle indépendant du renderer** : `ensureModelGraph()` crée scène logique, matériaux
+  et `toolGroup` avant `WebGLRenderer`. Contexte refusé → `#viewport-fallback` remplace
+  l'aperçu, le réglage et l'export continuent.
+- Message d'erreur corrigé (il parlait de « connexion Internet ») en FR/EN/ES/DE.
 
 ### v3.5.2 — Licence freeware explicite
 - `LICENSE` : usage **gratuit** (personnel et professionnel), exécutable officiel
@@ -137,7 +151,7 @@ incidents et le retour arrière, [`runbook.md`](./runbook.md).
 ## 4. Ce qui reste ouvert
 
 ### P0 — actionnable tout de suite
-- **Retest nuque 3.5.2** (TPU + surface lisse) : **bloqué**, aucun filament TPU en stock ; prévoir un échantillon avant toute session de 1–2 min.
+- **Retest nuque 3.5.3** (TPU + surface lisse) : **bloqué**, aucun filament TPU en stock ; prévoir un échantillon avant toute session de 1–2 min.
 - **Recette LAN TrueNAS** : déployer, vérifier console, exports, licence, langues, en-têtes.
 - **Contact commercial** (adresse ou page) pour les demandes de licence.
 - **URL PayPal** → `DONATION_URL` dans `src/app.js` active le bouton de don.
@@ -166,8 +180,9 @@ incidents et le retour arrière, [`runbook.md`](./runbook.md).
   géométrie de pièce n'est construite à la main dans `app.js`, et le bundle est déjà
   séparé par Vite (`main-*` / `app-*` / `three-*`). La dette restante est **interne** :
   `rebuild3DModel()` (12 branches) et le pipeline d'export. Aucune classe dans `src/` et
-  aucune à ajouter : `state` unique + `UI_ACTIONS` conviennent. Prérequis avant tout
-  remaniement : smoke-test des 12 combinaisons zone × mode (absent aujourd'hui).
+  aucune à ajouter : `state` unique + `UI_ACTIONS` conviennent. Le **prérequis est levé**
+  en 3.5.3 (recette des 12 combinaisons, empreintes figées) : le découpage peut avancer
+  sans filet manquant.
 
 ### Produit (P2/P3)
 Body map, assistant 3 questions, gravure, lestage/thermo, PWA,

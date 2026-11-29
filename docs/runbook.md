@@ -13,7 +13,7 @@ livraison à la main, on reconstruit depuis une source identifiée.
 `npm` est bloqué par la politique PowerShell de la machine : appeler `node` directement.
 
 ```bash
-node --test                                    # suite de tests (74)
+node --test                                    # suite de tests (98)
 node scripts/release-check.cjs                 # contrôles avant build (docs, scripts, dist, tests)
 node node_modules/vite/bin/vite.js build       # bundle web dans dist/
 node scripts/generate-codemap.cjs              # régénère codemap.md (jamais commité)
@@ -102,9 +102,9 @@ générés et écrasés au build suivant.
 | Build Electron rouge | `dist/` absent ou `electron-builder` bloqué | rebuild `dist/`, vérifier `release/` non verrouillé (fermer l'exe) |
 | Exe trop volumineux / nom inattendu | `clean-release` non exécuté après packaging | relancer `clean-release.cjs` puis `release-check --release` |
 | Page blanche côté web | CSP ou chemin d'asset | `release-check --web` (CSP stricte, chemins relatifs) ; inspecter la console |
-| « Moteur 3D indisponible » | échec d'initialisation WebGL (pilote, contexte refusé) | `initThree()` est sous `try/catch` : lire la console ; tester un autre navigateur |
+| « Aperçu 3D indisponible » | contexte WebGL refusé (pilote, GPU absent, VM, headless) | l'aperçu est masqué, le modèle reste réglable et exportable ; `initThree()` est sous `try/catch`, lire la console |
 | Port 8088 injoignable (LAN) | conteneur nginx arrêté | `deploy/truenas/` : relancer le compose, vérifier le volume monté |
-| Modèle exporté refusé | `validateExportUnits` / `validateTriangleMesh` | mesh ouvert, non-manifold ou dégénéré : identifier la zone/mode et le réglage fautif |
+| Modèle exporté refusé | `validateExportUnits` / `validateTriangleMesh` | mesh ouvert, non-manifold ou dégénéré : identifier la zone/mode et le réglage fautif ; la recette `tests/variant-smoke.test.js` couvre les 12 combinaisons |
 
 ---
 
