@@ -4,6 +4,30 @@ export const APP_VERSION = pkg.version;
 
 export const CHANGELOG = [
   {
+    version: '3.5.6',
+    date: '29 novembre 2026',
+    title: 'Intérieur : export sorti d\'app.js',
+    sections: [
+      {
+        heading: 'Rien ne change pour vous',
+        items: [
+          'Version d\'entretien : **aucune cote, aucun maillage, aucun fichier exporté** ne change — 24 digestes d\'unités, 6 archives 3MF et 4 archives ZIP comparés avant/après.',
+        ],
+      },
+      {
+        heading: 'Interne',
+        items: [
+          'Collecte des pièces, contrôle de maillage et assemblage 3MF/ZIP sortis dans `src/export/` ; `app.js` : 3 535 → **3 232 lignes**.',
+          'Seul le téléchargement reste dans l\'application.',
+        ],
+      },
+      {
+        heading: 'Tests',
+        items: ['**104** tests au vert.'],
+      },
+    ],
+  },
+  {
     version: '3.5.5',
     date: '29 novembre 2026',
     title: 'Intérieur : app.js dégraissé',

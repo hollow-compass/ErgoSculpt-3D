@@ -18,7 +18,7 @@ incidents et le retour arrière, [`runbook.md`](./runbook.md).
 | Exe | `release/ErgoSculpt-3D-v3.5.5-Portable.exe` — 109,9 Mo |
 | SHA-256 | `5f8c67bb41bd82a7e83d65d771102c05b13031c9e05508e068c2c3a709895720` |
 | Tag | `v3.5.5` (annoté) — 25 tags, `v2.6.0` → `v3.5.5` |
-| Tests | `node --test` — **101/101** |
+| Tests | `node --test` — **104/104** |
 | Contrôles | `release-check --release --web --i18n --strict` — **28/28** (27 hors tests) |
 | Audit | `docs/audit-final-3.5.3.md` — **0 erreur / 0 avertissement** |
 | Bundle web | `dist/` 1,18 Mo, 16 fichiers : `/` présentation (20 Ko CSS), `/app/` application ; CSP stricte validée |

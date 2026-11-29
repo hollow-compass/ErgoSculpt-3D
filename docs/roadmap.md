@@ -1,6 +1,6 @@
 # Roadmap Produit & Cadre Réglementaire — ErgoSculpt 3D
 
-Ce document suit les évolutions d'**ErgoSculpt 3D** jusqu'à la version **v3.5.5**, dans le respect du positionnement bien-être et des précautions de fabrication.
+Ce document suit les évolutions d'**ErgoSculpt 3D** jusqu'à la version **v3.5.6**, dans le respect du positionnement bien-être et des précautions de fabrication.
 
 > File d'attente opérationnelle, priorités et conditions de démarrage :
 > [`docs/backlog.md`](./backlog.md).
@@ -315,7 +315,7 @@ fragment (titre et phrase), ce qui conserve gras, couleurs et `<code>`.
 
 ---
 
-## 10. Matière, dépendances et publication web (v3.2.0 → v3.5.5) ✅
+## 10. Matière, dépendances et publication web (v3.2.0 → v3.5.6) ✅
 
 > Détail par version : [`CHANGELOG.md`](../CHANGELOG.md) et [`RELEASE_NOTES.md`](../RELEASE_NOTES.md).
 > Points ouverts correspondants : [`backlog.md`](./backlog.md) (B3, B10, B27, B29).

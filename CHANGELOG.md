@@ -4,6 +4,21 @@ Toutes les évolutions notables d'**ErgoSculpt 3D** sont documentées dans ce fi
 
 ---
 
+## [3.5.6] — 2026-11-29 — Intérieur : export sorti d'app.js (aucun changement visible)
+
+### Interne
+- `collectExportUnits` → **`src/export/units.js`** ; contrôle de maillage → **`src/export/validation.js`** ; assembleurs **`src/export/pipeline.js`** (3MF) et **`src/export/zip-pipeline.js`** (STL séparés). `app.js` : 3 535 → **3 232 lignes** (4 920 au début du chantier).
+- Seul le **téléchargement** reste dans `app.js` : aucune donnée n'y est plus construite.
+- Les modules reçoivent zone, profil, unités validées, libellés et licence par contexte : aucune lecture de `state`, `document` ou `window`.
+
+### Vérifications
+- Tests : **104/104**.
+- Comparaisons avant/après : **24 digestes d'unités**, **6 archives 3MF**, **4 archives ZIP** — identiques.
+- `release-check --release --web --i18n --strict` et `audit-final` verts.
+- **Aucun changement** de géométrie, d'export, de licence ni d'interface.
+
+---
+
 ## [3.5.5] — 2026-11-29 — Intérieur : `app.js` dégraissé (aucun changement visible)
 
 ### Interne

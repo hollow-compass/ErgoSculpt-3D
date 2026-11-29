@@ -7,6 +7,24 @@ antérieures à la version 1.8.1 n'ont pas de notes séparées : voir le
 Ce fichier est mis à jour à chaque version : la nouvelle section est ajoutée en tête,
 juste après ce préambule.
 
+## v3.5.6 — 29 novembre 2026
+
+**Distribution :** application Windows portable x64 + bundle web statique.
+
+Version d'entretien : **rien ne change pour vous**. C'est vérifié par comparaison d'archives, pas supposé.
+
+### Ce qui a été fait
+
+- La fabrication des fichiers quitte le fichier principal : collecte des pièces, contrôle de maillage, assemblage `.3MF` et archive `.ZIP` des `.STL` séparés vivent désormais dans `src/export/`. `app.js` passe de 3 535 à **3 232 lignes** (4 920 au début du chantier).
+- Seul le déclenchement du téléchargement reste dans l'application : plus aucun contenu de fichier n'y est construit.
+
+### Comment c'est vérifié
+
+- **24 digestes d'unités**, **6 archives `.3MF`** et **4 archives `.ZIP`** comparés avant et après le déplacement : identiques au bit près (noms, entrées, métadonnées, contenu).
+- **104 tests** au vert.
+
+---
+
 ## v3.5.5 — 29 novembre 2026
 
 **Distribution :** application Windows portable x64 + bundle web statique.
