@@ -25,7 +25,7 @@ src/geometry/*        géométrie pure : tubes, coques, filetages, goupilles, no
                       profils de demi-pièces (profiles.js) et les 12 variantes
                       zone × mode (variants.js, sorties de app.js)
 src/export/*          validation de maillage, plateau (packing 2D), STL, 3MF, ZIP,
-                      auto-intersection
+                      collecte des unités exportables (units.js), auto-intersection
 src/license/models.js licence des modèles exportés (CC BY-NC-SA 4.0, 4 langues) :
                       attribution, texte, métadonnées 3MF, en-tête STL
 src/i18n/index.js     t(), translateTree(), watchTranslations(), fmtNum(),

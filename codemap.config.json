@@ -113,6 +113,7 @@
       "legsPartner",
       "VARIANTS"
     ],
+    "src/export/units.js": ["collectExportUnits"],
     "src/geometry/mesh-builders.js": [
       "ensureOutwardWinding",
       "buildClosedRingMeshGeometry",

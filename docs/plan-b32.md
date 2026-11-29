@@ -16,8 +16,9 @@ le pipeline d'export. Les lignes citées bougent : `codemap.md` les re-localise,
 | Filetage mâle | `appendThreadedStudRings()` (`src/geometry/threads.js`) | empreintes inchangées |
 | Pose plateau de l'aperçu | `packUnitsOnPlate()` + `tests/plate-preview.test.js` | chevauchement nul, largeur utile |
 | **Variantes (12)** | **`src/geometry/variants.js`** | 127 empreintes identiques (12 combos × assemblage × intensité × échelle, + empreintes + éclaté) |
+| **Collecte des unités d'export** | **`src/export/units.js`** | 24 digestes d'unités identiques (12 combos × 2 assemblages : unités, triangles, boîtes) |
 
-`src/app.js` : 4 920 → **3 535** lignes. Suite : **101 tests**.
+`src/app.js` : 4 920 → **3 327** lignes. Suite : **101 tests**.
 
 ---
 
@@ -75,6 +76,12 @@ Ce qui bouge est **l'orchestration**, pas la fabrication.
 
 **Ordre conseillé** : sortir d'abord `collectExportUnits` + `validateExportUnits` (lecture),
 puis le placement, puis les assembleurs. Un commit par fonction, empreintes inchangées.
+
+**Fait** : `collectExportUnits` (243 lignes) est sortie dans **`src/export/units.js`** ;
+l'application l'appelle via une enveloppe qui injecte `scalePercent`, `assemblyMode`,
+`t` et `fileSlug`. Vérifié par **24 digestes d'unités** (unités, nombre de triangles,
+boîtes englobantes) avant/après : identiques. Restent `validateExportUnits`, le placement
+et les assembleurs.
 
 **Acceptation mesurable.** Avant chaque déplacement, exporter un `.STL` vissé depuis l'app
 réelle (épaules / auto-massage, ≈ 4,5 Mo) et **garder son SHA-256** ; après le déplacement,
