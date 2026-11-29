@@ -4,6 +4,33 @@ export const APP_VERSION = pkg.version;
 
 export const CHANGELOG = [
   {
+    version: '3.5.2',
+    date: '29 novembre 2026',
+    title: 'Licence freeware explicite',
+    sections: [
+      {
+        heading: 'Licence',
+        items: [
+          'Le code de l\'application passe sous **licence freeware explicite** : usage gratuit (personnel et professionnel), exécutable officiel **redistribuable à l\'identique** avec son fichier de licence, **code source non licencié** (ni réutilisation, ni version modifiée, ni revente).',
+          'Les **modèles générés** restent sous **CC BY-NC-SA 4.0** : la clause de non-commercialisation est inchangée.',
+        ],
+      },
+      {
+        heading: 'Documentation',
+        items: [
+          'README, architecture et état de session alignés sur le nouveau modèle ; le portfolio présente la même licence.',
+          'Aucun changement de géométrie, d\'export ni d\'interface.',
+        ],
+      },
+      {
+        heading: 'Vérifications',
+        items: [
+          'Tests : **74/74**. Contrôles `release-check` et `audit-final` verts.',
+        ],
+      },
+    ],
+  },
+  {
     version: '3.5.1',
     date: '28 novembre 2026',
     title: 'Langue du navigateur et deux versions sur la présentation',

@@ -1,6 +1,6 @@
 # État de session et reprise — ErgoSculpt 3D
 
-**Dernière mise à jour :** 28 novembre 2026 — **version 3.5.1**, tag annoté `v3.5.1`,
+**Dernière mise à jour :** 29 novembre 2026 — **version 3.5.2**, tag annoté `v3.5.2`,
 arbre propre.
 
 Ce fichier est le point de reprise : il résume l'état livré, les décisions prises et ce
@@ -14,19 +14,27 @@ incidents et le retour arrière, [`runbook.md`](./runbook.md).
 
 | Élément | Valeur |
 | --- | --- |
-| Version | **3.5.1** (lockstep : package.json, lock, changelog.js, CHANGELOG, app/index.html, README, notes) |
-| Exe | `release/ErgoSculpt-3D-v3.5.1-Portable.exe` — 109,9 Mo |
-| SHA-256 | `8b21ac64cd698d4d98df4023b4e92fc132e8dd7381d37bdaab2feb7520bd2e88` |
-| Tag | `v3.5.1` (annoté) — 21 tags, `v2.6.0` → `v3.5.1` |
+| Version | **3.5.2** (lockstep : package.json, lock, changelog.js, CHANGELOG, app/index.html, README, notes) |
+| Exe | `release/ErgoSculpt-3D-v3.5.2-Portable.exe` — 109,9 Mo |
+| SHA-256 | `daf318b55639f18148e6af574eee6858bc91302772197d0f6e11b7138192e5ae` |
+| Tag | `v3.5.2` (annoté) — 22 tags, `v2.6.0` → `v3.5.2` |
 | Tests | `node --test` — **74/74** |
 | Contrôles | `release-check --release --web --i18n --strict` — **27/27** |
-| Audit | `docs/audit-final-3.5.1.md` — **0 erreur / 0 avertissement** |
+| Audit | `docs/audit-final-3.5.2.md` — **0 erreur / 0 avertissement** |
 | Bundle web | `dist/` 1,18 Mo, 16 fichiers : `/` présentation (19 Ko CSS), `/app/` application ; CSP stricte validée |
 | Dépôt | local, branche `main`, **aucun remote**, arbre propre |
 
 ---
 
 ## 2. Ce qui a été fait récemment
+
+### v3.5.2 — Licence freeware explicite
+- `LICENSE` : usage **gratuit** (personnel et professionnel), exécutable officiel
+  **redistribuable à l'identique** avec son fichier de licence, **code source non
+  licencié** (ni réutilisation, ni version modifiée, ni revente).
+- Les **modèles générés** restent sous **CC BY-NC-SA 4.0** (usage non commercial).
+- README, architecture, état de session et portfolio alignés ; aucun changement de
+  géométrie, d'export ni d'interface.
 
 ### v3.1.0 — Licence des modèles (CC BY-NC-SA 4.0)
 - Modèles exportés (`.STL`, `.3MF`, impressions) sous **CC BY-NC-SA 4.0** : partage et
@@ -35,7 +43,9 @@ incidents et le retour arrière, [`runbook.md`](./runbook.md).
 - Source unique **`src/license/models.js`** (4 langues) : interface, `.ZIP`
   (`LICENCE.txt`), `.3MF` (`Designer` / `Copyright` / `License Terms` +
   `Metadata/LICENSE.txt`) et en-tête `.STL`.
-- Code applicatif propriétaire : **`LICENSE`** ; texte complet : **`LICENSE-MODELS.md`**.
+- Code applicatif sous licence **freeware explicite** : **`LICENSE`** (usage gratuit,
+  exécutable redistribuable à l'identique, code source non licencié) ; licence des
+  modèles : **`LICENSE-MODELS.md`**.
 
 ### v3.1.1 — Licence visible + notes fusionnées
 - Pastille `CC BY-NC-SA` dans l'en-tête, ligne de licence dans les modales `.STL` / `.3MF`,
@@ -110,6 +120,7 @@ incidents et le retour arrière, [`runbook.md`](./runbook.md).
 | Sujet | Décision |
 | --- | --- |
 | Licence des modèles | **CC BY-NC-SA 4.0** (choix explicite après hésitation avec BY-SA). Auteur crédité « ErgoSculpt 3D », **aucune URL** pour l'instant. |
+| Licence du code | **Freeware explicite** (v3.5.2) : usage gratuit (personnel et professionnel), exécutable officiel **redistribuable à l'identique**, **code source non licencié**. Remplace l'ancien modèle propriétaire. |
 | Nuque auto-massage | **Pas de monobloc**, uniquement embouts TPU vissés (retour nausées). |
 | Texture de surface | **Lisse uniquement** : le réglage et la texture imprimée sont supprimés (v3.3.0). |
 | Notes de version | **Un seul fichier** `RELEASE_NOTES.md`, nouvelle section en tête. |

@@ -7,6 +7,31 @@ antérieures à la version 1.8.1 n'ont pas de notes séparées : voir le
 Ce fichier est mis à jour à chaque version : la nouvelle section est ajoutée en tête,
 juste après ce préambule.
 
+## v3.5.2 — 29 novembre 2026
+
+**Distribution :** application Windows portable x64 + bundle web statique.
+
+Le code de l'application change de modèle de licence : l'usage reste gratuit et
+l'exécutable officiel peut être redistribué à l'identique, mais le code source reste
+fermé. Aucun changement de comportement, de géométrie ni d'export.
+
+### Licence
+
+- **Usage gratuit**, personnel comme professionnel, sans limite de durée.
+- **Exécutable officiel redistribuable à l'identique**, avec son fichier de licence.
+- **Code source non licencié** : ni réutilisation, ni version modifiée, ni revente.
+- Les **modèles générés** restent sous **CC BY-NC-SA 4.0** (usage non commercial).
+
+### Documentation
+
+- README, architecture, état de session et portfolio alignés sur ce modèle.
+
+### Vérifications
+
+- Tests : **74/74**. Contrôles `release-check` et `audit-final` verts.
+
+---
+
 ## v3.5.1 — 28 novembre 2026
 
 **Distribution :** application Windows portable x64 + bundle web statique.

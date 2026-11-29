@@ -1,4 +1,4 @@
-# ErgoSculpt 3D v3.5.1
+# ErgoSculpt 3D v3.5.2
 
 **ErgoSculpt 3D** est un générateur paramétrique 3D d'accessoires de **bien-être, détente musculaire et récupération sportive** imprimables en 3D (`.STL` et `.3MF`), livré sous forme d'exécutable Windows portable **100 % hors-ligne**.
 
@@ -39,7 +39,7 @@ Les réglages et matériaux affichés sont des recommandations indicatives. La g
 
 ## Utilisation rapide (Windows Portable)
 
-1. Ouvrez le dossier `release/` et double-cliquez sur **`ErgoSculpt-3D-v3.5.1-Portable.exe`**.
+1. Ouvrez le dossier `release/` et double-cliquez sur **`ErgoSculpt-3D-v3.5.2-Portable.exe`**.
 2. Aucune installation ni connexion Internet n'est nécessaire.
 3. Vos préférences d'interface et de configuration sont enregistrées automatiquement dans `settings/settings.json` (les 3 cases de sécurité restent toujours à confirmer avant téléchargement).
 
@@ -59,13 +59,13 @@ site. Déploiement et recette : [`deploy/truenas/README.md`](./deploy/truenas/RE
 
 ```text
 release/
-├── ErgoSculpt-3D-v3.5.1-Portable.exe   # Application portable Windows (x64)
+├── ErgoSculpt-3D-v3.5.2-Portable.exe   # Application portable Windows (x64)
 ├── SHA256SUMS.txt                      # Empreinte SHA-256 de l'exécutable
 ├── ErgoSculpt-3D.ico                   # Icône Windows dédiée
 ├── README.md                           # Ce guide rapide
 ├── CHANGELOG.md                        # Historique complet des versions
 ├── RELEASE_NOTES.md                    # Notes de version (section la plus récente en tête)
-├── LICENSE                             # Licence du code (propriétaire)
+├── LICENSE                             # Licence du code (freeware)
 ├── LICENSE-MODELS.md                   # Licence des modèles (CC BY-NC-SA 4.0)
 ├── documentation/                      # Feuille de route, plans et rapports d'audit
 └── settings/
@@ -75,7 +75,7 @@ release/
 **Vérifier l'intégrité du téléchargement** (PowerShell, depuis `release/`) :
 
 ```powershell
-Get-FileHash .\ErgoSculpt-3D-v3.5.1-Portable.exe -Algorithm SHA256
+Get-FileHash .\ErgoSculpt-3D-v3.5.2-Portable.exe -Algorithm SHA256
 Get-Content .\SHA256SUMS.txt
 ```
 
@@ -86,7 +86,7 @@ Les deux empreintes doivent être identiques.
 ## Licence
 
 - **Modèles générés** (`.STL`, `.3MF` exportés et objets imprimés) : [CC BY-NC-SA 4.0](./LICENSE-MODELS.md) — partage et modification autorisés à des fins **non commerciales**, **attribution** obligatoire, partage à l'identique pour les versions modifiées. La **vente** des fichiers et des impressions reste réservée à l'auteur.
-- **Code de l'application** : propriétaire, tous droits réservés — voir [LICENSE](./LICENSE).
+- **Code de l'application** : licence **freeware explicite** — usage gratuit (personnel et professionnel), exécutable officiel **redistribuable à l'identique** avec son fichier de licence, **code source non licencié** (ni réutilisation, ni version modifiée, ni revente) — voir [LICENSE](./LICENSE).
 - Aucun droit n'est concédé sur le nom, le logo ou les marques ErgoSculpt 3D.
 
 La licence est rappelée dans l'interface, dans le fichier `LICENCE.txt` des archives `.ZIP`, dans les métadonnées `.3MF` et dans l'en-tête des `.STL`.

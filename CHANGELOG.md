@@ -4,6 +4,22 @@ Toutes les évolutions notables d'**ErgoSculpt 3D** sont documentées dans ce fi
 
 ---
 
+## [3.5.2] — 2026-11-29 — Licence freeware explicite
+
+### Licence
+- Le code de l'application passe sous **licence freeware explicite** : usage gratuit (personnel et professionnel), exécutable officiel **redistribuable à l'identique** avec son fichier de licence, **code source non licencié** (ni réutilisation, ni version modifiée, ni revente).
+- Les **modèles générés** restent sous **CC BY-NC-SA 4.0** : clause de non-commercialisation inchangée.
+- Texte complet dans `LICENSE`, à la racine du livrable.
+
+### Documentation
+- README, `docs/architecture.md`, `docs/etat-session.md` et le portfolio alignés sur le nouveau modèle.
+- Aucun changement de géométrie, d'export ni d'interface.
+
+### Vérifications
+- Tests : **74/74**. `release-check` et `audit-final` verts.
+
+---
+
 ## [3.5.1] — 2026-11-28 — Langue du navigateur et deux versions en vitrine
 
 ### Application

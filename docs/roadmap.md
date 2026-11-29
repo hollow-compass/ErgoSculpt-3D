@@ -348,10 +348,15 @@ fragment (titre et phrase), ce qui conserve gras, couleurs et `<code>`.
 - [x] Clé `ergosculpt.locale` partagée entre la présentation et l'application.
 - [x] Section « Deux façons de l'utiliser » : navigateur (sans installation) vs application Windows portable (hors-ligne, Linux annoncé).
 
-### 10.6 Bilan des tests
+### 10.6 Licence freeware explicite (v3.5.2)
+- [x] `LICENSE` remplacé : usage gratuit, exécutable officiel redistribuable à l'identique, code source non licencié ; clause CC BY-NC-SA des modèles conservée.
+- [x] README, architecture, état de session et portfolio alignés.
+- [x] Aucun changement de code, de géométrie ni d'export ; tests 74/74.
+
+### 10.7 Bilan des tests
 - [x] 67 tests (v3.3.0) → 68 (v3.5.0, entrée Electron sous `dist/app/`) → **74** (v3.5.1 : langue du navigateur, présentation).
 
-### 10.7 Reste ouvert
+### 10.8 Reste ouvert
 - [ ] Recette LAN réelle sur TrueNAS (B3) ; domaine, TLS, mentions légales et RGPD (B6–B9).
 - [ ] Hébergement de l'exécutable (B29), puis build Linux.
 - [ ] Firefox bureau et Safari (B10) ; Lighthouse performance toujours non mesuré (B13).
