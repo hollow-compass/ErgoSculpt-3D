@@ -10,6 +10,7 @@
 import { appendSocketRings } from './dowels.js';
 import { TRANSVERSE_KEY_FLAT_FRAC } from './dowel-specs.js';
 import { createSculptedRevolutionGeometry } from './shells.js';
+import { appendThreadedStudRings } from './threads.js';
 
 /**
  * Demi-rouleau « peanut » : gorge centrale, montée C1 vers le sommet du lobe (avec
@@ -72,8 +73,7 @@ export function buildPeanutHalfGeometry({
 /**
  * Demi-rouleau plantaire : voûte (profil fourni par `archRadiusAt`), collerette
  * cannelée, congé de bord et logement de goupille à clé.
- */
-export function buildFootHalfGeometry({
+ */export function buildFootHalfGeometry({
   keyAzimuth,
   rCut,
   socketR,
@@ -127,4 +127,123 @@ export function buildFootHalfGeometry({
   }
   rings.push({ y: yTop, rFn: () => (flangeOuterR - bevel) * 0.48 });
   return createSculptedRevolutionGeometry(startSocket, rings, yTop, radialSegments);
+}
+
+/**
+ * Dôme « thumb-saver » tri-lobe : calotte palmaire 100 % sphérique bombée et son
+ * logement conique 45° sous le plan de coupe (moitié A).
+ */
+export function buildDomeHalfGeometry({ yCut, domeH, socketR, socketDepth, keyAzimuth, radialSegments = 64 }) {
+  const rings = [];
+  const domeSteps = 20;
+  for (let i = 1; i <= domeSteps; i++) {
+    const u = i / domeSteps; // 0 = sommet sphérique, 1 = équateur tri-lobe yCut
+    const a = u * (Math.PI / 2);
+    const y = yCut + domeH * Math.cos(a);
+    const rBase = 2.12 * Math.sin(a);
+    const lobeEnv = Math.pow(Math.sin(a), 3);
+    rings.push({ y, rFn: (phi) => Math.max(0.03, rBase + lobeEnv * 0.18 * Math.cos(3 * phi)) });
+  }
+  const endSocket = appendSocketRings(rings, yCut, 2.12, socketR, socketDepth, +1, {
+    flatFrac: TRANSVERSE_KEY_FLAT_FRAC,
+    keyAzimuth
+  });
+  return createSculptedRevolutionGeometry(yCut + domeH, rings, endSocket, radialSegments);
+}
+
+/**
+ * Sortie de logement de la moitié B : anneaux de percement inversés puis face plane
+ * tri-lobe au plan de coupe. Renvoie le pôle de départ du profil.
+ */
+export function appendDomeHalfSocketRings(rings, { yCut, socketR, socketDepth, keyAzimuth }) {
+  const startSocket = appendSocketRings(rings, yCut, 2.12, socketR, socketDepth, -1, {
+    flatFrac: TRANSVERSE_KEY_FLAT_FRAC,
+    keyAzimuth
+  });
+  rings.reverse();
+  rings.push({ y: yCut, rFn: (phi) => 2.12 + 0.18 * Math.cos(3 * phi) });
+  return startSocket;
+}
+
+/** Couronne inférieure de la moitié B : rainure d'appui sous le plan de coupe. */
+export function appendDomeRimRings(rings, { yCut, steps = 6 }) {
+  for (let i = 1; i <= steps; i++) {
+    const u = i / steps;
+    const y = yCut - u * 0.30;
+    const groove = Math.exp(-Math.pow((u - 0.5) / 0.25, 2)) * 0.05;
+    rings.push({ y, rFn: (phi) => 2.12 + (1 - u * 0.15) * 0.18 * Math.cos(3 * phi) - groove });
+  }
+}
+
+/** Sommet d'une pièce d'un seul tenant : méplat, épaulement et couronne tri-lobe. */
+export function appendDomeCrownRings(rings, { yTop }) {
+  rings.push({ y: yTop, rFn: () => 0.65 });
+  rings.push({ y: yTop, rFn: () => 1.38 });
+  for (let i = 1; i <= 10; i++) {
+    const u = i / 10;
+    rings.push({ y: yTop - u * 0.72, rFn: () => 1.38 + Math.pow(u, 0.92) * 0.72 });
+  }
+  for (let i = 1; i <= 12; i++) {
+    const u = i / 12;
+    const y = 1.40 - u * 0.56;
+    const lobeEnv = Math.sin(u * Math.PI);
+    const groove = Math.exp(-Math.pow((u - 0.5) / 0.16, 2)) * 0.06;
+    rings.push({ y, rFn: (phi) => 2.10 + lobeEnv * 0.24 * Math.cos(3 * phi) - groove });
+  }
+}
+
+/** Cône de raccord tri-lobe (<= 40°) entre la couronne et la collerette. */
+export function appendDomeConeRings(rings, { yStart, drop, collarR, steps = 16 }) {
+  for (let i = 1; i <= steps; i++) {
+    const u = i / steps;
+    const y = yStart - u * drop;
+    const lobeFade = Math.pow(1 - u, 1.5);
+    const rBase = 2.10 * (1 - u) + collarR * u;
+    rings.push({ y, rFn: (phi) => rBase + lobeFade * 0.14 * Math.cos(3 * phi) });
+  }
+}
+
+/** Deux bagues de collerette en bas de cône. */
+export function appendDomeCollarRings(rings, { collarR }) {
+  rings.push({ y: -0.60, rFn: () => collarR + 0.06 });
+  rings.push({ y: -0.68, rFn: () => collarR - 0.04 });
+}
+
+/**
+ * Extrémité du dôme : tige filetée mâle pour embout TPU vissé, ou cône de pointe
+ * imprimable. Renvoie l'ordonnée de fin de profil.
+ *
+ * `shoulderGap` n'est utile qu'en tige filetée : les moitiés collées gardent l'écart
+ * fixe de 0,03, la pièce d'un seul tenant l'élargit avec le raccord.
+ */
+export function appendDomeTipRings(rings, {
+  screwed,
+  stud,
+  collarR,
+  tipR,
+  tipStartY,
+  ySeat,
+  shoulderGap
+}) {
+  if (screwed) {
+    return appendThreadedStudRings(rings, {
+      ySeat,
+      collarR,
+      tipR,
+      stud,
+      ...(shoulderGap ? { shoulderGap } : {})
+    });
+  }
+  for (let i = 1; i <= 14; i++) {
+    const u = i / 14;
+    const y = -0.68 + u * (tipStartY - (-0.68));
+    const rBase = (collarR - 0.02) * (1 - u) + tipR * u;
+    rings.push({ y, rFn: () => Math.max(0.08, rBase) });
+  }
+  const tipDomeH = tipR * 0.92;
+  for (let i = 1; i < 12; i++) {
+    const a = (i / 12) * (Math.PI / 2);
+    rings.push({ y: tipStartY - tipDomeH * Math.sin(a), rFn: () => Math.max(0.02, tipR * Math.cos(a)) });
+  }
+  return tipStartY - tipDomeH;
 }

@@ -89,7 +89,14 @@
     ],
     "src/geometry/profiles.js": [
       "buildPeanutHalfGeometry",
-      "buildFootHalfGeometry"
+      "buildFootHalfGeometry",
+      "buildDomeHalfGeometry",
+      "appendDomeHalfSocketRings",
+      "appendDomeRimRings",
+      "appendDomeCrownRings",
+      "appendDomeConeRings",
+      "appendDomeCollarRings",
+      "appendDomeTipRings"
     ],
     "src/geometry/mesh-builders.js": [
       "ensureOutwardWinding",
@@ -141,7 +148,14 @@
     },
     "src/geometry/profiles.js": {
       "buildPeanutHalfGeometry": "Demi-peanut : gorge, lobe cannelé, dôme et logement de goupille à clé.",
-      "buildFootHalfGeometry": "Demi-rouleau plantaire : voûte, collerette cannelée, congé et logement de goupille."
+      "buildFootHalfGeometry": "Demi-rouleau plantaire : voûte, collerette cannelée, congé et logement de goupille.",
+      "buildDomeHalfGeometry": "Demi-dôme thumb-saver : calotte sphérique tri-lobe + logement conique.",
+      "appendDomeHalfSocketRings": "Sortie de logement de la moitié B (percement inversé + face plane).",
+      "appendDomeRimRings": "Couronne inférieure de la moitié B (rainure d’appui).",
+      "appendDomeCrownRings": "Sommet d’une pièce d’un seul tenant (méplat, épaulement, lobe).",
+      "appendDomeConeRings": "Cône de raccord tri-lobe vers la collerette.",
+      "appendDomeCollarRings": "Bagues de collerette en bas de cône.",
+      "appendDomeTipRings": "Extrémité : tige filetée vissée ou cône de pointe imprimable."
     },
     "src/geometry/shells.js": {
       "createSculptedRevolutionGeometry": "Révolution générique (point polaire → anneaux).",

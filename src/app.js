@@ -34,9 +34,19 @@ import { buildZip } from './export/zip.js';
 import { build3mfObjectXml as build3mfMeshObjectXml, escapeXml as escapeXmlValue } from './export/three-mf.js';
 import { DEFAULT_PLATE_MARGIN_MM, DEFAULT_ROW_WIDTH_MM, evaluatePlateFit, getUsablePlateArea, packUnitsOnPlate } from './export/plate.js';
 import { attributionLine, licenseFileName, licenseLegalUrl, licenseMetadata, modelLicenseText, stlHeader } from './license/models.js';
-import { appendThreadedStudRings, getThreadSpecs as buildThreadSpecs } from './geometry/threads.js';
+import { getThreadSpecs as buildThreadSpecs } from './geometry/threads.js';
 import { createSculptedRevolutionGeometry, createSculptedBasePlate, createThreadedCapGeometry, createRigidThreadedBossGeometry, createThreadedSleeveGeometry } from './geometry/shells.js';
-import { buildPeanutHalfGeometry, buildFootHalfGeometry } from './geometry/profiles.js';
+import {
+  buildPeanutHalfGeometry,
+  buildFootHalfGeometry,
+  buildDomeHalfGeometry,
+  appendDomeHalfSocketRings,
+  appendDomeRimRings,
+  appendDomeCrownRings,
+  appendDomeConeRings,
+  appendDomeCollarRings,
+  appendDomeTipRings
+} from './geometry/profiles.js';
 import { createSculptedTube } from './geometry/tube.js';
 import { flatKeyProfileFn, createAlignmentDowelMesh, appendSocketRings, rayHitsSolid, findBlockedDowelsInPieces } from './geometry/dowels.js';
 import { DOWEL_DIAMETER_MM, DOWEL_BORE_DEPTH_MM, DOWEL_CLEARANCE_MM, TRANSVERSE_KEY_FLAT_FRAC, KEY_AZIMUTH_HALF_A, KEY_AZIMUTH_HALF_B } from './geometry/dowel-specs.js';
@@ -1661,6 +1671,11 @@ import { setGeometryMaterial } from './geometry/material.js';
         const tipR = tipRadius * 0.88;
         const stud = isScrewed ? getThreadSpecs(tipR, scaleFactor) : null;
         const collarR = Math.max(tipR * 1.08, 0.98);
+        const ySeat = -1.42 - intensityNorm * 0.25;
+        const tipStartY = -1.85 - intensityNorm * 0.42;
+        // Les moitiés collées gardent l'écart d'assise fixe ; la pièce d'un seul tenant
+        // l'élargit avec le raccord de collerette.
+        const shoulderGapTapered = (rMinor) => Math.min(0.18, Math.max(0.06, (tipR - rMinor) * 0.55)) * 0.25;
 
         if (isSplitTrans) {
           halfAPrintQuaternion = qIdentity.clone();
@@ -1676,155 +1691,67 @@ import { setGeometryMaterial } from './geometry/material.js';
           // où un vrillage se voit (le tri-lobe n'est pas de révolution).
           const keyCfg = { flatFrac: TRANSVERSE_KEY_FLAT_FRAC, keyAzimuth: KEY_AZIMUTH_HALF_A };
 
-          // Moitié A : calotte palmaire 100 % sphérique bombée (y = 1.12 -> 2.30) + logement conique 45° dessous
-          const ringsA = [];
-          const domeSteps = 20;
-          for (let i = 1; i <= domeSteps; i++) {
-            const u = i / domeSteps; // 0 = sommet sphérique, 1 = équateur tri-lobe yCut
-            const a = u * (Math.PI / 2);
-            const y = yCut + domeH * Math.cos(a);
-            const rBase = 2.12 * Math.sin(a);
-            const lobeEnv = Math.pow(Math.sin(a), 3);
-            ringsA.push({ y, rFn: (phi) => Math.max(0.03, rBase + lobeEnv * 0.18 * Math.cos(3 * phi)) });
-          }
-          const endSocketA = appendSocketRings(ringsA, yCut, 2.12, socketR, socketDepth, +1, keyCfg);
-          const geoA = createSculptedRevolutionGeometry(yCut + domeH, ringsA, endSocketA, 64);
-          const meshA = addPart(geoA, { partGroup: 'halfA', material: filamentMaterial });
+          // Moitié A : calotte palmaire sphérique (y = 1,12 → 2,30) + logement conique dessous
+          const geoA = buildDomeHalfGeometry({ yCut, domeH, socketR, socketDepth, keyAzimuth: KEY_AZIMUTH_HALF_A });
+          addPart(geoA, { partGroup: 'halfA', material: filamentMaterial });
 
-          // Moitié B : logement conique 45° au plan yCut + couronne tri-lobe + cône <= 40° + sonde ou vis mâle verticale
+          // Moitié B : logement conique au plan yCut + couronne tri-lobe + cône + vis mâle
           const ringsB = [];
-          const startSocketB = appendSocketRings(ringsB, yCut, 2.12, socketR, socketDepth, -1, keyCfg);
-          // Reverse socket rings so ringsB starts at socket ceiling pole (startSocketB) and exits onto flat face yCut!
-          ringsB.reverse();
-          ringsB.push({ y: yCut, rFn: (phi) => 2.12 + 0.18 * Math.cos(3 * phi) });
+          const startSocketB = appendDomeHalfSocketRings(ringsB, { yCut, socketR, socketDepth, keyAzimuth: KEY_AZIMUTH_HALF_A });
+          appendDomeRimRings(ringsB, { yCut });
+          appendDomeConeRings(ringsB, { yStart: yCut - 0.30, drop: 1.34, collarR });
+          appendDomeCollarRings(ringsB, { collarR });
+          const endY = appendDomeTipRings(ringsB, {
+            screwed: isScrewed,
+            stud,
+            collarR,
+            tipR,
+            tipStartY,
+            ySeat
+          });
 
-          // Couronne inférieure + rainure + cône <= 40°
-          const rimSteps = 6;
-          for (let i = 1; i <= rimSteps; i++) {
-            const u = i / rimSteps;
-            const y = yCut - u * 0.30;
-            const groove = Math.exp(-Math.pow((u - 0.5) / 0.25, 2)) * 0.05;
-            ringsB.push({ y, rFn: (phi) => 2.12 + (1 - u * 0.15) * 0.18 * Math.cos(3 * phi) - groove });
-          }
-          const coneSteps = 16;
-          for (let i = 1; i <= coneSteps; i++) {
-            const u = i / coneSteps;
-            const y = (yCut - 0.30) - u * 1.34;
-            const lobeFade = Math.pow(1 - u, 1.5);
-            const rBase = 2.10 * (1 - u) + collarR * u;
-            ringsB.push({ y, rFn: (phi) => rBase + lobeFade * 0.14 * Math.cos(3 * phi) });
-          }
-          ringsB.push({ y: -0.60, rFn: () => collarR + 0.06 });
-          ringsB.push({ y: -0.68, rFn: () => collarR - 0.04 });
-
-          let endY;
           if (isScrewed) {
-            const ySeat = -1.42 - intensityNorm * 0.25;
-            endY = appendThreadedStudRings(ringsB, { ySeat, collarR, tipR, stud });
-
             const tipCap = createScrewedTpuCapMesh(
               { point: new Vector3(0, ySeat, 0), axis: new Vector3(0, -1, 0), radius: tipR },
               stud,
               { outerRadius: tipR * 1.06, capHeight: Math.max(stud.studLength + 0.50, tipR * 1.18), attachedTo: 'halfB' }
             );
             toolGroup.add(tipCap);
-          } else {
-            const yTipStart = -1.85 - intensityNorm * 0.42;
-            for (let i = 1; i <= 14; i++) {
-              const u = i / 14;
-              const y = -0.68 + u * (yTipStart - (-0.68));
-              const rBase = (collarR - 0.02) * (1 - u) + tipR * u;
-              ringsB.push({
-                y,
-                rFn: (phi) => {
-                  return Math.max(0.08, rBase);
-                }
-              });
-            }
-            const tipDomeH = tipR * 0.92;
-            for (let i = 1; i < 12; i++) {
-              const a = (i / 12) * (Math.PI / 2);
-              ringsB.push({ y: yTipStart - tipDomeH * Math.sin(a), rFn: () => Math.max(0.02, tipR * Math.cos(a)) });
-            }
-            endY = yTipStart - tipDomeH;
           }
 
           const geoB = createSculptedRevolutionGeometry(startSocketB, ringsB, endY, 64);
-          const meshB = addPart(geoB, { partGroup: 'halfB', material: filamentMaterial });
+          addPart(geoB, { partGroup: 'halfB', material: filamentMaterial });
 
           // Goupille centrale chanfreinée cannelée, à clé anti-rotation en D
           const dowel = createAlignmentDowelMesh(socketR, socketDepth, scaleFactor, 0.22, keyCfg);
           dowel.position.set(0, yCut, 0);
           toolGroup.add(dowel);
         } else {
-          const rings = [];
           const yTop = 2.12;
-          rings.push({ y: yTop, rFn: () => 0.65 });
-          rings.push({ y: yTop, rFn: () => 1.38 });
+          const rings = [];
+          appendDomeCrownRings(rings, { yTop });
+          appendDomeConeRings(rings, { yStart: 0.84, drop: 1.36, collarR });
+          appendDomeCollarRings(rings, { collarR });
+          const endY = appendDomeTipRings(rings, {
+            screwed: isScrewed,
+            stud,
+            collarR,
+            tipR,
+            tipStartY,
+            ySeat,
+            shoulderGap: shoulderGapTapered
+          });
 
-          for (let i = 1; i <= 10; i++) {
-            const u = i / 10;
-            rings.push({ y: yTop - u * 0.72, rFn: () => 1.38 + Math.pow(u, 0.92) * 0.72 });
-          }
-          for (let i = 1; i <= 12; i++) {
-            const u = i / 12;
-            const y = 1.40 - u * 0.56;
-            const lobeEnv = Math.sin(u * Math.PI);
-            const groove = Math.exp(-Math.pow((u - 0.5) / 0.16, 2)) * 0.06;
-            rings.push({ y, rFn: (phi) => 2.10 + lobeEnv * 0.24 * Math.cos(3 * phi) - groove });
-          }
-          for (let i = 1; i <= 16; i++) {
-            const u = i / 16;
-            const y = 0.84 - u * 1.36;
-            const lobeFade = Math.pow(1 - u, 1.5);
-            const rBase = 2.10 * (1 - u) + collarR * u;
-            rings.push({ y, rFn: (phi) => rBase + lobeFade * 0.14 * Math.cos(3 * phi) });
-          }
-          rings.push({ y: -0.60, rFn: () => collarR + 0.06 });
-          rings.push({ y: -0.68, rFn: () => collarR - 0.04 });
+          const domeGeo = createSculptedRevolutionGeometry(yTop, rings, endY, 64);
+          addPart(domeGeo, { partGroup: 'main', material: filamentMaterial });
 
-          let endY;
           if (isScrewed) {
-            const ySeat = -1.42 - intensityNorm * 0.25;
-            endY = appendThreadedStudRings(rings, {
-              ySeat,
-              collarR,
-              tipR,
-              stud,
-              shoulderGap: (rMinor) => Math.min(0.18, Math.max(0.06, (tipR - rMinor) * 0.55)) * 0.25
-            });
-
-            const domeGeo = createSculptedRevolutionGeometry(yTop, rings, endY, 64);
-            const domeMesh = addPart(domeGeo, { partGroup: 'main', material: filamentMaterial });
-
             const tipCap = createScrewedTpuCapMesh(
               { point: new Vector3(0, ySeat, 0), axis: new Vector3(0, -1, 0), radius: tipR },
               stud,
-              { outerRadius: tipR * 1.06, capHeight: Math.max(stud.studLength + 0.50, tipR * 1.18)}
+              { outerRadius: tipR * 1.06, capHeight: Math.max(stud.studLength + 0.50, tipR * 1.18) }
             );
             toolGroup.add(tipCap);
-          } else {
-            const yTipStart = -1.85 - intensityNorm * 0.42;
-            for (let i = 1; i <= 14; i++) {
-              const u = i / 14;
-              const y = -0.68 + u * (yTipStart - (-0.68));
-              const rBase = (collarR - 0.02) * (1 - u) + tipR * u;
-              rings.push({
-                y,
-                rFn: (phi) => {
-                  return Math.max(0.08, rBase);
-                }
-              });
-            }
-            const tipDomeH = tipR * 0.92;
-            for (let i = 1; i < 12; i++) {
-              const a = (i / 12) * (Math.PI / 2);
-              rings.push({ y: yTipStart - tipDomeH * Math.sin(a), rFn: () => Math.max(0.02, tipR * Math.cos(a)) });
-            }
-            endY = yTipStart - tipDomeH;
-
-            const domeGeo = createSculptedRevolutionGeometry(yTop, rings, endY, 64);
-            const domeMesh = addPart(domeGeo, { partGroup: 'main', material: filamentMaterial });
           }
         }
 
