@@ -82,7 +82,8 @@ test('licence des modèles : câblage UI, exports et documentation', () => {
   assert.match(app, /openLicenseModal,/, 'action openLicenseModal déclarée dans UI_ACTIONS');
   assert.match(app, /closeLicenseModal,/, 'action closeLicenseModal déclarée dans UI_ACTIONS');
   assert.match(app, /licenseFileName\(/, 'archive .ZIP : fichier de licence');
-  assert.match(app, /licenseMetadata\(/, '.3MF : métadonnées de licence');
+  assert.match(app, /licenseMetadata,/, 'app.js injecte les métadonnées de licence dans l’assembleur .3MF');
+  assert.match(read('src/export/pipeline.js'), /licenseMetadata\(\)/, '.3MF : métadonnées de licence');
   assert.match(app, /stlHeader\(/, '.STL : en-tête d’attribution');
 
   assert.match(read('LICENSE-MODELS.md'), /CC BY-NC-SA 4\.0/);

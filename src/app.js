@@ -53,6 +53,7 @@ import { DOWEL_DIAMETER_MM, DOWEL_BORE_DEPTH_MM, DOWEL_CLEARANCE_MM, TRANSVERSE_
 import { setGeometryMaterial } from './geometry/material.js';
 import { collectExportUnits as collectNamedUnits } from './export/units.js';
 import { findInvalidUnits } from './export/validation.js';
+import { build3mfArchive } from './export/pipeline.js';
 
     /**
      * ============================================================================
@@ -2631,138 +2632,59 @@ import { findInvalidUnits } from './export/validation.js';
     function build3MFArchiveData(slicer) {
       const zone = ZONES.find((z) => z.id === state.zoneId) || ZONES[0];
       const profile = zone[state.mode];
-      const isScrewed = state.assemblyMode === 'screw';
-      const splitKind = (toolGroup && toolGroup.userData && toolGroup.userData.splitKind) || 'none';
-      const isSplitActive = splitKind !== 'none';
-      const perimeters = profile.perimeters || 4;
-      const activeMat = getGeneratedPieceMaterials().join(' + ');
-      const infillPattern = /cubic/i.test(profile.infill) ? 'cubic' : 'gyroid';
-      const clearText = `${fmtNum(state.threadClearance, 2)}mm`;
-
       const zoneSlug = zone.name
         .normalize('NFD')
         .replace(/[\u0300-\u036f]/g, '')
         .replace(/[^a-zA-Z0-9-]+/g, '_')
         .replace(/^_+|_+$/g, '');
-      const baseName = `ErgoSculpt_3D_${zoneSlug}`;
-
-      const objectsXml = [];
-      const buildItemsXml = [];
-      const partMeta = [];
-
-      // Every single physical piece is its own independent centered <object> positioned via 3MF <item transform="...">
-      const units = collectExportUnits('all');
-      if (!validateExportUnits(units)) return null;
-      const placements = packPlateUnits2D(units, 10, getPlatePackingWidthMm());
-
-      placements.forEach(({ unit, tx, ty, placedBounds }, idx) => {
-        const objId = idx + 1;
-        const objName = `${baseName}${unit.nameSuffix}`;
-        objectsXml.push(build3mfObjectXml(objId, objName, unit.triangles));
-        const transformStr = `1 0 0 0 1 0 0 0 1 ${tx.toFixed(4)} ${ty.toFixed(4)} 0`;
-        buildItemsXml.push(`    <item objectid="${objId}" transform="${transformStr}" />`);
-        partMeta.push({
-          id: unit.id,
-          name: objName,
-          label: unit.label,
-          materialRole: unit.materialRole,
-          tx: Number(tx.toFixed(3)),
-          ty: Number(ty.toFixed(3)),
-          localBounds: unit.bounds,
-          bounds: placedBounds,
-          triangles: unit.triangles.length
-        });
-      });
-
-      const contentTypesXml = `<?xml version="1.0" encoding="UTF-8"?>
-<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">
-  <Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml" />
-  <Default Extension="model" ContentType="application/vnd.ms-package.3dmanufacturing-3dmodel+xml" />
-  <Default Extension="txt" ContentType="text/plain" />
-</Types>`;
-
-      const relsXml = `<?xml version="1.0" encoding="UTF-8"?>
-<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">
-  <Relationship Target="/3D/3dmodel.model" Id="rel0" Type="http://schemas.microsoft.com/3dmanufacturing/2013/01/3dmodel" />
-</Relationships>`;
-
-      const splitMetaVal = isSplitActive
-        ? (splitKind === 'transverse' ? '2_Moities_Transversal_Goupille' : '2_Moities_Longitudinal_Goupilles_Alignement')
-        : '1_Piece_Direct';
-
-      const licenseMetaXml = licenseMetadata()
-        .map(({ name, value }) => `  <metadata name="${escapeXml(name)}">${escapeXml(value)}</metadata>`)
-        .join('\n');
-
-      const modelXml = `<?xml version="1.0" encoding="UTF-8"?>
-<model unit="millimeter" xml:lang="${LOCALES[getLocale()].intl}" xmlns="http://schemas.microsoft.com/3dmanufacturing/core/2015/02">
-  <metadata name="Title">${escapeXml(baseName)}</metadata>
-${licenseMetaXml}
-  <metadata name="Description">${escapeXml(t(profile.title))} - ${escapeXml(t('Usage bien-etre non medical'))}</metadata>
-  <metadata name="SelectedSlicerLabel">${escapeXml(slicer.name)}</metadata>
-  <metadata name="AssemblyMode">${isScrewed ? `Embouts_Visses_TPU_Jeu_${clearText}` : 'Monobloc'}</metadata>
-  <metadata name="SplitMode">${splitMetaVal}</metadata>
-  <metadata name="SeparateObjects">${partMeta.length}</metadata>
-  <metadata name="RecommendedMaterial">${escapeXml(activeMat)}</metadata>
-  <metadata name="RecommendedInfill">${escapeXml(profile.infill)}</metadata>
-  <metadata name="RecommendedPerimeters">${perimeters}</metadata>
-  <resources>
-${objectsXml.join('\n')}
-  </resources>
-  <build>
-${buildItemsXml.join('\n')}
-  </build>
-</model>`;
-
-      const recommendationsText = [
-        t('ErgoSculpt 3D — recommandations indicatives pour {slicer}', { slicer: t(slicer.name) }),
-        t('# Pièce : {title} ({zone})', { title: t(profile.title), zone: t(zone.name) }),
-        t('# Objets séparés sur le plateau : {n} (déplaçables et réorganisables individuellement)', { n: partMeta.length }),
-        t('# Assemblage : {mode}', {
-          mode: isScrewed
-            ? t('Corps rigide (vis mâle) + Appuis souples TPU vissés (jeu {clear})', { clear: clearText })
-            : t('Monobloc'),
-        }),
-        t('# Découpe : {cut}', {
-          cut: isSplitActive
-            ? t('2 moitiés à coller ({kind})', {
-              kind: splitKind === 'transverse'
-                ? t('goupille centrale à clé anti-rotation')
-                : t('3 goupilles d’alignement Ø 6 mm'),
-            })
-            : t('1 pièce directe'),
-        }),
-        t('Parois recommandées : {n}', { n: perimeters }),
-        t('Remplissage recommandé : {infill}', { infill: t(profile.infill) }),
-        t('Hauteur de couche indicative : 0,20 mm'),
-        t('Motif de remplissage indicatif : {pattern}', { pattern: infillPattern }),
-        t('Matériau recommandé : {material}', { material: activeMat }),
-        t('Ces valeurs ne sont pas des réglages de slicer et doivent être confirmées manuellement.'),
-        t('Supports : à vérifier dans le slicer selon l’orientation et la machine.'),
-        '',
-        attributionLine(getLocale(), baseName),
-        t('Licence : partage et modification autorisés à des fins non commerciales, attribution requise. Voir {file}.', { file: licenseFileName(getLocale()) })
-      ].join('\n');
-
-      const splitTag = isSplitActive ? `${fileSlug('2 moitiés')}_` : '';
-      const biTag = isScrewed ? `${fileSlug('Bi-matière')}_` : '';
-
-      return {
-        fileName: `${baseName}_${splitTag}${biTag}${slicer.fileTag}.3mf`,
-        modelXml,
-        partMeta,
-        perimeters,
+      return build3mfArchive({
+        slicer,
+        zone,
         profile,
-        activeMat,
-        splitKind,
-        zipEntries: [
-          { path: '[Content_Types].xml', content: contentTypesXml },
-          { path: '_rels/.rels', content: relsXml },
-          { path: '3D/3dmodel.model', content: modelXml },
-          { path: 'Metadata/ErgoSculpt-Recommandations.txt', content: recommendationsText },
-          { path: `Metadata/${licenseFileName(getLocale())}`, content: modelLicenseText(getLocale(), { title: baseName }) }
-        ]
-      };
+        isScrewed: state.assemblyMode === 'screw',
+        splitKind: (toolGroup && toolGroup.userData && toolGroup.userData.splitKind) || 'none',
+        perimeters: profile.perimeters || 4,
+        activeMat: getGeneratedPieceMaterials().join(' + '),
+        clearText: `${fmtNum(state.threadClearance, 2)}mm`,
+        baseName: `ErgoSculpt_3D_${zoneSlug}`,
+        locale: getLocale(),
+        locales: LOCALES,
+        t,
+        fileSlug,
+        escapeXml,
+        buildObjectXml: build3mfObjectXml,
+        licenseMetadata,
+        attributionLine,
+        licenseFileName,
+        modelLicenseText,
+        collectUnits: () => collectExportUnits('all'),
+        validate: validateExportUnits,
+        packUnits: (units) => packPlateUnits2D(units, 10, getPlatePackingWidthMm())
+      });
+    }
+
+    /**
+     * Recette : données d'archive 3MF de la variante demandée (même chemin que l'export).
+     * Sert à comparer les empreintes avant/après un déplacement de code.
+     */
+    function build3mfArchiveForTest(overrides = {}) {
+      const previous = { ...state };
+      const previousAssemblyMemory = assemblyModeBeforeScrewOnly;
+      const createdGroup = !toolGroup;
+      Object.assign(state, overrides);
+      if (createdGroup) ensureModelGraph();
+      assemblyModeBeforeScrewOnly = null;
+      headlessBuild = true;
+      try {
+        rebuild3DModel();
+        return build3MFArchiveData(SLICERS[0]);
+      } finally {
+        headlessBuild = false;
+        if (createdGroup) toolGroup = undefined;
+        else clearToolGroup();
+        assemblyModeBeforeScrewOnly = previousAssemblyMemory;
+        Object.assign(state, previous);
+      }
     }
 
     function export3MF(slicer) {
@@ -3321,4 +3243,4 @@ if (typeof window !== 'undefined') {
 }
 
 // Geometry generators exported for the Node regression tests (tests/export.test.js).
-export { createSculptedTube, createRigidThreadedBossGeometry, getThreadSpecs, createAlignmentDowelMesh, createSculptedRevolutionGeometry, appendSocketRings, flatKeyProfileFn, TRANSVERSE_KEY_FLAT_FRAC, KEY_AZIMUTH_HALF_A, KEY_AZIMUTH_HALF_B, findBlockedDowelsInPieces, rayHitsSolid, buildVariantScene, buildExportUnits };
+export { createSculptedTube, createRigidThreadedBossGeometry, getThreadSpecs, createAlignmentDowelMesh, createSculptedRevolutionGeometry, appendSocketRings, flatKeyProfileFn, TRANSVERSE_KEY_FLAT_FRAC, KEY_AZIMUTH_HALF_A, KEY_AZIMUTH_HALF_B, findBlockedDowelsInPieces, rayHitsSolid, buildVariantScene, buildExportUnits, build3mfArchiveForTest };
