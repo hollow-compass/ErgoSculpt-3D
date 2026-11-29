@@ -1,0 +1,79 @@
+/**
+ * Assembleur d'archive `.ZIP` des `.STL` séparés : un fichier par pièce, plus le fichier
+ * de licence et le `LISEZMOI` de réglages.
+ *
+ * Module pur : zone, profil, unités déjà collectées et validées, fonctions de libellé et
+ * de licence arrivent par `ctx`.
+ */
+
+import { buildBinaryStl } from './stl.js';
+
+    export function buildSeparatedZipArchive(ctx) {
+  const {
+    zone, profile, isScrewed, zoneSlug, materials, locale, t, fileSlug,
+    attributionLine, licenseFileName, modelLicenseText, buildStlExport,
+    fmtNum, threadClearance, collectUnits, validate, splitKind: splitKindCtx
+  } = ctx;
+  const splitKind = splitKindCtx || 'none';
+      const isSplitActive = splitKind !== 'none';
+      const perimeters = profile.perimeters || 4;
+      const baseName = `ErgoSculpt_3D_${zoneSlug}`;
+      const units = collectUnits();
+      if (!validate(units)) return null;
+      const zipEntries = [];
+
+      units.forEach((unit, idx) => {
+        const prefix = String(idx + 1).padStart(2, '0');
+        const solidName = `${baseName}${unit.nameSuffix}`;
+        const stlPath = `${prefix}_${solidName}.stl`;
+        zipEntries.push({
+          path: stlPath,
+          content: buildStlExport(solidName, unit.triangles)
+        });
+      });
+
+      const readmeLines = [
+        t('ErgoSculpt 3D — Fichiers .STL séparés ({n} objets indépendants)', { n: units.length }),
+        t('Pièce : {title} ({zone})', { title: t(profile.title), zone: t(zone.name) }),
+        t('Chaque fichier .STL est orienté selon la pose suggérée (Z = 0 mm). Vérifiez la position, les supports et le maillage dans votre slicer avant impression.'),
+        ``,
+        t('Réglages d’impression recommandés :'),
+        t('- Corps rigide ({material}) : {p} parois minimum, remplissage {infill}, couches {layers}', {
+          material: materials[0],
+          p: perimeters,
+          infill: t(profile.infill),
+          layers: isScrewed || isSplitActive ? t('0,16–0,20 mm') : t('0,20 mm'),
+        }),
+        isScrewed ? t('- Appuis souples (TPU 95A/85A) : 3 parois, remplissage 15-20 % Gyroïde, couches 0,16-0,20 mm (jeu de filetage {clear} mm)', { clear: fmtNum(threadClearance, 2) }) : null,
+        isSplitActive
+          ? t('- Assemblage par collage : ponçage très léger des faces planes puis cyanoacrylate gel ou époxy 2K avec la {kind}.', {
+            kind: splitKind === 'transverse'
+              ? t('goupille centrale à clé anti-rotation (le plat de la goupille doit être engagé dans le boss plat du logement, dans le bon sens)')
+              : t('goupille d’alignement Ø 6 mm (glisser les 3 goupilles dans les logements avant de coller)'),
+          })
+          : null,
+        ``,
+        t('Liste des fichiers inclus :'),
+        ...units.map((u, idx) => `${String(idx + 1).padStart(2, '0')}_${baseName}${u.nameSuffix}.stl — ${u.label} (${u.materialRole === 'tpu' ? 'TPU 95A' : materials[0]})`)
+      ].filter((line) => line !== null);
+
+      const licenseName = licenseFileName(locale);
+      readmeLines.push(
+        '',
+        attributionLine(locale, baseName),
+        t('Licence : partage et modification autorisés à des fins non commerciales, attribution requise. Voir {file}.', { file: licenseName })
+      );
+
+      const readmeContent = readmeLines.join('\n');
+
+      zipEntries.push({ path: `${fileSlug(t('LISEZMOI Réglages impression'))}.txt`, content: readmeContent });
+      zipEntries.push({ path: licenseName, content: modelLicenseText(locale, { title: baseName }) });
+
+      const splitTag = isSplitActive ? `_${fileSlug('2 moitiés')}` : '';
+      const biTag = isScrewed ? `_${fileSlug('Bi-matière')}` : '';
+      return {
+        fileName: `${baseName}${splitTag}${biTag}_${fileSlug('STL séparés')}.zip`,
+        unitCount: units.length,
+        zipEntries
+      };
+    }

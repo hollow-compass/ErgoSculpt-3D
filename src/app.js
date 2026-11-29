@@ -54,6 +54,7 @@ import { setGeometryMaterial } from './geometry/material.js';
 import { collectExportUnits as collectNamedUnits } from './export/units.js';
 import { findInvalidUnits } from './export/validation.js';
 import { build3mfArchive } from './export/pipeline.js';
+import { buildSeparatedZipArchive } from './export/zip-pipeline.js';
 
     /**
      * ============================================================================
@@ -2687,6 +2688,30 @@ import { build3mfArchive } from './export/pipeline.js';
       }
     }
 
+    /**
+     * Recette : données d'archive `.ZIP` (STL séparés) de la variante demandée.
+     * Même chemin que l'export réel, sans navigateur.
+     */
+    function buildSeparatedZipForTest(overrides = {}) {
+      const previous = { ...state };
+      const previousAssemblyMemory = assemblyModeBeforeScrewOnly;
+      const createdGroup = !toolGroup;
+      Object.assign(state, overrides);
+      if (createdGroup) ensureModelGraph();
+      assemblyModeBeforeScrewOnly = null;
+      headlessBuild = true;
+      try {
+        rebuild3DModel();
+        return buildSeparatedStlZipData();
+      } finally {
+        headlessBuild = false;
+        if (createdGroup) toolGroup = undefined;
+        else clearToolGroup();
+        assemblyModeBeforeScrewOnly = previousAssemblyMemory;
+        Object.assign(state, previous);
+      }
+    }
+
     function export3MF(slicer) {
       if (!toolGroup) return;
       const data = build3MFArchiveData(slicer);
@@ -2811,70 +2836,30 @@ import { build3mfArchive } from './export/pipeline.js';
     function buildSeparatedStlZipData() {
       const zone = ZONES.find((z) => z.id === state.zoneId) || ZONES[0];
       const profile = zone[state.mode];
-      const isScrewed = state.assemblyMode === 'screw';
-      const splitKind = (toolGroup && toolGroup.userData && toolGroup.userData.splitKind) || 'none';
-      const isSplitActive = splitKind !== 'none';
-      const perimeters = profile.perimeters || 4;
-      const materials = getGeneratedPieceMaterials();
-      const baseName = `ErgoSculpt_3D_${getZoneSlug()}`;
-      const units = collectExportUnits('all');
-      if (!validateExportUnits(units)) return null;
-      const zipEntries = [];
-
-      units.forEach((unit, idx) => {
-        const prefix = String(idx + 1).padStart(2, '0');
-        const solidName = `${baseName}${unit.nameSuffix}`;
-        const stlPath = `${prefix}_${solidName}.stl`;
-        zipEntries.push({
-          path: stlPath,
-          content: buildStlExport(solidName, unit.triangles)
-        });
+      const zoneSlug = zone.name
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '')
+        .replace(/[^a-zA-Z0-9-]+/g, '_')
+        .replace(/^_+|_+$/g, '');
+      return buildSeparatedZipArchive({
+        zone,
+        profile,
+        isScrewed: state.assemblyMode === 'screw',
+        splitKind: (toolGroup && toolGroup.userData && toolGroup.userData.splitKind) || 'none',
+        zoneSlug,
+        materials: getGeneratedPieceMaterials(),
+        locale: getLocale(),
+        t,
+        fileSlug,
+        attributionLine,
+        licenseFileName,
+        modelLicenseText,
+        buildStlExport,
+        fmtNum,
+        threadClearance: state.threadClearance,
+        collectUnits: () => collectExportUnits('all'),
+        validate: validateExportUnits
       });
-
-      const readmeLines = [
-        t('ErgoSculpt 3D — Fichiers .STL séparés ({n} objets indépendants)', { n: units.length }),
-        t('Pièce : {title} ({zone})', { title: t(profile.title), zone: t(zone.name) }),
-        t('Chaque fichier .STL est orienté selon la pose suggérée (Z = 0 mm). Vérifiez la position, les supports et le maillage dans votre slicer avant impression.'),
-        ``,
-        t('Réglages d’impression recommandés :'),
-        t('- Corps rigide ({material}) : {p} parois minimum, remplissage {infill}, couches {layers}', {
-          material: materials[0],
-          p: perimeters,
-          infill: t(profile.infill),
-          layers: isScrewed || isSplitActive ? t('0,16–0,20 mm') : t('0,20 mm'),
-        }),
-        isScrewed ? t('- Appuis souples (TPU 95A/85A) : 3 parois, remplissage 15-20 % Gyroïde, couches 0,16-0,20 mm (jeu de filetage {clear} mm)', { clear: fmtNum(state.threadClearance, 2) }) : null,
-        isSplitActive
-          ? t('- Assemblage par collage : ponçage très léger des faces planes puis cyanoacrylate gel ou époxy 2K avec la {kind}.', {
-            kind: splitKind === 'transverse'
-              ? t('goupille centrale à clé anti-rotation (le plat de la goupille doit être engagé dans le boss plat du logement, dans le bon sens)')
-              : t('goupille d’alignement Ø 6 mm (glisser les 3 goupilles dans les logements avant de coller)'),
-          })
-          : null,
-        ``,
-        t('Liste des fichiers inclus :'),
-        ...units.map((u, idx) => `${String(idx + 1).padStart(2, '0')}_${baseName}${u.nameSuffix}.stl — ${u.label} (${u.materialRole === 'tpu' ? 'TPU 95A' : materials[0]})`)
-      ].filter((line) => line !== null);
-
-      const licenseName = licenseFileName(getLocale());
-      readmeLines.push(
-        '',
-        attributionLine(getLocale(), baseName),
-        t('Licence : partage et modification autorisés à des fins non commerciales, attribution requise. Voir {file}.', { file: licenseName })
-      );
-
-      const readmeContent = readmeLines.join('\n');
-
-      zipEntries.push({ path: `${fileSlug(t('LISEZMOI Réglages impression'))}.txt`, content: readmeContent });
-      zipEntries.push({ path: licenseName, content: modelLicenseText(getLocale(), { title: baseName }) });
-
-      const splitTag = isSplitActive ? `_${fileSlug('2 moitiés')}` : '';
-      const biTag = isScrewed ? `_${fileSlug('Bi-matière')}` : '';
-      return {
-        fileName: `${baseName}${splitTag}${biTag}_${fileSlug('STL séparés')}.zip`,
-        unitCount: units.length,
-        zipEntries
-      };
     }
 
     function exportSeparatedStlZip() {
@@ -3243,4 +3228,4 @@ if (typeof window !== 'undefined') {
 }
 
 // Geometry generators exported for the Node regression tests (tests/export.test.js).
-export { createSculptedTube, createRigidThreadedBossGeometry, getThreadSpecs, createAlignmentDowelMesh, createSculptedRevolutionGeometry, appendSocketRings, flatKeyProfileFn, TRANSVERSE_KEY_FLAT_FRAC, KEY_AZIMUTH_HALF_A, KEY_AZIMUTH_HALF_B, findBlockedDowelsInPieces, rayHitsSolid, buildVariantScene, buildExportUnits, build3mfArchiveForTest };
+export { createSculptedTube, createRigidThreadedBossGeometry, getThreadSpecs, createAlignmentDowelMesh, createSculptedRevolutionGeometry, appendSocketRings, flatKeyProfileFn, TRANSVERSE_KEY_FLAT_FRAC, KEY_AZIMUTH_HALF_A, KEY_AZIMUTH_HALF_B, findBlockedDowelsInPieces, rayHitsSolid, buildVariantScene, buildExportUnits, build3mfArchiveForTest, buildSeparatedZipForTest };
