@@ -34,7 +34,7 @@ import { buildZip } from './export/zip.js';
 import { build3mfObjectXml as build3mfMeshObjectXml, escapeXml as escapeXmlValue } from './export/three-mf.js';
 import { DEFAULT_PLATE_MARGIN_MM, DEFAULT_ROW_WIDTH_MM, evaluatePlateFit, getUsablePlateArea, packUnitsOnPlate } from './export/plate.js';
 import { attributionLine, licenseFileName, licenseLegalUrl, licenseMetadata, modelLicenseText, stlHeader } from './license/models.js';
-import { threadWave, threadEnvelope, getThreadSpecs as buildThreadSpecs } from './geometry/threads.js';
+import { appendThreadedStudRings, getThreadSpecs as buildThreadSpecs } from './geometry/threads.js';
 import { createSculptedRevolutionGeometry, createSculptedBasePlate, createThreadedCapGeometry, createRigidThreadedBossGeometry, createThreadedSleeveGeometry } from './geometry/shells.js';
 import { createSculptedTube } from './geometry/tube.js';
 import { flatKeyProfileFn, createAlignmentDowelMesh, appendSocketRings, rayHitsSolid, findBlockedDowelsInPieces } from './geometry/dowels.js';
@@ -1719,28 +1719,7 @@ import { setGeometryMaterial } from './geometry/material.js';
           let endY;
           if (isScrewed) {
             const ySeat = -1.42 - intensityNorm * 0.25;
-            for (let i = 1; i <= 10; i++) {
-              const u = i / 10;
-              ringsB.push({ y: -0.68 + u * (ySeat - (-0.68)), rFn: () => (collarR - 0.02) * (1 - u) + tipR * u });
-            }
-            const rMid = stud.studMajor - stud.threadAmp;
-            const rMinor = Math.max(0.14, stud.studMajor - 2 * stud.threadAmp);
-            ringsB.push({ y: ySeat, rFn: () => Math.max(rMinor + 0.02, tipR - 0.02) });
-            ringsB.push({ y: ySeat - 0.03, rFn: () => rMinor });
-            const dMin = 0.04;
-            const dMax = Math.max(0.18, stud.studLength - 0.03);
-            for (let i = 0; i <= 44; i++) {
-              const u = i / 44;
-              const dist = dMin + u * (dMax - dMin);
-              const env = threadEnvelope(u);
-              ringsB.push({
-                y: ySeat - dist,
-                rFn: (phi) => rMid + stud.threadAmp * env * threadWave(dist / stud.threadPitch + phi / (Math.PI * 2))
-              });
-            }
-            ringsB.push({ y: ySeat - stud.studLength, rFn: () => Math.max(0.05, rMinor * 0.72) });
-            ringsB.push({ y: ySeat - stud.studLength - 0.02, rFn: () => Math.max(0.025, rMinor * 0.34) });
-            endY = ySeat - stud.studLength - 0.04;
+            endY = appendThreadedStudRings(ringsB, { ySeat, collarR, tipR, stud });
 
             const tipCap = createScrewedTpuCapMesh(
               { point: new Vector3(0, ySeat, 0), axis: new Vector3(0, -1, 0), radius: tipR },
@@ -1806,30 +1785,13 @@ import { setGeometryMaterial } from './geometry/material.js';
           let endY;
           if (isScrewed) {
             const ySeat = -1.42 - intensityNorm * 0.25;
-            for (let i = 1; i <= 10; i++) {
-              const u = i / 10;
-              rings.push({ y: -0.68 + u * (ySeat - (-0.68)), rFn: () => (collarR - 0.02) * (1 - u) + tipR * u });
-            }
-            const rMid = stud.studMajor - stud.threadAmp;
-            const rMinor = Math.max(0.14, stud.studMajor - 2 * stud.threadAmp);
-            const shoulderTaper = Math.min(0.18, Math.max(0.06, (tipR - rMinor) * 0.55));
-            rings.push({ y: ySeat, rFn: () => Math.max(rMinor + 0.02, tipR - 0.02) });
-            rings.push({ y: ySeat - shoulderTaper * 0.25, rFn: () => rMinor });
-
-            const dMin = 0.04;
-            const dMax = Math.max(0.18, stud.studLength - 0.03);
-            for (let i = 0; i <= 44; i++) {
-              const u = i / 44;
-              const dist = dMin + u * (dMax - dMin);
-              const env = threadEnvelope(u);
-              rings.push({
-                y: ySeat - dist,
-                rFn: (phi) => rMid + stud.threadAmp * env * threadWave(dist / stud.threadPitch + phi / (Math.PI * 2))
-              });
-            }
-            rings.push({ y: ySeat - stud.studLength, rFn: () => Math.max(0.05, rMinor * 0.72) });
-            rings.push({ y: ySeat - stud.studLength - 0.02, rFn: () => Math.max(0.025, rMinor * 0.34) });
-            endY = ySeat - stud.studLength - 0.04;
+            endY = appendThreadedStudRings(rings, {
+              ySeat,
+              collarR,
+              tipR,
+              stud,
+              shoulderGap: (rMinor) => Math.min(0.18, Math.max(0.06, (tipR - rMinor) * 0.55)) * 0.25
+            });
 
             const domeGeo = createSculptedRevolutionGeometry(yTop, rings, endY, 64);
             const domeMesh = addPart(domeGeo, { partGroup: 'main', material: filamentMaterial });
