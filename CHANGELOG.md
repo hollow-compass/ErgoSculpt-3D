@@ -4,6 +4,27 @@ Toutes les évolutions notables d'**ErgoSculpt 3D** sont documentées dans ce fi
 
 ---
 
+## [3.5.7] — 2026-11-29 — Entretien : code mort retiré, outillage Node 26 (aucun changement visible)
+
+### Interne
+- **14 imports jamais utilisés** retirés (`src/app.js` 9, `src/geometry/variants.js` 4, `src/export/zip-pipeline.js` 1). Aucun changement de comportement.
+- Accumulation des bornes de triangles portée par une **seule fonction** (`src/export/units.js` : `makeBounds`, `addTriTo`) ; `collectRoleTriangles` l'utilise au lieu de recopier la boucle min/max.
+- Slug de zone des archives `.3MF` / `.ZIP` extrait en `zoneNameSlug()` : nom **français** conservé, distinct de `fileSlug()` qui traduit via `t()` — les fusionner renommerait les fichiers exportés.
+- Jeu de plateau 10 mm pris dans `DEFAULT_UNIT_GAP_MM` (`src/export/plate.js`) au lieu d'être recopié aux deux appels.
+
+### Outillage
+- `release-check` lit aussi le résumé de tests du lanceur `spec` (`ℹ pass N`, Node 26) en plus du TAP (`# pass N`) : la suite n'est plus comptée en échec sur Node récent.
+- `engines.node` = `>=26 <27` ; `@fontsource/inter` déclaré `^5.3.0` (déjà installé, `package-lock.json` réaligné).
+- Empreintes de `tests/variant-smoke.test.js` recalées sous **Node 26.13.1** (3 sur 12 : `neck/self`, `shoulders/self`, `lumbar/partner`) — V8 recalcule `Math.sin`/`Math.cos` et le hachage porte sur les tampons float32 bruts. L'écart se reproduit à l'identique sur un dépôt propre au commit `6171ac1` : **pas une régression géométrique**.
+
+### Vérifications
+- Tests : **104/104** (Node 26.13.1).
+- Équivalence de la déduplication : **24 combinaisons zone × mode × assemblage**, **1 512 640 triangles** comparés sommet par sommet (`Object.is`) et bornes identiques.
+- `release-check --release --web --i18n --strict` : **28/28** ; `audit-final` : 0 erreur / 0 avertissement.
+- **Aucun changement** de géométrie, d'export, de licence ni d'interface.
+
+---
+
 ## [3.5.6] — 2026-11-29 — Intérieur : export sorti d'app.js (aucun changement visible)
 
 ### Interne

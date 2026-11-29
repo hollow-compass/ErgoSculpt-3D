@@ -1,6 +1,6 @@
 # État de session et reprise — ErgoSculpt 3D
 
-**Dernière mise à jour :** 29 novembre 2026 — **version 3.5.6**, tag annoté `v3.5.6`,
+**Dernière mise à jour :** 29 novembre 2026 — **version 3.5.7**, tag annoté `v3.5.7`,
 arbre propre.
 
 Ce fichier est le point de reprise : il résume l'état livré, les décisions prises et ce
@@ -14,19 +14,30 @@ incidents et le retour arrière, [`runbook.md`](./runbook.md).
 
 | Élément | Valeur |
 | --- | --- |
-| Version | **3.5.6** (lockstep : package.json, lock, changelog.js, CHANGELOG, app/index.html, README, notes) |
-| Exe | `release/ErgoSculpt-3D-v3.5.6-Portable.exe` — 109,9 Mo |
-| SHA-256 | `ee4c58b84258112d8a358d67f5e7d19fbf3b515d2fa0001b38cbcdac78bb65a3` |
-| Tag | `v3.5.6` (annoté) — 26 tags, `v2.6.0` → `v3.5.6` |
+| Version | **3.5.7** (lockstep : package.json, lock, changelog.js, CHANGELOG, app/index.html, README, notes) |
+| Exe | `release/ErgoSculpt-3D-v3.5.7-Portable.exe` — 109,9 Mo |
+| SHA-256 | `5c681cf8ed0413bb0aa758c9f48ab5912566ff3265725f76802a4c43b599bbe8` |
+| Tag | `v3.5.7` (annoté) — 27 tags, `v2.6.0` → `v3.5.7` |
 | Tests | `node --test` — **104/104** |
 | Contrôles | `release-check --release --web --i18n --strict` — **28/28** (27 hors tests) |
-| Audit | `docs/audit-final-3.5.6.md` — **0 erreur / 0 avertissement** |
+| Audit | `docs/audit-final-3.5.7.md` — **0 erreur / 0 avertissement** |
 | Bundle web | `dist/` 1,19 Mo, 16 fichiers : `/` présentation (20 Ko CSS), `/app/` application ; CSP stricte validée |
 | Dépôt | local, branche `main`, **aucun remote**, arbre propre |
 
 ---
 
 ## 2. Ce qui a été fait récemment
+
+### v3.5.7 — Entretien : code mort retiré, outillage Node 26 (aucun changement visible)
+- **14 imports jamais utilisés** retirés (`app.js`, `geometry/variants.js`, `export/zip-pipeline.js`) ;
+  bornes de triangles accumulées par `makeBounds()`/`addTriTo()` (`src/export/units.js`) au lieu
+  d'une boucle recopiée ; slug de zone des archives nommé (`zoneNameSlug`, distinct de `fileSlug()`
+  qui traduit) ; jeu de plateau pris dans `DEFAULT_UNIT_GAP_MM`.
+- **Équivalence vérifiée** : 24 combinaisons zone × mode × assemblage, **1 512 640 triangles**
+  comparés sommet par sommet et bornes identiques. **104 tests** au vert.
+- **Outillage** : `release-check` lit aussi le résumé du lanceur `spec` (Node 26) ; `engines.node`
+  = `>=26 <27` ; **3 empreintes recalées** après la montée V8 (écart reproduit sur un dépôt propre
+  au commit `6171ac1` : pas une régression géométrique).
 
 ### v3.5.6 — Le pipeline d'export sort de `app.js` (aucun changement visible)
 - Collecte des pièces → `src/export/units.js`, contrôle de maillage → `validation.js`,

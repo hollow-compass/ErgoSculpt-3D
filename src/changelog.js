@@ -4,6 +4,38 @@ export const APP_VERSION = pkg.version;
 
 export const CHANGELOG = [
   {
+    version: '3.5.7',
+    date: '29 novembre 2026',
+    title: 'Entretien : code mort retiré, outillage Node 26',
+    sections: [
+      {
+        heading: 'Rien ne change pour vous',
+        items: [
+          'Version d\'entretien : **aucune cote, aucun maillage, aucun fichier exporté ni libellé** ne change — la déduplication des bornes de triangles est vérifiée sur **24 combinaisons zone × mode × assemblage, 1 512 640 triangles** identiques sommet par sommet.',
+        ],
+      },
+      {
+        heading: 'Interne',
+        items: [
+          '14 imports jamais utilisés retirés (`app.js`, `geometry/variants.js`, `export/zip-pipeline.js`).',
+          'Les bornes de triangles sont accumulées par une seule fonction (`export/units.js`) ; le slug de zone des archives est nommé (`zoneNameSlug`), distinct de `fileSlug()` qui traduit.',
+          'Jeu de plateau 10 mm pris dans `DEFAULT_UNIT_GAP_MM` au lieu d\'être recopié.',
+        ],
+      },
+      {
+        heading: 'Outillage',
+        items: [
+          '`release-check` lit aussi le résumé de tests du lanceur `spec` (Node 26) ; `engines.node` = `>=26 <27`.',
+          'Empreintes des 12 variantes recalées sous **Node 26.13.1** (3 sur 12) : V8 recalcule `Math.sin`/`Math.cos`, et l\'écart se reproduit sur un dépôt propre au commit précédent — ce n\'est pas une régression géométrique.',
+        ],
+      },
+      {
+        heading: 'Tests',
+        items: ['**104** tests au vert.'],
+      },
+    ],
+  },
+  {
     version: '3.5.6',
     date: '29 novembre 2026',
     title: 'Intérieur : export sorti d\'app.js',

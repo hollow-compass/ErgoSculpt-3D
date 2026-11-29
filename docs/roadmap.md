@@ -1,6 +1,6 @@
 # Roadmap Produit & Cadre Réglementaire — ErgoSculpt 3D
 
-Ce document suit les évolutions d'**ErgoSculpt 3D** jusqu'à la version **v3.5.6**, dans le respect du positionnement bien-être et des précautions de fabrication.
+Ce document suit les évolutions d'**ErgoSculpt 3D** jusqu'à la version **v3.5.7**, dans le respect du positionnement bien-être et des précautions de fabrication.
 
 > File d'attente opérationnelle, priorités et conditions de démarrage :
 > [`docs/backlog.md`](./backlog.md).
@@ -315,7 +315,7 @@ fragment (titre et phrase), ce qui conserve gras, couleurs et `<code>`.
 
 ---
 
-## 10. Matière, dépendances et publication web (v3.2.0 → v3.5.6) ✅
+## 10. Matière, dépendances et publication web (v3.2.0 → v3.5.7) ✅
 
 > Détail par version : [`CHANGELOG.md`](../CHANGELOG.md) et [`RELEASE_NOTES.md`](../RELEASE_NOTES.md).
 > Points ouverts correspondants : [`backlog.md`](./backlog.md) (B3, B10, B27, B29).
@@ -375,7 +375,18 @@ fragment (titre et phrase), ce qui conserve gras, couleurs et `<code>`.
 - [x] Builders purs : plus aucune lecture de `state` / `document` / `window` dans la géométrie.
 - [ ] Reste de B32 : pipeline d'export → `src/export/pipeline.js` (voir `docs/plan-b32.md` §3).
 
-### 10.11 Reste ouvert- [ ] Recette LAN réelle sur TrueNAS (B3) ; domaine, TLS, mentions légales et RGPD (B6–B9).
+### 10.11 Intérieur : pipeline d'export sorti de `app.js` (v3.5.6)
+- [x] Collecte des pièces → `src/export/units.js`, contrôle de maillage → `validation.js`, assembleurs `.3MF` → `pipeline.js` et `.ZIP` des `.STL` séparés → `zip-pipeline.js` ; `app.js` 3 535 → **3 231** lignes. **B32 clos** (voir `docs/plan-b32.md`).
+- [x] Seul le déclenchement du téléchargement reste dans l'application ; aucun contenu de fichier n'y est plus construit.
+- [x] **24 digestes d'unités**, **6 archives `.3MF`** et **4 archives `.ZIP`** comparés avant/après : identiques au bit près. Tests 104/104.
+
+### 10.12 Entretien : code mort et outillage Node 26 (v3.5.7)
+- [x] **14 imports jamais utilisés** retirés (`app.js`, `geometry/variants.js`, `export/zip-pipeline.js`) ; accumulation des bornes de triangles portée par `makeBounds()`/`addTriTo()` (`export/units.js`) au lieu d'une boucle recopiée — **1 512 640 triangles** identiques sur 24 combinaisons.
+- [x] Slug de zone des archives nommé (`zoneNameSlug`), volontairement distinct de `fileSlug()` qui traduit ; jeu de plateau pris dans `DEFAULT_UNIT_GAP_MM`.
+- [x] Outillage : `release-check` lit le résumé du lanceur `spec` (Node 26) en plus du TAP ; `engines.node` = `>=26 <27` ; **3 empreintes recalées** après la montée V8, écart reproduit sur un dépôt propre au commit précédent.
+
+### 10.13 Reste ouvert
+- [ ] Recette LAN réelle sur TrueNAS (B3) ; domaine, TLS, mentions légales et RGPD (B6–B9).
 - [ ] Hébergement de l'exécutable (B29), puis build Linux.
 - [ ] Firefox bureau et Safari (B10).
 - [x] Lighthouse performance mesuré le 29/11 (Lighthouse 12.8, Edge headless, mobile simulé) : présentation **99**, application **64** (LCP 3,7 s, CLS 0,33) — à revérifier après mise en ligne.

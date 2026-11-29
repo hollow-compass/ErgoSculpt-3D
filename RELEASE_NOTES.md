@@ -7,6 +7,24 @@ antérieures à la version 1.8.1 n'ont pas de notes séparées : voir le
 Ce fichier est mis à jour à chaque version : la nouvelle section est ajoutée en tête,
 juste après ce préambule.
 
+## v3.5.7 — 29 novembre 2026
+
+**Distribution :** application Windows portable x64 + bundle web statique.
+
+Version d'entretien : **rien ne change pour vous**. C'est vérifié par comparaison de maillages, pas supposé.
+
+### Ce qui a été fait
+
+- **Nettoyage interne** : 14 imports jamais utilisés retirés, une seule fonction pour accumuler les bornes de triangles (au lieu d'une boucle recopiée), slug de zone des archives nommé, jeu de plateau pris dans sa constante. Aucune cote, aucun maillage, aucun fichier exporté ni libellé ne bouge.
+- **Outillage aligné sur Node 26** : `engines.node` déclaré, `release-check` lit le résumé du nouveau lanceur de tests, et **3 empreintes de tests recalées** après la montée de moteur (V8 recalcule `Math.sin`/`Math.cos`). L'écart a été reproduit sur un dépôt propre au commit précédent : ce n'était pas une régression de géométrie.
+
+### Comment c'est vérifié
+
+- **24 combinaisons** zone × mode × assemblage, **1 512 640 triangles** comparés sommet par sommet avant et après la déduplication : identiques, bornes identiques.
+- **104 tests** au vert ; `release-check --release --web --i18n --strict` **28/28** ; `audit-final` 0 erreur.
+
+---
+
 ## v3.5.6 — 29 novembre 2026
 
 **Distribution :** application Windows portable x64 + bundle web statique.
