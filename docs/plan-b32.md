@@ -1,7 +1,7 @@
 # Plan B32 — découpage résiduel de `src/app.js`
 
-**État au 29 novembre 2026 (3.5.4).** Trois étapes sur cinq sont faites ; il reste les deux
-plus grosses. Les lignes citées bougent : `codemap.md` les re-localise, et
+**État au 29 novembre 2026 (après 3.5.4).** Quatre étapes sur cinq sont faites ; il reste
+le pipeline d'export. Les lignes citées bougent : `codemap.md` les re-localise, et
 `node scripts/generate-codemap.cjs` doit tourner après chaque déplacement de symbole.
 
 ---
@@ -15,67 +15,41 @@ plus grosses. Les lignes citées bougent : `codemap.md` les re-localise, et
 | Profils de pièces | `src/geometry/profiles.js` (250 l.) | empreintes inchangées, auto-intersection OK |
 | Filetage mâle | `appendThreadedStudRings()` (`src/geometry/threads.js`) | empreintes inchangées |
 | Pose plateau de l'aperçu | `packUnitsOnPlate()` + `tests/plate-preview.test.js` | chevauchement nul, largeur utile |
+| **Variantes (12)** | **`src/geometry/variants.js`** | 127 empreintes identiques (12 combos × assemblage × intensité × échelle, + empreintes + éclaté) |
 
-`src/app.js` : 4 920 → **4 659** lignes. Suite : **101 tests**.
+`src/app.js` : 4 920 → **3 535** lignes. Suite : **101 tests**.
 
 ---
 
-## 2. Étape 3 — les 12 variantes → `src/geometry/variants.js`
+## 2. Étape 3 — les 12 variantes → `src/geometry/variants.js` ✅
 
-**Cible.** `rebuild3DModel()` occupe `src/app.js:1316-2700` (1 386 lignes), dont
-**~1 250 lignes de branches** :
+**Fait.** `rebuild3DModel()` occupait `src/app.js:1316-2700` (1 386 lignes) ; il n'en garde
+que l'aiguillage (~40 lignes) et l'épilogue commun. Les 12 builders vivent dans
+`src/geometry/variants.js` (≈ 1 500 lignes), indexés par `VARIANTS['zone/mode']`.
 
-| Branche | Ligne | Branche | Ligne |
-|---|---|---|---|
-| `neck/self` | 1383 | `foot/self` | 2055 |
-| `neck/partner` | 1502 | `foot/partner` | 2236 |
-| `shoulders/self` | 1586 | `forearm/self` | 2305 |
-| `shoulders/partner` | 1668 | `forearm/partner` | 2368 |
-| `lumbar/self` | 1758 | `legs/self` | 2437 |
-| `lumbar/partner` | 1910 | `legs/partner` | 2490 |
-
-**Contrat.** Chaque variante devient une fonction pure :
+**Contrat retenu** — `build(ctx)` :
 
 ```js
-build(ctx) // ctx = { zoneId, mode, intensityNorm, scaleFactor, isScrewed,
-           //         splitKind, threadClearance, padPockets,
-           //         addPart, materials: { rigid, tpu }, helpers: { addPlanarPart } }
-           // → rien : la fonction remplit le groupe via ctx.addPart
+ctx = {
+  pose,                    // { printQuaternion, halfAPrintQuaternion, halfBPrintQuaternion, splitExplodeAxis }
+  materials: { rigid, tpu },
+  addPart, addMesh,        // pose d'une pièce / ajout brut au groupe
+  addPlanarPart,           // outil plan à moitiés + goupilles (reste dans app.js)
+  createScrewedTpuCapMesh, getThreadSpecs,
+  quaternions,             // qIdentity, qFlatBack, qFlatFront, qUpsideDown, qUprightPosX/NegX
+  intensityNorm, scaleFactor, tipRadius,
+  isScrewed, splitKind, isSplitLong, isSplitTrans,
+  explodedView, padPockets, scalePercent, threadClearance // options d'état, suffixées *Option
+}
 ```
 
-**Invariants à ne pas casser**
+**Vérification réelle** : 127 empreintes relevées **avant** et **après** le déplacement
+(12 combinaisons × 2 assemblages × 3 intensités × 3 échelles, plus empreintes antidérapantes
+et vue éclatée) — **0 différence**. C'est cette grille, et pas seulement les 12 empreintes du
+test, qui couvre les chemins d'options.
 
-1. `src/geometry/*` reste sans `state`, `document`, `window` — le contexte est explicite.
-2. `enforceAssemblyMode()` et `getEffectiveSplitKind()` restent dans `app.js` : ce sont des
-   règles produit, pas de la géométrie (`tests/neck.test.js` les verrouille).
-3. `addPlanarPart` (fermeture sur `toolGroup` et les quaternions d'impression) reste dans
-   `app.js` et passe par `ctx.helpers` — ne pas le dupliquer dans `variants.js`.
-4. L'ordre d'ajout des maillages dans `toolGroup` est **observable** (empreintes) : conserver
-   l'ordre exact de construction de chaque branche.
-
-**Ordre de travail conseillé** — deux commits, du plus simple au plus entrelacé :
-
-1. les 6 variantes courtes (≤ 90 lignes : `neck/partner`, `shoulders/self`, `lumbar/partner`,
-   `foot/partner`, `forearm/{self,partner}`, `legs/{self,partner}`) ;
-2. les grosses (`neck/self` à semelle + empreintes, `shoulders/partner`, `lumbar/self`,
-   `foot/self`).
-
-**Acceptation, par commit**
-
-```bash
-node --test              # 101/101, 12 empreintes identiques
-node scripts/generate-codemap.cjs
-node scripts/release-check.cjs
-```
-
-Toute empreinte qui bouge sans raison géométrique = erreur de transcription : annuler, ne pas
-régénérer les empreintes.
-
-**Piège.** L'ordre `printQuaternion` / `halfAPrintQuaternion` / `splitExplodeAxis` est posé
-par la branche et consommé par l'épilogue commun (pose plateau, éclaté, export) : ces
-affectations doivent rester visibles dans l'aiguillage, pas enfouies dans les builders.
-
-**Gain attendu.** `app.js` ≈ **3 300 lignes** (−29 %), `variants.js` ≈ 1 300.
+**Reste à ne pas rater pour la suite** : `enforceAssemblyMode()` et `getEffectiveSplitKind()`
+sont restés dans `app.js`, et l'ordre d'ajout dans `toolGroup` est inchangé.
 
 ---
 

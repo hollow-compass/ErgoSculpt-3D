@@ -22,7 +22,8 @@ src/app.js            état, thème, sécurité, scène Three.js, rebuild3DModel
 src/changelog.js      historique affiché dans l'application (titres traduits)
 src/data/zones.js     catalogue 6 zones × 2 modes (titres, instructions, cotes)
 src/geometry/*        géométrie pure : tubes, coques, filetages, goupilles, noyaux,
-                      profils de demi-pièces (profiles.js : peanut, rouleau plantaire)
+                      profils de demi-pièces (profiles.js) et les 12 variantes
+                      zone × mode (variants.js, sorties de app.js)
 src/export/*          validation de maillage, plateau (packing 2D), STL, 3MF, ZIP,
                       auto-intersection
 src/license/models.js licence des modèles exportés (CC BY-NC-SA 4.0, 4 langues) :

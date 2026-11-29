@@ -98,6 +98,21 @@
       "appendDomeCollarRings",
       "appendDomeTipRings"
     ],
+    "src/geometry/variants.js": [
+      "neckSelf",
+      "neckPartner",
+      "shouldersSelf",
+      "shouldersPartner",
+      "lumbarSelf",
+      "lumbarPartner",
+      "footSelf",
+      "footPartner",
+      "forearmSelf",
+      "forearmPartner",
+      "legsSelf",
+      "legsPartner",
+      "VARIANTS"
+    ],
     "src/geometry/mesh-builders.js": [
       "ensureOutwardWinding",
       "buildClosedRingMeshGeometry",
@@ -156,6 +171,21 @@
       "appendDomeConeRings": "Cône de raccord tri-lobe vers la collerette.",
       "appendDomeCollarRings": "Bagues de collerette en bas de cône.",
       "appendDomeTipRings": "Extrémité : tige filetée vissée ou cône de pointe imprimable."
+    },
+    "src/geometry/variants.js": {
+      "VARIANTS": "Table zone/mode → builder ; remplit le groupe d’outils via ctx.addPart/addMesh.",
+      "neckSelf": "Berceau sous-occipital autonome (semelle plate, empreintes optionnelles, TPU obligatoire).",
+      "neckPartner": "Coussin cervical pour un proche (fourche, 2 moitiés).",
+      "shouldersSelf": "Canne de levier scapulaire J-Hook (arc, pointe, 2 moitiés).",
+      "shouldersPartner": "Dôme thumb-saver tri-lobe (moitié sphérique + couronne, ou pièce inversée).",
+      "lumbarSelf": "Double rouleau peanut déchargé (noyau rigide + lobes TPU).",
+      "lumbarPartner": "Rouleau lombaire à manche (2 moitiés, goupilles).",
+      "footSelf": "Double rouleau plantaire (noyau + manchon TPU taraudé).",
+      "footPartner": "Rouleau plantaire à poignée (2 moitiés ou outil à manche).",
+      "forearmSelf": "Rouleau d’avant-bras (moitiés transversales).",
+      "forearmPartner": "Selle de massage avant-bras (manche + collerettes).",
+      "legsSelf": "Rouleau de jambe (manche + têtes arrondies).",
+      "legsPartner": "Outil à double tête arrondie pour un proche."
     },
     "src/geometry/shells.js": {
       "createSculptedRevolutionGeometry": "Révolution générique (point polaire → anneaux).",
