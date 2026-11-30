@@ -107,8 +107,8 @@ Le build Vite a **deux entrées** : `index.html` (présentation, chunk `main-*`)
   `License Terms` et `Metadata/LICENSE.txt` dans le `.3MF`, en-tête de 80 octets
   du `.STL`. `src/license/models.js` est l'unique source : interface, exports et
   documentation lisent le même texte, en quatre langues. Le code de l'application
-  est sous licence **freeware explicite** (`LICENSE`) : usage gratuit, exécutable
-  redistribuable à l'identique, code source non licencié.
+  est sous licence **MIT** (`LICENSE`) : usage, modification et redistribution autorisés,
+  avec conservation de la mention de copyright et du texte de la licence.
 - **Nuque / auto-massage** : seul modèle **sans option monobloc**. `isScrewOnlyModel()`
   (`src/data/zones.js`) force les embouts TPU vissés, `enforceAssemblyMode()`
   (`src/app.js`) verrouille aussi un réglage persisté. Ne pas réintroduire le monobloc :
