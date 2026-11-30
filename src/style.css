@@ -211,6 +211,23 @@ html.dark :is([class^="bg-brand-"], [class*=" bg-brand-"], [class^="dark:bg-bran
 html:not(.dark) :is([class^="text-brand-"], [class*=" text-brand-"], [class^="dark:text-brand-"], [class*=" dark:text-brand-"]) {
   color: #46515b;
 }
+
+/* Remplissages qui portent du texte clair : ils restent sombres dans les deux thèmes. */
+html:not(.dark) :is([class^="bg-brand-600"], [class*=" bg-brand-600"]) {
+  background-color: #4d5862;
+}
+
+html:not(.dark) :is([class^="bg-brand-900"], [class*=" bg-brand-900"]) {
+  background-color: #2f373d;
+}
+
+html.dark :is([class^="bg-brand-600"], [class*=" bg-brand-600"]) {
+  background-color: #5a6570;
+}
+
+html:not(.dark) :is([class^="hover:bg-brand-500"], [class*=" hover:bg-brand-500"]):hover {
+  background-color: #5a6570;
+}
 html.dark :is([class^="text-brand-"], [class*=" text-brand-"], [class^="dark:text-brand-"], [class*=" dark:text-brand-"]) {
   color: #c1c8ce;
 }
@@ -425,8 +442,13 @@ html.dark #zone-grid > button[data-action="selectZone"][class~="dark:bg-brand-90
   color: #515c65;
 }
 
-.studio-config-col #usage-guide p:first-child {
+html:not(.dark) .studio-config-col #usage-guide p:first-child {
   color: #59636c;
+}
+
+html:not(.dark) .studio-confirm-stack [class*="bg-slate-900"] .text-brand-300,
+html:not(.dark) .studio-confirm-stack [class*="bg-slate-900"] .text-brand-400 {
+  color: #c7cfd5;
 }
 
 .dark .studio-config-col #usage-guide {
@@ -1075,4 +1097,41 @@ html.dark #zone-grid > button[data-action="selectZone"][class~="dark:bg-brand-90
     scroll-behavior: auto !important;
     transition-duration: 0.01ms !important;
   }
+}
+
+/* Contraste (audit jour/nuit) : textes secondaires et pastilles sous le seuil 4,5:1. */
+#model-subtitle {
+  color: #55606b;
+}
+
+.dark #model-subtitle {
+  color: #aab2b9;
+}
+
+#assembly-mode-badge {
+  color: #9e3f27;
+}
+
+.dark #assembly-mode-badge {
+  color: #f0a68f;
+}
+
+#view-concept .bg-amber-600 {
+  background-color: #a85600;
+}
+
+#changelog-modal h5 {
+  color: #55606b;
+}
+
+.dark #changelog-modal h5 {
+  color: #c3ccd3;
+}
+
+#changelog-modal .text-slate-500 {
+  color: #4f5b66;
+}
+
+.dark #changelog-modal .text-slate-500 {
+  color: #aab4bc;
 }
