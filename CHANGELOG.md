@@ -4,6 +4,17 @@ Toutes les évolutions notables d'**ErgoSculpt 3D** sont documentées dans ce fi
 
 ---
 
+## [3.7.1] — 2026-11-30 — Jambes : Monobloc en premier, poignée auto-portante
+
+### Changé
+- Points d'appui du modèle jambes : **« Monobloc (rigide) » en premier et par défaut**, **« TPU souple » en second**, comme les autres zones.
+
+### Corrigé
+- Pied de poignée : le disque en surplomb au-dessus de la traverse (r 0,55 → 0,98) est remplacé par un **cône à 42°**. Le cadre s'imprime sans support ; les zones bleues du slicer sur les bras sont du **remplissage de surplomb interne**, pas du support.
+
+### Vérifications
+- **100 tests** ; `release-check --web --i18n --strict` ; fumée Electron.
+
 ## [3.7.0] — 2026-11-30 — Modèles et options : retrait du pré-slicer
 
 ### Retiré

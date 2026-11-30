@@ -7,6 +7,21 @@ antérieures à la version 1.8.1 n'ont pas de notes séparées : voir le
 Ce fichier est mis à jour à chaque version : la nouvelle section est ajoutée en tête,
 juste après ce préambule.
 
+## v3.7.1 — 30 novembre 2026
+
+**Distribution :** application Windows portable x64 + bundle web statique.
+
+Deux ajustements sur le modèle jambes.
+
+### Ce qui change
+
+- **Points d'appui** : « Monobloc (rigide) » passe en premier et par défaut, « TPU souple » en second, comme les autres zones.
+- **Pied de poignée** : le disque en surplomb au-dessus de la traverse est remplacé par un cône à 42°. Le cadre s'imprime sans support. Les zones bleues que le slicer montre sur les bras sont du **remplissage de surplomb interne**, pas du support externe.
+
+### Comment c'est vérifié
+
+- **100 tests** au vert ; `release-check --web --i18n --strict` et fumée Electron.
+
 ## v3.7.0 — 30 novembre 2026
 
 **Distribution :** application Windows portable x64 + bundle web statique.

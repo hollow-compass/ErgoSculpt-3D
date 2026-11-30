@@ -1,6 +1,6 @@
 # État de session et reprise — ErgoSculpt 3D
 
-**Dernière mise à jour :** 30 novembre 2026 — **version 3.7.0**, tag annoté `v3.7.0`,
+**Dernière mise à jour :** 30 novembre 2026 — **version 3.7.1**, tag annoté `v3.7.1`,
 arbre propre.
 
 Ce fichier est le point de reprise : il résume l'état livré, les décisions prises et ce
@@ -14,20 +14,27 @@ incidents et le retour arrière, [`runbook.md`](./runbook.md).
 
 | Élément | Valeur |
 | --- | --- |
-| Version | **3.7.0** (lockstep : package.json, lock, changelog.js, CHANGELOG, app/index.html, README, notes) |
+| Version | **3.7.1** (lockstep : package.json, lock, changelog.js, CHANGELOG, app/index.html, README, notes) |
 | Licence du code | **MIT** (`LICENSE`, titulaire « Portfolio Dev ») — bascule postérieure à la 3.5.9, pas encore reprise dans les notes de version |
-| Exe | `release/ErgoSculpt-3D-v3.7.0-Portable.exe` — 109,9 Mo |
-| SHA-256 | `f436d15db6ccb7804b60290de8df1356909efb423072ddff38c459ecea71293c` |
-| Tag | `v3.7.0` (annoté) — 33 tags, `v2.6.0` → `v3.7.0` |
+| Exe | `release/ErgoSculpt-3D-v3.7.1-Portable.exe` — 109,9 Mo |
+| SHA-256 | `6e857c41021ef990efe9af1a423609b4d274964eaf3a4dd5102831fe6a55ec44` |
+| Tag | `v3.7.1` (annoté) — 34 tags, `v2.6.0` → `v3.7.1` |
 | Tests | `node --test` - **100/100** |
 | Contrôles | `release-check --release --web --i18n --strict` — **29/29** (28 hors tests) + **fumée du bundle** |
-| Audit | `docs/audit-final-3.7.0.md` — **0 erreur / 0 avertissement** |
+| Audit | `docs/audit-final-3.7.1.md` — à générer après le tag |
 | Bundle web | `dist/` 1,21 Mo, 16 fichiers : `/` présentation, `/app/` application ; CSP stricte validée |
 | Dépôt | local, branche `main`, **aucun remote**, arbre propre |
 
 ---
 
 ## 2. Ce qui a été fait récemment
+
+### v3.7.1 — Jambes : Monobloc en premier, poignée auto-portante
+- **Points d'appui** : « Monobloc (rigide) » en premier et par défaut, « TPU souple » en second, comme les autres zones.
+- **Pied de poignée** : le disque en surplomb au-dessus de la traverse (r 0,55 → 0,98)
+  est remplacé par un cône à 42°. Le cadre s'imprime sans support ; les zones bleues
+  du slicer sur les bras sont du **remplissage de surplomb interne**, pas du support.
+- **Vérifications** : 100 tests, `release-check --web --i18n --strict`, fumée Electron.
 
 ### v3.7.0 — Modèles et options : retrait du pré-slicer
 - **Retiré** : taille du plateau, contrôle de débordement, rapport et badge d'alerte,
@@ -256,7 +263,7 @@ incidents et le retour arrière, [`runbook.md`](./runbook.md).
 ## 4. Ce qui reste ouvert
 
 ### P0 — actionnable tout de suite
-- **Recette jambes 3.7.0** : imprimer le kit B (TPU et rigide), vérifier le jeu du tambour sur l'axe Ø 12 et **l'absence de contact entre le tambour et les bras du cadre** (bras/paliers à ±3,78) ; si les roulements sont activés, contrôler la mise en place des 6901 (chambrage Ø 23,9 × 6,2 mm) et le jeu axial.
+- **Recette jambes 3.7.1** : imprimer le kit B (Monobloc par défaut, puis TPU), vérifier le jeu du tambour sur l'axe Ø 12 et **l'absence de contact entre le tambour et les bras du cadre** ; contrôler que le pied de poignée (cône 42°) s'imprime sans support ; si les roulements sont activés, contrôler la mise en place des 6901 et le jeu axial.
 - **Retest nuque 3.5.3** (TPU + surface lisse) : **bloqué**, aucun filament TPU en stock ; prévoir un échantillon avant toute session de 1–2 min.
 - **Recette manuelle** : [`recette-manuelle-3.5.4.md`](./recette-manuelle-3.5.4.md) — navigateur vérifié le 29/11 (12 variantes, verrou nuque, pose plateau 220 mm, exports vissés) ; restent le repli WebGL en navigateur de bureau, l'impression, le slicer, le LAN et Lighthouse hébergé.
 - **Recette LAN TrueNAS** : déployer, vérifier console, exports, licence, langues, en-têtes.

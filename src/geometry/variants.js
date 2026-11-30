@@ -1466,16 +1466,23 @@ function addLegDrum(ctx, { x = 0, y = 0, z = 0, axis = 'x', outerR = 1.72, conta
   return mesh;
 }
 
-/** Poignée pistolet B : Ø 34 mm, 100 mm, quatre gorges. */
+/** Poignée pistolet B : Ø 34 mm, 100 mm, quatre gorges, pied conique auto-portant. */
 function legGripRadius(y) {
-  let r = 0.94;
-  r += 0.10 * Math.exp(-Math.pow((y - 0.12) / 0.12, 2));
+  // Pied en cône à ~42° depuis la traverse (r 0,55) : plus de disque en surplomb
+  // au-dessus de la traverse, donc imprimable sans support.
+  const baseTop = 0.43;
+  const baseR = 0.55;
+  const bodyR = 0.94;
+  if (y < baseTop) {
+    return baseR + (bodyR - baseR) * (y / baseTop);
+  }
+  let r = bodyR;
   for (const gy of [1.05, 1.95, 2.85, 3.75]) {
     r -= 0.075 * Math.exp(-Math.pow((y - gy) / 0.11, 2));
   }
   if (y > 4.7) {
     const t = Math.min(1, (y - 4.7) / 0.86);
-    r = Math.max(0.1, 0.94 * Math.cos(t * Math.PI * 0.5));
+    r = Math.max(0.1, bodyR * Math.cos(t * Math.PI * 0.5));
   }
   return r;
 }

@@ -36,9 +36,9 @@ const EXPECTED = {
   'foot/partner': 'f77acf5f53bf0ca6',
   'forearm/self': 'e96b9862313f6be3',
   'forearm/partner': 'a7bf7c4da2cb8a04',
-  'legs/self/tpu': 'ecb30ea3daf1eb89',
-  'legs/self/rigid': '177b963113be1491',
-  'legs/self/rigid/bearings': '4586aad2da03a3e7',
+  'legs/self/tpu': 'bd9e8b058c0f024c',
+  'legs/self/rigid': '88fa9196639525ee',
+  'legs/self/rigid/bearings': 'df7b38d1af8762eb',
   'legs/partner': '3a356f6ec2e03a38',
 };
 

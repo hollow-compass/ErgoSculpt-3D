@@ -1,6 +1,6 @@
 # Roadmap Produit & Cadre Réglementaire — ErgoSculpt 3D
 
-Ce document suit les évolutions d'**ErgoSculpt 3D** jusqu'à la version **v3.7.0**, dans le respect du positionnement bien-être et des précautions de fabrication.
+Ce document suit les évolutions d'**ErgoSculpt 3D** jusqu'à la version **v3.7.1**, dans le respect du positionnement bien-être et des précautions de fabrication.
 
 > File d'attente opérationnelle, priorités et conditions de démarrage :
 > [`docs/backlog.md`](./backlog.md).
@@ -230,7 +230,7 @@ Aucune méthode fiable ni cadre de confidentialité : abandonné, conservé ici 
 - [x] Runbook d'incident et procédure de rollback écrits ([`runbook.md`](./runbook.md)).
 
 ### 7.6 Livrable
-- [x] `scripts/audit-final.cjs` → `docs/audit-final-<version>.md` : dernier rapport **v3.7.0**, 0 erreur, 0 avertissement.
+- [x] `scripts/audit-final.cjs` → `docs/audit-final-<version>.md` : dernier rapport **v3.7.1**, 0 erreur, 0 avertissement.
 
 ---
 
@@ -416,7 +416,12 @@ fragment (titre et phrase), ce qui conserve gras, couleurs et `<code>`.
 - [x] Corrigé : jambes / poignée pistolet — bras du cadre écartés à ±3,78, axe allongé ; le tambour ne traverse plus le cadre.
 - [x] Vérifications : 100 tests, `release-check --web --i18n --strict`, fumée Electron, audit.
 
-### 10.19 Reste ouvert
+### 10.19 Jambes : Monobloc en premier, poignée auto-portante (v3.7.1)
+- [x] Points d'appui : « Monobloc (rigide) » en premier et par défaut, « TPU souple » en second.
+- [x] Pied de poignée : cône à 42° au-dessus de la traverse ; plus de disque en surplomb ; le cadre s'imprime sans support. Le bleu du slicer sur les bras est du remplissage de surplomb interne.
+- [x] Vérifications : 100 tests, `release-check --web --i18n --strict`, fumée Electron.
+
+### 10.20 Reste ouvert
 - [ ] Recette LAN réelle sur TrueNAS (B3) ; domaine, TLS, mentions légales et RGPD (B6–B9).
 - [ ] Hébergement de l'exécutable (B29), puis build Linux.
 - [ ] Firefox bureau et Safari (B10).

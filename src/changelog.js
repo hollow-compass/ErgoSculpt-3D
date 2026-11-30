@@ -4,6 +4,31 @@ export const APP_VERSION = pkg.version;
 
 export const CHANGELOG = [
   {
+    version: '3.7.1',
+    date: '30 novembre 2026',
+    title: 'Jambes : Monobloc en premier, poignée auto-portante',
+    sections: [
+      {
+        heading: 'Changé',
+        items: [
+          'Points d\'appui du modèle jambes : **« Monobloc (rigide) » en premier et par défaut**, **« TPU souple » en second**, comme les autres zones.',
+        ],
+      },
+      {
+        heading: 'Corrigé',
+        items: [
+          'Pied de poignée : le disque en surplomb au-dessus de la traverse (r 0,55 → 0,98) est remplacé par un **cône à 42°**. Le cadre s\'imprime sans support ; les zones bleues du slicer sur les bras sont du **remplissage de surplomb interne**, pas du support.',
+        ],
+      },
+      {
+        heading: 'Vérifications',
+        items: [
+          '**100 tests** ; `release-check --web --i18n --strict` et fumée Electron.',
+        ],
+      },
+    ],
+  },
+  {
     version: '3.7.0',
     date: '30 novembre 2026',
     title: 'Modèles et options : retrait du pré-slicer',

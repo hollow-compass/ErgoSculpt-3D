@@ -111,7 +111,7 @@ import { buildSeparatedZipArchive } from './export/zip-pipeline.js';
     const state = {
       zoneId: 'neck',
       mode: 'self', // 'self' | 'partner'
-      legsContact: 'tpu', // 'tpu' | 'rigid' — matière du tambour des jambes
+      legsContact: 'rigid', // 'tpu' | 'rigid' — matière du tambour des jambes
       legsBearings: false, // roulements 6901 dans le tambour rigide
       locale: 'fr', // langue de l'interface (fr | en | es | de)
       unitSystem: 'metric', // unités d'affichage (metric | imperial)

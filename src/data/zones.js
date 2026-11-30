@@ -145,12 +145,12 @@ export const ZONES = [
         icon: `<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 3h8l-1 7 3 11h-4l-2-7-2 7H6l3-11-1-7z"/>`,
         self: {
           title: 'Rouleau de Jambe à Poignée Pistolet',
-          subtitle: 'Une main • Tambour libre TPU ou rigide',
+          subtitle: 'Une main • Tambour libre rigide ou TPU',
           instructions: 'Tenez la poignée, posez le tambour sur la cuisse ou le mollet et faites-le rouler lentement. L\'autre main stabilise la jambe. Évitez les genoux et les os ; pression légère et progressive.',
           materials: ['PETG', 'TPU 95A'],
           infill: '35% Gyroïde',
           perimeters: 4,
-          supports: 'Kit multi-pièces : cadre, tambour, axe et capuchon debout, sans support',
+          supports: 'Kit multi-pièces : cadre à plat (poignée debout), tambour/axe/capuchon debout, sans support',
           baseWeight: 205,
           baseMinutes: 310
         },
