@@ -1329,14 +1329,17 @@ function addLegPistolFrame(ctx) {
       [
         new Vector3(-2.6, 0, side * 2.9),
         new Vector3(0.2, 0, side * 3.62),
-        new Vector3(3.2, 0, side * 3.78)
+        // Le bras s'arrête avant l'axe (0,344 d'alésage) : il vient en appui plan sur
+        // le palier au lieu de remplir son alésage.
+        new Vector3(2.74, 0, side * 3.78)
       ],
       {
         radiusFn: () => 0.55,
         tubularSegments: 36,
         radialSegments: 32,
         chamfer: 0.03,
-        flatBedY: -0.45
+        flatBedY: -0.45,
+        flatEndCap: true
       }
     );
     arm.userData.partGroup = 'main';
@@ -1344,7 +1347,7 @@ function addLegPistolFrame(ctx) {
 
     const sleeveGeo = buildLegHollowTubeGeometry({
       halfLen: 0.375,
-      outerR: 0.45,
+      outerR: 0.55,
       boreR: 0.344,
       radialSegments: 36,
       steps: 6,

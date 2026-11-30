@@ -36,7 +36,8 @@ export function createSculptedTube(points, opts = {}) {
     endStud = null,
     flatBaseY = null, // Optional vertical-standing flat bottom clipping at y = flatBaseY
     flatBedY = null, // When set (negative), flat print bed at y = flatBedY with vertical walls + 45° chamfers, axis kept in XZ
-    flatStartCap = false // When true, start end closes with a flat disc directly at P0 (zero buried overhang)
+    flatStartCap = false, // When true, start end closes with a flat disc directly at P0 (zero buried overhang)
+    flatEndCap = false // When true, end closes with a flush flat disc at P1 (butt joint, e.g. lug on a bushing)
   } = opts;
 
   const curve = new CatmullRomCurve3(points, false, 'centripetal', 0.5);
@@ -563,6 +564,26 @@ export function createSculptedTube(points, opts = {}) {
 
     pushStudRing(f1.P, f1.T, f1.S, f1.U, studLength, () => Math.max(0.04, rMinor * 0.72), usePlanarXY);
     pushStudRing(f1.P, f1.T, f1.S, f1.U, studLength + 0.018, () => Math.max(0.02, rMinor * 0.34), usePlanarXY);
+  } else if (flatEndCap) {
+    // Fond plat en bout : la pièce s'arrête net sur un plan perpendiculaire à l'axe.
+    // Utilisé pour aboutir en appui plan sur une autre pièce (patte contre un palier)
+    // sans calotte qui déborderait dans l'alésage.
+    endPole = f1.P.clone();
+    const bed = useFlatY ? flatBedY : flatBaseY;
+    if (bed !== null && endPole.y < bed) endPole.y = bed;
+    const innerR = Math.max(0.05, endBaseR * 0.45);
+    const ring = [];
+    for (let j = 0; j < effRadial; j++) {
+      const v = (j / effRadial) * Math.PI * 2;
+      const p = new Vector3(
+        f1.P.x + innerR * (Math.cos(v) * f1.S.x + Math.sin(v) * f1.U.x),
+        f1.P.y + innerR * (Math.cos(v) * f1.S.y + Math.sin(v) * f1.U.y),
+        f1.P.z + innerR * (Math.cos(v) * f1.S.z + Math.sin(v) * f1.U.z)
+      );
+      if (bed !== null && p.y < bed) p.y = bed;
+      ring.push(p);
+    }
+    rings.push(ring);
   } else if (isSplit) {
     const wL1 = Math.max(0.10, widthLeftFn ? widthLeftFn(1) : endBaseR);
     const wR1 = Math.max(0.10, widthRightFn ? widthRightFn(1) : endBaseR);
