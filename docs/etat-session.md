@@ -20,7 +20,7 @@ incidents et le retour arrière, [`runbook.md`](./runbook.md).
 | SHA-256 | `24d564879acf9d5c7403403a3e42954e608c7cd79854bc904ff9f5a8db975e48` |
 | Tag | `v3.5.9` (annoté) — 29 tags, `v2.6.0` → `v3.5.9` |
 | Tests | `node --test` — **104/104** |
-| Contrôles | `release-check --release --web --i18n --strict` — **28/28** (27 hors tests) + **fumée du bundle** |
+| Contrôles | `release-check --release --web --i18n --strict` — **29/29** (28 hors tests) + **fumée du bundle** |
 | Audit | `docs/audit-final-3.5.9.md` — **0 erreur / 0 avertissement** |
 | Bundle web | `dist/` 1,19 Mo, 16 fichiers : `/` présentation (20 Ko CSS), `/app/` application ; CSP stricte validée |
 | Dépôt | local, branche `main`, **aucun remote**, arbre propre |
@@ -233,8 +233,8 @@ incidents et le retour arrière, [`runbook.md`](./runbook.md).
 
 ### Dette technique
 - **Bascule MIT hors notes de version** : elle n'a pas de section dans `CHANGELOG.md`,
-  `src/changelog.js` ni `RELEASE_NOTES.md` (la dernière section, v3.5.9, décrit encore le
-  freeware) ; à consigner à la prochaine version.
+  `src/changelog.js` ni `RELEASE_NOTES.md` (la dernière mention de licence y est la
+  section v3.5.2, qui décrit encore le freeware) ; à consigner à la prochaine version.
 - ~~Migration `three` 0.128 → r18x~~ : faite (0.187) et livrée en 3.4.0.
 - Budget bundle : tree-shaking puis polices réduites (polices 118 Ko) ; total **1,19 Mo** avec la page de présentation, cible 800 Ko abandonnée.
 - Lighthouse : accessibilité / bonnes pratiques / SEO à 1,0. Performance mesurée le

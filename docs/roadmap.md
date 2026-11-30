@@ -225,12 +225,12 @@ Aucune méthode fiable ni cadre de confidentialité : abandonné, conservé ici 
 - [x] Lighthouse accessibilité **1,00**, bonnes pratiques **1,00**, SEO **1,00** (clair et sombre).
 - [x] Matrice Chromium **48 états** (4 langues × 6 zones × 2 modes), 0 erreur console ; Edge rend le modèle.
 - [ ] HSTS / TLS / SSL Labs A+ : dépend de l'hébergeur et du domaine.
-- [x] Lighthouse performance : mesuré le 29/11 (Lighthouse 12.8, Edge headless, mobile simulé) — présentation **99**, application **64** ; bundle à **1,18 Mo** en 3.5.x (three.js 0,187 + polices réduites), cible 800 Ko abandonnée.
+- [x] Lighthouse performance : mesuré le 29/11 (Lighthouse 12.8, Edge headless, mobile simulé) — présentation **99**, application **64** ; bundle à **1,19 Mo** en 3.5.x (three.js 0,187 + polices réduites), cible 800 Ko abandonnée.
 - [ ] Firefox bureau et Safari : Firefox headless sans WebGL, Safari non testable sous Windows.
 - [x] Runbook d'incident et procédure de rollback écrits ([`runbook.md`](./runbook.md)).
 
 ### 7.6 Livrable
-- [x] `scripts/audit-final.cjs` → `docs/audit-final-<version>.md` : dernier rapport **v3.5.2**, 0 erreur, 0 avertissement.
+- [x] `scripts/audit-final.cjs` → `docs/audit-final-<version>.md` : dernier rapport **v3.5.9**, 0 erreur, 0 avertissement.
 
 ---
 
@@ -355,7 +355,7 @@ fragment (titre et phrase), ce qui conserve gras, couleurs et `<code>`.
 - [x] Aucun changement de code, de géométrie ni d'export ; tests 74/74.
 
 ### 10.7 Bilan des tests
-- [x] 67 tests (v3.3.0) → 68 (v3.5.0, entrée Electron sous `dist/app/`) → 74 (v3.5.1 : langue du navigateur, présentation) → 98 (v3.5.3 : recette des 12 variantes) → **101** (v3.5.4 : pose plateau de l'aperçu).
+- [x] 67 tests (v3.3.0) → 68 (v3.5.0, entrée Electron sous `dist/app/`) → 74 (v3.5.1 : langue du navigateur, présentation) → 98 (v3.5.3 : recette des 12 variantes) → **101** (v3.5.4 : pose plateau de l'aperçu) → **104** (v3.5.6 : pipeline d'export hors de `app.js`).
 
 ### 10.8 Export vissé réparé et modèle sans WebGL (v3.5.3)
 - [x] Recette des **12 variantes** : `buildVariantScene()` rejoue `rebuild3DModel()` sans navigateur ; 24 cas (monobloc + vissé) vérifient des maillages fermés et figent une empreinte par combinaison.

@@ -3,7 +3,17 @@
   "subtitle": "> Générateur paramétrique d'accessoires de bien-être / détente musculaire imprimables en 3D (.STL/.3MF) — app Electron portable, 100 % hors-ligne. 6 zones × 2 modes, 12 variantes de géométrie.",
   "exclude": ["release/**", "build/**", "public/**"],
   "entryPoints": ["electron/main.cjs", "src/bootstrap.js", "src/app.js"],
-  "domScan": ["src", "electron"],
+  "domScan": [
+    "src/app.js",
+    "src/bootstrap.js",
+    "src/changelog.js",
+    "src/data",
+    "src/export",
+    "src/geometry",
+    "src/i18n",
+    "src/license",
+    "electron"
+  ],
   "roles": {
     "src/app.js": "Application : état, thème, sécurité, scène Three.js, aiguillage des 12 variantes via `VARIANTS`, exports STL/3MF.",
     "src/geometry/variants.js": "12 builders zone × mode (un par combinaison), exposés dans `VARIANTS` et branchés sur la scène par `src/app.js`.",

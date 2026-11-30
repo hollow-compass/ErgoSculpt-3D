@@ -1,7 +1,7 @@
 # ErgoSculpt 3D — Agent notes
 
 ## Read this first: `codemap.md`
-`codemap.md` is the navigation index for audits: task → `file:line` anchors, `src/app.js` section map, the 12 zone×mode variant builders (`src/geometry/variants.js`), the DOM id contract and the export validation chain. **Read it instead of grepping/exploring the repo.** Regenerate it after any structural change to `src/app.js`:
+`codemap.md` is the navigation index for audits: task → `file:line` anchors, `src/app.js` section map, the 12 zone×mode variant builders (`src/geometry/variants.js`), the DOM id contract and the export validation chain. **Read it instead of grepping/exploring the repo.** Regenerate it after any change to code or docs (the map counts files and lines):
 - `node scripts/generate-codemap.cjs` — rewrites `codemap.md` from the sources (fast, deterministic, no dependency). Line numbers and anchors are re-located on every run, so the map cannot silently drift.
 
 ## Git
@@ -9,7 +9,7 @@
 - **Local** repo, branch `main`, **no remote**. Identity lives in the repo's **local** config (`git config user.name` / `user.email`), not globally.
 - `git` is MinGit (`%LOCALAPPDATA%\Programs\MinGit\cmd`): missing from PATH in already-open shells, available in new ones.
 - Never committed (`.gitignore`): `node_modules/`, `dist/`, `release/`, `build/`, `coverage/`, `*.tsbuildinfo`, `codemap.md`.
-- `codemap.md` is **generated**: after a structural change run `node scripts/generate-codemap.cjs --check` (exit 1 = stale), regenerate — do not commit the map.
+- `codemap.md` is **generated**: after any change run `node scripts/generate-codemap.cjs --check` (exit 1 = stale), regenerate — do not commit the map.
 - `pre-commit` hook (`.githooks/`): blocks any commit while `codemap.md` is stale. Regenerate instead of bypassing with `--no-verify`.
 - **Commit scope**: only this repository. Work stays uncommitted nowhere: at the end of a session `git status` is clean here. Sibling projects under `I:\IA Apps` are out of scope.
 
@@ -25,7 +25,7 @@ The same UI ships twice: `app/index.html` is the application (loaded by Electron
 - `node scripts/generate-codemap.cjs` — regenerate `codemap.md` (navigation index; run after structural edits).
 - Curated overrides live in `codemap.config.json` (roles, anchor table, invariants) — the engine re-locates every anchor on each run, so the map cannot silently drift.
 - `node node_modules/vite/bin/vite.js` — dev server (port 5173).
-- `node node_modules/vite/bin/vite.js build` — production build into `dist/` (chunks: `main-*.js` / `main-*.css` for the presentation, `app-*.js` / `app-*.css` plus the shared `three-*.js`, `fonts-*.css`).
+- `node node_modules/vite/bin/vite.js build` — production build into `dist/` (chunks: `main-*.js` / `main-*.css` for the presentation, `app-*.js` / `app-*.css` plus the shared `three-*.js`, `fonts-*.js`, `fonts-*.css`).
 - `node scripts/generate-icon.cjs` — regenerate `build/icon.png`, `public/icon.png`, `build/icon.ico`.
 - `node node_modules/electron-builder/out/cli/cli.js --win portable` — build `release/ErgoSculpt-3D-v<version>-Portable.exe` (needs fresh `dist/`).
 - `node scripts/clean-release.cjs` — finalize `release/` (copies `CHANGELOG.md`, `RELEASE_NOTES.md` and the licence files at the root of `release/`, writes `SHA256SUMS.txt`, and `docs/*` — dont `roadmap.md` — into `release/documentation/`, which never receives a second copy of the changelog or the release notes; preserves existing `settings/`).

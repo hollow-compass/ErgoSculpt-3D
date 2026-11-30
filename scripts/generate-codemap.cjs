@@ -67,7 +67,7 @@ const args = parseArgs(process.argv.slice(2));
 
 const EXTS = {
   code: ['.js', '.mjs', '.cjs', '.ts', '.tsx', '.jsx', '.vue', '.svelte', '.py', '.rs', '.go', '.cs', '.java', '.php', '.rb', '.kt', '.swift', '.c', '.cpp', '.h'],
-  markup: ['.html', '.htm'],
+  markup: ['.html', '.htm', '.astro'],
   style: ['.css', '.scss', '.less'],
   data: ['.json', '.yaml', '.yml', '.toml', '.xml'],
   doc: ['.md', '.txt'],
@@ -107,14 +107,6 @@ function readLines(p) {
 function findLine(lines, token, from = 0) {
   for (let i = from; i < lines.length; i++) if (lines[i].includes(token)) return i + 1;
   return 0;
-}
-
-function findAll(lines, token) {
-  const hits = [];
-  lines.forEach((l, i) => {
-    if (l.includes(token)) hits.push(i + 1);
-  });
-  return hits;
 }
 
 function md(text) {
@@ -779,9 +771,14 @@ for (const f of codeFiles) {
 }
 w();
 if (htmlFiles.length) {
-  const html = htmlFiles[0];
-  const htmlLines = readLines(html.abs);
-  const ids = extractHtmlIds(htmlLines);
+  // plusieurs fichiers HTML (ex. .astro) : documenter celui qui porte le plus d'ids
+  const ranked = htmlFiles
+    .map((f) => ({ f, lines: readLines(f.abs) }))
+    .map((x) => ({ ...x, ids: extractHtmlIds(x.lines) }))
+    .sort((a, b) => b.ids.length - a.ids.length);
+  const html = ranked[0].f;
+  const htmlLines = ranked[0].lines;
+  const ids = ranked[0].ids;
   const cssRefs = extractCssRefs(htmlLines);
 
   // usages JS : par fichier (les lignes doivent être relatives au fichier).
@@ -824,16 +821,10 @@ if (htmlFiles.length) {
     w(`| \`${id}\` | ${line} | ${ref} |`);
   }
   w();
-  // Les identifiants de l'autre page (présentation) sont pilotés par un autre HTML :
-  // un id utilisé par le JS mais déclaré ailleurs n'est pas un oubli.
-  const allHtmlIdSet = new Set(
-    htmlFiles.flatMap((h) => extractHtmlIds(readLines(h.abs)).map((x) => x.id)),
-  );
-  // orphelins = vraies recherches DOM dont la cible n'existe dans aucun HTML
+  const htmlIdSet = new Set(ids.map((h) => h.id));
+  // orphelins = vraies recherches DOM dont la cible n'existe pas dans le HTML
   const DOM_LOOKUP = new Set(['static', 'tpl', 'sel', 'dyn']);
-  const orphans = [...usages.entries()].filter(
-    ([id, u]) => DOM_LOOKUP.has(u.kind) && !allHtmlIdSet.has(id),
-  );
+  const orphans = [...usages.entries()].filter(([id, u]) => DOM_LOOKUP.has(u.kind) && !htmlIdSet.has(id));
   if (orphans.length) {
     w('**Ids recherchés par le JS mais absents du HTML** (recherche sans effet : oubli, ou contrôle d’absence volontaire) :');
     w();

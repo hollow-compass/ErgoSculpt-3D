@@ -38,7 +38,8 @@ node scripts/release-check.cjs --release --web --i18n --no-tests
 1. **Version en lockstep** (sept emplacements, tous contrôlés par `release-check`) :
    `package.json` → `package-lock.json` → `src/changelog.js` → `CHANGELOG.md` → nouvelle
    section en tête de `RELEASE_NOTES.md` → `<title>` de `app/index.html` → `README.md`.
-2. `node scripts/generate-codemap.cjs` (si `src/app.js` ou son arborescence a changé).
+2. `node scripts/generate-codemap.cjs` (dès qu'un fichier de code ou de doc change :
+   la carte compte les fichiers et leurs lignes).
 3. `node scripts/release-check.cjs` — doit être **vert avant** le build.
 4. Pipeline `build:exe` ci-dessus.
 5. `git commit` puis tag annoté : `git tag -a v<version> -m "v<version>"`.
@@ -58,7 +59,7 @@ Get-Content release\SHA256SUMS.txt
 ```
 
 L'empreinte du fichier doit correspondre à la ligne du `.exe`. À la racine de `release/` :
-`ErgoSculpt-3D-v<version>-Portable.exe`, `SHA256SUMS.txt`, `CHANGELOG.md`,
+`ErgoSculpt-3D-v<version>-Portable.exe`, `SHA256SUMS.txt`, `ErgoSculpt-3D.ico`, `CHANGELOG.md`,
 `RELEASE_NOTES.md`, `LICENSE`, `LICENSE-MODELS.md`, `README.md`, `deploy/`, `documentation/`,
 `settings/`. `release/documentation/` ne contient que `docs/*` (changelog, notes de version et
 licences restent **à la racine**, sans second exemplaire). Un écart = livraison non conforme,

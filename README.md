@@ -67,6 +67,7 @@ release/
 ├── RELEASE_NOTES.md                    # Notes de version (section la plus récente en tête)
 ├── LICENSE                             # Licence du code (MIT)
 ├── LICENSE-MODELS.md                   # Licence des modèles (CC BY-NC-SA 4.0)
+├── deploy/                             # Guides d'hébergement du bundle web (TrueNAS)
 ├── documentation/                      # Feuille de route, plans et rapports d'audit
 └── settings/
     └── settings.json                   # Préférences utilisateur sauvegardées localement
