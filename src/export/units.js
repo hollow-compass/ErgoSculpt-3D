@@ -269,5 +269,4 @@ export function collectExportUnits(toolGroup, {
  */
 const PLATE_MIN_MM = 50;
 const PLATE_MAX_MM = 1000;
-let plateFitTimer = null;
 let platePreviewUnits = null;

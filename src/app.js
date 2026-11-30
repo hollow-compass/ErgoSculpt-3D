@@ -836,6 +836,8 @@ import { buildSeparatedZipArchive } from './export/zip-pipeline.js';
     // Vrai quand le contexte WebGL a été refusé : le modèle reste utilisable, l'aperçu non.
     let viewportUnavailable = false;
     let viewportResizeObserver = null;
+    // Anti-rebond du rafraîchissement « le modèle rentre-t-il sur le plateau ? ».
+    let plateFitTimer = null;
     let dimensionBoundsLocal = null;
     let dimensionsVisible = true;
     let isViewportExpanded = false;
