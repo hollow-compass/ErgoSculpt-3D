@@ -42,7 +42,7 @@ test('zone catalog adds legs for thighs and calves in both usage modes', () => {
   const legs = ZONES.find((zone) => zone.id === 'legs');
   assert.ok(legs);
   assert.match(legs.name, /cuisses.*mollets/i);
-  assert.match(legs.self.title, /Bâton/);
+  assert.match(legs.self.title, /Tambour|Rouleau/);
   assert.match(legs.partner.title, /Tête Double/);
   assert.ok(legs.self.materials.includes('TPU 95A'));
   assert.ok(legs.partner.materials.includes('TPU 95A'));

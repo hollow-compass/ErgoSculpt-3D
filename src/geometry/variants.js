@@ -10,6 +10,8 @@
  */
 import { CatmullRomCurve3, Quaternion, Vector3 } from 'three';
 import { createSculptedTube } from './tube.js';
+import { buildClosedTorusMeshGeometry } from './mesh-builders.js';
+import { threadEnvelope, threadWave } from './threads.js';
 import {
   buildPeanutHalfGeometry,
   buildFootHalfGeometry,
@@ -1340,83 +1342,313 @@ export function forearmPartner(ctx) {
 
 }
 
-/** Variante legs / self. */
-export function legsSelf(ctx) {
-  const {
-    pose,
-    materials,
-    addPart,
-    addMesh,
-    addPlanarPart,
-    createScrewedTpuCapMesh,
-    getThreadSpecs,
-    quaternions: q,
-    intensityNorm,
-    scaleFactor,
-    tipRadius,
-    isScrewed,
-    splitKind,
-    isSplitLong,
-    isSplitTrans,
-    explodedView: explodedViewOption,
-    padPockets: padPocketsOption,
-    scalePercent: scaleOption,
-    threadClearance: threadClearanceOption
-  } = ctx;
+/* ──────────────────────────────────────────────────────────────────────────
+ * Jambes / auto-massage — deux prototypes comparables.
+ * A) Bâton à double poignée : deux poignées fixes + tambour libre.
+ * B) Poignée pistolet : cadre une main + tambour libre.
+ * Principe commun : le contact est un tambour TPU creux qui tourne librement
+ * autour d'un axe ; la main ne porte que le guidage (plus de rotation solidaire).
+ * ────────────────────────────────────────────────────────────────────────── */
 
-  // BÂTON JAMBES — grips aux extrémités et contact central fixe, monobloc ou 2 moitiés longitudinales.
-  pose.printQuaternion = q.qFlatBack.clone();
-  const contactR = 0.72 + intensityNorm * 0.18;
-  const stud = isScrewed ? getThreadSpecs(contactR * 0.82, scaleFactor) : null;
-  const flatZ = isScrewed ? -Math.min(0.40, stud.studCore - 0.01) : -0.46;
-  const points = [
-    new Vector3(-4.25, -0.18, 0),
-    new Vector3(-3.52, 0.02, 0),
-    new Vector3(-2.45, 0.05, 0),
-    new Vector3(-1.25, -0.04, 0),
-    new Vector3(0, 0, 0),
-    new Vector3(1.25, 0.04, 0),
-    new Vector3(2.45, -0.05, 0),
-    new Vector3(3.52, -0.02, 0),
-    new Vector3(4.25, 0.18, 0)
-  ];
-  const stick = addPlanarPart(points, {
-    radiusFn: (t) => {
-      const centerContact = Math.exp(-Math.pow((t - 0.5) / 0.16, 2)) * contactR * 0.38;
-      const gripL = Math.exp(-Math.pow((t - 0.12) / 0.065, 2)) * 0.16;
-      const gripR = Math.exp(-Math.pow((t - 0.88) / 0.065, 2)) * 0.16;
-      return (isScrewed ? 0.66 : 0.63) + centerContact + gripL + gripR;
-    },
-    widthLeftFn: (t) => 0.62 + Math.exp(-Math.pow((t - 0.5) / 0.19, 2)) * 0.24,
-    widthRightFn: (t) => 0.62 + Math.exp(-Math.pow((t - 0.5) / 0.19, 2)) * 0.24,
-    topHeightFn: (t) => 0.52 + Math.exp(-Math.pow((t - 0.5) / 0.18, 2)) * 0.18,
-    collars: [
-      { t: 0.13, width: 0.045, height: 0.07 },
-      { t: 0.87, width: 0.045, height: 0.07 }
-    ],
-    dorsalRib: 0.10,
-    dorsalRibRange: [0.20, 0.80],
-    flatZMin: flatZ,
-    chamfer: 0.14,
-    tubularSegments: 112,
-    radialSegments: 52,
-    startStud: stud,
-    endStud: stud
-  }, { tPositions: [0.22, 0.5, 0.78] });
+/** Tube creux de révolution : paroi extérieure (cannelures optionnelles), faces, alésage. */
+function buildLegHollowTubeGeometry({
+  halfLen,
+  outerR,
+  boreR,
+  flutes = 0,
+  fluteCount = 10,
+  barrel = 0,
+  radialSegments = 48,
+  steps = 24,
+  chamfer = 0.03
+}) {
+  const rings = [];
+  const makeRing = (y, rFn) => {
+    const ring = [];
+    for (let j = 0; j < radialSegments; j++) {
+      const phi = (j / radialSegments) * Math.PI * 2;
+      const r = Math.max(0.02, rFn(phi));
+      ring.push(new Vector3(r * Math.cos(phi), y, -r * Math.sin(phi)));
+    }
+    return ring;
+  };
+  const outerAt = (u, phi) => {
+    const base = outerR * (1 - barrel + barrel * Math.sin(Math.PI * u));
+    if (flutes <= 0) return base;
+    return base + flutes * Math.cos(phi * fluteCount) * Math.sin(Math.PI * u);
+  };
+  // Profil fermé : bord extérieur bas -> paroi -> face haute -> alésage -> face basse.
+  rings.push(makeRing(-halfLen, (phi) => outerAt(0, phi)));
+  for (let i = 1; i <= steps; i++) {
+    const u = i / steps;
+    rings.push(makeRing(-halfLen + 2 * halfLen * u, (phi) => outerAt(u, phi)));
+  }
+  rings.push(makeRing(halfLen, () => boreR + chamfer));
+  rings.push(makeRing(halfLen - chamfer, () => boreR));
+  const boreSteps = Math.max(6, Math.round(steps / 2));
+  for (let i = 1; i <= boreSteps; i++) {
+    const y = (halfLen - chamfer) - (2 * (halfLen - chamfer)) * (i / boreSteps);
+    rings.push(makeRing(y, () => boreR));
+  }
+  rings.push(makeRing(-halfLen, () => boreR + chamfer));
+  return buildClosedTorusMeshGeometry(rings, radialSegments);
+}
 
-  if (isScrewed) {
-    const capR = contactR * 0.92;
-    addMesh(createScrewedTpuCapMesh(stick.userData.anchors.start, stud, {
-      outerRadius: capR,
-      capHeight: Math.max(stud.studLength + 0.44, capR * 1.08)
-    }));
-    addMesh(createScrewedTpuCapMesh(stick.userData.anchors.end, stud, {
-      outerRadius: capR,
-      capHeight: Math.max(stud.studLength + 0.44, capR * 1.08)
-    }));
+/** Tambour partagé : Ø 62 × 110 mm, alésage Ø 12,5, 10 cannelures. */
+function addLegDrum(ctx, { x = 0, y = 0, z = 0, axis = 'x', outerR = 1.72 } = {}) {
+  const { addPart, materials } = ctx;
+  const geo = buildLegHollowTubeGeometry({
+    halfLen: 3.055,
+    outerR,
+    boreR: 0.347,
+    flutes: 0.035,
+    fluteCount: 10,
+    barrel: 0.06,
+    radialSegments: 72,
+    steps: 40,
+    chamfer: 0.045
+  });
+  const mesh = addPart(geo, { role: 'pad', material: materials.tpu });
+  mesh.position.set(x, y, z);
+  if (axis === 'z') mesh.quaternion.setFromAxisAngle(new Vector3(1, 0, 0), Math.PI / 2);
+  else mesh.quaternion.setFromAxisAngle(new Vector3(0, 0, 1), -Math.PI / 2);
+  mesh.userData.unitLabel = 'Tambour TPU';
+  mesh.userData.unitSuffix = 'Tambour';
+  return mesh;
+}
+
+/** Poignée A : Ø 34 mm, collerette Ø 46, tourillon Ø 12 / Ø 8,8 (133 mm). */
+function legHandleRadius(y) {
+  const handleEnd = 4.44;
+  const step = 4.50;
+  const stubEnd = 6.83;
+  if (y >= stubEnd) return 0.244;
+  if (y >= step) return 0.333;
+  if (y >= handleEnd) return 0.333;
+  let r = 0.94;
+  if (y < 0.22) r += 0.12 * (1 - y / 0.22);
+  r += 0.34 * Math.exp(-Math.pow((y - handleEnd) / 0.16, 2));
+  for (const gy of [1.25, 2.05, 2.85, 3.6]) {
+    r -= 0.075 * Math.exp(-Math.pow((y - gy) / 0.10, 2));
+  }
+  return r;
+}
+
+function buildLegHandleGeometry() {
+  const y0 = 0;
+  const y1 = 7.39;
+  const rings = [{ y: y0, rFn: () => 0.5 }];
+  const steps = 92;
+  for (let i = 0; i <= steps; i++) {
+    const y = 0.02 + (7.37 - 0.02) * (i / steps);
+    rings.push({ y, rFn: () => legHandleRadius(y) });
+  }
+  rings.push({ y: y1, rFn: () => 0.244 });
+  return createSculptedRevolutionGeometry(y0, rings, y1, 56);
+}
+
+function addLegStickHandle(ctx, side) {
+  const { addPart, materials } = ctx;
+  const mesh = addPart(buildLegHandleGeometry(), { material: materials.rigid });
+  const left = side === 'left';
+  mesh.position.set(left ? -7.66 : 7.66, 0, 0);
+  mesh.quaternion.setFromAxisAngle(new Vector3(0, 0, 1), left ? -Math.PI / 2 : Math.PI / 2);
+  mesh.userData.detachedRigid = true;
+  mesh.userData.unitLabel = left ? 'Poignée gauche' : 'Poignée droite';
+  mesh.userData.unitSuffix = left ? 'Poignée gauche' : 'Poignée droite';
+  return mesh;
+}
+
+/** Manchon de liaison A : Ø 12 / alésage Ø 9, 30 mm. */
+function addLegCoupler(ctx) {
+  const { addPart, materials } = ctx;
+  const geo = buildLegHollowTubeGeometry({
+    halfLen: 0.833,
+    outerR: 0.333,
+    boreR: 0.240,
+    radialSegments: 40,
+    steps: 6,
+    chamfer: 0.02
+  });
+  const mesh = addPart(geo, { material: materials.rigid });
+  mesh.quaternion.setFromAxisAngle(new Vector3(0, 0, 1), -Math.PI / 2);
+  mesh.userData.detachedRigid = true;
+  mesh.userData.unitLabel = 'Manchon de liaison';
+  mesh.userData.unitSuffix = 'Manchon';
+  return mesh;
+}
+
+/** Poignée pistolet B : Ø 34 mm, 100 mm, quatre gorges. */
+function legGripRadius(y) {
+  let r = 0.94;
+  r += 0.10 * Math.exp(-Math.pow((y - 0.12) / 0.12, 2));
+  for (const gy of [1.05, 1.95, 2.85, 3.75]) {
+    r -= 0.075 * Math.exp(-Math.pow((y - gy) / 0.11, 2));
+  }
+  if (y > 4.7) {
+    const t = Math.min(1, (y - 4.7) / 0.86);
+    r = Math.max(0.1, 0.94 * Math.cos(t * Math.PI * 0.5));
+  }
+  return r;
+}
+
+function buildLegGripGeometry() {
+  const y0 = 0;
+  const y1 = 5.56;
+  const rings = [{ y: y0, rFn: () => 0.55 }];
+  const steps = 84;
+  for (let i = 0; i <= steps; i++) {
+    const y = 0.02 + (5.54 - 0.02) * (i / steps);
+    rings.push({ y, rFn: () => legGripRadius(y) });
+  }
+  rings.push({ y: y1, rFn: () => 0.1 });
+  return createSculptedRevolutionGeometry(y0, rings, y1, 56);
+}
+
+/** Cadre pistolet B : poignée + traverse + deux bras + deux paliers d'axe. */
+function addLegPistolFrame(ctx) {
+  const { addMesh, addPart, materials } = ctx;
+  const cross = createSculptedTube(
+    [new Vector3(-2.6, 0, -2.9), new Vector3(-2.6, 0, 2.9)],
+    { radiusFn: () => 0.55, tubularSegments: 28, radialSegments: 32 }
+  );
+  cross.userData.partGroup = 'main';
+  addMesh(cross);
+
+  for (const side of [-1, 1]) {
+    const arm = createSculptedTube(
+      [
+        new Vector3(-2.6, 0, side * 2.9),
+        new Vector3(-0.6, 0.16, side * 3.12),
+        new Vector3(3.2, 0, side * 3.2)
+      ],
+      { radiusFn: () => 0.55, tubularSegments: 36, radialSegments: 32 }
+    );
+    arm.userData.partGroup = 'main';
+    addMesh(arm);
+
+    const sleeveGeo = buildLegHollowTubeGeometry({
+      halfLen: 0.375,
+      outerR: 0.5,
+      boreR: 0.289,
+      radialSegments: 36,
+      steps: 6,
+      chamfer: 0.03
+    });
+    sleeveGeo.rotateX(Math.PI / 2); // Y -> Z (axe du tambour)
+    const sleeve = addPart(sleeveGeo, { partGroup: 'main', material: materials.rigid });
+    sleeve.position.set(3.2, 0, side * 3.525);
   }
 
+  const grip = addPart(buildLegGripGeometry(), { partGroup: 'main', material: materials.rigid });
+  grip.position.set(-2.6, 0, 0);
 }
+
+/** Axe B : tête Ø 16, tige Ø 10, filetage mâle Ø ~10 à l'autre bout. */
+function buildLegAxleGeometry(stud) {
+  const y0 = 0;
+  const ySeat = 7.98;
+  const rings = [
+    { y: y0, rFn: () => 0.1 },
+    { y: y0 + 0.03, rFn: () => 0.444 },
+    { y: y0 + 0.30, rFn: () => 0.444 },
+    { y: y0 + 0.33, rFn: () => 0.30 },
+    { y: y0 + 0.35, rFn: () => 0.278 }
+  ];
+  const shaftSteps = 36;
+  for (let i = 1; i <= shaftSteps; i++) {
+    const y = 0.36 + (ySeat - 0.36) * (i / shaftSteps);
+    rings.push({ y, rFn: () => 0.278 });
+  }
+  const rMid = stud.studMajor - stud.threadAmp;
+  const rMinor = Math.max(0.1, stud.studMajor - 2 * stud.threadAmp);
+  rings.push({ y: ySeat, rFn: () => 0.24 });
+  rings.push({ y: ySeat + 0.006, rFn: () => rMinor });
+  const threadSteps = 40;
+  const ty0 = ySeat + 0.02;
+  const ty1 = ySeat + Math.max(0.15, stud.studLength - 0.03);
+  for (let i = 0; i <= threadSteps; i++) {
+    const u = i / threadSteps;
+    const y = ty0 + u * (ty1 - ty0);
+    const env = threadEnvelope(u);
+    rings.push({
+      y,
+      rFn: (phi) => rMid + stud.threadAmp * env * threadWave(y / stud.threadPitch - phi / (Math.PI * 2))
+    });
+  }
+  const yEnd = ySeat + stud.studLength;
+  rings.push({ y: yEnd, rFn: () => Math.max(0.04, rMinor * 0.72) });
+  rings.push({ y: yEnd + 0.02, rFn: () => Math.max(0.02, rMinor * 0.32) });
+  return createSculptedRevolutionGeometry(y0, rings, yEnd + 0.02, 48);
+}
+
+function addLegAxlePin(ctx, stud) {
+  const { addPart, materials } = ctx;
+  const mesh = addPart(buildLegAxleGeometry(stud), { material: materials.rigid });
+  mesh.position.set(3.2, 0, -4.23);
+  mesh.quaternion.setFromAxisAngle(new Vector3(1, 0, 0), Math.PI / 2); // Y -> Z
+  mesh.userData.detachedRigid = true;
+  mesh.userData.unitLabel = 'Axe';
+  mesh.userData.unitSuffix = 'Axe';
+  return mesh;
+}
+
+function addLegAxleCap(ctx, stud) {
+  const { addPart, materials } = ctx;
+  const geo = createThreadedCapGeometry({
+    outerRadius: 0.444,
+    capHeight: 0.6,
+    studMajor: stud.studMajor,
+    studLength: stud.studLength,
+    threadPitch: stud.threadPitch,
+    threadAmp: stud.threadAmp,
+    clearance: stud.clearance,
+    radialSegments: 48,
+    knurlGrip: true
+  });
+  const mesh = addPart(geo, { material: materials.rigid });
+  mesh.position.set(3.2, 0, 3.9);
+  mesh.quaternion.setFromAxisAngle(new Vector3(1, 0, 0), Math.PI / 2); // Y -> Z
+  mesh.userData.detachedRigid = true;
+  mesh.userData.unitLabel = "Capuchon d'axe";
+  mesh.userData.unitSuffix = 'Capuchon';
+  return mesh;
+}
+
+/** Variante A — bâton à double poignée et tambour libre. */
+export function legsSelfStick(ctx) {
+  const { pose, quaternions: q, intensityNorm } = ctx;
+  // « Large & doux » = tambour plus gros ; « ciblé & ferme » = tambour plus petit.
+  const outerR = 1.80 - 0.20 * intensityNorm;
+  // Aucune pièce `main` : chaque pièce est une unité séparée, déjà orientée pour
+  // l'impression (poignées debout, tambour debout, manchon debout).
+  pose.printQuaternion = q.qIdentity.clone();
+  addLegDrum(ctx, { axis: 'x', outerR });
+  addLegStickHandle(ctx, 'left');
+  addLegStickHandle(ctx, 'right');
+  addLegCoupler(ctx);
+}
+
+/** Variante B — poignée pistolet une main et tambour libre. */
+export function legsSelfPistol(ctx) {
+  const { pose, quaternions: q, getThreadSpecs, scaleFactor, intensityNorm } = ctx;
+  const outerR = 1.80 - 0.20 * intensityNorm;
+  // Le cadre est déjà dans son orientation d'impression : U horizontal à plat,
+  // poignée verticale. Aucune rotation de pose n'est nécessaire.
+  pose.printQuaternion = q.qIdentity.clone();
+  addLegPistolFrame(ctx);
+  addLegDrum(ctx, { x: 3.2, axis: 'z', outerR });
+  const stud = getThreadSpecs(0.28, scaleFactor);
+  addLegAxlePin(ctx, stud);
+  addLegAxleCap(ctx, stud);
+}
+
+/** Variante legs / self : aiguille vers le prototype choisi dans l'interface. */
+export function legsSelf(ctx) {
+  if (ctx.legsShape === 'pistol') legsSelfPistol(ctx);
+  else legsSelfStick(ctx);
+}
+
 
 /** Variante legs / partner. */
 export function legsPartner(ctx) {

@@ -36,7 +36,8 @@ const EXPECTED = {
   'foot/partner': 'f77acf5f53bf0ca6',
   'forearm/self': 'e96b9862313f6be3',
   'forearm/partner': 'a7bf7c4da2cb8a04',
-  'legs/self': '71a94cdbb53bb27a',
+  'legs/self/stick': '89228d2e8c8cbc42',
+  'legs/self/pistol': 'e7f0f79a3236127b',
   'legs/partner': '3a356f6ec2e03a38',
 };
 
@@ -96,23 +97,27 @@ function assertClosed(zoneId, mode, assemblyMode, meshes) {
 }
 
 for (const { zoneId, mode } of COMBOS) {
-  test(`variante ${zoneId}/${mode} — maillages fermés et empreinte stable`, () => {
-    const meshes = build({ zoneId, mode, assemblyMode: 'monobloc' });
-    assertClosed(zoneId, mode, 'monobloc', meshes);
-    const fingerprint = variantFingerprint(meshes);
-    assert.equal(
-      fingerprint,
-      EXPECTED[`${zoneId}/${mode}`],
-      `empreinte ${zoneId}/${mode} : attendu ${EXPECTED[`${zoneId}/${mode}`] || '(vide)'}, obtenu ${fingerprint}`
-    );
-  });
+  const shapes = zoneId === 'legs' && mode === 'self' ? ['stick', 'pistol'] : [null];
+  for (const legsShape of shapes) {
+    const key = legsShape ? `${zoneId}/${mode}/${legsShape}` : `${zoneId}/${mode}`;
+    test(`variante ${key} — maillages fermés et empreinte stable`, () => {
+      const meshes = build({ zoneId, mode, assemblyMode: 'monobloc', ...(legsShape ? { legsShape } : {}) });
+      assertClosed(zoneId, mode, 'monobloc', meshes);
+      const fingerprint = variantFingerprint(meshes);
+      assert.equal(
+        fingerprint,
+        EXPECTED[key],
+        `empreinte ${key} : attendu ${EXPECTED[key] || '(vide)'}, obtenu ${fingerprint}`
+      );
+    });
 
-  test(`variante ${zoneId}/${mode} — assemblage vissé fermé`, () => {
-    const meshes = build({ zoneId, mode, assemblyMode: 'screw' });
-    assertClosed(zoneId, mode, 'screw', meshes);
-    assert.ok(
-      meshes.length >= 3,
-      `${zoneId}/${mode} vissé doit produire corps, embouts et filetages (${meshes.length})`
-    );
-  });
+    test(`variante ${key} — assemblage vissé fermé`, () => {
+      const meshes = build({ zoneId, mode, assemblyMode: 'screw', ...(legsShape ? { legsShape } : {}) });
+      assertClosed(zoneId, mode, 'screw', meshes);
+      assert.ok(
+        meshes.length >= 3,
+        `${key} vissé doit produire corps, embouts et filetages (${meshes.length})`
+      );
+    });
+  }
 }

@@ -144,15 +144,15 @@ export const ZONES = [
         name: 'Jambes (cuisses & mollets)',
         icon: `<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 3h8l-1 7 3 11h-4l-2-7-2 7H6l3-11-1-7z"/>`,
         self: {
-          title: 'Bâton de Massage à Double Poignée',
-          subtitle: 'Deux poignées latérales • Zone centrale fixe et arrondie',
-          instructions: 'Tenez les deux poignées et faites glisser doucement la zone centrale arrondie sur les muscles des cuisses ou des mollets. Évitez les genoux.',
+          title: 'Rouleau de Jambe à Tambour Libre',
+          subtitle: 'Tambour TPU libre Ø 62 mm • Poignées ergonomiques',
+          instructions: 'Tenez les poignées et faites rouler le tambour sur la cuisse ou le mollet. Le tambour tourne librement : ne serrez pas, guidez. Évitez les genoux et les os ; pression légère et progressive.',
           materials: ['PETG', 'TPU 95A'],
           infill: '35% Gyroïde',
           perimeters: 4,
-          supports: 'Pose à plat suggérée; supports à vérifier dans le slicer',
-          baseWeight: 96,
-          baseMinutes: 180
+          supports: 'Kit multi-pièces : tambour, poignées et axe debout, sans support',
+          baseWeight: 220,
+          baseMinutes: 340
         },
         partner: {
           title: 'Outil à Manche et Tête Double Arrondie',

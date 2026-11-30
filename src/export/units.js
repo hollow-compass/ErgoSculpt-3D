@@ -245,16 +245,28 @@ export function collectExportUnits(toolGroup, {
 
   groups.detached.forEach((detMesh, idx) => {
     const multiDet = groups.detached.length > 1;
-    const suffix = multiDet ? `_${fileSlug('Écrou rigide')}_${idx + 1}` : `_${fileSlug('Écrou rigide')}`;
-    const label = multiDet ? t('{name} {n}', { name: t('Écrou rigide'), n: idx + 1 }) : t('Écrou rigide');
+    const customLabel = detMesh.userData.unitLabel;
+    const customSuffix = detMesh.userData.unitSuffix;
+    const suffix = customSuffix
+      ? `_${fileSlug(customSuffix)}`
+      : (multiDet ? `_${fileSlug('Écrou rigide')}_${idx + 1}` : `_${fileSlug('Écrou rigide')}`);
+    const label = customLabel
+      ? t(customLabel)
+      : (multiDet ? t('{name} {n}', { name: t('Écrou rigide'), n: idx + 1 }) : t('Écrou rigide'));
     const u = buildSingleLocalUnit(`detached_${idx + 1}`, suffix, label, 'rigid', detMesh);
     if (u) units.push(u);
   });
 
   groups.pads.forEach((padMesh, idx) => {
     const multiPad = groups.pads.length > 1;
-    const suffix = multiPad ? `_${fileSlug('Appui TPU')}_${idx + 1}` : `_${fileSlug('Appui TPU')}`;
-    const label = multiPad ? t('{name} {n}', { name: t('Appui TPU'), n: idx + 1 }) : t('Appui TPU');
+    const customLabel = padMesh.userData.unitLabel;
+    const customSuffix = padMesh.userData.unitSuffix;
+    const suffix = customSuffix
+      ? `_${fileSlug(customSuffix)}`
+      : (multiPad ? `_${fileSlug('Appui TPU')}_${idx + 1}` : `_${fileSlug('Appui TPU')}`);
+    const label = customLabel
+      ? t(customLabel)
+      : (multiPad ? t('{name} {n}', { name: t('Appui TPU'), n: idx + 1 }) : t('Appui TPU'));
     const u = buildSingleLocalUnit(`pad_${idx + 1}`, suffix, label, 'tpu', padMesh);
     if (u) units.push(u);
   });

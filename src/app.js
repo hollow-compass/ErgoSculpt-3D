@@ -112,6 +112,7 @@ import { buildSeparatedZipArchive } from './export/zip-pipeline.js';
     const state = {
       zoneId: 'neck',
       mode: 'self', // 'self' | 'partner'
+      legsShape: 'stick', // 'stick' (A) | 'pistol' (B) — jambes / auto-massage uniquement
       locale: 'fr', // langue de l'interface (fr | en | es | de)
       unitSystem: 'metric', // unités d'affichage (metric | imperial)
       intensity: 55, // 15 | 55 | 95 (3 crans)
@@ -155,6 +156,7 @@ import { buildSeparatedZipArchive } from './export/zip-pipeline.js';
         unitSystem: state.unitSystem,
         zoneId: state.zoneId,
         mode: state.mode,
+        legsShape: state.legsShape,
         intensity: state.intensity,
         scale: state.scale,
         assemblyMode: state.assemblyMode,
@@ -188,6 +190,9 @@ import { buildSeparatedZipArchive } from './export/zip-pipeline.js';
       }
       if (raw.mode === 'self' || raw.mode === 'partner') {
         state.mode = raw.mode;
+      }
+      if (raw.legsShape === 'stick' || raw.legsShape === 'pistol') {
+        state.legsShape = raw.legsShape;
       }
       if (raw.intensity !== undefined) {
         const idx = nearestStepIndex(STEP_CONFIG.intensity.values, raw.intensity);
@@ -1227,6 +1232,9 @@ import { buildSeparatedZipArchive } from './export/zip-pipeline.js';
 
 
     function getEffectiveSplitKind(zoneId = state.zoneId, mode = state.mode, assemblyMode = state.assemblyMode) {      if (zoneId === 'neck' && mode === 'self') return 'none';
+      // Jambes / auto-massage : le prototype est un kit multi-pièces (tambour libre,
+      // poignées/axe), pas un corps coupé en deux moitiés.
+      if (zoneId === 'legs' && mode === 'self') return 'none';
       if (zoneId === 'lumbar' && mode === 'self') return assemblyMode === 'monobloc' ? 'transverse' : 'none';
       if (zoneId === 'foot' && mode === 'self') return assemblyMode === 'monobloc' ? 'transverse' : 'none';
       if (zoneId === 'shoulders' && mode === 'partner') return 'transverse';
@@ -1423,6 +1431,7 @@ import { buildSeparatedZipArchive } from './export/zip-pipeline.js';
         splitKind,
         isSplitLong,
         isSplitTrans,
+        legsShape: state.legsShape,
         explodedView: state.explodedView,
         padPockets: state.padPockets,
         scalePercent: state.scale,
@@ -1774,6 +1783,21 @@ import { buildSeparatedZipArchive } from './export/zip-pipeline.js';
         : profile.instructions;
       document.getElementById('usage-instructions').textContent = instructionsText;
 
+      // Jambes / auto-massage : deux prototypes comparables (A bâton, B pistolet).
+      const legsSelfActive = state.zoneId === 'legs' && state.mode === 'self';
+      if (legsSelfActive) {
+        const pistol = state.legsShape === 'pistol';
+        document.getElementById('model-title').textContent = pistol
+          ? 'Rouleau de Jambe à Poignée Pistolet'
+          : 'Rouleau de Jambe à Double Poignée';
+        document.getElementById('model-subtitle').textContent = pistol
+          ? 'Une main • Tambour TPU libre Ø 62 mm • Axe Ø 10 mm'
+          : 'Deux poignées • Tambour TPU libre Ø 62 mm • Axe Ø 12 mm';
+        document.getElementById('usage-instructions').textContent = pistol
+          ? "Tenez la poignée pistolet d'une main, posez le tambour sur la cuisse ou le mollet et faites-le rouler lentement. L'autre main stabilise la jambe. Évitez les genoux et les os ; pression légère et progressive."
+          : "Tenez les deux poignées et faites rouler le tambour sur la cuisse ou le mollet. Le tambour tourne librement : ne serrez pas, guidez. Évitez les genoux et les os ; pression légère et progressive.";
+      }
+
       const btnSelf = document.getElementById('mode-self');
       const btnPartner = document.getElementById('mode-partner');
       const pillCanvas = document.getElementById('mode-pill-canvas');
@@ -1793,8 +1817,12 @@ import { buildSeparatedZipArchive } from './export/zip-pipeline.js';
       const activeMat = profile.materials[0];
       const densityFactor = activeMat.includes('PETG') ? 1.04 : activeMat.includes('ABS') ? 0.92 : 1.0;
       const scaleCube = Math.pow(state.scale / 100, 2.3);
-      const grams = Math.round(profile.baseWeight * scaleCube * densityFactor);
-      const mins = Math.round(profile.baseMinutes * scaleCube);
+      const grams = legsSelfActive
+        ? Math.round((state.legsShape === 'pistol' ? 205 : 235) * scaleCube * densityFactor)
+        : Math.round(profile.baseWeight * scaleCube * densityFactor);
+      const mins = legsSelfActive
+        ? Math.round((state.legsShape === 'pistol' ? 310 : 350) * scaleCube)
+        : Math.round(profile.baseMinutes * scaleCube);
       const h = Math.floor(mins / 60);
       const m = String(mins % 60).padStart(2, '0');
       const perimeters = profile.perimeters || 4;
@@ -1811,6 +1839,7 @@ import { buildSeparatedZipArchive } from './export/zip-pipeline.js';
       updateRecommendedMaterialDisplay();
       syncAssemblyUI();
       syncPadPocketsUI();
+      syncLegsShapeUI();
     }
 
     /**
@@ -1840,6 +1869,41 @@ import { buildSeparatedZipArchive } from './export/zip-pipeline.js';
       if (!(state.zoneId === 'neck' && state.mode === 'self')) return;
       state.padPockets = !state.padPockets;
       syncPadPocketsUI();
+      syncUI();
+      rebuild3DModel();
+      scheduleSaveSettings();
+    }
+
+    /**
+     * Jambes / auto-massage : sélecteur A (bâton) / B (pistolet). Les deux formes
+     * partagent le même tambour TPU libre ; seule l'interface de prise change.
+     */
+    function syncLegsShapeUI() {
+      const row = document.getElementById('legs-shape-row');
+      if (!row) return;
+      const available = state.zoneId === 'legs' && state.mode === 'self';
+      row.classList.toggle('hidden', !available);
+      const pistol = state.legsShape === 'pistol';
+      const badge = document.getElementById('legs-shape-badge');
+      if (badge) badge.textContent = pistol ? 'Pistolet (B)' : 'Bâton (A)';
+      const activeCls = 'px-3 py-2 rounded-lg text-xs font-bold transition-all bg-white dark:bg-slate-900 text-slate-900 dark:text-white shadow-xs cursor-pointer';
+      const inactiveCls = 'px-3 py-2 rounded-lg text-xs font-bold transition-all text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white cursor-pointer';
+      const stickBtn = document.getElementById('btn-legs-stick');
+      const pistolBtn = document.getElementById('btn-legs-pistol');
+      if (stickBtn) {
+        stickBtn.className = pistol ? inactiveCls : activeCls;
+        stickBtn.setAttribute('aria-pressed', pistol ? 'false' : 'true');
+      }
+      if (pistolBtn) {
+        pistolBtn.className = pistol ? activeCls : inactiveCls;
+        pistolBtn.setAttribute('aria-pressed', pistol ? 'true' : 'false');
+      }
+    }
+
+    function setLegsShape(shape) {
+      if (shape !== 'stick' && shape !== 'pistol') return;
+      if (!(state.zoneId === 'legs' && state.mode === 'self')) return;
+      state.legsShape = shape;
       syncUI();
       rebuild3DModel();
       scheduleSaveSettings();
@@ -1889,15 +1953,16 @@ import { buildSeparatedZipArchive } from './export/zip-pipeline.js';
     function syncAssemblyUI() {
       const isScrewed = state.assemblyMode === 'screw';
       const screwOnly = isScrewOnlyModel(state.zoneId, state.mode);
+      const kit = state.zoneId === 'legs' && state.mode === 'self';
       const isSplitRequested = state.splitMode === 'split';
       const splitKind = isSplitRequested ? getEffectiveSplitKind() : 'none';
       const isSplitActive = splitKind !== 'none';
-      const canExplode = isScrewed || isSplitActive;
+      const canExplode = !kit && (isScrewed || isSplitActive);
       const activeCls = 'px-3 py-2 rounded-lg text-xs font-bold transition-all bg-white dark:bg-slate-900 text-slate-900 dark:text-white shadow-xs cursor-pointer';
       const inactiveCls = 'px-3 py-2 rounded-lg text-xs font-bold transition-all text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white cursor-pointer';
 
       const btnGroup = document.getElementById('assembly-mode-buttons');
-      if (btnGroup) btnGroup.classList.toggle('hidden', screwOnly);
+      if (btnGroup) btnGroup.classList.toggle('hidden', screwOnly || kit);
       const lockedNote = document.getElementById('assembly-locked-note');
       if (lockedNote) lockedNote.classList.toggle('hidden', !screwOnly);
 
@@ -1914,8 +1979,8 @@ import { buildSeparatedZipArchive } from './export/zip-pipeline.js';
 
       const modeBadge = document.getElementById('assembly-mode-badge');
       if (modeBadge) {
-        modeBadge.textContent = isScrewed ? 'Corps dur + TPU vissé' : '1 pièce unique';
-        modeBadge.className = isScrewed
+        modeBadge.textContent = kit ? 'Kit multi-pièces' : (isScrewed ? 'Corps dur + TPU vissé' : '1 pièce unique');
+        modeBadge.className = (isScrewed || kit)
           ? 'text-[10px] font-semibold px-2 py-0.5 rounded-full bg-clay-400/15 text-clay-600 dark:text-clay-400'
           : 'text-[10px] font-semibold px-2 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300';
       }
@@ -1925,7 +1990,10 @@ import { buildSeparatedZipArchive } from './export/zip-pipeline.js';
       const splitGlue = document.getElementById('split-mode-glue');
       if (splitPanel) splitPanel.classList.toggle('hidden', !isSplitRequested);
       if (splitDesc && isSplitRequested) {
-        if (splitKind === 'longitudinal') {
+        if (kit) {
+          splitDesc.innerHTML = '<strong class="text-brand-800 dark:text-brand-200">Kit multi-pièces imprimé à plat :</strong> tambour TPU libre + poignées/axe + manchon. Chaque pièce se pose debout ou à plat, sans support ni collage.';
+          if (splitGlue) splitGlue.classList.add('hidden');
+        } else if (splitKind === 'longitudinal') {
           const dowelCount = getLongitudinalDowelCount();
           splitDesc.innerHTML = `<strong class="text-brand-800 dark:text-brand-200">Coupe longitudinale 360° + ${dowelCount} goupilles d’alignement Ø 6 mm :</strong> Les 2 moitiés reposent à plat sur leur plan de coupe (0 support) et retrouvent une forme parfaitement arrondie des deux côtés après collage. Chaque moitié est percée de ${dowelCount} logements cylindriques répartis sur toute la longueur (base, milieu et extrémités), traversés par une goupille Ø 6 mm : un cylindre n’a aucun sens de montage, impossible de se tromper.`;
           if (splitGlue) splitGlue.classList.remove('hidden');
@@ -1939,16 +2007,16 @@ import { buildSeparatedZipArchive } from './export/zip-pipeline.js';
       }
 
       const screwPanel = document.getElementById('screw-options-panel');
-      if (screwPanel) screwPanel.classList.toggle('hidden', !isScrewed);
+      if (screwPanel) screwPanel.classList.toggle('hidden', !isScrewed || kit);
 
       const biBox = document.getElementById('bimaterial-specs-box');
-      if (biBox) biBox.classList.toggle('hidden', !isScrewed);
+      if (biBox) biBox.classList.toggle('hidden', !isScrewed || kit);
 
       const explodedGroup = document.getElementById('exploded-toggle-group');
       if (explodedGroup) explodedGroup.classList.toggle('hidden', !canExplode);
 
       const legendPill = document.getElementById('material-legend-pill');
-      if (legendPill) legendPill.classList.toggle('hidden', !isScrewed);
+      if (legendPill) legendPill.classList.toggle('hidden', !isScrewed || kit);
 
       const clearText = `${fmtNum(state.threadClearance, 2)} mm`;
       const valClear = document.getElementById('val-clearance');
@@ -3181,6 +3249,7 @@ const UI_ACTIONS = {
   setPadPockets,
   setExplodedView,
   setFilamentColor,
+  setLegsShape,
   setStepParam,
   setUsageMode,
   setViewPose,

@@ -16,10 +16,11 @@ const MM_PER_UNIT = 18;
 const EPSILON_MM = 0.01;
 
 /** Emprises 2D (mm) des pivots de pose plateau, dans l'ordre de construction. */
-function plateFootprints(zoneId, mode) {
+function plateFootprints(zoneId, mode, legsShape) {
   const meshes = buildVariantScene({
     zoneId,
     mode,
+    ...(legsShape ? { legsShape } : {}),
     assemblyMode: 'screw',
     intensity: 55,
     scale: 100,
@@ -44,9 +45,10 @@ function plateFootprints(zoneId, mode) {
   });
 }
 
-for (const [zoneId, mode] of [['shoulders', 'partner'], ['neck', 'partner'], ['legs', 'self']]) {
-  test(`pose plateau ${zoneId}/${mode} — pas de chevauchement, largeur utile respectée`, () => {
-    const footprints = plateFootprints(zoneId, mode);
+for (const [zoneId, mode, legsShape] of [['shoulders', 'partner'], ['neck', 'partner'], ['legs', 'self', 'stick'], ['legs', 'self', 'pistol']]) {
+  const key = legsShape ? `${zoneId}/${mode}/${legsShape}` : `${zoneId}/${mode}`;
+  test(`pose plateau ${key} — pas de chevauchement, largeur utile respectée`, () => {
+    const footprints = plateFootprints(zoneId, mode, legsShape);
 
     for (let i = 0; i < footprints.length; i++) {
       for (let j = i + 1; j < footprints.length; j++) {
@@ -56,7 +58,7 @@ for (const [zoneId, mode] of [['shoulders', 'partner'], ['neck', 'partner'], ['l
         const overlapZ = Math.min(a.maxZ, b.maxZ) - Math.max(a.minZ, b.minZ);
         assert.ok(
           overlapX <= EPSILON_MM || overlapZ <= EPSILON_MM,
-          `${zoneId}/${mode} : pièces ${i} et ${j} se chevauchent (${overlapX.toFixed(2)} × ${overlapZ.toFixed(2)} mm)`
+          `${key} : pièces ${i} et ${j} se chevauchent (${overlapX.toFixed(2)} × ${overlapZ.toFixed(2)} mm)`
         );
       }
     }
@@ -64,7 +66,7 @@ for (const [zoneId, mode] of [['shoulders', 'partner'], ['neck', 'partner'], ['l
     const totalWidth = Math.max(...footprints.map((f) => f.maxX)) - Math.min(...footprints.map((f) => f.minX));
     assert.ok(
       totalWidth <= DEFAULT_ROW_WIDTH_MM + EPSILON_MM,
-      `${zoneId}/${mode} : pose large de ${totalWidth.toFixed(1)} mm pour ${DEFAULT_ROW_WIDTH_MM} mm utiles`
+      `${key} : pose large de ${totalWidth.toFixed(1)} mm pour ${DEFAULT_ROW_WIDTH_MM} mm utiles`
     );
   });
 }
