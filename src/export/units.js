@@ -216,8 +216,12 @@ export function collectExportUnits(toolGroup, {
 
   const mainUnit = buildUsageGroupUnit(
     'main',
-    isScrewed ? `_${fileSlug('Corps rigide')}` : '',
-    isScrewed ? t('Corps rigide') : t('Pièce complète'),
+    isScrewed
+      ? `_${fileSlug('Corps rigide')}`
+      : (toolGroup.userData && toolGroup.userData.mainUnitSuffix ? `_${fileSlug(toolGroup.userData.mainUnitSuffix)}` : ''),
+    isScrewed
+      ? t('Corps rigide')
+      : (toolGroup.userData && toolGroup.userData.mainUnitLabel ? t(toolGroup.userData.mainUnitLabel) : t('Pièce complète')),
     'rigid',
     groups.main,
     printQuat

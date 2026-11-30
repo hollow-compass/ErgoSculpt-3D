@@ -1394,13 +1394,16 @@ function buildLegHollowTubeGeometry({
   return buildClosedTorusMeshGeometry(rings, radialSegments);
 }
 
-/** Tambour partagé : Ø 62 × 110 mm, alésage Ø 12,5, 10 cannelures. */
-function addLegDrum(ctx, { x = 0, y = 0, z = 0, axis = 'x', outerR = 1.72 } = {}) {
+/** Tambour partagé : Ø 62 × 110 mm, alésage libre, 10 cannelures. */
+function addLegDrum(ctx, { x = 0, y = 0, z = 0, axis = 'x', outerR = 1.72, contact = 'tpu' } = {}) {
   const { addPart, materials } = ctx;
+  const rigid = contact === 'rigid';
   const geo = buildLegHollowTubeGeometry({
     halfLen: 3.055,
     outerR,
-    boreR: 0.347,
+    // Jeu radial libre : ~0,25 mm avec un tambour TPU, ~0,35 mm en rigide
+    // (le PETG ne se comprime pas sur l'axe).
+    boreR: rigid ? 0.353 : 0.347,
     flutes: 0.035,
     fluteCount: 10,
     barrel: 0.06,
@@ -1408,11 +1411,18 @@ function addLegDrum(ctx, { x = 0, y = 0, z = 0, axis = 'x', outerR = 1.72 } = {}
     steps: 40,
     chamfer: 0.045
   });
-  const mesh = addPart(geo, { role: 'pad', material: materials.tpu });
+  const mesh = rigid
+    ? addPart(geo, { material: materials.rigid })
+    : addPart(geo, { role: 'pad', material: materials.tpu });
   mesh.position.set(x, y, z);
   if (axis === 'z') mesh.quaternion.setFromAxisAngle(new Vector3(1, 0, 0), Math.PI / 2);
   else mesh.quaternion.setFromAxisAngle(new Vector3(0, 0, 1), -Math.PI / 2);
-  mesh.userData.unitLabel = 'Tambour TPU';
+  if (rigid) {
+    mesh.userData.detachedRigid = true;
+    mesh.userData.unitLabel = 'Tambour rigide';
+  } else {
+    mesh.userData.unitLabel = 'Tambour TPU';
+  }
   mesh.userData.unitSuffix = 'Tambour';
   return mesh;
 }
@@ -1529,8 +1539,8 @@ function addLegPistolFrame(ctx) {
 
     const sleeveGeo = buildLegHollowTubeGeometry({
       halfLen: 0.375,
-      outerR: 0.5,
-      boreR: 0.289,
+      outerR: 0.56,
+      boreR: 0.344,
       radialSegments: 36,
       steps: 6,
       chamfer: 0.03
@@ -1544,7 +1554,7 @@ function addLegPistolFrame(ctx) {
   grip.position.set(-2.6, 0, 0);
 }
 
-/** Axe B : tête Ø 16, tige Ø 10, filetage mâle Ø ~10 à l'autre bout. */
+/** Axe B : tête Ø 16, tige Ø 12 (alésage tambour Ø 12,5), filetage mâle Ø ~10. */
 function buildLegAxleGeometry(stud) {
   const y0 = 0;
   const ySeat = 7.98;
@@ -1552,17 +1562,17 @@ function buildLegAxleGeometry(stud) {
     { y: y0, rFn: () => 0.1 },
     { y: y0 + 0.03, rFn: () => 0.444 },
     { y: y0 + 0.30, rFn: () => 0.444 },
-    { y: y0 + 0.33, rFn: () => 0.30 },
-    { y: y0 + 0.35, rFn: () => 0.278 }
+    { y: y0 + 0.33, rFn: () => 0.36 },
+    { y: y0 + 0.35, rFn: () => 0.333 }
   ];
   const shaftSteps = 36;
   for (let i = 1; i <= shaftSteps; i++) {
     const y = 0.36 + (ySeat - 0.36) * (i / shaftSteps);
-    rings.push({ y, rFn: () => 0.278 });
+    rings.push({ y, rFn: () => 0.333 });
   }
   const rMid = stud.studMajor - stud.threadAmp;
   const rMinor = Math.max(0.1, stud.studMajor - 2 * stud.threadAmp);
-  rings.push({ y: ySeat, rFn: () => 0.24 });
+  rings.push({ y: ySeat, rFn: () => 0.28 });
   rings.push({ y: ySeat + 0.006, rFn: () => rMinor });
   const threadSteps = 40;
   const ty0 = ySeat + 0.02;
@@ -1617,13 +1627,14 @@ function addLegAxleCap(ctx, stud) {
 
 /** Variante A — bâton à double poignée et tambour libre. */
 export function legsSelfStick(ctx) {
-  const { pose, quaternions: q, intensityNorm } = ctx;
+  const { pose, quaternions: q, intensityNorm, legsContact } = ctx;
+  const contact = legsContact === 'rigid' ? 'rigid' : 'tpu';
   // « Large & doux » = tambour plus gros ; « ciblé & ferme » = tambour plus petit.
   const outerR = 1.80 - 0.20 * intensityNorm;
   // Aucune pièce `main` : chaque pièce est une unité séparée, déjà orientée pour
   // l'impression (poignées debout, tambour debout, manchon debout).
   pose.printQuaternion = q.qIdentity.clone();
-  addLegDrum(ctx, { axis: 'x', outerR });
+  addLegDrum(ctx, { axis: 'x', outerR, contact });
   addLegStickHandle(ctx, 'left');
   addLegStickHandle(ctx, 'right');
   addLegCoupler(ctx);
@@ -1631,13 +1642,16 @@ export function legsSelfStick(ctx) {
 
 /** Variante B — poignée pistolet une main et tambour libre. */
 export function legsSelfPistol(ctx) {
-  const { pose, quaternions: q, getThreadSpecs, scaleFactor, intensityNorm } = ctx;
+  const { pose, quaternions: q, getThreadSpecs, scaleFactor, intensityNorm, legsContact } = ctx;
+  const contact = legsContact === 'rigid' ? 'rigid' : 'tpu';
   const outerR = 1.80 - 0.20 * intensityNorm;
   // Le cadre est déjà dans son orientation d'impression : U horizontal à plat,
   // poignée verticale. Aucune rotation de pose n'est nécessaire.
   pose.printQuaternion = q.qIdentity.clone();
+  pose.mainUnitLabel = 'Cadre pistolet';
+  pose.mainUnitSuffix = 'Cadre';
   addLegPistolFrame(ctx);
-  addLegDrum(ctx, { x: 3.2, axis: 'z', outerR });
+  addLegDrum(ctx, { x: 3.2, axis: 'z', outerR, contact });
   const stud = getThreadSpecs(0.28, scaleFactor);
   addLegAxlePin(ctx, stud);
   addLegAxleCap(ctx, stud);

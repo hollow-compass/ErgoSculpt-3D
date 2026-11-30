@@ -113,6 +113,7 @@ import { buildSeparatedZipArchive } from './export/zip-pipeline.js';
       zoneId: 'neck',
       mode: 'self', // 'self' | 'partner'
       legsShape: 'stick', // 'stick' (A) | 'pistol' (B) — jambes / auto-massage uniquement
+      legsContact: 'tpu', // 'tpu' | 'rigid' — matière du tambour des jambes
       locale: 'fr', // langue de l'interface (fr | en | es | de)
       unitSystem: 'metric', // unités d'affichage (metric | imperial)
       intensity: 55, // 15 | 55 | 95 (3 crans)
@@ -157,6 +158,7 @@ import { buildSeparatedZipArchive } from './export/zip-pipeline.js';
         zoneId: state.zoneId,
         mode: state.mode,
         legsShape: state.legsShape,
+        legsContact: state.legsContact,
         intensity: state.intensity,
         scale: state.scale,
         assemblyMode: state.assemblyMode,
@@ -193,6 +195,9 @@ import { buildSeparatedZipArchive } from './export/zip-pipeline.js';
       }
       if (raw.legsShape === 'stick' || raw.legsShape === 'pistol') {
         state.legsShape = raw.legsShape;
+      }
+      if (raw.legsContact === 'tpu' || raw.legsContact === 'rigid') {
+        state.legsContact = raw.legsContact;
       }
       if (raw.intensity !== undefined) {
         const idx = nearestStepIndex(STEP_CONFIG.intensity.values, raw.intensity);
@@ -1432,6 +1437,7 @@ import { buildSeparatedZipArchive } from './export/zip-pipeline.js';
         isSplitLong,
         isSplitTrans,
         legsShape: state.legsShape,
+        legsContact: state.legsContact,
         explodedView: state.explodedView,
         padPockets: state.padPockets,
         scalePercent: state.scale,
@@ -1447,6 +1453,8 @@ import { buildSeparatedZipArchive } from './export/zip-pipeline.js';
       toolGroup.userData.printQuaternion = printQuaternion.clone();
       toolGroup.userData.halfAPrintQuaternion = halfAPrintQuaternion.clone();
       toolGroup.userData.halfBPrintQuaternion = halfBPrintQuaternion.clone();
+      toolGroup.userData.mainUnitLabel = pose.mainUnitLabel || null;
+      toolGroup.userData.mainUnitSuffix = pose.mainUnitSuffix || null;
       toolGroup.children.forEach((child) => {
         if (!child.isMesh) return;
         child.userData.usagePosition = child.position.clone();
@@ -1661,6 +1669,11 @@ import { buildSeparatedZipArchive } from './export/zip-pipeline.js';
       const zone = ZONES.find((z) => z.id === state.zoneId) || ZONES[0];
       const profile = zone[state.mode];
 
+      // Jambes / auto-massage : le tambour est le seul élément souple.
+      if (state.zoneId === 'legs' && state.mode === 'self') {
+        return state.legsContact === 'rigid' ? ['PETG'] : ['PETG', 'TPU 95A'];
+      }
+
       if (state.assemblyMode === 'screw') {
         const rigidMat = profile.materials.find((m) => m !== 'TPU 95A') || 'PETG';
         return [rigidMat, 'TPU 95A'];
@@ -1787,15 +1800,16 @@ import { buildSeparatedZipArchive } from './export/zip-pipeline.js';
       const legsSelfActive = state.zoneId === 'legs' && state.mode === 'self';
       if (legsSelfActive) {
         const pistol = state.legsShape === 'pistol';
+        const rigid = state.legsContact === 'rigid';
         document.getElementById('model-title').textContent = pistol
           ? 'Rouleau de Jambe à Poignée Pistolet'
           : 'Rouleau de Jambe à Double Poignée';
         document.getElementById('model-subtitle').textContent = pistol
-          ? 'Une main • Tambour TPU libre Ø 62 mm • Axe Ø 10 mm'
-          : 'Deux poignées • Tambour TPU libre Ø 62 mm • Axe Ø 12 mm';
-        document.getElementById('usage-instructions').textContent = pistol
-          ? "Tenez la poignée pistolet d'une main, posez le tambour sur la cuisse ou le mollet et faites-le rouler lentement. L'autre main stabilise la jambe. Évitez les genoux et les os ; pression légère et progressive."
-          : "Tenez les deux poignées et faites rouler le tambour sur la cuisse ou le mollet. Le tambour tourne librement : ne serrez pas, guidez. Évitez les genoux et les os ; pression légère et progressive.";
+          ? `Une main • Tambour ${rigid ? 'rigide' : 'TPU'} libre Ø 62 mm • Axe Ø 12 mm`
+          : `Deux poignées • Tambour ${rigid ? 'rigide' : 'TPU'} libre Ø 62 mm • Axe Ø 12 mm`;
+        document.getElementById('usage-instructions').textContent = rigid
+          ? "Tenez la poignée, posez le tambour rigide sur la cuisse ou le mollet et faites-le rouler lentement. Le contact est plus ferme : commencez par le cran « Large & Doux », lubrifiez sec l'axe si le tambour tourne mal. Évitez les genoux et les os."
+          : "Tenez la poignée, posez le tambour TPU sur la cuisse ou le mollet et faites-le rouler lentement. L'autre main stabilise la jambe. Évitez les genoux et les os ; pression légère et progressive.";
       }
 
       const btnSelf = document.getElementById('mode-self');
@@ -1818,10 +1832,10 @@ import { buildSeparatedZipArchive } from './export/zip-pipeline.js';
       const densityFactor = activeMat.includes('PETG') ? 1.04 : activeMat.includes('ABS') ? 0.92 : 1.0;
       const scaleCube = Math.pow(state.scale / 100, 2.3);
       const grams = legsSelfActive
-        ? Math.round((state.legsShape === 'pistol' ? 205 : 235) * scaleCube * densityFactor)
+        ? Math.round(((state.legsShape === 'pistol' ? 205 : 235) - (state.legsContact === 'rigid' ? 8 : 0)) * scaleCube * densityFactor)
         : Math.round(profile.baseWeight * scaleCube * densityFactor);
       const mins = legsSelfActive
-        ? Math.round((state.legsShape === 'pistol' ? 310 : 350) * scaleCube)
+        ? Math.round(((state.legsShape === 'pistol' ? 310 : 350) - (state.legsContact === 'rigid' ? 10 : 0)) * scaleCube)
         : Math.round(profile.baseMinutes * scaleCube);
       const h = Math.floor(mins / 60);
       const m = String(mins % 60).padStart(2, '0');
@@ -1840,6 +1854,7 @@ import { buildSeparatedZipArchive } from './export/zip-pipeline.js';
       syncAssemblyUI();
       syncPadPocketsUI();
       syncLegsShapeUI();
+      syncLegsContactUI();
     }
 
     /**
@@ -1904,6 +1919,41 @@ import { buildSeparatedZipArchive } from './export/zip-pipeline.js';
       if (shape !== 'stick' && shape !== 'pistol') return;
       if (!(state.zoneId === 'legs' && state.mode === 'self')) return;
       state.legsShape = shape;
+      syncUI();
+      rebuild3DModel();
+      scheduleSaveSettings();
+    }
+
+    /**
+     * Contact du tambour : TPU souple (jeu 0,25 mm) ou rigide PETG (jeu 0,35 mm,
+     * sans TPU). La forme est identique ; seule la matière change.
+     */
+    function syncLegsContactUI() {
+      const row = document.getElementById('legs-contact-row');
+      if (!row) return;
+      const available = state.zoneId === 'legs' && state.mode === 'self';
+      row.classList.toggle('hidden', !available);
+      const rigid = state.legsContact === 'rigid';
+      const badge = document.getElementById('legs-contact-badge');
+      if (badge) badge.textContent = rigid ? 'Rigide (sans TPU)' : 'TPU souple';
+      const activeCls = 'px-3 py-2 rounded-lg text-xs font-bold transition-all bg-white dark:bg-slate-900 text-slate-900 dark:text-white shadow-xs cursor-pointer';
+      const inactiveCls = 'px-3 py-2 rounded-lg text-xs font-bold transition-all text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white cursor-pointer';
+      const tpuBtn = document.getElementById('btn-legs-contact-tpu');
+      const rigidBtn = document.getElementById('btn-legs-contact-rigid');
+      if (tpuBtn) {
+        tpuBtn.className = rigid ? inactiveCls : activeCls;
+        tpuBtn.setAttribute('aria-pressed', rigid ? 'false' : 'true');
+      }
+      if (rigidBtn) {
+        rigidBtn.className = rigid ? activeCls : inactiveCls;
+        rigidBtn.setAttribute('aria-pressed', rigid ? 'true' : 'false');
+      }
+    }
+
+    function setLegsContact(contact) {
+      if (contact !== 'tpu' && contact !== 'rigid') return;
+      if (!(state.zoneId === 'legs' && state.mode === 'self')) return;
+      state.legsContact = contact;
       syncUI();
       rebuild3DModel();
       scheduleSaveSettings();
@@ -3249,6 +3299,7 @@ const UI_ACTIONS = {
   setPadPockets,
   setExplodedView,
   setFilamentColor,
+  setLegsContact,
   setLegsShape,
   setStepParam,
   setUsageMode,

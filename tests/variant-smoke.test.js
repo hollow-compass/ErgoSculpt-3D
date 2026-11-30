@@ -36,8 +36,10 @@ const EXPECTED = {
   'foot/partner': 'f77acf5f53bf0ca6',
   'forearm/self': 'e96b9862313f6be3',
   'forearm/partner': 'a7bf7c4da2cb8a04',
-  'legs/self/stick': '89228d2e8c8cbc42',
-  'legs/self/pistol': 'e7f0f79a3236127b',
+  'legs/self/stick/tpu': '89228d2e8c8cbc42',
+  'legs/self/stick/rigid': 'f039329f18c5517d',
+  'legs/self/pistol/tpu': '47e6f4984b69c6ea',
+  'legs/self/pistol/rigid': '501e314524522f0c',
   'legs/partner': '3a356f6ec2e03a38',
 };
 
@@ -97,11 +99,21 @@ function assertClosed(zoneId, mode, assemblyMode, meshes) {
 }
 
 for (const { zoneId, mode } of COMBOS) {
-  const shapes = zoneId === 'legs' && mode === 'self' ? ['stick', 'pistol'] : [null];
-  for (const legsShape of shapes) {
-    const key = legsShape ? `${zoneId}/${mode}/${legsShape}` : `${zoneId}/${mode}`;
+  const isLegsSelf = zoneId === 'legs' && mode === 'self';
+  const variants = isLegsSelf
+    ? [
+        { legsShape: 'stick', legsContact: 'tpu' },
+        { legsShape: 'stick', legsContact: 'rigid' },
+        { legsShape: 'pistol', legsContact: 'tpu' },
+        { legsShape: 'pistol', legsContact: 'rigid' }
+      ]
+    : [{}];
+  for (const extra of variants) {
+    const key = isLegsSelf
+      ? `${zoneId}/${mode}/${extra.legsShape}/${extra.legsContact}`
+      : `${zoneId}/${mode}`;
     test(`variante ${key} — maillages fermés et empreinte stable`, () => {
-      const meshes = build({ zoneId, mode, assemblyMode: 'monobloc', ...(legsShape ? { legsShape } : {}) });
+      const meshes = build({ zoneId, mode, assemblyMode: 'monobloc', ...extra });
       assertClosed(zoneId, mode, 'monobloc', meshes);
       const fingerprint = variantFingerprint(meshes);
       assert.equal(
@@ -112,7 +124,7 @@ for (const { zoneId, mode } of COMBOS) {
     });
 
     test(`variante ${key} — assemblage vissé fermé`, () => {
-      const meshes = build({ zoneId, mode, assemblyMode: 'screw', ...(legsShape ? { legsShape } : {}) });
+      const meshes = build({ zoneId, mode, assemblyMode: 'screw', ...extra });
       assertClosed(zoneId, mode, 'screw', meshes);
       assert.ok(
         meshes.length >= 3,
