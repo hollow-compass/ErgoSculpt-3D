@@ -94,7 +94,7 @@ générés et écrasés au build suivant.
 | Symptôme | Diagnostic | Action |
 |---|---|---|
 | `release-check` : « version en lockstep » | un des sept emplacements de version n'a pas suivi | aligner `package.json`, `package-lock.json`, `src/changelog.js`, `CHANGELOG.md`, `RELEASE_NOTES.md`, `app/index.html`, `README.md` |
-| `release-check` : « notes ↔ CHANGELOG » | section ajoutée d'un seul côté | une section `## v<semver>` dans les deux fichiers |
+| `release-check` : « notes ↔ CHANGELOG » | section ajoutée d'un seul côté | une section `## v<semver>` dans `RELEASE_NOTES.md`, une section `## [<semver>]` dans `CHANGELOG.md` |
 | `release-check` : « codemap.md périmé » | modification structurelle non régénérée | `node scripts/generate-codemap.cjs` |
 | `release-check` : « dist/ postérieur » | bundle plus ancien que les sources | rebuild `vite build` |
 | `release-check` : fichiers temporaires | reste de `.tmp`, brouillons | `node scripts/release-check.cjs --fix` |

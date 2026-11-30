@@ -15,6 +15,7 @@ incidents et le retour arrière, [`runbook.md`](./runbook.md).
 | Élément | Valeur |
 | --- | --- |
 | Version | **3.5.9** (lockstep : package.json, lock, changelog.js, CHANGELOG, app/index.html, README, notes) |
+| Licence du code | **MIT** (`LICENSE`, titulaire « Portfolio Dev ») — bascule postérieure à la 3.5.9, pas encore reprise dans les notes de version |
 | Exe | `release/ErgoSculpt-3D-v3.5.9-Portable.exe` — 109,9 Mo |
 | SHA-256 | `24d564879acf9d5c7403403a3e42954e608c7cd79854bc904ff9f5a8db975e48` |
 | Tag | `v3.5.9` (annoté) — 29 tags, `v2.6.0` → `v3.5.9` |
@@ -130,7 +131,7 @@ incidents et le retour arrière, [`runbook.md`](./runbook.md).
 - Pastille `CC BY-NC-SA` dans l'en-tête, ligne de licence dans les modales `.STL` / `.3MF`,
   encadré sous les boutons d'export ; modale accessible (focus piégé, `Échap`).
 - Les **notes de version** sont fusionnées dans **`RELEASE_NOTES.md`** (sections
-  `## v<semver>`, plus récente en tête ; 31 sections aujourd'hui).
+  `## v<semver>`, plus récente en tête ; 38 sections aujourd'hui).
   Plus aucun `RELEASE_NOTES_v*.md`.
 - `release-check`, `audit-final`, `clean-release`, README, AGENTS, plans alignés.
 
@@ -199,7 +200,7 @@ incidents et le retour arrière, [`runbook.md`](./runbook.md).
 | Sujet | Décision |
 | --- | --- |
 | Licence des modèles | **CC BY-NC-SA 4.0** (choix explicite après hésitation avec BY-SA). Auteur crédité « ErgoSculpt 3D », **aucune URL** pour l'instant. |
-| Licence du code | **Freeware explicite** (v3.5.2) : usage gratuit (personnel et professionnel), exécutable officiel **redistribuable à l'identique**, **code source non licencié**. Remplace l'ancien modèle propriétaire. |
+| Licence du code | **MIT** (`LICENSE`) : usage, modification et redistribution autorisés, y compris commercialement, avec conservation de la mention de copyright et du texte de la licence. Remplace le freeware explicite de la v3.5.2. |
 | Calibration plateau / morphologie photo | **Retirés du backlog** (v3.5.2) : la saisie manuelle du plateau suffit et le slicer reste l'autorité ; la morphologie par photo n'a pas de méthode fiable ni de cadre de confidentialité. |
 | Nuque auto-massage | **Pas de monobloc**, uniquement embouts TPU vissés (retour nausées). |
 | Texture de surface | **Lisse uniquement** : le réglage et la texture imprimée sont supprimés (v3.3.0). |
@@ -216,6 +217,10 @@ incidents et le retour arrière, [`runbook.md`](./runbook.md).
 ## 4. Ce qui reste ouvert
 
 ### P0 — actionnable tout de suite
+- **Reconstruire l'exe** : le correctif de la modale « plateau » (identifiants `platePreviewUnits`,
+  `PLATE_MIN_MM`/`PLATE_MAX_MM` déplacés sans export en 3.5.6, `ReferenceError` au clic)
+  est dans les sources mais **pas** dans `release/ErgoSculpt-3D-v3.5.9-Portable.exe` ; à
+  reprendre au prochain packaging (version suivante).
 - **Retest nuque 3.5.3** (TPU + surface lisse) : **bloqué**, aucun filament TPU en stock ; prévoir un échantillon avant toute session de 1–2 min.
 - **Recette manuelle** : [`recette-manuelle-3.5.4.md`](./recette-manuelle-3.5.4.md) — navigateur vérifié le 29/11 (12 variantes, verrou nuque, pose plateau 220 mm, exports vissés) ; restent le repli WebGL en navigateur de bureau, l'impression, le slicer, le LAN et Lighthouse hébergé.
 - **Recette LAN TrueNAS** : déployer, vérifier console, exports, licence, langues, en-têtes.
@@ -227,6 +232,9 @@ incidents et le retour arrière, [`runbook.md`](./runbook.md).
 - Firefox bureau et Safari (non testables ici : WebGL headless / Windows).
 
 ### Dette technique
+- **Bascule MIT hors notes de version** : elle n'a pas de section dans `CHANGELOG.md`,
+  `src/changelog.js` ni `RELEASE_NOTES.md` (la dernière section, v3.5.9, décrit encore le
+  freeware) ; à consigner à la prochaine version.
 - ~~Migration `three` 0.128 → r18x~~ : faite (0.187) et livrée en 3.4.0.
 - Budget bundle : tree-shaking puis polices réduites (polices 118 Ko) ; total **1,19 Mo** avec la page de présentation, cible 800 Ko abandonnée.
 - Lighthouse : accessibilité / bonnes pratiques / SEO à 1,0. Performance mesurée le
@@ -240,7 +248,7 @@ incidents et le retour arrière, [`runbook.md`](./runbook.md).
 - Parité des traductions de la présentation (B30) et du changelog applicatif
   `CHANGELOG.md` ↔ `src/changelog.js` (B31) : **figées dans `release-check`** —
   `i18n présentation` (78 clés × EN/ES/DE) et `Changelog applicatif ↔ CHANGELOG`
-  (46 versions).
+  (49 versions).
 - **Découpage de `src/app.js`** (B32, clos en 3.5.6) : le moteur est sorti
   (`src/geometry/*`, `src/export/*`, `src/data`, `src/i18n`, `src/license`), aucune
   géométrie de pièce n'est construite à la main dans `app.js`, et le bundle est déjà
@@ -291,7 +299,10 @@ node scripts/audit-final.cjs
   exception survenue dans la construction de l'aperçu s'affiche comme « WebGL refusé »
   (régression 3.5.7, `ReferenceError` sur un identifiant déplacé). Depuis 3.5.9 le repli
   est classé par `isWebGLContextError()` et le contrôle de fumée refuse ce cas ; en cas de
-  doute, lire la console avant de croire le message.
+  doute, lire la console avant de croire le message. Même classe de défaut pour les
+  constantes du plateau (`platePreviewUnits`, `PLATE_MIN_MM`/`PLATE_MAX_MM`) déplacées vers
+  `src/export/units.js` sans `export` en 3.5.6 : `ReferenceError` au clic sur « Plateau »,
+  corrigé dans les sources après la 3.5.9.
 - `release-check` lance Electron pour la « Fumée du bundle » : sur une machine sans WebGL
   c'est un avertissement (SKIP), pas un échec ; `--no-smoke` le saute.
 - Le hook `pre-commit` refuse un `codemap.md` périmé : régénérer, jamais `--no-verify`.

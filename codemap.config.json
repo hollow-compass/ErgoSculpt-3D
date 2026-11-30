@@ -26,7 +26,7 @@
     "src/bootstrap.js": "Point d’entrée ESM : injecte `window.ERGO_APP_VERSION` et `window.ERGO_CHANGELOG`.",
     "src/style.css": "Styles : utilitaires Tailwind + CSS custom.",
     "index.html": "Page de présentation statique servie à `/` (i18n FR/EN/ES/DE, liens exe et don) : ne charge pas l'application.",
-    "app/index.html": "DOM de l'application (127 ids contractuels avec `src/app.js`) : contrôles, modales, canevas 3D.",
+    "app/index.html": "DOM de l'application (128 ids contractuels avec `src/app.js`) : contrôles, modales, canevas 3D.",
     "src/landing/main.js": "Présentation : dictionnaires FR/EN/ES/DE, langue partagée `ergosculpt.locale`, lien de téléchargement Windows.",
     "src/i18n/index.js": "i18n : `t()`, `translateTree()`, `watchTranslations()`, `fmtNum()`, langue initiale depuis `navigator.languages`.",
     "electron/main.cjs": "Fenêtre Electron : menu, sauvegarde portable, dialogues natifs.",

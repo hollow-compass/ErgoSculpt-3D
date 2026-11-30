@@ -1,7 +1,7 @@
 # Plan B32 — découpage résiduel de `src/app.js`
 
-**État au 29 novembre 2026 (après 3.5.4).** Quatre étapes sur cinq sont faites ; il reste
-le pipeline d'export. Les lignes citées bougent : `codemap.md` les re-localise, et
+**État : clos en v3.5.6 (voir `roadmap.md`).** Les cinq étapes sont faites, pipeline
+d'export compris (§3). Les lignes citées bougent : `codemap.md` les re-localise, et
 `node scripts/generate-codemap.cjs` doit tourner après chaque déplacement de symbole.
 
 ---

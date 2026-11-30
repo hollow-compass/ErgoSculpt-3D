@@ -824,10 +824,16 @@ if (htmlFiles.length) {
     w(`| \`${id}\` | ${line} | ${ref} |`);
   }
   w();
-  const htmlIdSet = new Set(ids.map((h) => h.id));
-  // orphelins = vraies recherches DOM dont la cible n'existe pas dans le HTML
+  // Les identifiants de l'autre page (présentation) sont pilotés par un autre HTML :
+  // un id utilisé par le JS mais déclaré ailleurs n'est pas un oubli.
+  const allHtmlIdSet = new Set(
+    htmlFiles.flatMap((h) => extractHtmlIds(readLines(h.abs)).map((x) => x.id)),
+  );
+  // orphelins = vraies recherches DOM dont la cible n'existe dans aucun HTML
   const DOM_LOOKUP = new Set(['static', 'tpl', 'sel', 'dyn']);
-  const orphans = [...usages.entries()].filter(([id, u]) => DOM_LOOKUP.has(u.kind) && !htmlIdSet.has(id));
+  const orphans = [...usages.entries()].filter(
+    ([id, u]) => DOM_LOOKUP.has(u.kind) && !allHtmlIdSet.has(id),
+  );
   if (orphans.length) {
     w('**Ids recherchés par le JS mais absents du HTML** (recherche sans effet : oubli, ou contrôle d’absence volontaire) :');
     w();

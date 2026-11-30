@@ -262,11 +262,3 @@ export function collectExportUnits(toolGroup, {
   return units;
 }
 
-/**
- * ============================================================================
- * PRINT BED SIZE — « est-ce que le modèle rentre sur mon plateau ? »
- * ============================================================================
- */
-const PLATE_MIN_MM = 50;
-const PLATE_MAX_MM = 1000;
-let platePreviewUnits = null;

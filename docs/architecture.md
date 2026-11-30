@@ -16,7 +16,7 @@ Interface en français par défaut, traduite en anglais, espagnol et allemand.
 app/index.html        DOM de l'application (UI, modales, id contractuels)
 index.html            page de présentation statique servie à `/`
 src/landing/main.js   présentation : i18n, choix de langue partagé, liens exe
-src/bootstrap.js      démarrage : monte l'i18n puis importe app.js
+src/bootstrap.js      démarrage : polices, styles, version, puis importe app.js
 src/app.js            état, thème, sécurité, scène Three.js, rebuild3DModel(),
                       aiguillage des 12 variantes, exports, modales
 src/changelog.js      historique affiché dans l'application (titres traduits)
@@ -34,7 +34,7 @@ src/i18n/index.js     t(), translateTree(), watchTranslations(), fmtNum(),
                       findMissingTranslations()
 src/i18n/{en,es,de}.js dictionnaires — la clé EST le texte français exact
 src/i18n/{units,slug}.js unités d'affichage (mm/in) et slug ASCII des fichiers
-electron/main.cjs     fenêtre, CSP, navigation verrouillée, sauvegarde settings
+electron/main.cjs     fenêtre, navigation verrouillée, permissions, sauvegarde settings
 scripts/*.cjs         icône, codemap, release, nettoyage, audit, recette LAN
 deploy/truenas/       compose nginx + conf + procédure pour l'hébergement local
 ```

@@ -838,6 +838,11 @@ import { buildSeparatedZipArchive } from './export/zip-pipeline.js';
     let viewportResizeObserver = null;
     // Anti-rebond du rafraîchissement « le modèle rentre-t-il sur le plateau ? ».
     let plateFitTimer = null;
+    // Bornes de saisie du plateau (mm) : le clamp est appliqué par `readPlateForm()`.
+    const PLATE_MIN_MM = 50;
+    const PLATE_MAX_MM = 1000;
+    // Unités de la dernière collecte, pour estimer le remplissage du plateau dans la modale.
+    let platePreviewUnits = null;
     let dimensionBoundsLocal = null;
     let dimensionsVisible = true;
     let isViewportExpanded = false;
@@ -1533,7 +1538,7 @@ import { buildSeparatedZipArchive } from './export/zip-pipeline.js';
             },
             pivot: u.pivot
           })),
-          { gapMm: 10, maxRowWidthMm: getPlatePackingWidthMm() }
+          { gapMm: DEFAULT_UNIT_GAP_MM, maxRowWidthMm: getPlatePackingWidthMm() }
         );
         placements.forEach(({ unit, tx, ty }) => {
           unit.pivot.position.x += tx / mmUnit;
@@ -2595,7 +2600,7 @@ import { buildSeparatedZipArchive } from './export/zip-pipeline.js';
      * with guaranteed gapMm clearance and zero 2D AABB overlap.
      * Delegates to `src/export/plate.js` (same planner used by the on-screen footprint check).
      */
-    function packPlateUnits2D(units, gapMm = 12, maxRowWidthMm = DEFAULT_ROW_WIDTH_MM) {
+    function packPlateUnits2D(units, gapMm = DEFAULT_UNIT_GAP_MM, maxRowWidthMm = DEFAULT_ROW_WIDTH_MM) {
       return packUnitsOnPlate(units, { gapMm, maxRowWidthMm });
     }
 
