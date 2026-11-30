@@ -1482,6 +1482,16 @@ import { buildSeparatedZipArchive } from './export/zip-pipeline.js';
         });
       }
 
+      // Kit jambes : chaque pièce porte son propre vecteur d'éclatement (tambour,
+      // axe, capuchon, poignées, manchon). Les autres variantes n'en définissent pas.
+      if (state.viewPose !== 'print' && state.explodedView) {
+        toolGroup.children.forEach((child) => {
+          if (!child.isMesh) return;
+          const offset = child.userData.explodeOffset;
+          if (offset) child.position.add(offset);
+        });
+      }
+
       // Mode Aperçu « Pose plateau » : dispose toutes les unités indépendantes à plat sur la grille d'impression
       if (state.viewPose === 'print') {
         const unitGroups = [];
@@ -1970,7 +1980,8 @@ import { buildSeparatedZipArchive } from './export/zip-pipeline.js';
     function setAssemblyMode(mode) {
       if (isScrewOnlyModel(state.zoneId, state.mode) && mode !== 'screw') return;
       state.assemblyMode = mode === 'screw' ? 'screw' : 'monobloc';
-      const canExplode = state.assemblyMode === 'screw' || (state.splitMode === 'split' && getEffectiveSplitKind() !== 'none');
+      const kit = state.zoneId === 'legs' && state.mode === 'self';
+      const canExplode = kit || state.assemblyMode === 'screw' || (state.splitMode === 'split' && getEffectiveSplitKind() !== 'none');
       if (!canExplode) {
         state.explodedView = false;
       }
@@ -1991,13 +2002,15 @@ import { buildSeparatedZipArchive } from './export/zip-pipeline.js';
     }
 
     function setExplodedView(exploded) {
-      const canExplode = state.assemblyMode === 'screw' || (state.splitMode === 'split' && getEffectiveSplitKind() !== 'none');
+      const kit = state.zoneId === 'legs' && state.mode === 'self';
+      const canExplode = kit || state.assemblyMode === 'screw' || (state.splitMode === 'split' && getEffectiveSplitKind() !== 'none');
       state.explodedView = canExplode ? Boolean(exploded) : false;
       if (state.explodedView) {
         state.viewPose = 'usage';
       }
       syncAssemblyUI();
       rebuild3DModel();
+      if (state.explodedView) fitCameraToScene(false);
     }
 
     function syncAssemblyUI() {
@@ -2007,7 +2020,7 @@ import { buildSeparatedZipArchive } from './export/zip-pipeline.js';
       const isSplitRequested = state.splitMode === 'split';
       const splitKind = isSplitRequested ? getEffectiveSplitKind() : 'none';
       const isSplitActive = splitKind !== 'none';
-      const canExplode = !kit && (isScrewed || isSplitActive);
+      const canExplode = kit || isScrewed || isSplitActive;
       const activeCls = 'px-3 py-2 rounded-lg text-xs font-bold transition-all bg-white dark:bg-slate-900 text-slate-900 dark:text-white shadow-xs cursor-pointer';
       const inactiveCls = 'px-3 py-2 rounded-lg text-xs font-bold transition-all text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white cursor-pointer';
 

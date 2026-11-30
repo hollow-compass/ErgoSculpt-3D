@@ -1424,6 +1424,7 @@ function addLegDrum(ctx, { x = 0, y = 0, z = 0, axis = 'x', outerR = 1.72, conta
     mesh.userData.unitLabel = 'Tambour TPU';
   }
   mesh.userData.unitSuffix = 'Tambour';
+  mesh.userData.explodeOffset = new Vector3(0, 2.2, 0);
   return mesh;
 }
 
@@ -1466,6 +1467,7 @@ function addLegStickHandle(ctx, side) {
   mesh.userData.detachedRigid = true;
   mesh.userData.unitLabel = left ? 'Poignée gauche' : 'Poignée droite';
   mesh.userData.unitSuffix = left ? 'Poignée gauche' : 'Poignée droite';
+  mesh.userData.explodeOffset = new Vector3(left ? -2.0 : 2.0, 0, 0);
   return mesh;
 }
 
@@ -1485,6 +1487,7 @@ function addLegCoupler(ctx) {
   mesh.userData.detachedRigid = true;
   mesh.userData.unitLabel = 'Manchon de liaison';
   mesh.userData.unitSuffix = 'Manchon';
+  mesh.userData.explodeOffset = new Vector3(0, -1.2, 0);
   return mesh;
 }
 
@@ -1600,6 +1603,7 @@ function addLegAxlePin(ctx, stud) {
   mesh.userData.detachedRigid = true;
   mesh.userData.unitLabel = 'Axe';
   mesh.userData.unitSuffix = 'Axe';
+  mesh.userData.explodeOffset = new Vector3(0, 0, 4.5);
   return mesh;
 }
 
@@ -1622,6 +1626,7 @@ function addLegAxleCap(ctx, stud) {
   mesh.userData.detachedRigid = true;
   mesh.userData.unitLabel = "Capuchon d'axe";
   mesh.userData.unitSuffix = 'Capuchon';
+  mesh.userData.explodeOffset = new Vector3(0, 0, 4.8);
   return mesh;
 }
 
