@@ -1313,7 +1313,13 @@ function addLegPistolFrame(ctx) {
   const { addMesh, addPart, materials } = ctx;
   const cross = createSculptedTube(
     [new Vector3(-2.6, 0, -2.9), new Vector3(-2.6, 0, 2.9)],
-    { radiusFn: () => 0.55, tubularSegments: 28, radialSegments: 32, flatBaseY: -0.45 }
+    {
+      radiusFn: () => 0.55,
+      tubularSegments: 28,
+      radialSegments: 32,
+      chamfer: 0.03,
+      flatBedY: -0.45
+    }
   );
   cross.userData.partGroup = 'main';
   addMesh(cross);
@@ -1322,10 +1328,16 @@ function addLegPistolFrame(ctx) {
     const arm = createSculptedTube(
       [
         new Vector3(-2.6, 0, side * 2.9),
-        new Vector3(0.2, 0.16, side * 3.62),
+        new Vector3(0.2, 0, side * 3.62),
         new Vector3(3.2, 0, side * 3.78)
       ],
-      { radiusFn: () => 0.55, tubularSegments: 36, radialSegments: 32, flatBaseY: -0.45 }
+      {
+        radiusFn: () => 0.55,
+        tubularSegments: 36,
+        radialSegments: 32,
+        chamfer: 0.03,
+        flatBedY: -0.45
+      }
     );
     arm.userData.partGroup = 'main';
     addMesh(arm);
@@ -1339,6 +1351,13 @@ function addLegPistolFrame(ctx) {
       chamfer: 0.03
     });
     sleeveGeo.rotateX(Math.PI / 2); // Y -> Z (axe du tambour)
+    // Même plan de pose que le cadre : la partie basse du palier est rabattue sur le
+    // fond plat, sinon son fût cylindrique tangente le plateau et crée un surplomb.
+    const sleevePos = sleeveGeo.attributes.position;
+    for (let i = 0; i < sleevePos.count; i++) {
+      if (sleevePos.getY(i) < -0.45) sleevePos.setY(i, -0.45);
+    }
+    sleeveGeo.computeVertexNormals();
     const sleeve = addPart(sleeveGeo, { partGroup: 'main', material: materials.rigid });
     sleeve.position.set(3.2, 0, side * 3.78);
   }

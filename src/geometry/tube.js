@@ -35,13 +35,15 @@ export function createSculptedTube(points, opts = {}) {
     startStud = null,
     endStud = null,
     flatBaseY = null, // Optional vertical-standing flat bottom clipping at y = flatBaseY
+    flatBedY = null, // When set (negative), flat print bed at y = flatBedY with vertical walls + 45° chamfers, axis kept in XZ
     flatStartCap = false // When true, start end closes with a flat disc directly at P0 (zero buried overhang)
   } = opts;
 
   const curve = new CatmullRomCurve3(points, false, 'centripetal', 0.5);
   const isSplit = splitHalf === 'top' || splitHalf === 'bottom';
   const splitSign = splitHalf === 'bottom' ? -1 : 1;
-  const usePlanarXY = isSplit || flatZMin !== null;
+  const useFlatY = !isSplit && flatBedY !== null;
+  const usePlanarXY = isSplit || flatZMin !== null || useFlatY;
   // When part of the tube is flattened onto a print plane (split half or flat back),
   // the mid-point vertex of the flattened half collapses exactly onto the ring centre.
   // Two consecutive rings sharing that centre would then share one vertex and create
@@ -98,9 +100,28 @@ export function createSculptedTube(points, opts = {}) {
     return { P: new Vector3(P.x, P.y, 0), T, S, U };
   };
 
+  /**
+   * Repère du cadre posé à plat sur un plateau horizontal `y = flatBedY` : l'axe du
+   * tube reste dans le plan XZ et U = +Y. La section est alors construite par
+   * `evalFlatCrossSection` (fond plat, parois verticales, chanfrein à 45°, sommet
+   * arrondi) au lieu d'un cercle rogné dont les flancs s'évasent au-dessus du fond.
+   */
+  const getFlatBedFrameAt = (t) => {
+    const P = curve.getPointAt(t);
+    const T = curve.getTangentAt(t);
+    T.y = 0;
+    if (T.lengthSq() < 1e-8) T.set(1, 0, 0);
+    T.normalize();
+    // (S, U, T) right-handed with U = (0, +1, 0) perpendicular to the print bed
+    const U = new Vector3(0, 1, 0);
+    const S = new Vector3().crossVectors(U, T).normalize();
+    return { P: new Vector3(P.x, 0, P.z), T, S, U };
+  };
+
   const getFrameAt = (idx) => {
     const t = idx / tubularSegments;
     const P = curve.getPointAt(t);
+    if (useFlatY) return getFlatBedFrameAt(t);
     if (usePlanarXY) return getPlanarFrameAt(t);
     return {
       P,
@@ -272,7 +293,7 @@ export function createSculptedTube(points, opts = {}) {
   const f1 = getFrameAt(tubularSegments);
   const startBaseR = Math.max(0.08, radiusFn(0));
   const endBaseR = Math.max(0.08, radiusFn(1));
-  const D = (!isSplit && usePlanarXY) ? Math.abs(flatZMin) : 0;
+  const D = (!isSplit && usePlanarXY) ? Math.abs(useFlatY ? flatBedY : flatZMin) : 0;
 
   let startPole;
   let endPole;
@@ -464,7 +485,7 @@ export function createSculptedTube(points, opts = {}) {
   const ringParams = buildRingParams();
   for (let i = 0; i < ringParams.length; i++) {
     const t = ringParams[i];
-    const fr = usePlanarXY ? getPlanarFrameAt(t) : getFrameAt(i);
+    const fr = useFlatY ? getFlatBedFrameAt(t) : usePlanarXY ? getPlanarFrameAt(t) : getFrameAt(i);
     const collar = evalCollarBoost(t);
     const baseR = Math.max(0.06, radiusFn(t)) + collar;
     const ribEnv = (dorsalRib > 0 && t > dorsalRibRange[0] && t < dorsalRibRange[1])
@@ -603,6 +624,7 @@ export function createSculptedTube(points, opts = {}) {
     }
   } else {
     endPole = f1.P.clone().addScaledVector(f1.T, endBaseR);
+    if (flatBaseY !== null && endPole.y < flatBaseY) endPole.y = flatBaseY;
     for (let k = 1; k < capRings; k++) {
       const alpha = (k / capRings) * (Math.PI / 2);
       const ringCenter = f1.P.clone().addScaledVector(f1.T, endBaseR * Math.sin(alpha));
@@ -610,11 +632,16 @@ export function createSculptedTube(points, opts = {}) {
       const ring = [];
       for (let j = 0; j < effRadial; j++) {
         const v = (j / effRadial) * Math.PI * 2;
-        ring.push(new Vector3(
+        const p = new Vector3(
           ringCenter.x + r * (Math.cos(v) * f1.S.x + Math.sin(v) * f1.U.x),
           ringCenter.y + r * (Math.cos(v) * f1.S.y + Math.sin(v) * f1.U.y),
           ringCenter.z + r * (Math.cos(v) * f1.S.z + Math.sin(v) * f1.U.z)
-        ));
+        );
+        // Le capuchon est rabattu sur le même plan que le corps : sans ce rappel, la
+        // calotte descend sous `flatBaseY` et devient le point le plus bas de la pièce,
+        // ce qui soulève le fond plat et transforme toute la face en surplomb.
+        if (flatBaseY !== null && p.y < flatBaseY) p.y = flatBaseY;
+        ring.push(p);
       }
       rings.push(ring);
     }
