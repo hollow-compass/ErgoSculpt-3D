@@ -144,15 +144,15 @@ export const ZONES = [
         name: 'Jambes (cuisses & mollets)',
         icon: `<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 3h8l-1 7 3 11h-4l-2-7-2 7H6l3-11-1-7z"/>`,
         self: {
-          title: 'Rouleau de Jambe à Tambour Libre',
-          subtitle: 'Tambour TPU libre Ø 62 mm • Poignées ergonomiques',
-          instructions: 'Tenez les poignées et faites rouler le tambour sur la cuisse ou le mollet. Le tambour tourne librement : ne serrez pas, guidez. Évitez les genoux et les os ; pression légère et progressive.',
+          title: 'Rouleau de Jambe à Poignée Pistolet',
+          subtitle: 'Une main • Tambour libre TPU ou rigide',
+          instructions: 'Tenez la poignée, posez le tambour sur la cuisse ou le mollet et faites-le rouler lentement. L\'autre main stabilise la jambe. Évitez les genoux et les os ; pression légère et progressive.',
           materials: ['PETG', 'TPU 95A'],
           infill: '35% Gyroïde',
           perimeters: 4,
-          supports: 'Kit multi-pièces : tambour, poignées et axe debout, sans support',
-          baseWeight: 220,
-          baseMinutes: 340
+          supports: 'Kit multi-pièces : cadre, tambour, axe et capuchon debout, sans support',
+          baseWeight: 205,
+          baseMinutes: 310
         },
         partner: {
           title: 'Outil à Manche et Tête Double Arrondie',

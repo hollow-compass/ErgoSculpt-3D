@@ -4,6 +4,35 @@ export const APP_VERSION = pkg.version;
 
 export const CHANGELOG = [
   {
+    version: '3.6.0',
+    date: '30 novembre 2026',
+    title: 'Jambes : poignée pistolet, contact TPU ou rigide, roulements 6901',
+    sections: [
+      {
+        heading: 'Ajouté',
+        items: [
+          'Jambes / auto-massage : le prototype **B (poignée pistolet)** est retenu ; le bâton A est retiré. Le tambour libre tourne sur un axe Ø 12, l\'autre main stabilise la jambe.',
+          'Contact du tambour : **TPU souple** (jeu 0,25 mm) ou **rigide PETG/PLA** (jeu 0,35 mm), au choix et mémorisé.',
+          '**Roulements à billes 6901** (12 × 24 × 6 mm) en option sur le tambour rigide : deux chambrages Ø 23,9 × 6,2 mm, sans pièce imprimée supplémentaire (roulements non imprimés).',
+          'Vue **éclatée** par pièce pour le kit (cadre, tambour, axe, capuchon) ; l\'export reste assemblé.',
+        ],
+      },
+      {
+        heading: 'Changé',
+        items: [
+          'Le sélecteur A/B est supprimé : il ne reste que la poignée pistolet. L\'export nomme le cadre « Cadre pistolet » et le tambour « Tambour rigide (roulements) » le cas échéant.',
+        ],
+      },
+      {
+        heading: 'Vérifications',
+        items: [
+          '**115 tests** au vert : trois combinaisons jambes (TPU, rigide, rigide + roulements), chambrage mesuré, vue éclatée et export invariants.',
+          '`release-check --web --i18n --strict` et fumée Electron ; `legs/partner` inchangée.',
+        ],
+      },
+    ],
+  },
+  {
     version: '3.5.9',
     date: '30 novembre 2026',
     title: 'Repli d\'aperçu honnête et contrôle de fumée du bundle',

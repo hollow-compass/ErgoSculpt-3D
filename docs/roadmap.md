@@ -1,6 +1,6 @@
 # Roadmap Produit & Cadre Réglementaire — ErgoSculpt 3D
 
-Ce document suit les évolutions d'**ErgoSculpt 3D** jusqu'à la version **v3.5.9**, dans le respect du positionnement bien-être et des précautions de fabrication.
+Ce document suit les évolutions d'**ErgoSculpt 3D** jusqu'à la version **v3.6.0**, dans le respect du positionnement bien-être et des précautions de fabrication.
 
 > File d'attente opérationnelle, priorités et conditions de démarrage :
 > [`docs/backlog.md`](./backlog.md).
@@ -230,7 +230,7 @@ Aucune méthode fiable ni cadre de confidentialité : abandonné, conservé ici 
 - [x] Runbook d'incident et procédure de rollback écrits ([`runbook.md`](./runbook.md)).
 
 ### 7.6 Livrable
-- [x] `scripts/audit-final.cjs` → `docs/audit-final-<version>.md` : dernier rapport **v3.5.9**, 0 erreur, 0 avertissement.
+- [x] `scripts/audit-final.cjs` → `docs/audit-final-<version>.md` : dernier rapport **v3.6.0**, 0 erreur, 0 avertissement.
 
 ---
 
@@ -395,7 +395,14 @@ fragment (titre et phrase), ce qui conserve gras, couleurs et `<code>`.
 - [x] `scripts/smoke-bundle.cjs` : le build est chargé dans Electron, échec sur exception ou sur aperçu absent alors que WebGL est disponible, SKIP sans WebGL. Branché dans `release-check` (`--no-smoke`).
 - [x] Contrôle négatif : `ReferenceError` injecté → FAIL code 1 ; retiré → OK.
 
-### 10.15 Reste ouvert
+### 10.15 Jambes : poignée pistolet, contact TPU/rigide, roulements 6901 (v3.6.0)
+- [x] Comparaison A/B : le prototype B (poignée pistolet) est retenu ; le bâton A et le sélecteur de forme sont retirés.
+- [x] Tambour libre sur axe Ø 12 ; contact TPU 95A (jeu 0,25 mm) ou rigide PETG/PLA (0,35 mm), mémorisé.
+- [x] Roulements 6901 (12 × 24 × 6 mm) en option sur le tambour rigide : chambrages Ø 23,9 × 6,2 mm aux deux extrémités, sans pièce imprimée en plus. TPU exclu.
+- [x] Vue éclatée par pièce ; l'export reste assemblé (poses d'usage enregistrées avant l'éclatement).
+- [x] Vérifications : 115 tests, `release-check --web --i18n --strict`, fumée Electron ; `legs/partner` inchangée.
+
+### 10.16 Reste ouvert
 - [ ] Recette LAN réelle sur TrueNAS (B3) ; domaine, TLS, mentions légales et RGPD (B6–B9).
 - [ ] Hébergement de l'exécutable (B29), puis build Linux.
 - [ ] Firefox bureau et Safari (B10).

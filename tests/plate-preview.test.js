@@ -16,11 +16,11 @@ const MM_PER_UNIT = 18;
 const EPSILON_MM = 0.01;
 
 /** Emprises 2D (mm) des pivots de pose plateau, dans l'ordre de construction. */
-function plateFootprints(zoneId, mode, legsShape, legsContact) {
+function plateFootprints(zoneId, mode, legsContact, legsBearings) {
   const meshes = buildVariantScene({
     zoneId,
     mode,
-    ...(legsShape ? { legsShape, legsContact } : {}),
+    ...(legsContact ? { legsContact, legsBearings } : {}),
     assemblyMode: 'screw',
     intensity: 55,
     scale: 100,
@@ -45,17 +45,18 @@ function plateFootprints(zoneId, mode, legsShape, legsContact) {
   });
 }
 
-for (const [zoneId, mode, legsShape, legsContact] of [
+for (const [zoneId, mode, legsContact, legsBearings] of [
   ['shoulders', 'partner'],
   ['neck', 'partner'],
-  ['legs', 'self', 'stick', 'tpu'],
-  ['legs', 'self', 'stick', 'rigid'],
-  ['legs', 'self', 'pistol', 'tpu'],
-  ['legs', 'self', 'pistol', 'rigid']
+  ['legs', 'self', 'tpu', false],
+  ['legs', 'self', 'rigid', false],
+  ['legs', 'self', 'rigid', true]
 ]) {
-  const key = legsShape ? `${zoneId}/${mode}/${legsShape}/${legsContact}` : `${zoneId}/${mode}`;
+  const key = legsContact
+    ? `${zoneId}/${mode}/${legsContact}${legsBearings ? '/bearings' : ''}`
+    : `${zoneId}/${mode}`;
   test(`pose plateau ${key} — pas de chevauchement, largeur utile respectée`, () => {
-    const footprints = plateFootprints(zoneId, mode, legsShape, legsContact);
+    const footprints = plateFootprints(zoneId, mode, legsContact, legsBearings);
 
     for (let i = 0; i < footprints.length; i++) {
       for (let j = i + 1; j < footprints.length; j++) {

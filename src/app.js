@@ -112,8 +112,8 @@ import { buildSeparatedZipArchive } from './export/zip-pipeline.js';
     const state = {
       zoneId: 'neck',
       mode: 'self', // 'self' | 'partner'
-      legsShape: 'stick', // 'stick' (A) | 'pistol' (B) — jambes / auto-massage uniquement
       legsContact: 'tpu', // 'tpu' | 'rigid' — matière du tambour des jambes
+      legsBearings: false, // roulements 6901 dans le tambour rigide
       locale: 'fr', // langue de l'interface (fr | en | es | de)
       unitSystem: 'metric', // unités d'affichage (metric | imperial)
       intensity: 55, // 15 | 55 | 95 (3 crans)
@@ -157,8 +157,8 @@ import { buildSeparatedZipArchive } from './export/zip-pipeline.js';
         unitSystem: state.unitSystem,
         zoneId: state.zoneId,
         mode: state.mode,
-        legsShape: state.legsShape,
         legsContact: state.legsContact,
+        legsBearings: state.legsBearings,
         intensity: state.intensity,
         scale: state.scale,
         assemblyMode: state.assemblyMode,
@@ -193,11 +193,14 @@ import { buildSeparatedZipArchive } from './export/zip-pipeline.js';
       if (raw.mode === 'self' || raw.mode === 'partner') {
         state.mode = raw.mode;
       }
-      if (raw.legsShape === 'stick' || raw.legsShape === 'pistol') {
-        state.legsShape = raw.legsShape;
-      }
       if (raw.legsContact === 'tpu' || raw.legsContact === 'rigid') {
         state.legsContact = raw.legsContact;
+      }
+      if (typeof raw.legsBearings === 'boolean') {
+        state.legsBearings = raw.legsBearings;
+      }
+      if (state.legsContact !== 'rigid') {
+        state.legsBearings = false;
       }
       if (raw.intensity !== undefined) {
         const idx = nearestStepIndex(STEP_CONFIG.intensity.values, raw.intensity);
@@ -1436,8 +1439,8 @@ import { buildSeparatedZipArchive } from './export/zip-pipeline.js';
         splitKind,
         isSplitLong,
         isSplitTrans,
-        legsShape: state.legsShape,
         legsContact: state.legsContact,
+        legsBearings: state.legsBearings,
         explodedView: state.explodedView,
         padPockets: state.padPockets,
         scalePercent: state.scale,
@@ -1709,7 +1712,10 @@ import { buildSeparatedZipArchive } from './export/zip-pipeline.js';
         labelEl.textContent = hasMultipleMaterials ? 'Matériaux recommandés' : 'Matériau recommandé';
       }
       if (valueEl) {
-        valueEl.textContent = formattedMaterials;
+        const bearingsNote = state.zoneId === 'legs' && state.mode === 'self' && state.legsBearings && state.legsContact === 'rigid'
+          ? ' + 2 roulements 6901 (non imprimés)'
+          : '';
+        valueEl.textContent = `${formattedMaterials}${bearingsNote}`;
       }
     }
 
@@ -1809,14 +1815,9 @@ import { buildSeparatedZipArchive } from './export/zip-pipeline.js';
       // Jambes / auto-massage : deux prototypes comparables (A bâton, B pistolet).
       const legsSelfActive = state.zoneId === 'legs' && state.mode === 'self';
       if (legsSelfActive) {
-        const pistol = state.legsShape === 'pistol';
         const rigid = state.legsContact === 'rigid';
-        document.getElementById('model-title').textContent = pistol
-          ? 'Rouleau de Jambe à Poignée Pistolet'
-          : 'Rouleau de Jambe à Double Poignée';
-        document.getElementById('model-subtitle').textContent = pistol
-          ? `Une main • Tambour ${rigid ? 'rigide' : 'TPU'} libre Ø 62 mm • Axe Ø 12 mm`
-          : `Deux poignées • Tambour ${rigid ? 'rigide' : 'TPU'} libre Ø 62 mm • Axe Ø 12 mm`;
+        document.getElementById('model-title').textContent = 'Rouleau de Jambe à Poignée Pistolet';
+        document.getElementById('model-subtitle').textContent = `Une main • Tambour ${rigid ? 'rigide' : 'TPU'} libre Ø 62 mm • Axe Ø 12 mm${state.legsBearings && rigid ? ' • roulements 6901' : ''}`;
         document.getElementById('usage-instructions').textContent = rigid
           ? "Tenez la poignée, posez le tambour rigide sur la cuisse ou le mollet et faites-le rouler lentement. Le contact est plus ferme : commencez par le cran « Large & Doux », lubrifiez sec l'axe si le tambour tourne mal. Évitez les genoux et les os."
           : "Tenez la poignée, posez le tambour TPU sur la cuisse ou le mollet et faites-le rouler lentement. L'autre main stabilise la jambe. Évitez les genoux et les os ; pression légère et progressive.";
@@ -1842,10 +1843,10 @@ import { buildSeparatedZipArchive } from './export/zip-pipeline.js';
       const densityFactor = activeMat.includes('PETG') ? 1.04 : activeMat.includes('ABS') ? 0.92 : 1.0;
       const scaleCube = Math.pow(state.scale / 100, 2.3);
       const grams = legsSelfActive
-        ? Math.round(((state.legsShape === 'pistol' ? 205 : 235) - (state.legsContact === 'rigid' ? 8 : 0)) * scaleCube * densityFactor)
+        ? Math.round((205 - (state.legsContact === 'rigid' ? 8 : 0) - (state.legsBearings ? 3 : 0)) * scaleCube * densityFactor)
         : Math.round(profile.baseWeight * scaleCube * densityFactor);
       const mins = legsSelfActive
-        ? Math.round(((state.legsShape === 'pistol' ? 310 : 350) - (state.legsContact === 'rigid' ? 10 : 0)) * scaleCube)
+        ? Math.round((310 - (state.legsContact === 'rigid' ? 10 : 0) - (state.legsBearings ? 5 : 0)) * scaleCube)
         : Math.round(profile.baseMinutes * scaleCube);
       const h = Math.floor(mins / 60);
       const m = String(mins % 60).padStart(2, '0');
@@ -1863,8 +1864,8 @@ import { buildSeparatedZipArchive } from './export/zip-pipeline.js';
       updateRecommendedMaterialDisplay();
       syncAssemblyUI();
       syncPadPocketsUI();
-      syncLegsShapeUI();
       syncLegsContactUI();
+      syncLegsBearingsUI();
     }
 
     /**
@@ -1900,45 +1901,14 @@ import { buildSeparatedZipArchive } from './export/zip-pipeline.js';
     }
 
     /**
-     * Jambes / auto-massage : sélecteur A (bâton) / B (pistolet). Les deux formes
-     * partagent le même tambour TPU libre ; seule l'interface de prise change.
-     */
-    function syncLegsShapeUI() {
-      const row = document.getElementById('legs-shape-row');
-      if (!row) return;
-      const available = state.zoneId === 'legs' && state.mode === 'self';
-      row.classList.toggle('hidden', !available);
-      const pistol = state.legsShape === 'pistol';
-      const badge = document.getElementById('legs-shape-badge');
-      if (badge) badge.textContent = pistol ? 'Pistolet (B)' : 'Bâton (A)';
-      const activeCls = 'px-3 py-2 rounded-lg text-xs font-bold transition-all bg-white dark:bg-slate-900 text-slate-900 dark:text-white shadow-xs cursor-pointer';
-      const inactiveCls = 'px-3 py-2 rounded-lg text-xs font-bold transition-all text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white cursor-pointer';
-      const stickBtn = document.getElementById('btn-legs-stick');
-      const pistolBtn = document.getElementById('btn-legs-pistol');
-      if (stickBtn) {
-        stickBtn.className = pistol ? inactiveCls : activeCls;
-        stickBtn.setAttribute('aria-pressed', pistol ? 'false' : 'true');
-      }
-      if (pistolBtn) {
-        pistolBtn.className = pistol ? activeCls : inactiveCls;
-        pistolBtn.setAttribute('aria-pressed', pistol ? 'true' : 'false');
-      }
-    }
-
-    function setLegsShape(shape) {
-      if (shape !== 'stick' && shape !== 'pistol') return;
-      if (!(state.zoneId === 'legs' && state.mode === 'self')) return;
-      state.legsShape = shape;
-      syncUI();
-      rebuild3DModel();
-      scheduleSaveSettings();
-    }
-
-    /**
      * Contact du tambour : TPU souple (jeu 0,25 mm) ou rigide PETG (jeu 0,35 mm,
      * sans TPU). La forme est identique ; seule la matière change.
      */
     function syncLegsContactUI() {
+      const optionsRow = document.getElementById('legs-options-row');
+      if (optionsRow) {
+        optionsRow.classList.toggle('hidden', !(state.zoneId === 'legs' && state.mode === 'self'));
+      }
       const row = document.getElementById('legs-contact-row');
       if (!row) return;
       const available = state.zoneId === 'legs' && state.mode === 'self';
@@ -1964,6 +1934,38 @@ import { buildSeparatedZipArchive } from './export/zip-pipeline.js';
       if (contact !== 'tpu' && contact !== 'rigid') return;
       if (!(state.zoneId === 'legs' && state.mode === 'self')) return;
       state.legsContact = contact;
+      if (contact === 'tpu') state.legsBearings = false;
+      syncUI();
+      rebuild3DModel();
+      scheduleSaveSettings();
+    }
+
+    /** Roulements 6901 : réservés au tambour rigide (le TPU flue sous la bague). */
+    function syncLegsBearingsUI() {
+      const row = document.getElementById('legs-bearings-row');
+      if (!row) return;
+      const available = state.zoneId === 'legs' && state.mode === 'self';
+      row.classList.toggle('hidden', !available);
+      const rigid = state.legsContact === 'rigid';
+      const on = available && rigid && state.legsBearings;
+      const btn = document.getElementById('btn-legs-bearings');
+      const knob = document.getElementById('legs-bearings-knob');
+      const note = document.getElementById('legs-bearings-note');
+      if (btn) {
+        btn.disabled = !rigid;
+        btn.setAttribute('aria-checked', on ? 'true' : 'false');
+        btn.className = `relative inline-flex h-6 w-11 shrink-0 items-center rounded-full transition-colors ${rigid ? 'cursor-pointer' : 'cursor-not-allowed opacity-50'} ${on ? 'bg-brand-600 dark:bg-brand-500' : 'bg-slate-300 dark:bg-slate-700'}`;
+      }
+      if (knob) {
+        knob.className = `inline-block h-5 w-5 rounded-full bg-white shadow transition-transform ${on ? 'translate-x-5' : 'translate-x-0.5'}`;
+      }
+      if (note) note.classList.toggle('hidden', rigid);
+    }
+
+    function setLegsBearings() {
+      if (!(state.zoneId === 'legs' && state.mode === 'self')) return;
+      if (state.legsContact !== 'rigid') return;
+      state.legsBearings = !state.legsBearings;
       syncUI();
       rebuild3DModel();
       scheduleSaveSettings();
@@ -3312,8 +3314,8 @@ const UI_ACTIONS = {
   setPadPockets,
   setExplodedView,
   setFilamentColor,
+  setLegsBearings,
   setLegsContact,
-  setLegsShape,
   setStepParam,
   setUsageMode,
   setViewPose,

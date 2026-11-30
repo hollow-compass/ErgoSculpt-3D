@@ -4,6 +4,20 @@ Toutes les évolutions notables d'**ErgoSculpt 3D** sont documentées dans ce fi
 
 ---
 
+## [3.6.0] — 2026-11-30 — Jambes : poignée pistolet, contact TPU ou rigide, roulements 6901
+
+### Ajouté
+- **Jambes / auto-massage** : le prototype **B (poignée pistolet)** est retenu ; le bâton A est retiré. Le tambour libre tourne sur un axe Ø 12.
+- **Contact TPU ou rigide** (0,25 / 0,35 mm de jeu radial), mémorisé.
+- **Roulements 6901** (12 × 24 × 6 mm) en option sur le tambour rigide : deux chambrages Ø 23,9 × 6,2 mm. Roulements non imprimés, aucune pièce en plus.
+- **Vue éclatée** par pièce (cadre, tambour, axe, capuchon) ; l'export reste assemblé.
+
+### Changé
+- Sélecteur A/B supprimé ; export « Cadre pistolet » / « Tambour rigide (roulements) ».
+
+### Vérifications
+- **115 tests** ; `release-check --web --i18n --strict` ; fumée Electron ; `legs/partner` inchangée.
+
 ## [3.5.9] — 2026-11-30 — Repli d'aperçu honnête et contrôle de fumée du bundle
 
 ### Corrigé

@@ -9,10 +9,9 @@ import { buildVariantScene, buildExportUnits } from '../src/app.js';
  */
 
 const COMBOS = [
-  { legsShape: 'stick', legsContact: 'tpu' },
-  { legsShape: 'stick', legsContact: 'rigid' },
-  { legsShape: 'pistol', legsContact: 'tpu' },
-  { legsShape: 'pistol', legsContact: 'rigid' }
+  { legsContact: 'tpu' },
+  { legsContact: 'rigid' },
+  { legsContact: 'rigid', legsBearings: true }
 ];
 
 const BASE = {
@@ -36,7 +35,7 @@ const unitShape = (units) => units.map((unit) => ({
 }));
 
 for (const combo of COMBOS) {
-  const key = `${combo.legsShape}/${combo.legsContact}`;
+  const key = `${combo.legsContact}${combo.legsBearings ? '/bearings' : ''}`;
 
   test(`vue éclatée jambes ${key} — les pièces s'écartent, l'export reste assemblé`, () => {
     const assembled = buildVariantScene({ ...BASE, ...combo, explodedView: false });

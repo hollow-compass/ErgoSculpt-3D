@@ -36,10 +36,9 @@ const EXPECTED = {
   'foot/partner': 'f77acf5f53bf0ca6',
   'forearm/self': 'e96b9862313f6be3',
   'forearm/partner': 'a7bf7c4da2cb8a04',
-  'legs/self/stick/tpu': '89228d2e8c8cbc42',
-  'legs/self/stick/rigid': 'f039329f18c5517d',
-  'legs/self/pistol/tpu': '47e6f4984b69c6ea',
-  'legs/self/pistol/rigid': '501e314524522f0c',
+  'legs/self/tpu': '47e6f4984b69c6ea',
+  'legs/self/rigid': '501e314524522f0c',
+  'legs/self/rigid/bearings': '61dbac54988c0d5e',
   'legs/partner': '3a356f6ec2e03a38',
 };
 
@@ -102,15 +101,14 @@ for (const { zoneId, mode } of COMBOS) {
   const isLegsSelf = zoneId === 'legs' && mode === 'self';
   const variants = isLegsSelf
     ? [
-        { legsShape: 'stick', legsContact: 'tpu' },
-        { legsShape: 'stick', legsContact: 'rigid' },
-        { legsShape: 'pistol', legsContact: 'tpu' },
-        { legsShape: 'pistol', legsContact: 'rigid' }
+        { legsContact: 'tpu' },
+        { legsContact: 'rigid' },
+        { legsContact: 'rigid', legsBearings: true }
       ]
     : [{}];
   for (const extra of variants) {
     const key = isLegsSelf
-      ? `${zoneId}/${mode}/${extra.legsShape}/${extra.legsContact}`
+      ? `${zoneId}/${mode}/${extra.legsContact}${extra.legsBearings ? '/bearings' : ''}`
       : `${zoneId}/${mode}`;
     test(`variante ${key} — maillages fermés et empreinte stable`, () => {
       const meshes = build({ zoneId, mode, assemblyMode: 'monobloc', ...extra });

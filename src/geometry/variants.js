@@ -1350,8 +1350,9 @@ export function forearmPartner(ctx) {
  * autour d'un axe ; la main ne porte que le guidage (plus de rotation solidaire).
  * ────────────────────────────────────────────────────────────────────────── */
 
-/** Tube creux de révolution : paroi extérieure (cannelures optionnelles), faces, alésage. */
-function buildLegHollowTubeGeometry({
+/** Tube creux de révolution : paroi extérieure (cannelures optionnelles), faces, alésage.
+ *  `bearingPocket = { radius, depth }` ajoute un chambrage de roulement aux deux extrémités. */
+export function buildLegHollowTubeGeometry({
   halfLen,
   outerR,
   boreR,
@@ -1360,7 +1361,8 @@ function buildLegHollowTubeGeometry({
   barrel = 0,
   radialSegments = 48,
   steps = 24,
-  chamfer = 0.03
+  chamfer = 0.03,
+  bearingPocket = null
 }) {
   const rings = [];
   const makeRing = (y, rFn) => {
@@ -1383,6 +1385,41 @@ function buildLegHollowTubeGeometry({
     const u = i / steps;
     rings.push(makeRing(-halfLen + 2 * halfLen * u, (phi) => outerAt(u, phi)));
   }
+
+  if (bearingPocket) {
+    // Chambrage aux deux extrémités : Ø pocketR × depth, épaulement à boreR.
+    const pocketR = bearingPocket.radius;
+    const depth = bearingPocket.depth;
+    const entry = 0.03;
+    const wallSteps = 4;
+    const boreSteps = Math.max(6, Math.round(steps / 2));
+    // Face haute + chanfrein d'entrée.
+    rings.push(makeRing(halfLen, () => pocketR + entry));
+    rings.push(makeRing(halfLen - entry, () => pocketR));
+    // Paroi du chambrage haut.
+    for (let i = 1; i <= wallSteps; i++) {
+      const y = halfLen - entry - (depth - entry) * (i / wallSteps);
+      rings.push(makeRing(y, () => pocketR));
+    }
+    // Épaulement haut + alésage central.
+    const boreTop = halfLen - depth;
+    const boreBottom = -halfLen + depth;
+    rings.push(makeRing(boreTop, () => boreR));
+    for (let i = 1; i <= boreSteps; i++) {
+      const y = boreTop - (boreTop - boreBottom) * (i / boreSteps);
+      rings.push(makeRing(y, () => boreR));
+    }
+    // Épaulement bas + paroi du chambrage bas.
+    rings.push(makeRing(boreBottom, () => pocketR));
+    for (let i = 1; i <= wallSteps; i++) {
+      const y = -halfLen + depth - (depth - entry) * (i / wallSteps);
+      rings.push(makeRing(y, () => pocketR));
+    }
+    // Chanfrein d'entrée bas ; la face basse est fermée vers le premier anneau.
+    rings.push(makeRing(-halfLen, () => pocketR + entry));
+    return buildClosedTorusMeshGeometry(rings, radialSegments);
+  }
+
   rings.push(makeRing(halfLen, () => boreR + chamfer));
   rings.push(makeRing(halfLen - chamfer, () => boreR));
   const boreSteps = Math.max(6, Math.round(steps / 2));
@@ -1395,7 +1432,7 @@ function buildLegHollowTubeGeometry({
 }
 
 /** Tambour partagé : Ø 62 × 110 mm, alésage libre, 10 cannelures. */
-function addLegDrum(ctx, { x = 0, y = 0, z = 0, axis = 'x', outerR = 1.72, contact = 'tpu' } = {}) {
+function addLegDrum(ctx, { x = 0, y = 0, z = 0, axis = 'x', outerR = 1.72, contact = 'tpu', bearingPocket = null } = {}) {
   const { addPart, materials } = ctx;
   const rigid = contact === 'rigid';
   const geo = buildLegHollowTubeGeometry({
@@ -1409,7 +1446,8 @@ function addLegDrum(ctx, { x = 0, y = 0, z = 0, axis = 'x', outerR = 1.72, conta
     barrel: 0.06,
     radialSegments: 72,
     steps: 40,
-    chamfer: 0.045
+    chamfer: 0.045,
+    bearingPocket
   });
   const mesh = rigid
     ? addPart(geo, { material: materials.rigid })
@@ -1419,75 +1457,12 @@ function addLegDrum(ctx, { x = 0, y = 0, z = 0, axis = 'x', outerR = 1.72, conta
   else mesh.quaternion.setFromAxisAngle(new Vector3(0, 0, 1), -Math.PI / 2);
   if (rigid) {
     mesh.userData.detachedRigid = true;
-    mesh.userData.unitLabel = 'Tambour rigide';
+    mesh.userData.unitLabel = bearingPocket ? 'Tambour rigide (roulements)' : 'Tambour rigide';
   } else {
     mesh.userData.unitLabel = 'Tambour TPU';
   }
   mesh.userData.unitSuffix = 'Tambour';
   mesh.userData.explodeOffset = new Vector3(0, 2.2, 0);
-  return mesh;
-}
-
-/** Poignée A : Ø 34 mm, collerette Ø 46, tourillon Ø 12 / Ø 8,8 (133 mm). */
-function legHandleRadius(y) {
-  const handleEnd = 4.44;
-  const step = 4.50;
-  const stubEnd = 6.83;
-  if (y >= stubEnd) return 0.244;
-  if (y >= step) return 0.333;
-  if (y >= handleEnd) return 0.333;
-  let r = 0.94;
-  if (y < 0.22) r += 0.12 * (1 - y / 0.22);
-  r += 0.34 * Math.exp(-Math.pow((y - handleEnd) / 0.16, 2));
-  for (const gy of [1.25, 2.05, 2.85, 3.6]) {
-    r -= 0.075 * Math.exp(-Math.pow((y - gy) / 0.10, 2));
-  }
-  return r;
-}
-
-function buildLegHandleGeometry() {
-  const y0 = 0;
-  const y1 = 7.39;
-  const rings = [{ y: y0, rFn: () => 0.5 }];
-  const steps = 92;
-  for (let i = 0; i <= steps; i++) {
-    const y = 0.02 + (7.37 - 0.02) * (i / steps);
-    rings.push({ y, rFn: () => legHandleRadius(y) });
-  }
-  rings.push({ y: y1, rFn: () => 0.244 });
-  return createSculptedRevolutionGeometry(y0, rings, y1, 56);
-}
-
-function addLegStickHandle(ctx, side) {
-  const { addPart, materials } = ctx;
-  const mesh = addPart(buildLegHandleGeometry(), { material: materials.rigid });
-  const left = side === 'left';
-  mesh.position.set(left ? -7.66 : 7.66, 0, 0);
-  mesh.quaternion.setFromAxisAngle(new Vector3(0, 0, 1), left ? -Math.PI / 2 : Math.PI / 2);
-  mesh.userData.detachedRigid = true;
-  mesh.userData.unitLabel = left ? 'Poignée gauche' : 'Poignée droite';
-  mesh.userData.unitSuffix = left ? 'Poignée gauche' : 'Poignée droite';
-  mesh.userData.explodeOffset = new Vector3(left ? -2.0 : 2.0, 0, 0);
-  return mesh;
-}
-
-/** Manchon de liaison A : Ø 12 / alésage Ø 9, 30 mm. */
-function addLegCoupler(ctx) {
-  const { addPart, materials } = ctx;
-  const geo = buildLegHollowTubeGeometry({
-    halfLen: 0.833,
-    outerR: 0.333,
-    boreR: 0.240,
-    radialSegments: 40,
-    steps: 6,
-    chamfer: 0.02
-  });
-  const mesh = addPart(geo, { material: materials.rigid });
-  mesh.quaternion.setFromAxisAngle(new Vector3(0, 0, 1), -Math.PI / 2);
-  mesh.userData.detachedRigid = true;
-  mesh.userData.unitLabel = 'Manchon de liaison';
-  mesh.userData.unitSuffix = 'Manchon';
-  mesh.userData.explodeOffset = new Vector3(0, -1.2, 0);
   return mesh;
 }
 
@@ -1630,25 +1605,14 @@ function addLegAxleCap(ctx, stud) {
   return mesh;
 }
 
-/** Variante A — bâton à double poignée et tambour libre. */
-export function legsSelfStick(ctx) {
-  const { pose, quaternions: q, intensityNorm, legsContact } = ctx;
+/** Variante legs / self — rouleau à poignée pistolet, tambour libre. */
+export function legsSelf(ctx) {
+  const { pose, quaternions: q, getThreadSpecs, scaleFactor, intensityNorm, legsContact, legsBearings } = ctx;
   const contact = legsContact === 'rigid' ? 'rigid' : 'tpu';
-  // « Large & doux » = tambour plus gros ; « ciblé & ferme » = tambour plus petit.
-  const outerR = 1.80 - 0.20 * intensityNorm;
-  // Aucune pièce `main` : chaque pièce est une unité séparée, déjà orientée pour
-  // l'impression (poignées debout, tambour debout, manchon debout).
-  pose.printQuaternion = q.qIdentity.clone();
-  addLegDrum(ctx, { axis: 'x', outerR, contact });
-  addLegStickHandle(ctx, 'left');
-  addLegStickHandle(ctx, 'right');
-  addLegCoupler(ctx);
-}
-
-/** Variante B — poignée pistolet une main et tambour libre. */
-export function legsSelfPistol(ctx) {
-  const { pose, quaternions: q, getThreadSpecs, scaleFactor, intensityNorm, legsContact } = ctx;
-  const contact = legsContact === 'rigid' ? 'rigid' : 'tpu';
+  // Roulements 6901 (12 × 24 × 6) : chambrage Ø 23,9 × 6,2 mm, réservé au rigide.
+  const bearingPocket = legsBearings && contact === 'rigid'
+    ? { radius: 0.664, depth: 0.3444 }
+    : null;
   const outerR = 1.80 - 0.20 * intensityNorm;
   // Le cadre est déjà dans son orientation d'impression : U horizontal à plat,
   // poignée verticale. Aucune rotation de pose n'est nécessaire.
@@ -1656,18 +1620,11 @@ export function legsSelfPistol(ctx) {
   pose.mainUnitLabel = 'Cadre pistolet';
   pose.mainUnitSuffix = 'Cadre';
   addLegPistolFrame(ctx);
-  addLegDrum(ctx, { x: 3.2, axis: 'z', outerR, contact });
+  addLegDrum(ctx, { x: 3.2, axis: 'z', outerR, contact, bearingPocket });
   const stud = getThreadSpecs(0.28, scaleFactor);
   addLegAxlePin(ctx, stud);
   addLegAxleCap(ctx, stud);
 }
-
-/** Variante legs / self : aiguille vers le prototype choisi dans l'interface. */
-export function legsSelf(ctx) {
-  if (ctx.legsShape === 'pistol') legsSelfPistol(ctx);
-  else legsSelfStick(ctx);
-}
-
 
 /** Variante legs / partner. */
 export function legsPartner(ctx) {

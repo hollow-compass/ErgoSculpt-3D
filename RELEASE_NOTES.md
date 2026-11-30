@@ -7,6 +7,27 @@ antérieures à la version 1.8.1 n'ont pas de notes séparées : voir le
 Ce fichier est mis à jour à chaque version : la nouvelle section est ajoutée en tête,
 juste après ce préambule.
 
+## v3.6.0 — 30 novembre 2026
+
+**Distribution :** application Windows portable x64 + bundle web statique.
+
+Cette version concentre le travail sur **Jambes / auto-massage**.
+
+### Ce qui a été ajouté
+
+- **Poignée pistolet retenue.** Après comparaison A/B, seul le prototype B reste. Le tambour libre tourne sur un axe Ø 12 ; l'autre main stabilise la jambe.
+- **Contact TPU ou rigide** : tambour TPU 95A (jeu 0,25 mm) ou PETG/PLA (jeu 0,35 mm), au choix et mémorisé.
+- **Roulements à billes 6901** (12 × 24 × 6 mm) en option, tambour rigide uniquement : deux chambrages Ø 23,9 × 6,2 mm aux extrémités. Les roulements ne sont pas imprimés et n'ajoutent aucune pièce à l'export.
+- **Vue éclatée** par pièce : le tambour se lève, l'axe et le capuchon sortent ; l'export reste assemblé.
+
+### Ce qui change
+
+- Le sélecteur A/B disparaît. Le cadre s'exporte sous « Cadre pistolet » ; le tambour sous « Tambour rigide (roulements) » quand l'option est active.
+
+### Comment c'est vérifié
+
+- **115 tests** au vert, dont le chambrage Ø 24 × 6,2 mm, la vue éclatée et l'invariance de l'export ; `release-check --web --i18n --strict` et fumée Electron ; `legs/partner` inchangée.
+
 ## v3.5.9 — 30 novembre 2026
 
 **Distribution :** application Windows portable x64 + bundle web statique.
