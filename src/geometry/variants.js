@@ -1335,7 +1335,13 @@ function addLegPistolFrame(ctx) {
       ],
       {
         radiusFn: () => 0.55,
-        tubularSegments: 36,
+        // Bossage d'extrémité : le bras s'épaissit sur les 3 derniers centimètres pour
+        // noyer le palier dans la matière (pas de rondelle mince rapportée).
+        topHeightFn: (t) => {
+          const f = Math.min(1, Math.max(0, (t - 0.62) / 0.38));
+          return 0.55 + 0.2 * f * f * (3 - 2 * f);
+        },
+        tubularSegments: 40,
         radialSegments: 32,
         chamfer: 0.03,
         flatBedY: -0.45,
@@ -1347,7 +1353,7 @@ function addLegPistolFrame(ctx) {
 
     const sleeveGeo = buildLegHollowTubeGeometry({
       halfLen: 0.375,
-      outerR: 0.55,
+      outerR: 0.6,
       boreR: 0.344,
       radialSegments: 36,
       steps: 6,
