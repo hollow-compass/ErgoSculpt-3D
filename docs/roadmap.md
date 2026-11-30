@@ -1,6 +1,6 @@
 # Roadmap Produit & Cadre Réglementaire — ErgoSculpt 3D
 
-Ce document suit les évolutions d'**ErgoSculpt 3D** jusqu'à la version **v3.5.7**, dans le respect du positionnement bien-être et des précautions de fabrication.
+Ce document suit les évolutions d'**ErgoSculpt 3D** jusqu'à la version **v3.5.8**, dans le respect du positionnement bien-être et des précautions de fabrication.
 
 > File d'attente opérationnelle, priorités et conditions de démarrage :
 > [`docs/backlog.md`](./backlog.md).
@@ -315,7 +315,7 @@ fragment (titre et phrase), ce qui conserve gras, couleurs et `<code>`.
 
 ---
 
-## 10. Matière, dépendances et publication web (v3.2.0 → v3.5.7) ✅
+## 10. Matière, dépendances et publication web (v3.2.0 → v3.5.8) ✅
 
 > Détail par version : [`CHANGELOG.md`](../CHANGELOG.md) et [`RELEASE_NOTES.md`](../RELEASE_NOTES.md).
 > Points ouverts correspondants : [`backlog.md`](./backlog.md) (B3, B10, B27, B29).
@@ -385,7 +385,12 @@ fragment (titre et phrase), ce qui conserve gras, couleurs et `<code>`.
 - [x] Slug de zone des archives nommé (`zoneNameSlug`), volontairement distinct de `fileSlug()` qui traduit ; jeu de plateau pris dans `DEFAULT_UNIT_GAP_MM`.
 - [x] Outillage : `release-check` lit le résumé du lanceur `spec` (Node 26) en plus du TAP ; `engines.node` = `>=26 <27` ; **3 empreintes recalées** après la montée V8, écart reproduit sur un dépôt propre au commit précédent.
 
-### 10.13 Reste ouvert
+### 10.13 Correctif : aperçu 3D de la 3.5.7 (v3.5.8)
+- [x] **Régression de la 3.5.7** : `plateFitTimer` déclaré dans `src/export/units.js` mais lu dans `src/app.js`, donc `ReferenceError` au démarrage dans `rebuild3DModel()`, rattrapée par le `catch` réservé à WebGL → « Aperçu 3D indisponible » sur toutes les machines. Déclaration remise dans `src/app.js`, doublon mort supprimé.
+- [x] `renderer.shadowMap.type` aligné sur three r187 : `PCFShadowMap` (`PCFSoftShadowMap` retiré, avertissement console supprimé).
+- [x] Vérifié sur le build de production chargé dans Electron : repli masqué, canvas présent, cotes calculées, aucune erreur console. Aucun maillage ni export modifié.
+
+### 10.14 Reste ouvert
 - [ ] Recette LAN réelle sur TrueNAS (B3) ; domaine, TLS, mentions légales et RGPD (B6–B9).
 - [ ] Hébergement de l'exécutable (B29), puis build Linux.
 - [ ] Firefox bureau et Safari (B10).

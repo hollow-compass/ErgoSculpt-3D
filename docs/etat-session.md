@@ -1,6 +1,6 @@
 # État de session et reprise — ErgoSculpt 3D
 
-**Dernière mise à jour :** 29 novembre 2026 — **version 3.5.7**, tag annoté `v3.5.7`,
+**Dernière mise à jour :** 30 novembre 2026 — **version 3.5.8**, tag annoté `v3.5.8`,
 arbre propre.
 
 Ce fichier est le point de reprise : il résume l'état livré, les décisions prises et ce
@@ -14,19 +14,34 @@ incidents et le retour arrière, [`runbook.md`](./runbook.md).
 
 | Élément | Valeur |
 | --- | --- |
-| Version | **3.5.7** (lockstep : package.json, lock, changelog.js, CHANGELOG, app/index.html, README, notes) |
-| Exe | `release/ErgoSculpt-3D-v3.5.7-Portable.exe` — 109,9 Mo |
-| SHA-256 | `5c681cf8ed0413bb0aa758c9f48ab5912566ff3265725f76802a4c43b599bbe8` |
-| Tag | `v3.5.7` (annoté) — 27 tags, `v2.6.0` → `v3.5.7` |
+| Version | **3.5.8** (lockstep : package.json, lock, changelog.js, CHANGELOG, app/index.html, README, notes) |
+| Exe | `release/ErgoSculpt-3D-v3.5.8-Portable.exe` — 109,9 Mo |
+| SHA-256 | `382289441b12dbb88d4612933e6f8ad08d8e84cebc5d46b2d5d84d12db70fe64` |
+| Tag | `v3.5.8` (annoté) — 28 tags, `v2.6.0` → `v3.5.8` |
 | Tests | `node --test` — **104/104** |
 | Contrôles | `release-check --release --web --i18n --strict` — **28/28** (27 hors tests) |
-| Audit | `docs/audit-final-3.5.7.md` — **0 erreur / 0 avertissement** |
+| Audit | `docs/audit-final-3.5.8.md` — **0 erreur / 0 avertissement** |
 | Bundle web | `dist/` 1,19 Mo, 16 fichiers : `/` présentation (20 Ko CSS), `/app/` application ; CSP stricte validée |
 | Dépôt | local, branche `main`, **aucun remote**, arbre propre |
 
 ---
 
 ## 2. Ce qui a été fait récemment
+
+### v3.5.8 — Aperçu 3D réparé (régression de la 3.5.7)
+- **Cause** : la 3.5.7 a déclaré `plateFitTimer` dans `src/export/units.js` alors que
+  `src/app.js` (anti-rebond du contrôle de plateau, appelé depuis `rebuild3DModel()`) le lit.
+  En module ES strict, la lecture d'un identifiant non déclaré lève
+  `ReferenceError: plateFitTimer is not defined` ; l'exception tombait dans le `catch` réservé
+  à WebGL et affichait « Aperçu 3D indisponible » **sur toutes les machines**.
+- **Correctif** : déclaration remise dans `src/app.js` avec l'état de scène, doublon mort
+  retiré de `src/export/units.js`. Aucun maillage, aucune cote, aucun export ne change.
+- **Ombres** : `renderer.shadowMap.type` passe de `PCFSoftShadowMap` (retiré de three r187,
+  avertissement console) à `PCFShadowMap`. Rendu d'ombre très légèrement moins doux, exports
+  inchangés.
+- **Vérification** : build de production chargé dans Electron (`probe` CDP) — `#viewport-fallback`
+  masqué, canvas présent, cotes calculées, aucune erreur console ; le même test reproduisait
+  l'erreur avant correctif.
 
 ### v3.5.7 — Entretien : code mort retiré, outillage Node 26 (aucun changement visible)
 - **14 imports jamais utilisés** retirés (`app.js`, `geometry/variants.js`, `export/zip-pipeline.js`) ;
@@ -258,6 +273,10 @@ node scripts/audit-final.cjs
    rafraîchir `release/documentation/`.
 
 ### Pièges connus
+- Le `catch` autour de `initThree()` ne distingue pas WebGL d'une autre erreur : toute
+  exception survenue dans la construction de l'aperçu s'affiche comme « WebGL refusé »
+  (régression 3.5.7, `ReferenceError` sur un identifiant déplacé). Lire la console avant
+  de croire le message.
 - Le hook `pre-commit` refuse un `codemap.md` périmé : régénérer, jamais `--no-verify`.
 - Empreintes de `tests/variant-smoke.test.js` : sensibles à la version majeure de Node (V8
   `Math.sin`/`Math.cos`, hachage des float32 bruts). Recalées sous **Node 26.13.1** ; en cas

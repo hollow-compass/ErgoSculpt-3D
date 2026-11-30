@@ -7,6 +7,24 @@ antérieures à la version 1.8.1 n'ont pas de notes séparées : voir le
 Ce fichier est mis à jour à chaque version : la nouvelle section est ajoutée en tête,
 juste après ce préambule.
 
+## v3.5.8 — 30 novembre 2026
+
+**Distribution :** application Windows portable x64 + bundle web statique.
+
+Correctif : **l'aperçu 3D s'affiche de nouveau**. Les réglages, les cotes et les exports étaient déjà bons — c'est la fenêtre de prévisualisation qui manquait.
+
+### Ce qui a été corrigé
+
+- **Aperçu 3D absent depuis la 3.5.7.** Un minuteur interne (celui qui diffère le contrôle « le modèle rentre-t-il sur le plateau ? ») avait changé de module en 3.5.7 sans que son usage suive. Au démarrage, cette référence introuvable interrompait la construction de l'aperçu, et l'application affichait « Aperçu 3D indisponible — le contexte graphique WebGL n'a pas pu être créé » **même sur une machine où WebGL fonctionne**. Le message était donc trompeur : WebGL n'était pas en cause. La déclaration est revenue dans `src/app.js`, le doublon mort est supprimé de `src/export/units.js`. Aucun maillage, aucune cote, aucun fichier exporté ne change.
+- **Avertissement d'ombres au démarrage.** Le code demandait `PCFSoftShadowMap`, retiré de three r187 : la console affichait un avertissement à chaque lancement. L'aperçu demande maintenant `PCFShadowMap`. Les ombres sont très légèrement moins douces à l'écran ; la géométrie et les exports sont identiques.
+
+### Comment c'est vérifié
+
+- **Build de production relancé dans Electron** avec capture de la console : plus aucune `ReferenceError`, `#viewport-fallback` masqué, canvas présent, contexte ANGLE/D3D11 obtenu. Avant correctif, le même test reproduisait l'erreur et le repli.
+- **104 tests** au vert ; `release-check --release --web --i18n` puis `audit-final` sans erreur.
+
+---
+
 ## v3.5.7 — 29 novembre 2026
 
 **Distribution :** application Windows portable x64 + bundle web statique.

@@ -4,6 +4,16 @@ Toutes les évolutions notables d'**ErgoSculpt 3D** sont documentées dans ce fi
 
 ---
 
+## [3.5.8] — 2026-11-30 — Aperçu 3D réparé (régression de la 3.5.7)
+
+### Corrigé
+- **Aperçu 3D absent depuis la 3.5.7** : `plateFitTimer` (anti-rebond du contrôle « le modèle rentre-t-il sur le plateau ? ») était déclaré dans `src/export/units.js` et lu dans `src/app.js`. En module ES (strict), la lecture d'un identifiant non déclaré lève `ReferenceError: plateFitTimer is not defined` dans `rebuild3DModel()`, exception rattrapée par le `catch` réservé à WebGL : la fenêtre affichait « Aperçu 3D indisponible » sur **toutes** les machines, WebGL disponible ou non. Déclaration remise dans `src/app.js` (avec l'état de scène) ; doublon mort retiré de `src/export/units.js`. Aucun maillage, aucune cote, aucun export ne change.
+- **Ombres de l'aperçu** : `renderer.shadowMap.type` demande `PCFShadowMap` au lieu de `PCFSoftShadowMap`, retiré de three r187 (avertissement console à chaque démarrage). Rendu d'ombre très légèrement moins doux ; géométrie et exports inchangés.
+
+### Vérifications
+- Build de production lancé dans Electron : `#viewport-fallback` masqué, canvas présent, aucune erreur console ; contexte ANGLE/D3D11 obtenu sur la machine de test.
+- Tests : **104/104** ; `release-check --release --web --i18n` puis `audit-final`.
+
 ## [3.5.7] — 2026-11-29 — Entretien : code mort retiré, outillage Node 26 (aucun changement visible)
 
 ### Interne

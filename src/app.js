@@ -12,7 +12,7 @@ import {
   Mesh,
   MeshStandardMaterial,
   PerspectiveCamera,
-  PCFSoftShadowMap,
+  PCFShadowMap,
   PlaneGeometry,
   Quaternion,
   Scene,
@@ -934,7 +934,7 @@ import { buildSeparatedZipArchive } from './export/zip-pipeline.js';
       renderer.domElement.style.display = 'block';
       renderer.domElement.style.zIndex = '0';
       renderer.shadowMap.enabled = true;
-      renderer.shadowMap.type = PCFSoftShadowMap;
+      renderer.shadowMap.type = PCFShadowMap;
       renderer.toneMapping = ACESFilmicToneMapping;
       renderer.toneMappingExposure = 4;
 

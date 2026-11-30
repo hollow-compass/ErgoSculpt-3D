@@ -4,6 +4,24 @@ export const APP_VERSION = pkg.version;
 
 export const CHANGELOG = [
   {
+    version: '3.5.8',
+    date: '30 novembre 2026',
+    title: 'Aperçu 3D réparé (régression de la 3.5.7)',
+    sections: [
+      {
+        heading: 'Corrigé',
+        items: [
+          '**L\'aperçu 3D est de nouveau affiché.** La 3.5.7 avait déplacé la déclaration du minuteur qui diffère le contrôle « le modèle rentre-t-il sur le plateau ? » dans un autre module que celui qui l\'utilise : au démarrage, cette référence non déclarée interrompait la construction de l\'aperçu, et le message « Aperçu 3D indisponible » s\'affichait même sur une machine où WebGL fonctionne. La déclaration est revenue à sa place ; **aucune cote, aucun maillage, aucun fichier exporté ne change**.',
+          'Ombres de l\'aperçu alignées sur three r187 : le type d\'ombre demandé est `PCFShadowMap` (`PCFSoftShadowMap` n\'existe plus et déclenchait un avertissement à chaque démarrage). Le rendu des ombres est très légèrement moins doux, la géométrie et les exports sont identiques.',
+        ],
+      },
+      {
+        heading: 'Tests',
+        items: ['**104** tests au vert.'],
+      },
+    ],
+  },
+  {
     version: '3.5.7',
     date: '29 novembre 2026',
     title: 'Entretien : code mort retiré, outillage Node 26',
