@@ -35,6 +35,8 @@ incidents et le retour arrière, [`runbook.md`](./runbook.md).
   que sur un plot de Ø3,6 mm. Tête **plate dès la première couche** (Ø16).
 - **Vérifications** : 97 tests ; surplomb de l'axe exporté **0 mm²** au-delà de 45° hors
   plan de pose.
+- **Recette slicer (30/11)** : cadre et axe contrôlés dans PrusaSlicer — dessous posé,
+  aucun surplomb résiduel, alésages débouchants.
 
 ### v3.8.1 — Cadre jambes : posé sur le plateau, alésages débouchants
 - **Pose** : les calottes d'extrémité n'étaient pas rabattues sur le plan de pose ; le cadre
