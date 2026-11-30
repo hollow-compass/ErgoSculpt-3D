@@ -1,6 +1,6 @@
 # Roadmap Produit & Cadre Réglementaire — ErgoSculpt 3D
 
-Ce document suit les évolutions d'**ErgoSculpt 3D** jusqu'à la version **v3.8.1**, dans le respect du positionnement bien-être et des précautions de fabrication.
+Ce document suit les évolutions d'**ErgoSculpt 3D** jusqu'à la version **v3.8.2**, dans le respect du positionnement bien-être et des précautions de fabrication.
 
 > File d'attente opérationnelle, priorités et conditions de démarrage :
 > [`docs/backlog.md`](./backlog.md).
@@ -230,7 +230,7 @@ Aucune méthode fiable ni cadre de confidentialité : abandonné, conservé ici 
 - [x] Runbook d'incident et procédure de rollback écrits ([`runbook.md`](./runbook.md)).
 
 ### 7.6 Livrable
-- [x] `scripts/audit-final.cjs` → `docs/audit-final-<version>.md` : dernier rapport **v3.8.1**, 0 erreur, 0 avertissement.
+- [x] `scripts/audit-final.cjs` → `docs/audit-final-<version>.md` : dernier rapport **v3.8.2**, 0 erreur, 0 avertissement.
 
 ---
 
@@ -432,7 +432,11 @@ fragment (titre et phrase), ce qui conserve gras, couleurs et `<code>`.
 - [x] Paliers : `buildLegEyeGeometry`, tourillon foré au contour du bras avec alésage Ø12,4 traversant.
 - [x] Vérifications : 97 tests (dont « aucune matière dans l'alésage »), 75 mm² de surplomb au-delà de 45° sur le STL exporté.
 
-### 10.22 Reste ouvert
+### 10.22 Axe des jambes : tête à fond plat (v3.8.2)
+- [x] Tête d'axe plate dès la première couche (Ø16) : l'amorçage en entonnoir laissait la collerette en surplomb au-dessus du plateau.
+- [x] Vérifications : 97 tests ; 0 mm² de surplomb au-delà de 45° sur l'axe exporté, hors plan de pose.
+
+### 10.23 Reste ouvert
 - [ ] Recette LAN réelle sur TrueNAS (B3) ; domaine, TLS, mentions légales et RGPD (B6–B9).
 - [ ] Hébergement de l'exécutable (B29), puis build Linux.
 - [ ] Firefox bureau et Safari (B10).

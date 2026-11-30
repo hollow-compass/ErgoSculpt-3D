@@ -7,6 +7,21 @@ antérieures à la version 1.8.1 n'ont pas de notes séparées : voir le
 Ce fichier est mis à jour à chaque version : la nouvelle section est ajoutée en tête,
 juste après ce préambule.
 
+## v3.8.2 — 30 novembre 2026
+
+**Distribution :** application Windows portable x64 + bundle web statique.
+
+Correctif de l’axe : la tête ne flotte plus au-dessus du plateau.
+
+### Ce qui est corrigé
+
+- **Tête d’axe à fond plat** : la tête démarrait par un amorçage en entonnoir (r 0,1 → 0,444 sur 0,5 mm). Toute la collerette se retrouvait en surplomb au-dessus du plateau alors que la pièce ne reposait que sur un plot de Ø3,6 mm. Elle est maintenant plate dès la première couche, sur toute sa surface (Ø16).
+
+### Comment c'est vérifié
+
+- **97 tests** au vert.
+- Surplomb mesuré sur l’axe exporté : **0 mm²** au-delà de 45° hors plan de pose.
+
 ## v3.8.1 — 30 novembre 2026
 
 **Distribution :** application Windows portable x64 + bundle web statique.

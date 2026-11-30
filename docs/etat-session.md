@@ -1,6 +1,6 @@
 # État de session et reprise — ErgoSculpt 3D
 
-**Dernière mise à jour :** 30 novembre 2026 — **version 3.8.1**, tag annoté `v3.8.1`,
+**Dernière mise à jour :** 30 novembre 2026 — **version 3.8.2**, tag annoté `v3.8.2`,
 arbre propre.
 
 Ce fichier est le point de reprise : il résume l'état livré, les décisions prises et ce
@@ -14,20 +14,27 @@ incidents et le retour arrière, [`runbook.md`](./runbook.md).
 
 | Élément | Valeur |
 | --- | --- |
-| Version | **3.8.1** (lockstep : package.json, lock, changelog.js, CHANGELOG, app/index.html, README, notes) |
+| Version | **3.8.2** (lockstep : package.json, lock, changelog.js, CHANGELOG, app/index.html, README, notes) |
 | Licence du code | **MIT** (`LICENSE`, titulaire « Portfolio Dev ») — bascule postérieure à la 3.5.9, pas encore reprise dans les notes de version |
-| Exe | `release/ErgoSculpt-3D-v3.8.1-Portable.exe` — 109,9 Mo |
-| SHA-256 | `f3cbd5b19fd8bf281d74bbfc234577696f3c27e1c8da1462c49623f434b45314` |
-| Tag | `v3.8.1` (annoté) — 36 tags, `v2.6.0` → `v3.8.1` |
+| Exe | `release/ErgoSculpt-3D-v3.8.2-Portable.exe` — 109,9 Mo |
+| SHA-256 | `b560ad2f8f9cf8ad60e0ad0705f13694f513768251179aae3f7a9b7ebab721d3` |
+| Tag | `v3.8.2` (annoté) — 37 tags, `v2.6.0` → `v3.8.2` |
 | Tests | `node --test` — **97/97** |
 | Contrôles | `release-check --release --web --i18n --strict` — à compléter après packaging |
-| Audit | `docs/audit-final-3.8.1.md` — à générer après le tag |
+| Audit | `docs/audit-final-3.8.2.md` — à générer après le tag |
 | Bundle web | `dist/` 1,21 Mo, 16 fichiers : `/` présentation, `/app/` application ; CSP stricte validée |
 | Dépôt | local, branche `main`, **aucun remote**, arbre propre |
 
 ---
 
 ## 2. Ce qui a été fait récemment
+
+### v3.8.2 — Axe des jambes : tête à fond plat
+- **Axe** : la tête démarrait par un amorçage en entonnoir (r 0,1 → 0,444 sur 0,5 mm) ; la
+  collerette se retrouvait en surplomb au-dessus du plateau alors que la pièce ne reposait
+  que sur un plot de Ø3,6 mm. Tête **plate dès la première couche** (Ø16).
+- **Vérifications** : 97 tests ; surplomb de l'axe exporté **0 mm²** au-delà de 45° hors
+  plan de pose.
 
 ### v3.8.1 — Cadre jambes : posé sur le plateau, alésages débouchants
 - **Pose** : les calottes d'extrémité n'étaient pas rabattues sur le plan de pose ; le cadre

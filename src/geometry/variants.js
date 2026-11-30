@@ -1448,8 +1448,9 @@ function buildLegAxleGeometry(stud) {
   const y0 = 0;
   const ySeat = 8.6;
   const rings = [
-    { y: y0, rFn: () => 0.1 },
-    { y: y0 + 0.03, rFn: () => 0.444 },
+    // Tête à fond plat dès la première couche : un amorçage en entonnoir (r 0,1 → 0,444
+    // sur 0,5 mm) laissait toute la collerette en surplomb au-dessus du plateau.
+    { y: y0, rFn: () => 0.444 },
     { y: y0 + 0.30, rFn: () => 0.444 },
     { y: y0 + 0.33, rFn: () => 0.36 },
     { y: y0 + 0.35, rFn: () => 0.333 }

@@ -4,6 +4,14 @@ Toutes les évolutions notables d'**ErgoSculpt 3D** sont documentées dans ce fi
 
 ---
 
+## [3.8.2] — 2026-11-30 — Axe des jambes : tête à fond plat
+
+### Corrigé
+- Axe : la tête démarrait par un **amorçage en entonnoir** (r 0,1 → 0,444 sur 0,5 mm). Toute la collerette se retrouvait en surplomb au-dessus du plateau alors que la pièce ne reposait que sur un plot de Ø3,6 mm. La tête est maintenant **plate dès la première couche** (Ø16).
+
+### Vérifications
+- **97 tests** ; surplomb mesuré sur l’axe exporté : **0 mm²** au-delà de 45° hors plan de pose.
+
 ## [3.8.1] — 2026-11-30 — Cadre jambes : posé sur le plateau, alésages débouchants
 
 ### Corrigé
