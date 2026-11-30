@@ -5,7 +5,7 @@
   "private": true,
   "license": "MIT",
   "description": "ErgoSculpt 3D — Générateur paramétrique d'accessoires de bien-être et détente musculaire imprimables en 3D (.STL / .3MF)",
-  "author": "Portfolio Dev",
+  "author": "Hollow Compass",
   "type": "module",
   "engines": {
     "node": ">=26 <27"
