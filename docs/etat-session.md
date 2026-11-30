@@ -39,6 +39,9 @@ incidents et le retour arrière, [`runbook.md`](./runbook.md).
 - **Vérifié** : 126/126 IDs, `data-action` intacts, 97 tests, `release-check --web --i18n --strict`
   26/26, captures 1280×800 et 1024×700 en clair et sombre, recouvrements pastilles / cotes /
   légende corrigés, aucun vert résiduel dans le style calculé.
+- **Contrastes (WCAG 2.1)** : audit des vues studio, concept et notes de version dans les deux
+  thèmes — 877 nœuds de texte distincts par thème, aucune paire sous 4,5:1 (3:1 pour le grand
+  texte) ; seuls restent non mesurables les deux textes posés sur le dégradé du viewport.
 - **Reste avant fusion** : densité du rail gauche (il défile encore à 1280×800 et coupe
   « Morphologie & Intensité »), en-tête qui se casse sous 860 px (antérieur au portage),
   montée de version + notes de version, recette des 10 variantes.
