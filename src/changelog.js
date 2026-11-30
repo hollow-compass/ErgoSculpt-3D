@@ -4,6 +4,27 @@ export const APP_VERSION = pkg.version;
 
 export const CHANGELOG = [
   {
+    version: '3.8.3',
+    date: '30 novembre 2026',
+    title: 'Licences tierces : police Inter et composants documentés',
+    sections: [
+      {
+        heading: 'Ajouté',
+        items: [
+          'Fichier **`THIRD_PARTY.md`** : bibliothèques embarquées (three.js, Electron, Vite, Tailwind CSS) et police **Inter**, avec licence, titulaire et source.',
+          'Texte **OFL 1.1** de la police Inter (`public/fonts/OFL.txt`), livré dans `resources/` de l’application, à la racine de `release/` et dans le bundle web (`dist/fonts/OFL.txt`).',
+        ],
+      },
+      {
+        heading: 'Vérifications',
+        items: [
+          '`release-check` exige désormais `THIRD_PARTY.md` et `OFL.txt` à la racine de `release/`.',
+          '**97 tests** ; `release-check --release --web --i18n --strict` et fumée Electron.',
+        ],
+      },
+    ],
+  },
+  {
     version: '3.8.2',
     date: '30 novembre 2026',
     title: 'Axe des jambes : tête à fond plat',

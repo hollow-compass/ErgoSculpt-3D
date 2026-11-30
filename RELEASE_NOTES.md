@@ -7,6 +7,22 @@ antérieures à la version 1.8.1 n'ont pas de notes séparées : voir le
 Ce fichier est mis à jour à chaque version : la nouvelle section est ajoutée en tête,
 juste après ce préambule.
 
+## v3.8.3 — 30 novembre 2026
+
+**Distribution :** application Windows portable x64 + bundle web statique.
+
+Complète la distribution avec les mentions et textes de licence des ressources tierces.
+
+### Ce qui est ajouté
+
+- **`THIRD_PARTY.md`** : bibliothèques embarquées (three.js, Electron, Vite, Tailwind CSS) et police **Inter**, avec licence, titulaire et source.
+- **Texte OFL 1.1** de la police Inter (`public/fonts/OFL.txt`) : livré dans `resources/` de l’application, à la racine du dossier `release/`, et dans le bundle web (`dist/fonts/OFL.txt`).
+
+### Comment c'est vérifié
+
+- `release-check` exige désormais `THIRD_PARTY.md` et `OFL.txt` à la racine de `release/`.
+- **97 tests** au vert ; `release-check --release --web --i18n --strict` et fumée Electron.
+
 ## v3.8.2 — 30 novembre 2026
 
 **Distribution :** application Windows portable x64 + bundle web statique.

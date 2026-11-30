@@ -1,7 +1,7 @@
 {
   "name": "ergosculpt-3d",
   "productName": "ErgoSculpt 3D",
-  "version": "3.8.2",
+  "version": "3.8.3",
   "private": true,
   "license": "MIT",
   "description": "ErgoSculpt 3D — Générateur paramétrique d'accessoires de bien-être et détente musculaire imprimables en 3D (.STL / .3MF)",
@@ -33,6 +33,16 @@
     "files": [
       "dist/**/*",
       "electron/**/*"
+    ],
+    "extraResources": [
+      {
+        "from": "THIRD_PARTY.md",
+        "to": "THIRD_PARTY.md"
+      },
+      {
+        "from": "public/fonts/OFL.txt",
+        "to": "OFL.txt"
+      }
     ],
     "win": {
       "icon": "build/icon.ico",

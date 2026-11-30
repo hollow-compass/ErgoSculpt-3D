@@ -606,7 +606,7 @@ if (wantRelease) {
       else pass('release/documentation/', expected.join(', '));
     }
 
-    for (const copy of ['CHANGELOG.md', 'README.md', 'RELEASE_NOTES.md', 'LICENSE', 'LICENSE-MODELS.md']) {
+    for (const copy of ['CHANGELOG.md', 'README.md', 'RELEASE_NOTES.md', 'LICENSE', 'LICENSE-MODELS.md', 'THIRD_PARTY.md', 'OFL.txt']) {
       if (!exists(`release/${copy}`)) fail('Copies dans release/', `${copy} manquant`);
     }
     if (exists('release/RELEASE_NOTES.md') && !read('release/RELEASE_NOTES.md').includes(`## v${version}`)) {

@@ -4,6 +4,16 @@ Toutes les évolutions notables d'**ErgoSculpt 3D** sont documentées dans ce fi
 
 ---
 
+## [3.8.3] — 2026-11-30 — Licences tierces : police Inter et composants documentés
+
+### Ajouté
+- Fichier **`THIRD_PARTY.md`** : bibliothèques embarquées (three.js, Electron, Vite, Tailwind CSS) et police **Inter**, avec licence, titulaire et source.
+- Texte **OFL 1.1** de la police Inter (`public/fonts/OFL.txt`), livré dans `resources/` de l’application, à la racine de `release/` et dans le bundle web (`dist/fonts/OFL.txt`).
+
+### Vérifications
+- `release-check` exige désormais `THIRD_PARTY.md` et `OFL.txt` à la racine de `release/`.
+- **97 tests** ; `release-check --release --web --i18n --strict` et fumée Electron.
+
 ## [3.8.2] — 2026-11-30 — Axe des jambes : tête à fond plat
 
 ### Corrigé

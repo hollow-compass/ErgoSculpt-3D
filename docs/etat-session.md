@@ -1,6 +1,6 @@
 # État de session et reprise — ErgoSculpt 3D
 
-**Dernière mise à jour :** 30 novembre 2026 — **version 3.8.2**, tag annoté `v3.8.2`,
+**Dernière mise à jour :** 30 novembre 2026 — **version 3.8.3**, tag annoté `v3.8.3`,
 arbre propre.
 
 Ce fichier est le point de reprise : il résume l'état livré, les décisions prises et ce
@@ -14,20 +14,28 @@ incidents et le retour arrière, [`runbook.md`](./runbook.md).
 
 | Élément | Valeur |
 | --- | --- |
-| Version | **3.8.2** (lockstep : package.json, lock, changelog.js, CHANGELOG, app/index.html, README, notes) |
+| Version | **3.8.3** (lockstep : package.json, lock, changelog.js, CHANGELOG, app/index.html, README, notes) |
 | Licence du code | **MIT** (`LICENSE`, titulaire « Portfolio Dev ») — bascule postérieure à la 3.5.9, pas encore reprise dans les notes de version |
-| Exe | `release/ErgoSculpt-3D-v3.8.2-Portable.exe` — 109,9 Mo |
-| SHA-256 | `b560ad2f8f9cf8ad60e0ad0705f13694f513768251179aae3f7a9b7ebab721d3` |
-| Tag | `v3.8.2` (annoté) — 37 tags, `v2.6.0` → `v3.8.2` |
+| Exe | `release/ErgoSculpt-3D-v3.8.3-Portable.exe` — 109,9 Mo |
+| SHA-256 | `0ed0bc97fd94db79e1336ecdf28bf4cd0a335a6a3a4619019e564c132ce53693` |
+| Tag | `v3.8.3` (annoté) — 38 tags, `v2.6.0` → `v3.8.3` |
 | Tests | `node --test` — **97/97** |
 | Contrôles | `release-check --release --web --i18n --strict` — à compléter après packaging |
-| Audit | `docs/audit-final-3.8.2.md` — à générer après le tag |
+| Audit | `docs/audit-final-3.8.3.md` — à générer après le tag |
 | Bundle web | `dist/` 1,21 Mo, 16 fichiers : `/` présentation, `/app/` application ; CSP stricte validée |
 | Dépôt | local, branche `main`, **aucun remote**, arbre propre |
 
 ---
 
 ## 2. Ce qui a été fait récemment
+
+### v3.8.3 — Licences tierces : police Inter et composants documentés
+- **`THIRD_PARTY.md`** : three.js, Electron, Vite, Tailwind CSS et police Inter (licence,
+  titulaire, source) ; outils de construction non redistribués listés à part.
+- **`public/fonts/OFL.txt`** : texte OFL 1.1 de la police Inter, livré dans `resources/`
+  de l'application (`extraResources`), à la racine de `release/` et dans `dist/fonts/`.
+- **Vérifications** : `release-check` exige désormais `THIRD_PARTY.md` et `OFL.txt` à la
+  racine de `release/` ; 97 tests.
 
 ### v3.8.2 — Axe des jambes : tête à fond plat
 - **Axe** : la tête démarrait par un amorçage en entonnoir (r 0,1 → 0,444 sur 0,5 mm) ; la

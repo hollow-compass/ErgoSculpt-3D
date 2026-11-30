@@ -1,6 +1,6 @@
 # Roadmap Produit & Cadre Réglementaire — ErgoSculpt 3D
 
-Ce document suit les évolutions d'**ErgoSculpt 3D** jusqu'à la version **v3.8.2**, dans le respect du positionnement bien-être et des précautions de fabrication.
+Ce document suit les évolutions d'**ErgoSculpt 3D** jusqu'à la version **v3.8.3**, dans le respect du positionnement bien-être et des précautions de fabrication.
 
 > File d'attente opérationnelle, priorités et conditions de démarrage :
 > [`docs/backlog.md`](./backlog.md).
@@ -230,7 +230,7 @@ Aucune méthode fiable ni cadre de confidentialité : abandonné, conservé ici 
 - [x] Runbook d'incident et procédure de rollback écrits ([`runbook.md`](./runbook.md)).
 
 ### 7.6 Livrable
-- [x] `scripts/audit-final.cjs` → `docs/audit-final-<version>.md` : dernier rapport **v3.8.2**, 0 erreur, 0 avertissement.
+- [x] `scripts/audit-final.cjs` → `docs/audit-final-<version>.md` : dernier rapport **v3.8.3**, 0 erreur, 0 avertissement.
 
 ---
 
@@ -436,7 +436,12 @@ fragment (titre et phrase), ce qui conserve gras, couleurs et `<code>`.
 - [x] Tête d'axe plate dès la première couche (Ø16) : l'amorçage en entonnoir laissait la collerette en surplomb au-dessus du plateau.
 - [x] Vérifications : 97 tests ; 0 mm² de surplomb au-delà de 45° sur l'axe exporté, hors plan de pose.
 
-### 10.23 Reste ouvert
+### 10.23 Licences tierces (v3.8.3)
+- [x] `THIRD_PARTY.md` : bibliothèques embarquées et police Inter, avec licence, titulaire et source.
+- [x] Texte OFL 1.1 livré dans `resources/` de l'application, à la racine de `release/` et dans le bundle web.
+- [x] `release-check` exige `THIRD_PARTY.md` et `OFL.txt` à la racine de `release/`.
+
+### 10.24 Reste ouvert
 - [ ] Recette LAN réelle sur TrueNAS (B3) ; domaine, TLS, mentions légales et RGPD (B6–B9).
 - [ ] Hébergement de l'exécutable (B29), puis build Linux.
 - [ ] Firefox bureau et Safari (B10).

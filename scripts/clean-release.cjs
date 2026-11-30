@@ -18,6 +18,8 @@ const keepEntries = new Set([
   'CHANGELOG.md',
   'LICENSE',
   'LICENSE-MODELS.md',
+  'THIRD_PARTY.md',
+  'OFL.txt',
   'documentation',
   'settings',
 ]);
@@ -35,12 +37,32 @@ if (fs.existsSync(iconSrc)) {
 }
 
 // 3. Copy root documents into release/
-for (const fileName of ['README.md', 'CHANGELOG.md', 'RELEASE_NOTES.md', 'LICENSE', 'LICENSE-MODELS.md']) {
+for (const fileName of ['README.md', 'CHANGELOG.md', 'RELEASE_NOTES.md', 'LICENSE', 'LICENSE-MODELS.md', 'THIRD_PARTY.md']) {
   const src = path.join(rootDir, fileName);
   const dst = path.join(releaseDir, fileName);
   if (fs.existsSync(src)) {
     fs.copyFileSync(src, dst);
   }
+}
+
+// 3bis. Texte OFL 1.1 de la police Inter, à côté de l'exécutable (obligation de l'OFL).
+const oflSrc = path.join(rootDir, 'public', 'fonts', 'OFL.txt');
+if (fs.existsSync(oflSrc)) {
+  fs.copyFileSync(oflSrc, path.join(releaseDir, 'OFL.txt'));
+}
+
+// 3ter. Dans les copies distribuées, le texte OFL est à la racine de release/ :
+// réécrire les liens du README et de THIRD_PARTY.md pour qu'ils y pointent.
+for (const docName of ['README.md', 'THIRD_PARTY.md']) {
+  const docPath = path.join(releaseDir, docName);
+  if (!fs.existsSync(docPath)) continue;
+  const rewritten = fs
+    .readFileSync(docPath, 'utf8')
+    .split('](./public/fonts/OFL.txt)')
+    .join('](./OFL.txt)')
+    .split('[public/fonts/OFL.txt]')
+    .join('[OFL.txt]');
+  fs.writeFileSync(docPath, rewritten);
 }
 
 // 4. Populate release/documentation/ with docs/

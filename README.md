@@ -1,4 +1,4 @@
-# ErgoSculpt 3D v3.8.2
+# ErgoSculpt 3D v3.8.3
 
 **ErgoSculpt 3D** est un générateur paramétrique 3D d'accessoires de **bien-être, détente musculaire et récupération sportive** imprimables en 3D (`.STL` et `.3MF`), livré sous forme d'exécutable Windows portable **100 % hors-ligne**.
 
@@ -39,7 +39,7 @@ Les réglages et matériaux affichés sont des recommandations indicatives. La g
 
 ## Utilisation rapide (Windows Portable)
 
-1. Ouvrez le dossier `release/` et double-cliquez sur **`ErgoSculpt-3D-v3.8.2-Portable.exe`**.
+1. Ouvrez le dossier `release/` et double-cliquez sur **`ErgoSculpt-3D-v3.8.3-Portable.exe`**.
 2. Aucune installation ni connexion Internet n'est nécessaire.
 3. Vos préférences d'interface et de configuration sont enregistrées automatiquement dans `settings/settings.json` (les 3 cases de sécurité restent toujours à confirmer avant téléchargement).
 
@@ -59,7 +59,7 @@ site. Déploiement et recette : [`deploy/truenas/README.md`](./deploy/truenas/RE
 
 ```text
 release/
-├── ErgoSculpt-3D-v3.8.2-Portable.exe   # Application portable Windows (x64)
+├── ErgoSculpt-3D-v3.8.3-Portable.exe   # Application portable Windows (x64)
 ├── SHA256SUMS.txt                      # Empreinte SHA-256 de l'exécutable
 ├── ErgoSculpt-3D.ico                   # Icône Windows dédiée
 ├── README.md                           # Ce guide rapide
@@ -67,6 +67,8 @@ release/
 ├── RELEASE_NOTES.md                    # Notes de version (section la plus récente en tête)
 ├── LICENSE                             # Licence du code (MIT)
 ├── LICENSE-MODELS.md                   # Licence des modèles (CC BY-NC-SA 4.0)
+├── THIRD_PARTY.md                      # Bibliothèques et ressources tierces
+├── OFL.txt                             # Licence SIL OFL 1.1 de la police Inter
 ├── deploy/                             # Guides d'hébergement du bundle web (TrueNAS)
 ├── documentation/                      # Feuille de route, plans et rapports d'audit
 └── settings/
@@ -76,7 +78,7 @@ release/
 **Vérifier l'intégrité du téléchargement** (PowerShell, depuis `release/`) :
 
 ```powershell
-Get-FileHash .\ErgoSculpt-3D-v3.8.2-Portable.exe -Algorithm SHA256
+Get-FileHash .\ErgoSculpt-3D-v3.8.3-Portable.exe -Algorithm SHA256
 Get-Content .\SHA256SUMS.txt
 ```
 
@@ -89,6 +91,7 @@ Les deux empreintes doivent être identiques.
 - **Modèles générés** (`.STL`, `.3MF` exportés et objets imprimés) : [CC BY-NC-SA 4.0](./LICENSE-MODELS.md) — partage et modification autorisés à des fins **non commerciales**, **attribution** obligatoire, partage à l'identique pour les versions modifiées. La **vente** des fichiers et des impressions reste réservée à l'auteur.
 - **Code de l'application** : licence **MIT** — usage, modification et redistribution autorisés, y compris commercialement, avec conservation de la mention de copyright et du texte de la licence — voir [LICENSE](./LICENSE).
 - Aucun droit n'est concédé sur le nom, le logo ou les marques ErgoSculpt 3D.
+- **Ressources tierces** (three.js, Electron, Vite, Tailwind CSS, police Inter) : voir [THIRD_PARTY.md](./THIRD_PARTY.md). La police Inter est livrée avec son texte OFL 1.1 dans [public/fonts/OFL.txt](./public/fonts/OFL.txt).
 
 La licence est rappelée dans l'interface, dans le fichier `LICENCE.txt` des archives `.ZIP`, dans les métadonnées `.3MF` et dans l'en-tête des `.STL`.
 
@@ -117,13 +120,13 @@ node scripts/generate-codemap.cjs                # Régénère codemap.md
 
 ## Documentation
 
-- [CHANGELOG.md](./CHANGELOG.md) - historique complet (`v1.0.0` → `v3.8.2`).
+- [CHANGELOG.md](./CHANGELOG.md) - historique complet (`v1.0.0` → `v3.8.3`).
 - [RELEASE_NOTES.md](./RELEASE_NOTES.md) — toutes les notes de version, de la plus récente à la 1.8.1, dans un **fichier unique** (versions antérieures : voir le CHANGELOG) : à la racine du dépôt et du dossier portable.
 - `docs/roadmap.md` - feuille de route produit (livrée dans `documentation/` ; source du dossier portable).
 - `docs/backlog.md` - backlog priorisé : P0 à P3, état prêt/bloqué, effort et ordre recommandé.
 - `docs/etat-session.md` - état livré, décisions, points ouverts et ordre de release : point de reprise d'une session.
 - `docs/architecture.md` (livré dans `documentation/`) — vue d'ensemble en une page : modules, flux d'export, invariants, ajouter une zone.
-- `docs/audit-final-3.8.2.md` - dernier rapport d'audit (versions, liens, encodage, bundle, tags, livrable), généré par `node scripts/audit-final.cjs`.
+- `docs/audit-final-3.8.3.md` - dernier rapport d'audit (versions, liens, encodage, bundle, tags, livrable), généré par `node scripts/audit-final.cjs`.
 - [LICENSE-MODELS.md](./LICENSE-MODELS.md) - licence des modèles exportés (CC BY-NC-SA 4.0) en quatre langues, avec la forme d'attribution.
 - `deploy/truenas/README.md` - héberger le bundle web sur TrueNAS SCALE (Docker, nginx, réseau local), avec la procédure de mise à jour.
 - `codemap.md` — index de navigation du code (ancres `fichier:ligne`, sections de `src/app.js` et `src/geometry/`, 10 variantes zone × mode, contrat DOM). Généré par `node scripts/generate-codemap.cjs` ; fichier local non versionné (`.gitignore`) et non livré avec l'exe.
