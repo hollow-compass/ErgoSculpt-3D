@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="description" content="Accessoires de bien-être et détente musculaire imprimables en 3D : 6 zones, 2 modes, exports .STL / .3MF prêts pour votre slicer." />
-  <title>ErgoSculpt 3D v3.6.2 - Générateur d'Accessoires de Bien-être & Massage 3D</title>
+  <title>ErgoSculpt 3D v3.7.0 - Générateur d'Accessoires de Bien-être & Massage 3D</title>
   <link rel="icon" type="image/png" href="../icon.png" />
   <script type="module" src="/src/bootstrap.js"></script>
 </head>
@@ -44,8 +44,6 @@
           <span id="slicer-embedded-specs" class="font-semibold text-slate-900 dark:text-white">4 parois • 30% Gyroïde • mm</span>
         </div>
 
-        <!-- Build plate fit warning (hidden when the model fits or no plate is set) -->
-        <div id="slicer-plate-warning" class="hidden"></div>
 
         <!-- Slicers Grid -->
         <div id="slicer-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
@@ -102,8 +100,6 @@
 
       <!-- Modal Body -->
       <div class="p-5 sm:p-6 space-y-4 max-h-[75vh] overflow-y-auto">
-        <!-- Build plate fit warning (hidden when the model fits or no plate is set) -->
-        <div id="stl-plate-warning" class="hidden"></div>
 
         <div class="p-3.5 rounded-xl bg-amber-50 dark:bg-amber-950/40 border border-amber-200/80 dark:border-amber-800/60 text-xs text-amber-950 dark:text-amber-100 leading-relaxed flex items-start gap-2.5">
           <svg class="w-4 h-4 text-amber-600 dark:text-amber-400 shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -158,7 +154,7 @@
         <!-- Individual Separated STL Parts List (shown whenever model has > 1 independent object) -->
         <div id="stl-parts-list-box" class="hidden rounded-2xl border border-brand-200/80 dark:border-brand-800/60 bg-brand-50/50 dark:bg-brand-950/30 p-3.5 space-y-2.5">
           <div class="flex items-center justify-between gap-2">
-            <span id="stl-parts-count-label" class="text-xs font-bold text-brand-900 dark:text-brand-200">Objets séparés prêts à réorganiser sur le plateau</span>
+            <span id="stl-parts-count-label" class="text-xs font-bold text-brand-900 dark:text-brand-200">Objets s?par?s ? ? organiser dans le slicer</span>
             <span class="text-[10px] font-medium text-slate-500 dark:text-slate-400">1 fichier .STL = 1 objet</span>
           </div>
           <div id="stl-parts-list" class="grid grid-cols-1 sm:grid-cols-2 gap-1.5">
@@ -306,77 +302,6 @@
     </div>
   </div>
 
-  <!-- PRINT BED SIZE MODAL -->
-  <div id="plate-modal" role="dialog" aria-modal="true" aria-label="Taille du plateau" data-action="closePlateModal" data-backdrop class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/70 backdrop-blur-xs">
-    <div class="bg-white dark:bg-slate-900 rounded-3xl max-w-md w-full shadow-2xl border border-slate-200 dark:border-slate-700 overflow-hidden">
-      <!-- Modal Header -->
-      <div class="px-6 py-4 bg-brand-50/90 dark:bg-brand-900/40 border-b border-brand-200/80 dark:border-slate-700 flex items-center justify-between gap-3">
-        <div class="flex items-center gap-3">
-          <div class="w-9 h-9 rounded-xl bg-brand-600 text-white flex items-center justify-center shrink-0 shadow-xs">
-            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 7h16M6 7l2 12h8l2-12M9 11h6" />
-            </svg>
-          </div>
-          <div>
-            <h3 class="font-bold text-slate-900 dark:text-white text-base">Taille du plateau</h3>
-            <p class="text-xs text-slate-600 dark:text-slate-300">Vérifier que le modèle rentre avant d’exporter</p>
-          </div>
-        </div>
-        <button type="button" data-action="closePlateModal" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 dark:hover:text-white hover:bg-brand-100/70 dark:hover:bg-slate-800 transition-colors" aria-label="Fermer">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
-          </svg>
-        </button>
-      </div>
-
-      <!-- Modal Body -->
-      <div class="p-5 sm:p-6 space-y-4 max-h-[70vh] overflow-y-auto">
-        <div class="grid grid-cols-3 gap-2.5">
-          <label class="block">
-            <span class="block text-[11px] font-semibold text-slate-600 dark:text-slate-300 mb-1">Largeur (X)</span>
-            <div class="relative">
-              <input id="plate-width" type="number" inputmode="numeric" min="50" max="1000" step="1" placeholder="220" data-action="refreshPlateReportFromInputs" data-event="input" data-enter-action="applyPlateSize" class="w-full pl-3 pr-8 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm font-semibold text-slate-900 dark:text-white focus:outline-hidden focus:ring-2 focus:ring-brand-500/40 focus:border-brand-500" />
-              <span class="absolute right-2.5 top-1/2 -translate-y-1/2 text-[10px] font-mono text-slate-400 pointer-events-none plate-unit">mm</span>
-            </div>
-          </label>
-          <label class="block">
-            <span class="block text-[11px] font-semibold text-slate-600 dark:text-slate-300 mb-1">Profondeur (Y)</span>
-            <div class="relative">
-              <input id="plate-depth" type="number" inputmode="numeric" min="50" max="1000" step="1" placeholder="220" data-action="refreshPlateReportFromInputs" data-event="input" data-enter-action="applyPlateSize" class="w-full pl-3 pr-8 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm font-semibold text-slate-900 dark:text-white focus:outline-hidden focus:ring-2 focus:ring-brand-500/40 focus:border-brand-500" />
-              <span class="absolute right-2.5 top-1/2 -translate-y-1/2 text-[10px] font-mono text-slate-400 pointer-events-none plate-unit">mm</span>
-            </div>
-          </label>
-          <label class="block">
-            <span class="block text-[11px] font-semibold text-slate-600 dark:text-slate-300 mb-1">Hauteur (Z)</span>
-            <div class="relative">
-              <input id="plate-height" type="number" inputmode="numeric" min="50" max="1000" step="1" placeholder="250" data-action="refreshPlateReportFromInputs" data-event="input" data-enter-action="applyPlateSize" class="w-full pl-3 pr-8 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm font-semibold text-slate-900 dark:text-white focus:outline-hidden focus:ring-2 focus:ring-brand-500/40 focus:border-brand-500" />
-              <span class="absolute right-2.5 top-1/2 -translate-y-1/2 text-[10px] font-mono text-slate-400 pointer-events-none plate-unit">mm</span>
-            </div>
-          </label>
-        </div>
-
-        <!-- Live fit report (populated in refreshPlateReportFromInputs()) -->
-        <div id="plate-fit-report" class="space-y-2"></div>
-        <p class="text-[10px] text-slate-500 dark:text-slate-400 leading-snug">Les fichiers exportés restent en millimètres (standard des slicers).</p>
-      </div>
-
-      <!-- Modal Footer -->
-      <div class="px-6 py-4 bg-slate-50 dark:bg-slate-800/60 border-t border-slate-200 dark:border-slate-700 flex flex-col sm:flex-row items-center justify-between gap-3">
-        <button type="button" data-action="resetPlateSize" class="w-full sm:w-auto px-4 py-2.5 rounded-xl text-xs font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-200/70 dark:hover:bg-slate-700 transition-colors cursor-pointer">
-          Automatique
-        </button>
-        <div class="flex items-center gap-2 w-full sm:w-auto">
-          <button type="button" data-action="closePlateModal" class="flex-1 sm:flex-none px-4 py-2.5 rounded-xl text-xs font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-200/70 dark:hover:bg-slate-700 transition-colors cursor-pointer">
-            Annuler
-          </button>
-          <button type="button" data-action="applyPlateSize" class="flex-1 sm:flex-none px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold text-white bg-brand-600 hover:bg-brand-500 shadow-md transition-colors cursor-pointer">
-            Appliquer
-          </button>
-        </div>
-      </div>
-    </div>
-  </div>
-
   <!-- Main App Wrapper -->
   <div class="min-h-screen flex flex-col">
 
@@ -402,13 +327,6 @@
 
         <!-- Theme Toggle & Navigation Tabs -->
         <div class="flex items-center gap-2 sm:gap-3">
-          <button id="btn-plate" type="button" data-action="openPlateModal" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200/80 dark:border-slate-700 hover:bg-slate-200/70 dark:hover:bg-slate-700 transition-colors cursor-pointer" title="Définir la taille du plateau d'impression (largeur × profondeur × hauteur en mm)" aria-haspopup="dialog">
-            <svg class="w-4 h-4 text-slate-600 dark:text-slate-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 7h16M6 7l2 12h8l2-12M9 11h6" />
-            </svg>
-            <span id="plate-label" class="hidden sm:inline">Taille du plateau</span>
-            <span id="plate-status-dot" class="hidden w-2 h-2 rounded-full bg-amber-500" aria-hidden="true"></span>
-          </button>
 
           <a id="btn-donate" href="#" target="_blank" rel="noopener noreferrer" class="hidden items-center justify-center w-9 h-9 rounded-xl text-sm bg-rose-50 dark:bg-rose-950/40 text-rose-700 dark:text-rose-300 border border-rose-200/90 dark:border-rose-900/70 hover:bg-rose-100 dark:hover:bg-rose-950/70 transition-colors" title="Soutenir le projet (don libre, sans contrepartie)" aria-label="Soutenir le projet">
             <span aria-hidden="true">♥</span>
@@ -421,7 +339,7 @@
           </div>
 
           <label for="unit-select" class="sr-only">Unités d'affichage</label>
-          <select id="unit-select" data-action="changeUnitSystem" data-event="change" data-with-value class="inline-flex items-center px-2.5 py-1.5 rounded-xl text-xs font-bold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200/80 dark:border-slate-700 hover:bg-slate-200/70 dark:hover:bg-slate-700 transition-colors cursor-pointer" aria-label="Unités d'affichage" title="Unités d'affichage des cotes et du plateau (les exports restent en millimètres)">
+          <select id="unit-select" data-action="changeUnitSystem" data-event="change" data-with-value class="inline-flex items-center px-2.5 py-1.5 rounded-xl text-xs font-bold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200/80 dark:border-slate-700 hover:bg-slate-200/70 dark:hover:bg-slate-700 transition-colors cursor-pointer" aria-label="Unités d'affichage" title="Unités d'affichage des cotes (les exports restent en millimètres)">
             <option value="metric" lang="fr">mm</option>
             <option value="imperial" lang="en">in</option>
           </select>
@@ -879,16 +797,6 @@
                       <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3zm0 0v18m8-13.5L12 12 4 7.5" />
                     </svg>
                     <span>Filaire</span>
-                  </button>
-                </div>
-
-                <!-- Explicit Usage / Print Plate Pose Switch -->
-                <div class="inline-flex items-center bg-slate-200/80 dark:bg-slate-800 p-0.5 rounded-lg border border-slate-200 dark:border-slate-700" role="group" aria-label="Orientation de la vue 3D">
-                  <button id="btn-pose-usage" type="button" data-action="setViewPose" data-value="usage" aria-pressed="true" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-md text-xs font-semibold transition-all bg-white dark:bg-slate-700 text-slate-900 dark:text-white shadow-xs cursor-pointer" title="Afficher l'objet en position d'utilisation">
-                    <span>Usage</span>
-                  </button>
-                  <button id="btn-pose-print" type="button" data-action="setViewPose" data-value="print" aria-pressed="false" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-md text-xs font-semibold transition-all text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white cursor-pointer" title="Afficher la pose réelle sur le plateau d'impression (Z = 0 mm, sans support)">
-                    <span>Plateau</span>
                   </button>
                 </div>
 

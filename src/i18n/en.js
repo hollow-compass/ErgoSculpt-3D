@@ -451,5 +451,12 @@ export default {
   "Aperçu 3D indisponible": "3D preview unavailable",
   "Le contexte graphique WebGL n’a pas pu être créé sur cet appareil. Le modèle se règle et s’exporte normalement ; seul l’aperçu est masqué.": "The WebGL graphics context could not be created on this device. The model can still be adjusted and exported; only the preview is hidden.",
   "L’aperçu n’a pas pu démarrer sur cet appareil. Le modèle se règle et s’exporte normalement ; seul l’aperçu est masqué.": "The preview could not start on this device. The model can still be adjusted and exported; only the preview is hidden.",
-  "L’aperçu n’a pas pu démarrer ; les détails sont dans la console. Le modèle se règle et s’exporte normalement.": "The preview could not start; details are in the console. The model can still be adjusted and exported.",
+  "L’aperçu n’a pas pu démarrer ; les détails sont dans la console. Le modèle se règle et s’exporte normalement.": "The preview could not start; details are in the console. The model can still be adjusted and exported.",  "{n} objets séparés — à organiser dans le slicer": "{n} separate objects — arrange them in the slicer",
+  "{n} objets séparés (à organiser dans le slicer) • {p} parois • mm": "{n} separate objects (arrange them in the slicer) • {p} walls • mm",
+  "{n} objets indépendants, à organiser dans le slicer": "{n} independent objects, arrange them in the slicer",
+  "Archive « {file} » téléchargée : chaque pièce est indépendante à Z = 0 mm, à organiser dans votre slicer.": "Archive “{file}” downloaded: each part is independent at Z = 0 mm, arrange it in your slicer.",
+  "Pièce rigide ({material}) exportée à plat sur Z = 0 mm — à organiser dans le slicer.": "Rigid part ({material}) exported flat at Z = 0 mm — arrange it in the slicer.",
+  "Plusieurs pièces": "Several parts",
+  "Utilisez le ZIP des .STL séparés ou le .3MF : le slicer organise les objets.": "Use the separate .STL ZIP or the .3MF: the slicer arranges the objects.",
+  "# Objets séparés : {n} (à organiser dans le slicer)": "# Separate objects: {n} (arrange them in the slicer)",
 };

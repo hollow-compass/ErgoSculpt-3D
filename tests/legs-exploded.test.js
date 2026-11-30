@@ -20,8 +20,7 @@ const BASE = {
   scale: 100,
   intensity: 55,
   assemblyMode: 'monobloc',
-  splitMode: 'split',
-  viewPose: 'usage'
+  splitMode: 'split'
 };
 
 const positions = (meshes) => meshes.map((mesh) => [mesh.position.x, mesh.position.y, mesh.position.z]);

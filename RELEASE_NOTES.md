@@ -7,6 +7,26 @@ antérieures à la version 1.8.1 n'ont pas de notes séparées : voir le
 Ce fichier est mis à jour à chaque version : la nouvelle section est ajoutée en tête,
 juste après ce préambule.
 
+## v3.7.0 — 30 novembre 2026
+
+**Distribution :** application Windows portable x64 + bundle web statique.
+
+Changement de périmètre : l'application fournit les modèles et les options, le slicer gère le plateau.
+
+### Ce qui a été retiré
+
+- La taille du plateau, le contrôle « ça rentre », le rapport et le badge d'alerte, la modale « Taille du plateau ».
+- Le placement des pièces dans l'aperçu et le `.3MF` : les objets sont à l'origine, le slicer les arrange. Le STL simple n'est proposé que pour une seule pièce.
+- Le module `src/export/plate.js` et les tests associés.
+
+### Ce qui a été corrigé
+
+- **Jambes / poignée pistolet** : les bras du cadre passaient dans les extrémités du tambour. Les bras et paliers sont écartés à ±3,78 et l'axe allongé ; le tambour tourne sans traverser le cadre.
+
+### Comment c'est vérifié
+
+- **100 tests** au vert ; `release-check --web --i18n --strict` et fumée Electron ; audit final.
+
 ## v3.6.2 — 30 novembre 2026
 
 **Distribution :** application Windows portable x64 + bundle web statique.

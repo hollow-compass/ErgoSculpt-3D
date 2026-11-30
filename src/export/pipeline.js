@@ -1,16 +1,16 @@
 /**
- * Assembleur d'archive `.3MF` : un `<object>` par pièce physique, transformée sur le
- * plateau, métadonnées de licence et fichier de recommandations.
+ * Assembleur d'archive `.3MF` : un `<object>` par pièce physique, centré à l'origine,
+ * métadonnées de licence et fichier de recommandations.
  *
- * Module pur : aucune lecture de `state`, `document` ou `window`. Tout arrive par `ctx`
- * (zone, profil, unités déjà collectées et validées, fonctions de libellé et de licence).
+ * Le fichier ne range pas les pièces : le slicer les arrange. Chaque objet porte sa
+ * pose d'impression (Z = 0) ; le transform reste à l'origine.
  */
 
 export function build3mfArchive(ctx) {
   const {
     slicer, zone, profile, isScrewed, splitKind, perimeters, activeMat, clearText, baseName,
     locale, locales, t, fileSlug, escapeXml, buildObjectXml, licenseMetadata,
-    attributionLine, licenseFileName, modelLicenseText, collectUnits, validate, packUnits,
+    attributionLine, licenseFileName, modelLicenseText, collectUnits, validate,
   } = ctx;
 
   const isSplitActive = splitKind !== 'none';
@@ -23,7 +23,8 @@ export function build3mfArchive(ctx) {
       // Every single physical piece is its own independent centered <object> positioned via 3MF <item transform="...">
       const units = collectUnits();
       if (!validate(units)) return null;
-      const placements = packUnits(units);
+      // Pas de rangement : chaque objet reste à l'origine, le slicer l'arrange.
+      const placements = units.map((unit) => ({ unit, tx: 0, ty: 0, placedBounds: unit.bounds }));
 
       placements.forEach(({ unit, tx, ty, placedBounds }, idx) => {
         const objId = idx + 1;
@@ -87,7 +88,7 @@ ${buildItemsXml.join('\n')}
       const recommendationsText = [
         t('ErgoSculpt 3D — recommandations indicatives pour {slicer}', { slicer: t(slicer.name) }),
         t('# Pièce : {title} ({zone})', { title: t(profile.title), zone: t(zone.name) }),
-        t('# Objets séparés sur le plateau : {n} (déplaçables et réorganisables individuellement)', { n: partMeta.length }),
+        t('# Objets séparés : {n} (à organiser dans le slicer)', { n: partMeta.length }),
         t('# Assemblage : {mode}', {
           mode: isScrewed
             ? t('Corps rigide (vis mâle) + Appuis souples TPU vissés (jeu {clear})', { clear: clearText })

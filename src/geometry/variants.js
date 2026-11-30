@@ -1507,8 +1507,8 @@ function addLegPistolFrame(ctx) {
     const arm = createSculptedTube(
       [
         new Vector3(-2.6, 0, side * 2.9),
-        new Vector3(-0.6, 0.16, side * 3.12),
-        new Vector3(3.2, 0, side * 3.2)
+        new Vector3(0.2, 0.16, side * 3.62),
+        new Vector3(3.2, 0, side * 3.78)
       ],
       { radiusFn: () => 0.55, tubularSegments: 36, radialSegments: 32 }
     );
@@ -1525,7 +1525,7 @@ function addLegPistolFrame(ctx) {
     });
     sleeveGeo.rotateX(Math.PI / 2); // Y -> Z (axe du tambour)
     const sleeve = addPart(sleeveGeo, { partGroup: 'main', material: materials.rigid });
-    sleeve.position.set(3.2, 0, side * 3.525);
+    sleeve.position.set(3.2, 0, side * 3.78);
   }
 
   const grip = addPart(buildLegGripGeometry(), { partGroup: 'main', material: materials.rigid });
@@ -1535,7 +1535,7 @@ function addLegPistolFrame(ctx) {
 /** Axe B : tête Ø 16, tige Ø 12 (alésage tambour Ø 12,5), filetage mâle Ø ~10. */
 function buildLegAxleGeometry(stud) {
   const y0 = 0;
-  const ySeat = 7.98;
+  const ySeat = 8.6;
   const rings = [
     { y: y0, rFn: () => 0.1 },
     { y: y0 + 0.03, rFn: () => 0.444 },
@@ -1573,7 +1573,7 @@ function buildLegAxleGeometry(stud) {
 function addLegAxlePin(ctx, stud) {
   const { addPart, materials } = ctx;
   const mesh = addPart(buildLegAxleGeometry(stud), { material: materials.rigid });
-  mesh.position.set(3.2, 0, -4.23);
+  mesh.position.set(3.2, 0, -4.485);
   mesh.quaternion.setFromAxisAngle(new Vector3(1, 0, 0), Math.PI / 2); // Y -> Z
   mesh.userData.detachedRigid = true;
   mesh.userData.unitLabel = 'Axe';
@@ -1596,7 +1596,7 @@ function addLegAxleCap(ctx, stud) {
     knurlGrip: true
   });
   const mesh = addPart(geo, { material: materials.rigid });
-  mesh.position.set(3.2, 0, 3.9);
+  mesh.position.set(3.2, 0, 4.155);
   mesh.quaternion.setFromAxisAngle(new Vector3(1, 0, 0), Math.PI / 2); // Y -> Z
   mesh.userData.detachedRigid = true;
   mesh.userData.unitLabel = "Capuchon d'axe";

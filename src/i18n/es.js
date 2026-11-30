@@ -408,5 +408,12 @@ export default {
   "Aperçu 3D indisponible": "Vista previa 3D no disponible",
   "Le contexte graphique WebGL n’a pas pu être créé sur cet appareil. Le modèle se règle et s’exporte normalement ; seul l’aperçu est masqué.": "No se ha podido crear el contexto gráfico WebGL en este dispositivo. El modelo se ajusta y se exporta con normalidad; solo se oculta la vista previa.",
   "L’aperçu n’a pas pu démarrer sur cet appareil. Le modèle se règle et s’exporte normalement ; seul l’aperçu est masqué.": "La vista previa no se ha podido iniciar en este dispositivo. El modelo se ajusta y se exporta con normalidad; solo se oculta la vista previa.",
-  "L’aperçu n’a pas pu démarrer ; les détails sont dans la console. Le modèle se règle et s’exporte normalement.": "La vista previa no se ha podido iniciar; los detalles están en la consola. El modelo se ajusta y se exporta con normalidad.",
+  "L’aperçu n’a pas pu démarrer ; les détails sont dans la console. Le modèle se règle et s’exporte normalement.": "La vista previa no se ha podido iniciar; los detalles están en la consola. El modelo se ajusta y se exporta con normalidad.",  "{n} objets séparés — à organiser dans le slicer": "{n} objetos separados — organízalos en el slicer",
+  "{n} objets séparés (à organiser dans le slicer) • {p} parois • mm": "{n} objetos separados (organízalos en el slicer) • {p} paredes • mm",
+  "{n} objets indépendants, à organiser dans le slicer": "{n} objetos independientes, organízalos en el slicer",
+  "Archive « {file} » téléchargée : chaque pièce est indépendante à Z = 0 mm, à organiser dans votre slicer.": "Archivo «{file}» descargado: cada pieza es independiente en Z = 0 mm, organízala en tu slicer.",
+  "Pièce rigide ({material}) exportée à plat sur Z = 0 mm — à organiser dans le slicer.": "Pieza rígida ({material}) exportada plana en Z = 0 mm — organízala en el slicer.",
+  "Plusieurs pièces": "Varias piezas",
+  "Utilisez le ZIP des .STL séparés ou le .3MF : le slicer organise les objets.": "Usa el ZIP de .STL separados o el .3MF: el slicer organiza los objetos.",
+  "# Objets séparés : {n} (à organiser dans le slicer)": "# Objetos separados: {n} (organízalos en el slicer)",
 };

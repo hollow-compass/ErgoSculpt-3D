@@ -1,6 +1,6 @@
 # État de session et reprise — ErgoSculpt 3D
 
-**Dernière mise à jour :** 30 novembre 2026 — **version 3.6.2**, tag annoté `v3.6.2`,
+**Dernière mise à jour :** 30 novembre 2026 — **version 3.7.0**, tag annoté `v3.7.0`,
 arbre propre.
 
 Ce fichier est le point de reprise : il résume l'état livré, les décisions prises et ce
@@ -14,20 +14,31 @@ incidents et le retour arrière, [`runbook.md`](./runbook.md).
 
 | Élément | Valeur |
 | --- | --- |
-| Version | **3.6.2** (lockstep : package.json, lock, changelog.js, CHANGELOG, app/index.html, README, notes) |
+| Version | **3.7.0** (lockstep : package.json, lock, changelog.js, CHANGELOG, app/index.html, README, notes) |
 | Licence du code | **MIT** (`LICENSE`, titulaire « Portfolio Dev ») — bascule postérieure à la 3.5.9, pas encore reprise dans les notes de version |
-| Exe | `release/ErgoSculpt-3D-v3.6.2-Portable.exe` — 109,9 Mo |
-| SHA-256 | `14e7cecc295bf5f9d1581d6cdb240df8ebe531882a963fbb52ab6c974e5e00f9` |
-| Tag | `v3.6.2` (annoté) — 32 tags, `v2.6.0` → `v3.6.2` |
-| Tests | `node --test` — **115/115** |
+| Exe | `release/ErgoSculpt-3D-v3.7.0-Portable.exe` — 109,9 Mo |
+| SHA-256 | `f436d15db6ccb7804b60290de8df1356909efb423072ddff38c459ecea71293c` |
+| Tag | `v3.7.0` (annoté) — 33 tags, `v2.6.0` → `v3.7.0` |
+| Tests | `node --test` - **100/100** |
 | Contrôles | `release-check --release --web --i18n --strict` — **29/29** (28 hors tests) + **fumée du bundle** |
-| Audit | `docs/audit-final-3.6.2.md` — **0 erreur / 0 avertissement** |
+| Audit | `docs/audit-final-3.7.0.md` — à générer après le tag |
 | Bundle web | `dist/` 1,21 Mo, 16 fichiers : `/` présentation, `/app/` application ; CSP stricte validée |
 | Dépôt | local, branche `main`, **aucun remote**, arbre propre |
 
 ---
 
 ## 2. Ce qui a été fait récemment
+
+### v3.7.0 — Modèles et options : retrait du pré-slicer
+- **Retiré** : taille du plateau, contrôle de débordement, rapport et badge d'alerte,
+  modale « Taille du plateau », placement des pièces dans l'aperçu et le `.3MF`,
+  module `src/export/plate.js` et tests `plate.test.js` / `plate-preview.test.js`.
+  Le `.3MF` contient les objets à l'origine ; le slicer les arrange. Le STL simple
+  n'est proposé que pour une seule pièce.
+- **Corrigé** : jambes / poignée pistolet — les bras du cadre passaient dans les
+  extrémités du tambour. Bras et paliers écartés à ±3,78, axe allongé ; le tambour
+  tourne sans traverser le cadre.
+- **Vérifications** : 100 tests, `release-check --web --i18n --strict`, fumée Electron.
 
 ### v3.6.2 — Points d'appui : vocabulaire aligné
 - Jambes / auto-massage : section **« Points d'appui »**, boutons **« TPU souple » /
@@ -229,7 +240,7 @@ incidents et le retour arrière, [`runbook.md`](./runbook.md).
 | --- | --- |
 | Licence des modèles | **CC BY-NC-SA 4.0** (choix explicite après hésitation avec BY-SA). Auteur crédité « ErgoSculpt 3D », **aucune URL** pour l'instant. |
 | Licence du code | **MIT** (`LICENSE`) : usage, modification et redistribution autorisés, y compris commercialement, avec conservation de la mention de copyright et du texte de la licence. Remplace le freeware explicite de la v3.5.2. |
-| Calibration plateau / morphologie photo | **Retirés du backlog** (v3.5.2) : la saisie manuelle du plateau suffit et le slicer reste l'autorité ; la morphologie par photo n'a pas de méthode fiable ni de cadre de confidentialité. |
+| Calibration plateau / pré-slicer | **Retirés** (v3.5.2 pour la calibration, **v3.7.0** pour le pré-slicer) : l'app ne saisit ni taille de plateau, ni placement, ni débordement ; le slicer arrange, oriente, ajoute les supports et vérifie « ça rentre ». La morphologie par photo reste sans méthode fiable ni cadre de confidentialité. |
 | Nuque auto-massage | **Pas de monobloc**, uniquement embouts TPU vissés (retour nausées). |
 | Texture de surface | **Lisse uniquement** : le réglage et la texture imprimée sont supprimés (v3.3.0). |
 | Notes de version | **Un seul fichier** `RELEASE_NOTES.md`, nouvelle section en tête. |
@@ -245,7 +256,7 @@ incidents et le retour arrière, [`runbook.md`](./runbook.md).
 ## 4. Ce qui reste ouvert
 
 ### P0 — actionnable tout de suite
-- **Recette jambes 3.6.2** : imprimer le kit B (TPU et rigide), vérifier le jeu du tambour sur l'axe Ø 12, le contact et la tenue de l'axe ; si les roulements sont activés, contrôler la mise en place des 6901 (chambrage Ø 23,9 × 6,2 mm) et le jeu axial.
+- **Recette jambes 3.7.0** : imprimer le kit B (TPU et rigide), vérifier le jeu du tambour sur l'axe Ø 12 et **l'absence de contact entre le tambour et les bras du cadre** (bras/paliers à ±3,78) ; si les roulements sont activés, contrôler la mise en place des 6901 (chambrage Ø 23,9 × 6,2 mm) et le jeu axial.
 - **Retest nuque 3.5.3** (TPU + surface lisse) : **bloqué**, aucun filament TPU en stock ; prévoir un échantillon avant toute session de 1–2 min.
 - **Recette manuelle** : [`recette-manuelle-3.5.4.md`](./recette-manuelle-3.5.4.md) — navigateur vérifié le 29/11 (12 variantes, verrou nuque, pose plateau 220 mm, exports vissés) ; restent le repli WebGL en navigateur de bureau, l'impression, le slicer, le LAN et Lighthouse hébergé.
 - **Recette LAN TrueNAS** : déployer, vérifier console, exports, licence, langues, en-têtes.
@@ -325,9 +336,9 @@ node scripts/audit-final.cjs
   (régression 3.5.7, `ReferenceError` sur un identifiant déplacé). Depuis 3.5.9 le repli
   est classé par `isWebGLContextError()` et le contrôle de fumée refuse ce cas ; en cas de
   doute, lire la console avant de croire le message. Même classe de défaut pour les
-  constantes du plateau (`platePreviewUnits`, `PLATE_MIN_MM`/`PLATE_MAX_MM`) déplacées vers
-  `src/export/units.js` sans `export` en 3.5.6 : `ReferenceError` au clic sur « Plateau »,
-  corrigé dans les sources après la 3.5.9.
+  constantes du plateau (`platePreviewUnits`, `PLATE_MIN_MM`/`PLATE_MAX_MM`) qui ont causé
+  des régressions jusqu'à la 3.6.2 ; le pré-slicer est **retiré en 3.7.0** (plus de
+  plateau, plus de `plateFitTimer`, plus de `platePreviewUnits`).
 - `release-check` lance Electron pour la « Fumée du bundle » : sur une machine sans WebGL
   c'est un avertissement (SKIP), pas un échec ; `--no-smoke` le saute.
 - Le hook `pre-commit` refuse un `codemap.md` périmé : régénérer, jamais `--no-verify`.
@@ -351,7 +362,7 @@ node scripts/audit-final.cjs
 | `src/data/zones.js` | 6 zones × 2 modes, instructions (2 variantes nuque), `isScrewOnlyModel()` |
 | `src/license/models.js` | licence CC BY-NC-SA 4.0, attribution, métadonnées 3MF, en-tête STL |
 | `src/geometry/*` | géométrie pure (aucun `state`/`document`) |
-| `src/export/*` | validation, plateau, STL, 3MF, ZIP |
+| `src/export/*` | validation, STL, 3MF (objets à l'origine), ZIP |
 | `src/i18n/{en,es,de}.js` | dictionnaires (clé = texte français exact) |
 | `tests/license.test.js`, `tests/neck.test.js`, `tests/texture-removed.test.js` | garde-fous licence, nuque et texture |
 | `deploy/truenas/` | hébergement local TrueNAS SCALE |

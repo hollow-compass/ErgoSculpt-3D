@@ -408,5 +408,12 @@ export default {
   "Aperçu 3D indisponible": "3D-Vorschau nicht verfügbar",
   "Le contexte graphique WebGL n’a pas pu être créé sur cet appareil. Le modèle se règle et s’exporte normalement ; seul l’aperçu est masqué.": "Der WebGL-Grafikkontext konnte auf diesem Gerät nicht erstellt werden. Das Modell lässt sich weiterhin einstellen und exportieren; nur die Vorschau ist ausgeblendet.",
   "L’aperçu n’a pas pu démarrer sur cet appareil. Le modèle se règle et s’exporte normalement ; seul l’aperçu est masqué.": "Die Vorschau konnte auf diesem Gerät nicht gestartet werden. Das Modell lässt sich weiterhin einstellen und exportieren; nur die Vorschau ist ausgeblendet.",
-  "L’aperçu n’a pas pu démarrer ; les détails sont dans la console. Le modèle se règle et s’exporte normalement.": "Die Vorschau konnte nicht gestartet werden; Einzelheiten stehen in der Konsole. Das Modell lässt sich weiterhin einstellen und exportieren.",
+  "L’aperçu n’a pas pu démarrer ; les détails sont dans la console. Le modèle se règle et s’exporte normalement.": "Die Vorschau konnte nicht gestartet werden; Einzelheiten stehen in der Konsole. Das Modell lässt sich weiterhin einstellen und exportieren.",  "{n} objets séparés — à organiser dans le slicer": "{n} separate Objekte — im Slicer anordnen",
+  "{n} objets séparés (à organiser dans le slicer) • {p} parois • mm": "{n} separate Objekte (im Slicer anordnen) • {p} Wandlinien • mm",
+  "{n} objets indépendants, à organiser dans le slicer": "{n} unabhängige Objekte, im Slicer anordnen",
+  "Archive « {file} » téléchargée : chaque pièce est indépendante à Z = 0 mm, à organiser dans votre slicer.": "Archiv „{file}“ heruntergeladen: Jedes Teil ist bei Z = 0 mm unabhängig, im Slicer anordnen.",
+  "Pièce rigide ({material}) exportée à plat sur Z = 0 mm — à organiser dans le slicer.": "Starres Teil ({material}) flach bei Z = 0 mm exportiert — im Slicer anordnen.",
+  "Plusieurs pièces": "Mehrere Teile",
+  "Utilisez le ZIP des .STL séparés ou le .3MF : le slicer organise les objets.": "Verwenden Sie das ZIP der separaten .STL oder die .3MF: Der Slicer ordnet die Objekte an.",
+  "# Objets séparés : {n} (à organiser dans le slicer)": "# Separate Objekte: {n} (im Slicer anordnen)",
 };

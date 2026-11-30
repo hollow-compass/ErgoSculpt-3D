@@ -1,4 +1,4 @@
-# ErgoSculpt 3D v3.6.2
+# ErgoSculpt 3D v3.7.0
 
 **ErgoSculpt 3D** est un générateur paramétrique 3D d'accessoires de **bien-être, détente musculaire et récupération sportive** imprimables en 3D (`.STL` et `.3MF`), livré sous forme d'exécutable Windows portable **100 % hors-ligne**.
 
@@ -23,15 +23,15 @@
   - Jeu de filetage réglable sur 3 crans (`Serré 0,15 mm` · `Standard 0,25 mm` · `Large 0,40 mm`) et vue 3D `Assemblé | Éclaté`.
 - **Berceau sous-occipital** : **embouts TPU vissés obligatoires** (pas d'option monobloc — un appui rigide direct sur la nuque est mal toléré) et option **« Empreintes pour patins antidérapants »** (4 logements Ø 12,6 mm sous la semelle, désactivée par défaut) pour des patins adhésifs Ø 12 mm.
 - **Visualisation 3D plein cadre adaptative & exports en objets séparés (pose suggérée, `Z = 0 mm`)** :
-  - Fenêtre 3D fluide s'adaptant automatiquement à la taille de l'écran et de la fenêtre + bouton **`Agrandir`** plein cadre (`Échap`) et bascule **`Usage | Plateau`**.
-  - **`.STL`** : pièce unique ou **archive `.ZIP` de fichiers `.STL` séparés** (1 fichier `.STL` indépendant par pièce + téléchargement direct pièce par pièce) pour réorganiser librement votre plateau.
-  - **`.3MF`** multi-objets : **1 `<object>` par pièce physique**, centré et positionné en grille compacte avec les transformations 3MF. La possibilité de déplacer et réorienter séparément les pièces dépend du slicer et reste à vérifier dans le logiciel choisi.
+  - Fenêtre 3D fluide s'adaptant automatiquement à la taille de l'écran et de la fenêtre + bouton **`Agrandir`** plein cadre (`Échap`).
+  - **`.STL`** : pièce unique ou **archive `.ZIP` de fichiers `.STL` séparés** (1 fichier `.STL` indépendant par pièce + téléchargement direct pièce par pièce), à organiser dans votre slicer.
+  - **`.3MF`** multi-objets : **1 `<object>` par pièce physique**, centré à l'origine avec sa pose d'impression. Le slicer arrange, oriente et supporte les objets.
 - **Interface confort & sécurité intégrée** : Mode Jour / Nuit, bascule `Plein | Filaire`, validation obligatoire des 3 engagements *Mentions & Sécurité* avant tout téléchargement, et sauvegarde portable automatique dans `settings/settings.json`.
 - **Durcissement (v2.6.0)** : politique de sécurité **CSP stricte** injectée au build (`script-src 'self'`, `connect-src 'self'`, aucun script tiers possible), contrôles pilotés par un dispatcher unique (aucun gestionnaire inline), et application Electron **sandboxée** avec permissions refusées, `webview` désactivée et **aucune requête réseau** possible.
 - **Soutenir le projet** : carte dans l’onglet *À propos & Sécurité*, modal détaillée et icône ♥ dans l’en-tête — un simple lien `https://` (aucun SDK, aucun cookie, aucune donnée collectée ; le paiement se fait chez PayPal). L’interface reste masquée tant qu’aucune adresse de don n’est configurée (`DONATION_URL` dans `src/app.js`).
 - **Cotes 3D** : affichage autour du modèle de la largeur, profondeur et hauteur en millimètres, recalculées selon les paramètres; bouton pour masquer les cotes, automatiquement masquées en vue éclatée ou dans une petite fenêtre.
-- **Taille de plateau** : bouton dans l'en-tête pour saisir **largeur × profondeur × hauteur** (ou revenir au mode automatique). Le panneau indique aussitôt si l'**export groupé** et la **plus grande pièce** rentrent, chiffre le dépassement (largeur / profondeur / hauteur, marge 5 mm par bord) et signale l'alerte dans les modals d'export. Le placement des fichiers `.STL` / `.3MF` suit la zone utile du plateau déclaré. Contrôle indicatif sur l'enveloppe des pièces : le slicer reste l'autorité (brim, purge et supports non comptés).
-- **Zone Jambes** : bâton manuel à deux poignées avec contact central fixe et arrondi en auto-usage; outil à manche avec tête double arrondie pour un proche. Les deux formes suivent les réglages TPU vissé et découpe longitudinale.
+- **Pas de pré-slicer** : l'application ne saisit pas la taille du plateau, ne range pas les pièces et ne vérifie pas « ça rentre ». Elle fournit les modèles et les options ; le slicer arrange, oriente, ajoute les supports et signale ce qui dépasse.
+- **Zone Jambes** : rouleau à poignée pistolet (une main, l'autre stabilise la jambe), tambour libre sur axe Ø 12, contact **TPU** ou **monobloc rigide**, et option **roulements 6901** (12 × 24 × 6 mm) sur le tambour rigide.
 
 Les réglages et matériaux affichés sont des recommandations indicatives. La géométrie doit être inspectée dans le slicer et la pièce imprimée doit être validée pour l’usage et la machine envisagés. Les fichiers `.3MF` contiennent la géométrie et un mémo; ils ne configurent pas automatiquement le slicer.
 
@@ -39,7 +39,7 @@ Les réglages et matériaux affichés sont des recommandations indicatives. La g
 
 ## Utilisation rapide (Windows Portable)
 
-1. Ouvrez le dossier `release/` et double-cliquez sur **`ErgoSculpt-3D-v3.6.2-Portable.exe`**.
+1. Ouvrez le dossier `release/` et double-cliquez sur **`ErgoSculpt-3D-v3.7.0-Portable.exe`**.
 2. Aucune installation ni connexion Internet n'est nécessaire.
 3. Vos préférences d'interface et de configuration sont enregistrées automatiquement dans `settings/settings.json` (les 3 cases de sécurité restent toujours à confirmer avant téléchargement).
 
@@ -59,7 +59,7 @@ site. Déploiement et recette : [`deploy/truenas/README.md`](./deploy/truenas/RE
 
 ```text
 release/
-├── ErgoSculpt-3D-v3.6.2-Portable.exe   # Application portable Windows (x64)
+├── ErgoSculpt-3D-v3.7.0-Portable.exe   # Application portable Windows (x64)
 ├── SHA256SUMS.txt                      # Empreinte SHA-256 de l'exécutable
 ├── ErgoSculpt-3D.ico                   # Icône Windows dédiée
 ├── README.md                           # Ce guide rapide
@@ -76,7 +76,7 @@ release/
 **Vérifier l'intégrité du téléchargement** (PowerShell, depuis `release/`) :
 
 ```powershell
-Get-FileHash .\ErgoSculpt-3D-v3.6.2-Portable.exe -Algorithm SHA256
+Get-FileHash .\ErgoSculpt-3D-v3.7.0-Portable.exe -Algorithm SHA256
 Get-Content .\SHA256SUMS.txt
 ```
 
@@ -117,13 +117,13 @@ node scripts/generate-codemap.cjs                # Régénère codemap.md
 
 ## Documentation
 
-- [CHANGELOG.md](./CHANGELOG.md) - historique complet (`v1.0.0` → `v3.6.2`).
+- [CHANGELOG.md](./CHANGELOG.md) - historique complet (`v1.0.0` → `v3.7.0`).
 - [RELEASE_NOTES.md](./RELEASE_NOTES.md) — toutes les notes de version, de la plus récente à la 1.8.1, dans un **fichier unique** (versions antérieures : voir le CHANGELOG) : à la racine du dépôt et du dossier portable.
 - `docs/roadmap.md` - feuille de route produit (livrée dans `documentation/` ; source du dossier portable).
 - `docs/backlog.md` - backlog priorisé : P0 à P3, état prêt/bloqué, effort et ordre recommandé.
 - `docs/etat-session.md` - état livré, décisions, points ouverts et ordre de release : point de reprise d'une session.
 - `docs/architecture.md` (livré dans `documentation/`) — vue d'ensemble en une page : modules, flux d'export, invariants, ajouter une zone.
-- `docs/audit-final-3.6.2.md` - dernier rapport d'audit (versions, liens, encodage, bundle, tags, livrable), généré par `node scripts/audit-final.cjs`.
+- `docs/audit-final-3.7.0.md` - dernier rapport d'audit (versions, liens, encodage, bundle, tags, livrable), généré par `node scripts/audit-final.cjs`.
 - [LICENSE-MODELS.md](./LICENSE-MODELS.md) - licence des modèles exportés (CC BY-NC-SA 4.0) en quatre langues, avec la forme d'attribution.
 - `deploy/truenas/README.md` - héberger le bundle web sur TrueNAS SCALE (Docker, nginx, réseau local), avec la procédure de mise à jour.
 - `codemap.md` — index de navigation du code (ancres `fichier:ligne`, sections de `src/app.js` et `src/geometry/`, 12 variantes zone × mode, contrat DOM). Généré par `node scripts/generate-codemap.cjs` ; fichier local non versionné (`.gitignore`) et non livré avec l'exe.

@@ -4,6 +4,19 @@ Toutes les évolutions notables d'**ErgoSculpt 3D** sont documentées dans ce fi
 
 ---
 
+## [3.7.0] — 2026-11-30 — Modèles et options : retrait du pré-slicer
+
+### Retiré
+- Taille du plateau, contrôle de débordement, rapport et badge d'alerte, modal « Taille du plateau » : l'application ne range plus les pièces et ne vérifie plus « ça rentre ».
+- Placement des pièces dans l'aperçu et le `.3MF` : les objets sont à l'origine, le slicer les arrange. Le STL simple n'est proposé que pour une seule pièce (plusieurs pièces → ZIP/3MF).
+- Module `src/export/plate.js` et tests `plate.test.js` / `plate-preview.test.js`.
+
+### Corrigé
+- Jambes / poignée pistolet : les bras du cadre traversaient les extrémités du tambour (rayon 0,55 vs demi-longueur 3,055). Bras et paliers écartés à ±3,78, axe allongé ; le tambour tourne sans traverser le cadre.
+
+### Vérifications
+- **100 tests** ; `release-check --web --i18n --strict` ; fumée Electron ; audit final.
+
 ## [3.6.2] — 2026-11-30 — Points d'appui : vocabulaire aligné
 
 ### Changé

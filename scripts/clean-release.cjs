@@ -87,9 +87,6 @@ if (!fs.existsSync(settingsFile)) {
     wireframe: false,
     autoRotate: true,
     selectedSlicer: 'bambu',
-    plateWidth: 0,
-    plateDepth: 0,
-    plateHeight: 0,
   };
   fs.writeFileSync(settingsFile, `${JSON.stringify(defaultSettings, null, 2)}\n`, 'utf8');
 }

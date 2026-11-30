@@ -24,10 +24,9 @@ src/data/zones.js     catalogue 6 zones × 2 modes (titres, instructions, cotes)
 src/geometry/*        géométrie pure : tubes, coques, filetages, goupilles, noyaux,
                       profils de demi-pièces (profiles.js) et les 12 variantes
                       zone × mode (variants.js, sorties de app.js)
-src/export/*          validation de maillage, plateau (packing 2D), STL, 3MF, ZIP,
-                      collecte des unités (units.js), contrôle (validation.js),
-                      assembleurs 3MF (pipeline.js) et ZIP (zip-pipeline.js),
-                      auto-intersection
+src/export/*          validation de maillage, STL, 3MF, ZIP, collecte des unités
+                      (units.js), contrôle (validation.js), assembleurs 3MF
+                      (pipeline.js) et ZIP (zip-pipeline.js), auto-intersection
 src/license/models.js licence des modèles exportés (CC BY-NC-SA 4.0, 4 langues) :
                       attribution, texte, métadonnées 3MF, en-tête STL
 src/i18n/index.js     t(), translateTree(), watchTranslations(), fmtNum(),
@@ -65,7 +64,7 @@ Le build Vite a **deux entrées** : `index.html` (présentation, chunk `main-*`)
 
 ## Flux d'un export
 
-1. `state` (zone, mode, morphologie, assemblage, découpe, unités, plateau) pilote
+1. `state` (zone, mode, morphologie, assemblage, découpe, unités) pilote
    `rebuild3DModel()` → un `THREE.Group` (`toolGroup`) avec `userData`
    (`printQuaternion`, quaternions des moitiés, `splitKind`).
 2. `collectExportUnits()` découpe le groupe en **unités physiques indépendantes**
@@ -75,11 +74,10 @@ Le build Vite a **deux entrées** : `index.html` (présentation, chunk `main-*`)
    non-manifold / dégénéré (`mesh-validation.js`) ou si une goupille traverse
    une autre pièce (`dowels.js`).
 4. `.STL` : un fichier par unité dans un `.ZIP` (STORE, sans compression) ou
-   pièce seule. `.3MF` : un `<object>` par unité, placement compact
-   (`plate.js`), métadonnées `xml:lang` / description / matériaux.
-5. Le rapport de plateau compare l'enveloppe des pièces à la zone utile
-   (marge de 5 mm par bord) ; c'est indicatif (brim, jupe, purge et supports
-   ne sont pas comptés).
+   pièce seule (si une seule unité). `.3MF` : un `<object>` par unité, centré à
+   l'origine avec sa pose d'impression, métadonnées `xml:lang` / description /
+   matériaux. **Le slicer arrange les objets** ; l'application ne gère ni plateau
+   ni contrôle de débordement.
 
 ## Invariants
 
@@ -132,7 +130,7 @@ Le build Vite a **deux entrées** : `index.html` (présentation, chunk `main-*`)
 
 | Commande | Rôle |
 | --- | --- |
-| `node --test` | tests unitaires (104) : export et sa validation, plateau (dont la pose de l'aperçu), auto-intersection, recette des 12 variantes, i18n et langues, unités, slug, nuque, empreintes, licence |
+| `node --test` | tests unitaires (100) : export et sa validation, auto-intersection, recette des 12 variantes, i18n et langues, unités, slug, nuque, empreintes, licence |
 | `node scripts/release-check.cjs` | syntaxe, versions, codemap, tests, parité `CHANGELOG.md` ↔ `src/changelog.js` (CSP et bundle web avec `--web`) |
 | `node scripts/release-check.cjs --release` | exe, documentation, notes |
 | `node scripts/release-check.cjs --i18n --strict` | chaque littéral `t()` présent dans les 3 dictionnaires + parité des dictionnaires de la présentation (`src/landing/main.js` ↔ `index.html`) |

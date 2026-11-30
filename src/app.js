@@ -31,7 +31,6 @@ import { ZONES, isScrewOnlyModel } from './data/zones.js';
 import { buildBinaryStl } from './export/stl.js';
 import { buildZip } from './export/zip.js';
 import { build3mfObjectXml as build3mfMeshObjectXml, escapeXml as escapeXmlValue } from './export/three-mf.js';
-import { DEFAULT_PLATE_MARGIN_MM, DEFAULT_ROW_WIDTH_MM, DEFAULT_UNIT_GAP_MM, evaluatePlateFit, getUsablePlateArea, packUnitsOnPlate } from './export/plate.js';
 import { attributionLine, licenseFileName, licenseLegalUrl, licenseMetadata, modelLicenseText, stlHeader } from './license/models.js';
 import { getThreadSpecs as buildThreadSpecs } from './geometry/threads.js';
 import { createSculptedRevolutionGeometry, createThreadedCapGeometry, createRigidThreadedBossGeometry } from './geometry/shells.js';
@@ -122,17 +121,13 @@ import { buildSeparatedZipArchive } from './export/zip-pipeline.js';
       splitMode: 'split',      // toujours 2 moitiés à coller (l'option 1 pièce a été retirée)
       threadClearance: 0.25,    // 0.15 | 0.25 | 0.40 mm (3 crans)
       padPockets: false,        // empreintes antidérapantes (berceau sous-occipital uniquement)
-      viewPose: 'usage',        // 'usage' | 'print'
       explodedView: false,
       color: '#517c6a',
       wireframe: false,
       autoRotate: true,
       safetyAccepted: false,
       selectedSlicer: 'bambu',
-      theme: 'light', // 'light' | 'dark'
-      plateWidth: 0,  // 0 = automatique (225 mm) — sinon cotes du plateau en mm
-      plateDepth: 0,
-      plateHeight: 0
+      theme: 'light' // 'light' | 'dark'
     };
 
     /** Filetage : le module de géométrie reçoit le jeu choisi dans l'interface. */
@@ -168,10 +163,7 @@ import { buildSeparatedZipArchive } from './export/zip-pipeline.js';
         color: state.color,
         wireframe: state.wireframe,
         autoRotate: state.autoRotate,
-        selectedSlicer: state.selectedSlicer,
-        plateWidth: state.plateWidth,
-        plateDepth: state.plateDepth,
-        plateHeight: state.plateHeight
+        selectedSlicer: state.selectedSlicer
       };
     }
 
@@ -235,16 +227,6 @@ import { buildSeparatedZipArchive } from './export/zip-pipeline.js';
       }
       if (typeof raw.selectedSlicer === 'string' && ['bambu', 'orca', 'prusa', 'cura', 'creality', 'generic'].includes(raw.selectedSlicer)) {
         state.selectedSlicer = raw.selectedSlicer;
-      }
-      const plateDims = [raw.plateWidth, raw.plateDepth, raw.plateHeight];
-      if (plateDims.every((v) => Number.isFinite(v) && v >= 50 && v <= 1000)) {
-        state.plateWidth = Math.round(raw.plateWidth);
-        state.plateDepth = Math.round(raw.plateDepth);
-        state.plateHeight = Math.round(raw.plateHeight);
-      } else {
-        state.plateWidth = 0;
-        state.plateDepth = 0;
-        state.plateHeight = 0;
       }
       // Mentions & Sécurité ne sont jamais persistées (validation explicite requise à chaque session)
       state.safetyAccepted = false;
@@ -417,7 +399,7 @@ import { buildSeparatedZipArchive } from './export/zip-pipeline.js';
      * Accessibilité des modales : focus déplacé à l'ouverture, piège de tabulation,
      * retour du focus sur l'élément déclencheur à la fermeture.
      */
-    const DIALOG_IDS = ['slicer-modal', 'stl-params-modal', 'changelog-modal', 'donate-modal', 'plate-modal', 'license-modal'];
+    const DIALOG_IDS = ['slicer-modal', 'stl-params-modal', 'changelog-modal', 'donate-modal', 'license-modal'];
     let dialogReturnFocus = null;
 
     function dialogFocusables(modal) {
@@ -479,7 +461,7 @@ import { buildSeparatedZipArchive } from './export/zip-pipeline.js';
 
     /**
      * Changement d'unités d'affichage (mm / in) : persistance puis rechargement, comme
-     * la langue — les cotes et le plateau sont ensuite rendus dans la nouvelle unité.
+     * la langue — les cotes sont ensuite rendues dans la nouvelle unité.
      * Les fichiers exportés restent en millimètres.
      */
     function changeUnitSystem(unitSystem) {
@@ -686,7 +668,6 @@ import { buildSeparatedZipArchive } from './export/zip-pipeline.js';
 
       const units = collectExportUnits('all');
       const isMultiObject = units.length > 1;
-      renderPlateWarning('stl-plate-warning', units);
       const rigidMatLabel = materials[0] || 'PETG';
 
       const partsBox = document.getElementById('stl-parts-list-box');
@@ -702,7 +683,7 @@ import { buildSeparatedZipArchive } from './export/zip-pipeline.js';
 
       if (isMultiObject && partsListEl) {
         if (partsCountEl) {
-          partsCountEl.textContent = t('{n} objets séparés — réorganisables librement sur le plateau', { n: units.length });
+          partsCountEl.textContent = t('{n} objets séparés — à organiser dans le slicer', { n: units.length });
         }
         if (btnZipLabel) {
           btnZipLabel.textContent = t('Télécharger les {n} .STL séparés (.ZIP)', { n: units.length });
@@ -849,13 +830,6 @@ import { buildSeparatedZipArchive } from './export/zip-pipeline.js';
     // Vrai quand le contexte WebGL a été refusé : le modèle reste utilisable, l'aperçu non.
     let viewportUnavailable = false;
     let viewportResizeObserver = null;
-    // Anti-rebond du rafraîchissement « le modèle rentre-t-il sur le plateau ? ».
-    let plateFitTimer = null;
-    // Bornes de saisie du plateau (mm) : le clamp est appliqué par `readPlateForm()`.
-    const PLATE_MIN_MM = 50;
-    const PLATE_MAX_MM = 1000;
-    // Unités de la dernière collecte, pour estimer le remplissage du plateau dans la modale.
-    let platePreviewUnits = null;
     let dimensionBoundsLocal = null;
     let dimensionsVisible = true;
     let isViewportExpanded = false;
@@ -1031,7 +1005,7 @@ import { buildSeparatedZipArchive } from './export/zip-pipeline.js';
      * three lève « Error creating WebGL context. » quand le contexte est refusé. Toute
      * autre exception survenue dans `initThree()` est un défaut de l'application et ne
      * doit pas prendre le message du repli WebGL : c'est ce qui a masqué la régression
-     * 3.5.7 (`ReferenceError` sur `plateFitTimer`).
+     * 3.5.7 (exception applicative au démarrage).
      */
     function isWebGLContextError(error) {
       const message = String((error && (error.message || error.name)) || error || '');
@@ -1451,7 +1425,7 @@ import { buildSeparatedZipArchive } from './export/zip-pipeline.js';
       halfBPrintQuaternion = pose.halfBPrintQuaternion;
       splitExplodeAxis = pose.splitExplodeAxis;
 
-      // Enregistre les poses d'usage exactes (avant tout décalage éclaté ou plateau) pour l'export déterministe
+      // Enregistre les poses d'usage exactes (avant tout décalage éclaté) pour l'export déterministe
       toolGroup.userData.splitKind = splitKind;
       toolGroup.userData.printQuaternion = printQuaternion.clone();
       toolGroup.userData.halfAPrintQuaternion = halfAPrintQuaternion.clone();
@@ -1465,7 +1439,7 @@ import { buildSeparatedZipArchive } from './export/zip-pipeline.js';
       });
 
       // Mode Vue Usage + Éclaté en mode 2 moitiés : écarte Moitié A et Moitié B pour révéler la clavette / goupille
-      if (state.viewPose !== 'print' && state.explodedView && splitKind !== 'none') {
+      if (state.explodedView && splitKind !== 'none') {
         const sepDist = 1.25;
         toolGroup.children.forEach((child) => {
           if (!child.isMesh) return;
@@ -1487,92 +1461,11 @@ import { buildSeparatedZipArchive } from './export/zip-pipeline.js';
 
       // Kit jambes : chaque pièce porte son propre vecteur d'éclatement (tambour,
       // axe, capuchon, poignées, manchon). Les autres variantes n'en définissent pas.
-      if (state.viewPose !== 'print' && state.explodedView) {
+      if (state.explodedView) {
         toolGroup.children.forEach((child) => {
           if (!child.isMesh) return;
           const offset = child.userData.explodeOffset;
           if (offset) child.position.add(offset);
-        });
-      }
-
-      // Mode Aperçu « Pose plateau » : dispose toutes les unités indépendantes à plat sur la grille d'impression
-      if (state.viewPose === 'print') {
-        const unitGroups = [];
-        const byGroup = { main: [], halfA: [], halfB: [], pins: [], detached: [], pads: [] };
-
-        toolGroup.children.forEach((child) => {
-          if (!child.isMesh) return;
-          if (child.userData.role === 'pad') byGroup.pads.push(child);
-          else if (child.userData.detachedRigid) byGroup.detached.push(child);
-          else if (child.userData.partGroup === 'halfA') byGroup.halfA.push(child);
-          else if (child.userData.partGroup === 'halfB') byGroup.halfB.push(child);
-          else if (child.userData.partGroup === 'pin') byGroup.pins.push(child);
-          else byGroup.main.push(child);
-        });
-
-        const addPlateUnit = (meshes, quat) => {
-          if (!meshes.length) return;
-          const pivot = new Group();
-          pivot.userData.isPrintPivot = true;
-          meshes.forEach((m) => pivot.add(m));
-          pivot.quaternion.copy(quat);
-          pivot.updateMatrixWorld(true);
-          const b = new Box3().setFromObject(pivot);
-          if (!b.isEmpty()) {
-            const cx = (b.min.x + b.max.x) * 0.5;
-            const cz = (b.min.z + b.max.z) * 0.5;
-            pivot.position.set(-cx, -b.min.y, -cz);
-            unitGroups.push({ pivot, width: b.max.x - b.min.x, depth: b.max.z - b.min.z });
-          }
-          toolGroup.add(pivot);
-        };
-
-        if (byGroup.main.length) addPlateUnit(byGroup.main, printQuaternion);
-        if (byGroup.halfA.length) addPlateUnit(byGroup.halfA, halfAPrintQuaternion);
-        if (byGroup.halfB.length) addPlateUnit(byGroup.halfB, halfBPrintQuaternion);
-        byGroup.pins.forEach((p) => {
-          const pQuat = p.userData.printQuaternion ? p.userData.printQuaternion.clone() : qIdentity.clone();
-          // Reset usage rotation before applying local printQuaternion for upright dowels
-          if (p.userData.pinKind === 'dowel') {
-            p.position.set(0, 0, 0);
-            p.quaternion.identity();
-          }
-          addPlateUnit([p], pQuat);
-        });
-        byGroup.detached.forEach((d) => {
-          d.position.set(0, 0, 0);
-          d.quaternion.identity();
-          addPlateUnit([d], qIdentity);
-        });
-        byGroup.pads.forEach((p) => {
-          p.position.set(0, 0, 0);
-          p.quaternion.identity();
-          addPlateUnit([p], qIdentity);
-        });
-
-        // Même rangement que l'export `.3MF` : une seule règle pour l'aperçu et le
-        // fichier livré (`packUnitsOnPlate`). Frontière d'unités : la scène travaille en
-        // unités (1 = 18 mm au gabarit 100 %), le planificateur en millimètres.
-        const mmUnit = 18 * scaleFactor;
-        const placements = packUnitsOnPlate(
-          unitGroups.map((u) => ({
-            width: u.width * mmUnit,
-            depth: u.depth * mmUnit,
-            bounds: {
-              minX: (-u.width / 2) * mmUnit,
-              maxX: (u.width / 2) * mmUnit,
-              minY: (-u.depth / 2) * mmUnit,
-              maxY: (u.depth / 2) * mmUnit,
-              minZ: 0,
-              maxZ: 0
-            },
-            pivot: u.pivot
-          })),
-          { gapMm: DEFAULT_UNIT_GAP_MM, maxRowWidthMm: getPlatePackingWidthMm() }
-        );
-        placements.forEach(({ unit, tx, ty }) => {
-          unit.pivot.position.x += tx / mmUnit;
-          unit.pivot.position.z += ty / mmUnit;
         });
       }
 
@@ -1614,7 +1507,6 @@ import { buildSeparatedZipArchive } from './export/zip-pipeline.js';
         updateDimensionsOverlay();
         updateRecommendedMaterialDisplay();
         syncAssemblyUI();
-        schedulePlateFitRefresh();
       }
     }
 
@@ -1993,23 +1885,10 @@ import { buildSeparatedZipArchive } from './export/zip-pipeline.js';
       scheduleSaveSettings();
     }
 
-    function setViewPose(pose) {
-      state.viewPose = pose === 'print' ? 'print' : 'usage';
-      if (state.viewPose === 'print') {
-        state.explodedView = false;
-      }
-      syncAssemblyUI();
-      rebuild3DModel();
-      fitCameraToScene(false);
-    }
-
     function setExplodedView(exploded) {
       const kit = state.zoneId === 'legs' && state.mode === 'self';
       const canExplode = kit || state.assemblyMode === 'screw' || (state.splitMode === 'split' && getEffectiveSplitKind() !== 'none');
       state.explodedView = canExplode ? Boolean(exploded) : false;
-      if (state.explodedView) {
-        state.viewPose = 'usage';
-      }
       syncAssemblyUI();
       rebuild3DModel();
       if (state.explodedView) fitCameraToScene(false);
@@ -2099,16 +1978,6 @@ import { buildSeparatedZipArchive } from './export/zip-pipeline.js';
 
       const expActive = 'inline-flex items-center gap-1 px-2.5 py-1 rounded-md text-xs font-semibold transition-all bg-white dark:bg-slate-700 text-slate-900 dark:text-white shadow-xs cursor-pointer';
       const expInactive = 'inline-flex items-center gap-1 px-2.5 py-1 rounded-md text-xs font-semibold transition-all text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white cursor-pointer';
-      const btnPoseUsage = document.getElementById('btn-pose-usage');
-      const btnPosePrint = document.getElementById('btn-pose-print');
-      if (btnPoseUsage) {
-        btnPoseUsage.className = state.viewPose === 'print' ? expInactive : expActive;
-        btnPoseUsage.setAttribute('aria-pressed', state.viewPose === 'print' ? 'false' : 'true');
-      }
-      if (btnPosePrint) {
-        btnPosePrint.className = state.viewPose === 'print' ? expActive : expInactive;
-        btnPosePrint.setAttribute('aria-pressed', state.viewPose === 'print' ? 'true' : 'false');
-      }
       const btnAssem = document.getElementById('btn-view-assembled');
       const btnExpl = document.getElementById('btn-view-exploded');
       if (btnAssem) {
@@ -2217,7 +2086,7 @@ import { buildSeparatedZipArchive } from './export/zip-pipeline.js';
       }
       if (resetAngles) {
         spherical.theta = 0.65;
-        spherical.phi = state.viewPose === 'print' ? 0.92 : 1.05;
+        spherical.phi = 1.05;
         if (toolGroup) toolGroup.rotation.y = 0;
       }
       spherical.radius = computeFitCameraRadius();
@@ -2356,7 +2225,7 @@ import { buildSeparatedZipArchive } from './export/zip-pipeline.js';
       const units = collectExportUnits('all');
       if (specsEl) {
         if (units.length > 1) {
-          specsEl.textContent = t('{n} objets séparés (réorganisables sur le plateau) • {p} parois • mm', {
+          specsEl.textContent = t('{n} objets séparés (à organiser dans le slicer) • {p} parois • mm', {
             n: units.length,
             p: perimeters,
           });
@@ -2365,7 +2234,6 @@ import { buildSeparatedZipArchive } from './export/zip-pipeline.js';
         }
       }
       renderSlicerGrid();
-      renderPlateWarning('slicer-plate-warning', units);
       openDialogById('slicer-modal');
     }
 
@@ -2459,315 +2327,25 @@ import { buildSeparatedZipArchive } from './export/zip-pipeline.js';
         fileSlug
       });
     }
-    function getPlateConfig() {
-      const { plateWidth, plateDepth, plateHeight } = state;
-      if (!(plateWidth > 0 && plateDepth > 0 && plateHeight > 0)) return null;
-      return { width: plateWidth, depth: plateDepth, height: plateHeight };
-    }
-
-    /** Largeur de rangée réellement utilisée par les exports (.STL groupé et .3MF). */
-    function getPlatePackingWidthMm() {
-      const plate = getPlateConfig();
-      if (!plate) return DEFAULT_ROW_WIDTH_MM;
-      const usable = getUsablePlateArea(plate, DEFAULT_PLATE_MARGIN_MM);
-      return usable && usable.width > 0 ? usable.width : DEFAULT_ROW_WIDTH_MM;
-    }
-
-    function formatPlateSize(plate) {
-      return fmtPlateDims(plate);
-    }
-
     function formatUnitSize(dims) {
       return fmtPlateDims(dims);
     }
 
-    function capitalizeSentence(text) {
-      return text ? text.charAt(0).toUpperCase() + text.slice(1) : text;
-    }
-
-    function schedulePlateFitRefresh() {
-      if (typeof window === 'undefined') return;
-      if (plateFitTimer) clearTimeout(plateFitTimer);
-      plateFitTimer = setTimeout(() => {
-        plateFitTimer = null;
-        refreshPlateFit();
-      }, 250);
-    }
-
-    function refreshPlateFit() {
-      let fit = null;
-      const plate = getPlateConfig();
-      if (toolGroup && plate) {
-        try {
-          fit = evaluatePlateFit(collectExportUnits('all'), plate);
-        } catch (_) {
-          fit = null;
-        }
-      }
-      updatePlateUI(fit);
-      return fit;
-    }
-
-    function updatePlateUI(fit) {
-      const plate = getPlateConfig();
-      const label = document.getElementById('plate-label');
-      if (label) {
-        label.textContent = plate ? `${t('Plateau')} ${formatPlateSize(plate)}` : 'Taille du plateau';
-      }
-      const btn = document.getElementById('btn-plate');
-      if (btn) {
-        btn.title = plate
-          ? `Plateau d'impression : ${formatPlateSize(plate)} — cliquer pour modifier`
-          : "Définir la taille du plateau (largeur × profondeur × hauteur en mm)";
-      }
-      const dot = document.getElementById('plate-status-dot');
-      if (dot) {
-        const level = !fit ? 'none' : fit.fits ? 'ok' : (fit.largest.fits ? 'grouped' : 'piece');
-        dot.classList.toggle('hidden', level === 'none');
-        dot.classList.toggle('bg-emerald-500', level === 'ok');
-        dot.classList.toggle('bg-amber-500', level === 'grouped');
-        dot.classList.toggle('bg-rose-500', level === 'piece');
-        dot.title = level === 'ok'
-          ? 'Le modèle rentre sur le plateau'
-          : level === 'grouped'
-            ? 'Chaque pièce tient seule, mais l’export groupé dépasse le plateau'
-            : level === 'piece'
-              ? 'Au moins une pièce dépasse le plateau'
-              : '';
-      }
-    }
-
-    function plateOverflowText(overflow) {
-      const parts = [];
-      if (overflow.width > 0) parts.push(t('largeur +{n} mm', { n: Math.ceil(overflow.width) }));
-      if (overflow.depth > 0) parts.push(t('profondeur +{n} mm', { n: Math.ceil(overflow.depth) }));
-      if (overflow.height > 0) parts.push(t('hauteur +{n} mm', { n: Math.ceil(overflow.height) }));
-      return parts.join(', ');
-    }
-
-    function getPlateFitReportHtml(fit, plate) {
-      if (!plate) {
-        return `
-          <div class="p-3 rounded-xl bg-slate-100/80 dark:bg-slate-800/60 border border-slate-200/80 dark:border-slate-700 text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
-            ${t('Aucune cote renseignée : les exports groupent les pièces sur')} <strong>${t('{n} mm de large', { n: Math.round(DEFAULT_ROW_WIDTH_MM) })}</strong>, ${t('comme avant. Saisissez les cotes de votre imprimante pour vérifier le modèle en cours.')}
-          </div>`;
-      }
-      const usableText = t('zone utile {dims} (marge de sécurité de {margin} mm par bord).', {
-        dims: formatUnitSize(fit.usable),
-        margin: DEFAULT_PLATE_MARGIN_MM,
-      });
-      const block = (title, detail, fits, extra) => `
-        <div class="p-3 rounded-xl border text-xs leading-relaxed ${
-          fits
-            ? 'bg-emerald-50/80 dark:bg-emerald-950/30 border-emerald-200/80 dark:border-emerald-900/60 text-emerald-900 dark:text-emerald-200'
-            : 'bg-amber-50/80 dark:bg-amber-950/40 border-amber-200/80 dark:border-amber-800/60 text-amber-950 dark:text-amber-100'
-        }">
-          <div class="flex items-center justify-between gap-2">
-            <span class="font-semibold">${title}</span>
-            <span class="font-bold shrink-0">${fits ? t('✓ Tient') : t('⚠ Dépasse')}</span>
-          </div>
-          <div class="mt-1 font-mono text-[11px] opacity-80">${detail}</div>
-          ${extra ? `<div class="mt-1 text-[11px]">${extra}</div>` : ''}
-        </div>`;
-
-      const groupedExtra = fit.packed.fits
-        ? ''
-        : t('Il manque {overflow}.', { overflow: plateOverflowText(fit.packed.overflow) });
-      const singleExtra = fit.largest.fits
-        ? t('Chaque pièce tient seule sur le plateau.')
-        : t('{n} pièce(s) trop grande(s) pour le plateau, même isolée(s) et tournée(s).', { n: fit.largest.oversizedCount });
-
-      return `
-        ${block(t('Export groupé (.3MF / .STL)'), formatUnitSize(fit.packed), fit.packed.fits, groupedExtra)}
-        ${block(t('Export .STL séparés (.ZIP)'), formatUnitSize(fit.largest), fit.largest.fits, singleExtra)}
-        <p class="text-[11px] text-slate-500 dark:text-slate-400 leading-relaxed">
-          ${usableText}
-          ${t('Contrôle indicatif sur l’enveloppe des pièces : brim, jupe, ligne de purge et supports ne sont pas comptés.')}
-        </p>`;
-    }
-
-    function renderPlateReport(fit, plate) {
-      const reportEl = document.getElementById('plate-fit-report');
-      if (!reportEl) return;
-      if (plate && !fit) {
-        reportEl.innerHTML = '<p class="text-xs text-slate-500 dark:text-slate-400">' + t('Calcul du modèle en cours…') + '</p>';
-        return;
-      }
-      reportEl.innerHTML = getPlateFitReportHtml(fit, plate);
-    }
-
-    function readPlateForm() {
-      const read = (id) => {
-        const el = document.getElementById(id);
-        if (!el) return 0;
-        const value = parseLengthToMm(el.value); // saisie dans l'unité affichée (mm ou in)
-        if (!value) return 0;
-        return Math.min(PLATE_MAX_MM, Math.max(PLATE_MIN_MM, Math.round(value)));
-      };
-      const width = read('plate-width');
-      const depth = read('plate-depth');
-      const height = read('plate-height');
-      if (!(width && depth && height)) return null;
-      return { width, depth, height };
-    }
-
-    function refreshPlateReportFromInputs() {
-      const plate = readPlateForm();
-      const fit = plate && platePreviewUnits ? evaluatePlateFit(platePreviewUnits, plate) : null;
-      renderPlateReport(fit, plate);
-    }
-
-    function openPlateModal() {
-      const modal = document.getElementById('plate-modal');
-      if (!modal) return;
-      const plate = getPlateConfig();
-      const widthEl = document.getElementById('plate-width');
-      const depthEl = document.getElementById('plate-depth');
-      const heightEl = document.getElementById('plate-height');
-      if (widthEl) widthEl.value = plate ? displayFieldValue(plate.width) : '';
-      if (depthEl) depthEl.value = plate ? displayFieldValue(plate.depth) : '';
-      if (heightEl) heightEl.value = plate ? displayFieldValue(plate.height) : '';
-      // Champs et suffixes suivent l'unité d'affichage active (les valeurs restent en mm).
-      for (const el of [widthEl, depthEl, heightEl]) {
-        if (el) el.step = String(unitStep());
-      }
-      for (const suffix of document.querySelectorAll('.plate-unit')) {
-        suffix.textContent = unitLabel();
-      }
-
-      platePreviewUnits = toolGroup ? collectExportUnits('all') : null;
-      openDialogById('plate-modal');
-      refreshPlateReportFromInputs();
-    }
-
-    function closePlateModal() {
-      const modal = document.getElementById('plate-modal');
-      if (modal) {
-        modal.classList.add('hidden');
-        onDialogClose(modal);
-      }
-      platePreviewUnits = null;
-    }
-
-    function applyPlateSize() {
-      const plate = readPlateForm();
-      if (!plate) {
-        showToast(
-          t('Plateau incomplet'),
-          t('Renseignez les trois cotes (largeur, profondeur, hauteur) dans l’unité affichée, ou choisissez « Automatique ».')
-        );
-        return;
-      }
-      state.plateWidth = plate.width;
-      state.plateDepth = plate.depth;
-      state.plateHeight = plate.height;
-      scheduleSaveSettings();
-      closePlateModal();
-      refreshPlateFit();
-      showToast(
-        t('Plateau enregistré'),
-        t('{dims} : les exports .STL et .3MF placent désormais les pièces dans la zone utile (marge {margin} mm).', {
-          dims: formatPlateSize(plate),
-          margin: DEFAULT_PLATE_MARGIN_MM,
-        })
-      );
-    }
-
-    function resetPlateSize() {
-      state.plateWidth = 0;
-      state.plateDepth = 0;
-      state.plateHeight = 0;
-      scheduleSaveSettings();
-      ['plate-width', 'plate-depth', 'plate-height'].forEach((id) => {
-        const el = document.getElementById(id);
-        if (el) el.value = '';
-      });
-      closePlateModal();
-      refreshPlateFit();
-      showToast(t('Plateau automatique'), t('Retour au placement historique sur {n} mm de large.', { n: DEFAULT_ROW_WIDTH_MM }));
-    }
-
-    /** Encart d'alerte affiché dans les modals d'export quand le modèle ne rentre pas. */
-    function getPlateWarningHtml(units) {
-      const plate = getPlateConfig();
-      if (!plate || !units || !units.length) return '';
-      const fit = evaluatePlateFit(units, plate);
-      if (!fit || fit.fits) return '';
-
-      const issues = [];
-      if (!fit.packed.fits) {
-        issues.push(
-          t('l’ensemble compacté ({dims}) dépasse le plateau {plate} — {overflow}.', {
-            dims: formatUnitSize(fit.packed),
-            plate: formatPlateSize(plate),
-            overflow: plateOverflowText(fit.packed.overflow),
-          })
-        );
-      }
-      if (!fit.largest.fits) {
-        issues.push(t('{n} pièce(s) dépassent le plateau même isolée(s) et tournée(s).', { n: fit.largest.oversizedCount }));
-      }
-      return `
-        <div class="p-3.5 rounded-xl bg-amber-50 dark:bg-amber-950/40 border border-amber-300/80 dark:border-amber-800/70 text-xs text-amber-950 dark:text-amber-100 leading-relaxed flex items-start gap-2.5">
-          <svg class="w-4 h-4 text-amber-600 dark:text-amber-400 shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
-          </svg>
-          <span>
-            <strong>${t('Ce modèle ne rentre pas sur le plateau déclaré.')}</strong>
-            ${capitalizeSentence(issues.join(' '))}
-            <span class="block mt-1.5">${t('Modifiez le plateau dans l’en-tête ou réduisez l’échelle avant d’exporter.')}</span>
-          </span>
-        </div>`;
-    }
-
-    function renderPlateWarning(elId, units) {
-      const el = document.getElementById(elId);
-      if (!el) return;
-      const html = getPlateWarningHtml(units);
-      el.innerHTML = html;
-      el.classList.toggle('hidden', !html);
-    }
-
     /**
-     * Packs locally-centered export units into a compact 2D multi-row build-plate layout
-     * with guaranteed gapMm clearance and zero 2D AABB overlap.
-     * Delegates to `src/export/plate.js` (same planner used by the on-screen footprint check).
-     */
-    function packPlateUnits2D(units, gapMm = DEFAULT_UNIT_GAP_MM, maxRowWidthMm = DEFAULT_ROW_WIDTH_MM) {
-      return packUnitsOnPlate(units, { gapMm, maxRowWidthMm });
-    }
-
-    /**
-     * Collects triangles in print-bed mm coordinates (Z = 0 grounded) filtered by role:
-     * 'all' | 'body' | 'pad', packed in 2D with zero overlap.
+     * Triangles d'un r?le, pour un STL simple. Pas de rangement : un STL simple n'a
+     * de sens que pour une seule pi?ce. Plusieurs pi?ces => ZIP des STL ou 3MF.
      */
     function collectRoleTriangles(roleFilter = 'all', mmScale = 18) {
       const units = collectExportUnits(roleFilter, mmScale);
-      if (!units.length) {
-        return { triangles: [], bounds: { minX: 0, maxX: 0, minY: 0, maxY: 0, minZ: 0, maxZ: 0 } };
+      if (units.length !== 1) {
+        return {
+          triangles: [],
+          bounds: { minX: 0, maxX: 0, minY: 0, maxY: 0, minZ: 0, maxZ: 0 },
+          multiple: units.length > 1
+        };
       }
-
-      const placements = packPlateUnits2D(units, DEFAULT_UNIT_GAP_MM, getPlatePackingWidthMm());
-      const triangles = [];
-      const bounds = makeBounds();
-
-      placements.forEach(({ unit, tx, ty }) => {
-        for (let i = 0; i < unit.triangles.length; i++) {
-          const [a, b, c] = unit.triangles[i];
-          addTriTo(
-            triangles,
-            bounds,
-            new Vector3(a.x + tx, a.y + ty, a.z),
-            new Vector3(b.x + tx, b.y + ty, b.z),
-            new Vector3(c.x + tx, c.y + ty, c.z)
-          );
-        }
-      });
-
-      if (!Number.isFinite(bounds.minX)) {
-        return { triangles: [], bounds: { minX: 0, maxX: 0, minY: 0, maxY: 0, minZ: 0, maxZ: 0 } };
-      }
-      return { triangles, bounds };
+      const unit = units[0];
+      return { triangles: unit.triangles, bounds: unit.bounds, multiple: false };
     }
 
     function build3mfObjectXml(objectId, objectName, triangles) {
@@ -2799,8 +2377,7 @@ import { buildSeparatedZipArchive } from './export/zip-pipeline.js';
         licenseFileName,
         modelLicenseText,
         collectUnits: () => collectExportUnits('all'),
-        validate: validateExportUnits,
-        packUnits: (units) => packPlateUnits2D(units, DEFAULT_UNIT_GAP_MM, getPlatePackingWidthMm())
+        validate: validateExportUnits
       });
     }
 
@@ -2869,7 +2446,7 @@ import { buildSeparatedZipArchive } from './export/zip-pipeline.js';
       setTimeout(() => URL.revokeObjectURL(url), 4000);
 
       const multiNote = data.partMeta.length > 1
-        ? t('{n} objets indépendants à plat sur le plateau (réorganisables librement)', { n: data.partMeta.length })
+        ? t('{n} objets indépendants, à organiser dans le slicer', { n: data.partMeta.length })
         : t('{p} parois, {infill}', { p: data.perimeters, infill: t(data.profile.infill) });
       showToast(
         t('Export .3MF ({slicer}) prêt !', { slicer: t(slicer.name) }),
@@ -3031,7 +2608,7 @@ import { buildSeparatedZipArchive } from './export/zip-pipeline.js';
 
       showToast(
         t('{n} fichiers .STL séparés prêts !', { n: data.unitCount }),
-        t('Archive « {file} » téléchargée : chaque pièce est indépendante à Z = 0 mm pour la placer librement sur votre plateau.', {
+        t('Archive « {file} » téléchargée : chaque pièce est indépendante à Z = 0 mm, à organiser dans votre slicer.', {
           file: data.fileName,
         })
       );
@@ -3060,7 +2637,7 @@ import { buildSeparatedZipArchive } from './export/zip-pipeline.js';
 
       const matTip = unit.materialRole === 'tpu'
         ? t('Pièce souple TPU 95A/85A posée à plat sur Z = 0 mm (3 parois, 15–20 % Gyroïde).')
-        : t('Pièce rigide ({material}) posée à plat sur Z = 0 mm — réorganisable librement sur le plateau.', {
+        : t('Pièce rigide ({material}) exportée à plat sur Z = 0 mm — à organiser dans le slicer.', {
           material: getGeneratedPieceMaterials()[0],
         });
       showToast(t('Fichier {file} téléchargé', { file: fileName }), matTip);
@@ -3084,7 +2661,14 @@ import { buildSeparatedZipArchive } from './export/zip-pipeline.js';
           ? `_${fileSlug('Appuis TPU')}`
           : splitSuffix;
       const solidName = `ErgoSculpt_3D_${zoneSlug}${suffix}`;
-      const { triangles } = collectRoleTriangles(roleFilter);
+      const { triangles, multiple } = collectRoleTriangles(roleFilter);
+      if (multiple) {
+        showToast(
+          t('Plusieurs pièces'),
+          t('Utilisez le ZIP des .STL séparés ou le .3MF : le slicer organise les objets.')
+        );
+        return;
+      }
       if (triangles.length === 0) return;
       if (!validateExportUnits([{ label: profile.title, triangles }])) return;
 
@@ -3174,7 +2758,6 @@ import { buildSeparatedZipArchive } from './export/zip-pipeline.js';
         closeChangelogModal();
         closeSlicerModal();
         closeStlParamsModal();
-        closePlateModal();
         closeDonateModal();
         closeLicenseModal();
       });
@@ -3242,7 +2825,6 @@ import { buildSeparatedZipArchive } from './export/zip-pipeline.js';
         setWireframe(state.wireframe);
         syncAutoRotateUI();
         syncUI();
-        updatePlateUI(null);
         settingsLoaded = true;
         // Première passe de traduction sur le DOM statique (sans effet en français).
         translateTree(document.body);
@@ -3282,15 +2864,12 @@ import { buildSeparatedZipArchive } from './export/zip-pipeline.js';
 //   data-action="setStepParam" data-value="scale" data-value2="2"
 //   data-action="setStepParam" data-value="scale" data-event="input" data-with-value
 //   data-action="closeChangelogModal" data-backdrop    -> ferme au clic sur le fond
-//   data-enter-action="applyPlateSize"                 -> touche Entrée
 const UI_ACTIONS = {
-  applyPlateSize,
   changeLocale,
   changeUnitSystem,
   closeChangelogModal,
   closeDonateModal,
   closeLicenseModal,
-  closePlateModal,
   closeSlicerModal,
   closeStlParamsModal,
   confirmSingleUnitStlExport,
@@ -3303,10 +2882,7 @@ const UI_ACTIONS = {
   openChangelogModal,
   openDonateModal,
   openLicenseModal,
-  openPlateModal,
-  refreshPlateReportFromInputs,
   resetCamera,
-  resetPlateSize,
   scrollToSafetySection,
   selectSlicer,
   selectZone,
@@ -3318,7 +2894,6 @@ const UI_ACTIONS = {
   setLegsContact,
   setStepParam,
   setUsageMode,
-  setViewPose,
   setWireframe,
   switchTab,
   toggleAutoRotate,

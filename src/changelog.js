@@ -4,6 +4,33 @@ export const APP_VERSION = pkg.version;
 
 export const CHANGELOG = [
   {
+    version: '3.7.0',
+    date: '30 novembre 2026',
+    title: 'Modèles et options : retrait du pré-slicer',
+    sections: [
+      {
+        heading: 'Retiré',
+        items: [
+          'Taille du plateau, contrôle de débordement, rapport et badge d\'alerte, modal « Taille du plateau » : l\'application ne range plus les pièces et ne vérifie plus « ça rentre ».',
+          'Placement des pièces dans l\'aperçu et le .3MF : les objets sont à l\'origine, le slicer les arrange. Le STL simple n\'est proposé que pour une seule pièce (plusieurs pièces → ZIP/3MF).',
+          'Module `src/export/plate.js` et tests `plate.test.js` / `plate-preview.test.js`.',
+        ],
+      },
+      {
+        heading: 'Corrigé',
+        items: [
+          'Jambes / poignée pistolet : les bras du cadre traversaient les extrémités du tambour (rayon 0,55 vs demi-longueur 3,055). Bras et paliers écartés à ±3,78, axe allongé ; le tambour tourne sans traverser le cadre.',
+        ],
+      },
+      {
+        heading: 'Vérifications',
+        items: [
+          '**100 tests** ; `release-check --web --i18n --strict` et fumée Electron ; audit final.',
+        ],
+      },
+    ],
+  },
+  {
     version: '3.6.2',
     date: '30 novembre 2026',
     title: 'Points d\'appui : vocabulaire aligné sur les autres modèles',
