@@ -4,6 +4,14 @@ Toutes les évolutions notables d'**ErgoSculpt 3D** sont documentées dans ce fi
 
 ---
 
+## [3.6.2] — 2026-11-30 — Points d'appui : vocabulaire aligné
+
+### Changé
+- Jambes / auto-massage : section « Points d'appui », boutons « TPU souple » / « Monobloc (rigide) », badge « Tambour TPU » / « Tambour rigide ». Le kit reste imprimé en 4 pièces ; aucune géométrie, cote ou export ne change.
+
+### Vérifications
+- **115 tests** ; `release-check --web --i18n --strict` ; fumée Electron.
+
 ## [3.6.1] — 2026-11-30 — Vue éclatée : tambour à côté du cadre
 
 ### Corrigé

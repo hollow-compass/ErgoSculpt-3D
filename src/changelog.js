@@ -4,6 +4,25 @@ export const APP_VERSION = pkg.version;
 
 export const CHANGELOG = [
   {
+    version: '3.6.2',
+    date: '30 novembre 2026',
+    title: 'Points d\'appui : vocabulaire aligné sur les autres modèles',
+    sections: [
+      {
+        heading: 'Changé',
+        items: [
+          'Jambes / auto-massage : le sélecteur reprend le vocabulaire des autres zones — section « Points d\'appui », boutons « TPU souple » / « Monobloc (rigide) », badge « Tambour TPU » / « Tambour rigide ». Le kit reste imprimé en 4 pièces ; aucune géométrie, cote ou export ne change.',
+        ],
+      },
+      {
+        heading: 'Vérifications',
+        items: [
+          '**115 tests** ; `release-check --web --i18n --strict` et fumée Electron.',
+        ],
+      },
+    ],
+  },
+  {
     version: '3.6.1',
     date: '30 novembre 2026',
     title: 'Vue éclatée : tambour à côté du cadre',

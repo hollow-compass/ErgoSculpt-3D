@@ -7,6 +7,20 @@ antérieures à la version 1.8.1 n'ont pas de notes séparées : voir le
 Ce fichier est mis à jour à chaque version : la nouvelle section est ajoutée en tête,
 juste après ce préambule.
 
+## v3.6.2 — 30 novembre 2026
+
+**Distribution :** application Windows portable x64 + bundle web statique.
+
+Correctif de libellés : le modèle jambes reprend le vocabulaire des autres zones.
+
+### Ce qui change
+
+- Section **« Points d'appui »**, boutons **« TPU souple » / « Monobloc (rigide) »**, badge **« Tambour TPU » / « Tambour rigide »**. Le kit reste imprimé en 4 pièces ; aucune géométrie, cote ou export ne change.
+
+### Comment c'est vérifié
+
+- **115 tests** au vert ; `release-check --web --i18n --strict` et fumée Electron ; `legs/partner` inchangée.
+
 ## v3.6.1 — 30 novembre 2026
 
 **Distribution :** application Windows portable x64 + bundle web statique.

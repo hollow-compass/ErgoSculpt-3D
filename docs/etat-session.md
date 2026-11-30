@@ -1,6 +1,6 @@
 # État de session et reprise — ErgoSculpt 3D
 
-**Dernière mise à jour :** 30 novembre 2026 — **version 3.6.1**, tag annoté `v3.6.1`,
+**Dernière mise à jour :** 30 novembre 2026 — **version 3.6.2**, tag annoté `v3.6.2`,
 arbre propre.
 
 Ce fichier est le point de reprise : il résume l'état livré, les décisions prises et ce
@@ -14,20 +14,26 @@ incidents et le retour arrière, [`runbook.md`](./runbook.md).
 
 | Élément | Valeur |
 | --- | --- |
-| Version | **3.6.1** (lockstep : package.json, lock, changelog.js, CHANGELOG, app/index.html, README, notes) |
+| Version | **3.6.2** (lockstep : package.json, lock, changelog.js, CHANGELOG, app/index.html, README, notes) |
 | Licence du code | **MIT** (`LICENSE`, titulaire « Portfolio Dev ») — bascule postérieure à la 3.5.9, pas encore reprise dans les notes de version |
-| Exe | `release/ErgoSculpt-3D-v3.6.1-Portable.exe` — 109,9 Mo |
-| SHA-256 | `62ac034bd104cba2ebf37c423fed6f24c14694644ba0f60baf84a849cf9827ee` |
-| Tag | `v3.6.1` (annoté) — 31 tags, `v2.6.0` → `v3.6.1` |
+| Exe | `release/ErgoSculpt-3D-v3.6.2-Portable.exe` — 109,9 Mo |
+| SHA-256 | `14e7cecc295bf5f9d1581d6cdb240df8ebe531882a963fbb52ab6c974e5e00f9` |
+| Tag | `v3.6.2` (annoté) — 32 tags, `v2.6.0` → `v3.6.2` |
 | Tests | `node --test` — **115/115** |
 | Contrôles | `release-check --release --web --i18n --strict` — **29/29** (28 hors tests) + **fumée du bundle** |
-| Audit | `docs/audit-final-3.6.1.md` — **0 erreur / 0 avertissement** |
+| Audit | `docs/audit-final-3.6.2.md` — à générer après le tag |
 | Bundle web | `dist/` 1,21 Mo, 16 fichiers : `/` présentation, `/app/` application ; CSP stricte validée |
 | Dépôt | local, branche `main`, **aucun remote**, arbre propre |
 
 ---
 
 ## 2. Ce qui a été fait récemment
+
+### v3.6.2 — Points d'appui : vocabulaire aligné
+- Jambes / auto-massage : section **« Points d'appui »**, boutons **« TPU souple » /
+  « Monobloc (rigide) »**, badge **« Tambour TPU » / « Tambour rigide »**. Le kit reste
+  imprimé en 4 pièces ; aucune géométrie, cote ou export ne change.
+- **Vérifications** : 115 tests, `release-check --web --i18n --strict`, fumée Electron.
 
 ### v3.6.1 — Vue éclatée : tambour à côté du cadre
 - En vue éclatée, le tambour se translate **devant le cadre** (X) au lieu de monter
@@ -239,7 +245,7 @@ incidents et le retour arrière, [`runbook.md`](./runbook.md).
 ## 4. Ce qui reste ouvert
 
 ### P0 — actionnable tout de suite
-- **Recette jambes 3.6.1** : imprimer le kit B (TPU et rigide), vérifier le jeu du tambour sur l'axe Ø 12, le contact et la tenue de l'axe ; si les roulements sont activés, contrôler la mise en place des 6901 (chambrage Ø 23,9 × 6,2 mm) et le jeu axial.
+- **Recette jambes 3.6.2** : imprimer le kit B (TPU et rigide), vérifier le jeu du tambour sur l'axe Ø 12, le contact et la tenue de l'axe ; si les roulements sont activés, contrôler la mise en place des 6901 (chambrage Ø 23,9 × 6,2 mm) et le jeu axial.
 - **Retest nuque 3.5.3** (TPU + surface lisse) : **bloqué**, aucun filament TPU en stock ; prévoir un échantillon avant toute session de 1–2 min.
 - **Recette manuelle** : [`recette-manuelle-3.5.4.md`](./recette-manuelle-3.5.4.md) — navigateur vérifié le 29/11 (12 variantes, verrou nuque, pose plateau 220 mm, exports vissés) ; restent le repli WebGL en navigateur de bureau, l'impression, le slicer, le LAN et Lighthouse hébergé.
 - **Recette LAN TrueNAS** : déployer, vérifier console, exports, licence, langues, en-têtes.

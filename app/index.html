@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="description" content="Accessoires de bien-être et détente musculaire imprimables en 3D : 6 zones, 2 modes, exports .STL / .3MF prêts pour votre slicer." />
-  <title>ErgoSculpt 3D v3.6.1 - Générateur d'Accessoires de Bien-être & Massage 3D</title>
+  <title>ErgoSculpt 3D v3.6.2 - Générateur d'Accessoires de Bien-être & Massage 3D</title>
   <link rel="icon" type="image/png" href="../icon.png" />
   <script type="module" src="/src/bootstrap.js"></script>
 </head>
@@ -586,19 +586,19 @@
             <div id="legs-options-row" class="hidden pt-3 border-t border-slate-100 dark:border-slate-800 space-y-2.5">
               <div id="legs-contact-row" class="space-y-2">
                 <div class="flex items-center justify-between gap-2">
-                  <span class="text-xs font-semibold text-slate-800 dark:text-slate-200">Contact du tambour</span>
-                  <span id="legs-contact-badge" class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">TPU souple</span>
+                  <span class="text-xs font-semibold text-slate-800 dark:text-slate-200">Points d'appui</span>
+                  <span id="legs-contact-badge" class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">Tambour TPU</span>
                 </div>
-                <div id="legs-contact-buttons" class="grid grid-cols-2 gap-1.5 p-1 bg-slate-100 dark:bg-slate-800 rounded-xl border border-slate-200/70 dark:border-slate-700" role="group" aria-label="Matière du tambour de massage">
+                <div id="legs-contact-buttons" class="grid grid-cols-2 gap-1.5 p-1 bg-slate-100 dark:bg-slate-800 rounded-xl border border-slate-200/70 dark:border-slate-700" role="group" aria-label="Matière des points d'appui du tambour">
                   <button id="btn-legs-contact-tpu" type="button" data-action="setLegsContact" data-value="tpu" aria-pressed="true" class="px-3 py-2 rounded-lg text-xs font-bold transition-all bg-white dark:bg-slate-900 text-slate-900 dark:text-white shadow-xs cursor-pointer">
                     TPU souple
                   </button>
                   <button id="btn-legs-contact-rigid" type="button" data-action="setLegsContact" data-value="rigid" aria-pressed="false" class="px-3 py-2 rounded-lg text-xs font-bold transition-all text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white cursor-pointer">
-                    Rigide (sans TPU)
+                    Monobloc (rigide)
                   </button>
                 </div>
                 <p class="text-[10px] text-slate-500 dark:text-slate-400 leading-snug">
-                  Même forme et même axe : seul le tambour change de matière et de jeu (0,25 mm TPU / 0,35 mm rigide).
+                  Même tambour, même axe ; seule la matière change (0,25 mm TPU / 0,35 mm rigide). Le kit reste imprimé en 4 pièces.
                 </p>
               </div>
 
@@ -615,7 +615,7 @@
                   </button>
                 </div>
                 <p id="legs-bearings-note" class="hidden text-[10px] text-amber-700 dark:text-amber-300 leading-snug">
-                  Passe le contact en <strong>rigide</strong> pour activer les roulements : le TPU flue sous la bague extérieure.
+                  Passe les points d'appui en <strong>Monobloc (rigide)</strong> pour activer les roulements : le TPU flue sous la bague extérieure.
                 </p>
               </div>
             </div>
