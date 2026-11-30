@@ -21,7 +21,7 @@ incidents et le retour arrière, [`runbook.md`](./runbook.md).
 | Tag | `v3.6.0` (annoté) — 30 tags, `v2.6.0` → `v3.6.0` |
 | Tests | `node --test` — **115/115** |
 | Contrôles | `release-check --release --web --i18n --strict` — **29/29** (28 hors tests) + **fumée du bundle** |
-| Audit | `docs/audit-final-3.6.0.md` — à générer après le tag |
+| Audit | `docs/audit-final-3.6.0.md` — **0 erreur / 0 avertissement** |
 | Bundle web | `dist/` 1,21 Mo, 16 fichiers : `/` présentation, `/app/` application ; CSP stricte validée |
 | Dépôt | local, branche `main`, **aucun remote**, arbre propre |
 
