@@ -4,6 +4,14 @@ Toutes les évolutions notables d'**ErgoSculpt 3D** sont documentées dans ce fi
 
 ---
 
+## [3.6.1] — 2026-11-30 — Vue éclatée : tambour à côté du cadre
+
+### Corrigé
+- En vue éclatée, le tambour se translate **devant le cadre** (axe X) au lieu de monter au-dessus ; l'axe et le capuchon restent sur leur sortie axiale (Z). Le montage se lit de côté, sans superposition. Aucun maillage, aucune cote d'impression ni export ne change.
+
+### Vérifications
+- **115 tests** ; `release-check --web --i18n --strict` ; fumée Electron.
+
 ## [3.6.0] — 2026-11-30 — Jambes : poignée pistolet, contact TPU ou rigide, roulements 6901
 
 ### Ajouté

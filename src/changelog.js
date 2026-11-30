@@ -4,6 +4,25 @@ export const APP_VERSION = pkg.version;
 
 export const CHANGELOG = [
   {
+    version: '3.6.1',
+    date: '30 novembre 2026',
+    title: 'Vue éclatée : tambour à côté du cadre',
+    sections: [
+      {
+        heading: 'Corrigé',
+        items: [
+          'Vue éclatée du kit jambes : le tambour se translate **devant le cadre** (axe X) au lieu de monter au-dessus ; l\'axe et le capuchon restent sur leur sortie axiale (Z). Le montage se lit de côté, sans superposition.',
+        ],
+      },
+      {
+        heading: 'Vérifications',
+        items: [
+          '**115 tests** au vert ; l\'export reste assemblé ; `release-check --web --i18n --strict` et fumée Electron.',
+        ],
+      },
+    ],
+  },
+  {
     version: '3.6.0',
     date: '30 novembre 2026',
     title: 'Jambes : poignée pistolet, contact TPU ou rigide, roulements 6901',

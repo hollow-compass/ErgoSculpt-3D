@@ -1462,7 +1462,7 @@ function addLegDrum(ctx, { x = 0, y = 0, z = 0, axis = 'x', outerR = 1.72, conta
     mesh.userData.unitLabel = 'Tambour TPU';
   }
   mesh.userData.unitSuffix = 'Tambour';
-  mesh.userData.explodeOffset = new Vector3(0, 2.2, 0);
+  mesh.userData.explodeOffset = new Vector3(3.6, 0, 0);
   return mesh;
 }
 

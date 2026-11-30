@@ -7,6 +7,16 @@ antérieures à la version 1.8.1 n'ont pas de notes séparées : voir le
 Ce fichier est mis à jour à chaque version : la nouvelle section est ajoutée en tête,
 juste après ce préambule.
 
+## v3.6.1 — 30 novembre 2026
+
+**Distribution :** application Windows portable x64 + bundle web statique.
+
+Correctif d'affichage uniquement : en **vue éclatée**, le tambour part **devant le cadre** au lieu de monter au-dessus. L'axe et le capuchon sortent toujours axialement. Aucun maillage, aucune cote d'impression, aucun export ne change.
+
+### Comment c'est vérifié
+
+- **115 tests** au vert ; `release-check --web --i18n --strict` et fumée Electron ; `legs/partner` inchangée.
+
 ## v3.6.0 — 30 novembre 2026
 
 **Distribution :** application Windows portable x64 + bundle web statique.
