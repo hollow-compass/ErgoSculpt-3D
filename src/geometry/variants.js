@@ -1308,6 +1308,76 @@ function buildLegGripGeometry() {
   return createSculptedRevolutionGeometry(y0, rings, y1, 56);
 }
 
+/**
+ * Tourillon d'extrémité du cadre, foré pour l'axe du tambour.
+ *
+ * Le contour extérieur (plan x-y) reprend la section du bras : fond plat sur le
+ * plateau, parois verticales, sommet plat ; seuls les angles sont arrondis. Épaisseur
+ * en z = largeur du bras, pour que le trou soit **dans** le bras et non collé après.
+ * Le maillage est une extrusion à deux boucles (contour + alésage), refermée par
+ * `buildClosedTorusMeshGeometry`.
+ */
+export function buildLegEyeGeometry({
+  halfThick,
+  boreR,
+  halfWidth = 0.6,
+  top = 0.6,
+  bottom = -0.45,
+  corner = 0.2,
+  arcSteps = 6,
+  samples = 96
+}) {
+  const x0 = -halfWidth;
+  const x1 = halfWidth;
+  const outline = [];
+  const pushArc = (cx, cy, r, a0, a1) => {
+    for (let k = 0; k <= arcSteps; k++) {
+      const a = a0 + (a1 - a0) * (k / arcSteps);
+      outline.push([cx + r * Math.cos(a), cy + r * Math.sin(a)]);
+    }
+  };
+  // Sens direct : bas-droit, côté droit, haut-droit, haut-gauche, bas-gauche.
+  pushArc(x1 - corner, bottom + corner, corner, -Math.PI / 2, 0);
+  pushArc(x1 - corner, top - corner, corner, 0, Math.PI / 2);
+  pushArc(x0 + corner, top - corner, corner, Math.PI / 2, Math.PI);
+  pushArc(x0 + corner, bottom + corner, corner, Math.PI, Math.PI * 1.5);
+
+  // Intersection du rayon issu du centre de l'alésage avec le contour (convexe).
+  const rayOutline = (dx, dy) => {
+    let best = Infinity;
+    for (let i = 0; i < outline.length; i++) {
+      const [ax, ay] = outline[i];
+      const [bx, by] = outline[(i + 1) % outline.length];
+      const ex = bx - ax;
+      const ey = by - ay;
+      const den = dx * ey - dy * ex;
+      if (Math.abs(den) < 1e-12) continue;
+      const t = (ax * ey - ay * ex) / den;
+      const s = (ax * dy - ay * dx) / den;
+      if (t > 0 && s >= -1e-9 && s <= 1 + 1e-9) best = Math.min(best, t);
+    }
+    return best;
+  };
+
+  const outerNeg = [];
+  const outerPos = [];
+  const innerNeg = [];
+  const innerPos = [];
+  for (let i = 0; i < samples; i++) {
+    const a = (i / samples) * Math.PI * 2;
+    const dx = Math.cos(a);
+    const dy = Math.sin(a);
+    const t = rayOutline(dx, dy);
+    if (!Number.isFinite(t)) throw new Error('buildLegEyeGeometry : contour ouvert');
+    outerNeg.push(new Vector3(dx * t, dy * t, -halfThick));
+    outerPos.push(new Vector3(dx * t, dy * t, halfThick));
+    innerNeg.push(new Vector3(dx * boreR, dy * boreR, -halfThick));
+    innerPos.push(new Vector3(dx * boreR, dy * boreR, halfThick));
+  }
+
+  return buildClosedTorusMeshGeometry([outerNeg, outerPos, innerPos, innerNeg], samples);
+}
+
 /** Cadre pistolet B : poignée + traverse + deux bras + deux paliers d'axe. */
 function addLegPistolFrame(ctx) {
   const { addMesh, addPart, materials } = ctx;
@@ -1329,17 +1399,25 @@ function addLegPistolFrame(ctx) {
       [
         new Vector3(-2.6, 0, side * 2.9),
         new Vector3(0.2, 0, side * 3.62),
-        // Le bras s'arrête avant l'axe (0,344 d'alésage) : il vient en appui plan sur
-        // le palier au lieu de remplir son alésage.
-        new Vector3(2.74, 0, side * 3.78)
+        // Le bras s'arrête avant l'axe (0,344 d'alésage) : le tourillon foré prend le
+        // relais, sans que la masse du bras ne remplisse le trou.
+        new Vector3(2.8, 0, side * 3.68)
       ],
       {
         radiusFn: () => 0.55,
-        // Bossage d'extrémité : le bras s'épaissit sur les 3 derniers centimètres pour
-        // noyer le palier dans la matière (pas de rondelle mince rapportée).
+        // Bossage d'extrémité : le bras s'épaissit et s'affine en largeur pour se
+        // raccorder exactement au tourillon (0,95 de large, sommet à 0,60).
         topHeightFn: (t) => {
           const f = Math.min(1, Math.max(0, (t - 0.62) / 0.38));
-          return 0.55 + 0.2 * f * f * (3 - 2 * f);
+          return 0.55 + 0.05 * f * f * (3 - 2 * f);
+        },
+        widthLeftFn: (t) => {
+          const f = Math.min(1, Math.max(0, (t - 0.62) / 0.38));
+          return 0.55 - 0.075 * f * f * (3 - 2 * f);
+        },
+        widthRightFn: (t) => {
+          const f = Math.min(1, Math.max(0, (t - 0.62) / 0.38));
+          return 0.55 - 0.075 * f * f * (3 - 2 * f);
         },
         tubularSegments: 40,
         radialSegments: 32,
@@ -1351,24 +1429,14 @@ function addLegPistolFrame(ctx) {
     arm.userData.partGroup = 'main';
     addMesh(arm);
 
-    const sleeveGeo = buildLegHollowTubeGeometry({
-      halfLen: 0.375,
-      outerR: 0.6,
-      boreR: 0.344,
-      radialSegments: 36,
-      steps: 6,
-      chamfer: 0.03
+    // Le bras se termine par un tourillon plein dont le contour reprend sa section :
+    // même largeur, même fond plat, même sommet. L'alésage est foré dedans.
+    const sleeveGeo = buildLegEyeGeometry({
+      halfThick: 0.475,
+      boreR: 0.344
     });
-    sleeveGeo.rotateX(Math.PI / 2); // Y -> Z (axe du tambour)
-    // Même plan de pose que le cadre : la partie basse du palier est rabattue sur le
-    // fond plat, sinon son fût cylindrique tangente le plateau et crée un surplomb.
-    const sleevePos = sleeveGeo.attributes.position;
-    for (let i = 0; i < sleevePos.count; i++) {
-      if (sleevePos.getY(i) < -0.45) sleevePos.setY(i, -0.45);
-    }
-    sleeveGeo.computeVertexNormals();
     const sleeve = addPart(sleeveGeo, { partGroup: 'main', material: materials.rigid });
-    sleeve.position.set(3.2, 0, side * 3.78);
+    sleeve.position.set(3.2, 0, side * 3.68);
   }
 
   const grip = addPart(buildLegGripGeometry(), { partGroup: 'main', material: materials.rigid });

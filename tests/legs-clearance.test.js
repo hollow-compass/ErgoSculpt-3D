@@ -84,11 +84,21 @@ test('jambes : l’alésage des paliers reste libre', () => {
       if (mesh.userData.partGroup !== 'main') continue;
       mesh.updateMatrix();
       const position = mesh.geometry.attributes.position;
-      for (let i = 0; i < position.count; i++) {
-        point.fromBufferAttribute(position, i).applyMatrix4(mesh.matrix);
-        const z = Math.abs(point.z);
-        if (z < 3.42 || z > 4.14) continue;
-        minRadius = Math.min(minRadius, Math.hypot(point.x - 3.2, point.y));
+      const index = mesh.geometry.index;
+      const read = (i) => point.fromBufferAttribute(position, i).applyMatrix4(mesh.matrix);
+      const triangles = index
+        ? Array.from({ length: index.count / 3 }, (_, i) =>
+            [index.getX(i * 3), index.getX(i * 3 + 1), index.getX(i * 3 + 2)]
+          )
+        : Array.from({ length: position.count / 3 }, (_, i) => [i * 3, i * 3 + 1, i * 3 + 2]);
+      for (const tri of triangles) {
+        const centroid = new Vector3();
+        for (const i of tri) centroid.add(read(i));
+        centroid.multiplyScalar(1 / 3);
+        const z = Math.abs(centroid.z);
+        // Centre du tourillon foré, entre ses deux faces (|z| 3,205 à 4,155).
+        if (z < 3.25 || z > 4.115) continue;
+        minRadius = Math.min(minRadius, Math.hypot(centroid.x - 3.2, centroid.y));
       }
     }
     assert.ok(
