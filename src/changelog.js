@@ -4,6 +4,28 @@ export const APP_VERSION = pkg.version;
 
 export const CHANGELOG = [
   {
+    version: '3.8.1',
+    date: '30 novembre 2026',
+    title: 'Cadre jambes : posé sur le plateau, alésages débouchants',
+    sections: [
+      {
+        heading: 'Corrigé',
+        items: [
+          'Cadre jambes : les calottes d’extrémité n’étaient pas rabattues sur le plan de pose ; le point le plus bas descendait **1,8 mm sous le fond plat**, qui flottait donc au-dessus du plateau. Tout le dessous devenait un surplomb continu (zone bleue du slicer).',
+          'Traverse et bras passent en **section à parois verticales** (`flatBedY`) : fond plat, flancs droits, chanfrein 3 mm, sommet arrondi — plus de cercle rogné dont les flancs s’évasent. Bras ramenés à hauteur constante.',
+          'Paliers : le bras finissait sur l’axe du tambour et sa matière remplissait l’alésage. Un **tourillon foré** prend le relais : contour identique à la section du bras (même fond, même sommet, même largeur), alésage **Ø12,4 débouchant** sur toute l’épaisseur.',
+        ],
+      },
+      {
+        heading: 'Vérifications',
+        items: [
+          '**97 tests** ; nouveau contrôle « aucune matière dans le volume libre de l’alésage ».',
+          'Surplomb mesuré sur le STL exporté : **75 mm²** au-delà de 45° sur 132 × 152 × 108 mm.',
+        ],
+      },
+    ],
+  },
+  {
     version: '3.8.0',
     date: '30 novembre 2026',
     title: 'Cinq zones : avant-bras retiré, cadre à fond plat',

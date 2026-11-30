@@ -1,6 +1,6 @@
 # État de session et reprise — ErgoSculpt 3D
 
-**Dernière mise à jour :** 30 novembre 2026 — **version 3.8.0**, tag annoté `v3.8.0`,
+**Dernière mise à jour :** 30 novembre 2026 — **version 3.8.1**, tag annoté `v3.8.1`,
 arbre propre.
 
 Ce fichier est le point de reprise : il résume l'état livré, les décisions prises et ce
@@ -14,20 +14,31 @@ incidents et le retour arrière, [`runbook.md`](./runbook.md).
 
 | Élément | Valeur |
 | --- | --- |
-| Version | **3.8.0** (lockstep : package.json, lock, changelog.js, CHANGELOG, app/index.html, README, notes) |
+| Version | **3.8.1** (lockstep : package.json, lock, changelog.js, CHANGELOG, app/index.html, README, notes) |
 | Licence du code | **MIT** (`LICENSE`, titulaire « Portfolio Dev ») — bascule postérieure à la 3.5.9, pas encore reprise dans les notes de version |
-| Exe | `release/ErgoSculpt-3D-v3.8.0-Portable.exe` — 109,9 Mo |
-| SHA-256 | `e8f2c849651255ce1c492baa294c38729e2c3f78528c118513797d6d965d74f3` |
-| Tag | `v3.8.0` (annoté) — 35 tags, `v2.6.0` → `v3.8.0` |
-| Tests | `node --test` — **96/96** |
-| Contrôles | `release-check --release --web --i18n --strict` — **29/29** (28 hors tests) + **fumée du bundle** |
-| Audit | `docs/audit-final-3.8.0.md` — **0 erreur / 0 avertissement** |
+| Exe | `release/ErgoSculpt-3D-v3.8.1-Portable.exe` — 109,9 Mo |
+| SHA-256 | `f3cbd5b19fd8bf281d74bbfc234577696f3c27e1c8da1462c49623f434b45314` |
+| Tag | `v3.8.1` (annoté) — 36 tags, `v2.6.0` → `v3.8.1` |
+| Tests | `node --test` — **97/97** |
+| Contrôles | `release-check --release --web --i18n --strict` — à compléter après packaging |
+| Audit | `docs/audit-final-3.8.1.md` — à générer après le tag |
 | Bundle web | `dist/` 1,21 Mo, 16 fichiers : `/` présentation, `/app/` application ; CSP stricte validée |
 | Dépôt | local, branche `main`, **aucun remote**, arbre propre |
 
 ---
 
 ## 2. Ce qui a été fait récemment
+
+### v3.8.1 — Cadre jambes : posé sur le plateau, alésages débouchants
+- **Pose** : les calottes d'extrémité n'étaient pas rabattues sur le plan de pose ; le cadre
+  reposait sur deux pointes et le fond plat flottait 1,8 mm au-dessus du plateau, d'où un
+  surplomb continu. Calottes rabattues, bras remis à hauteur constante.
+- **Section** : traverse et bras en `flatBedY` — fond plat, parois verticales, chanfrein
+  3 mm, sommet arrondi — au lieu d'un cercle rogné aux flancs évasés.
+- **Palier** : le bras finissait sur l'axe et remplissait l'alésage. `buildLegEyeGeometry`
+  construit un tourillon foré au contour du bras, alésage **Ø12,4 traversant**.
+- **Vérifications** : 97 tests (dont « aucune matière dans l'alésage »), 75 mm² de surplomb
+  au-delà de 45° sur le STL exporté.
 
 ### v3.8.0 — Cinq zones : avant-bras retiré, cadre à fond plat
 - **Zone Avant-bras & Poignets retirée** (option 3) : **5 zones × 2 modes, 10 variantes** ;

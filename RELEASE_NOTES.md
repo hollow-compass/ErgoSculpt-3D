@@ -7,6 +7,23 @@ antérieures à la version 1.8.1 n'ont pas de notes séparées : voir le
 Ce fichier est mis à jour à chaque version : la nouvelle section est ajoutée en tête,
 juste après ce préambule.
 
+## v3.8.1 — 30 novembre 2026
+
+**Distribution :** application Windows portable x64 + bundle web statique.
+
+Correctif du cadre jambes : il se pose enfin à plat, et les trous d’axe sont réellement débouchants.
+
+### Ce qui est corrigé
+
+- **Pose sur le plateau** : les calottes d’extrémité n’étaient pas rabattues sur le plan de pose. Le point le plus bas du cadre descendait **1,8 mm sous le fond plat**, qui flottait au-dessus du plateau : tout le dessous devenait un surplomb continu, d’où la zone bleue du slicer.
+- **Section à parois verticales** (`flatBedY`) pour la traverse et les bras : fond plat, flancs droits, chanfrein de 3 mm, sommet arrondi. Les bras sont ramenés à hauteur constante, sans rampe sous le corps.
+- **Alésages débouchants** : le bras finissait sur l’axe du tambour et sa matière remplissait le trou du palier. Un tourillon foré prend le relais, avec le contour exact de la section du bras et un alésage **Ø12,4 traversant** sur toute l’épaisseur.
+
+### Comment c'est vérifié
+
+- **97 tests** au vert, dont un contrôle « aucune matière dans le volume libre de l’alésage ».
+- Surplomb mesuré sur le STL exporté : **75 mm²** au-delà de 45° sur une pièce de 132 × 152 × 108 mm.
+
 ## v3.8.0 — 30 novembre 2026
 
 **Distribution :** application Windows portable x64 + bundle web statique.

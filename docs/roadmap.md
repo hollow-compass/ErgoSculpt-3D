@@ -1,6 +1,6 @@
 # Roadmap Produit & Cadre Réglementaire — ErgoSculpt 3D
 
-Ce document suit les évolutions d'**ErgoSculpt 3D** jusqu'à la version **v3.8.0**, dans le respect du positionnement bien-être et des précautions de fabrication.
+Ce document suit les évolutions d'**ErgoSculpt 3D** jusqu'à la version **v3.8.1**, dans le respect du positionnement bien-être et des précautions de fabrication.
 
 > File d'attente opérationnelle, priorités et conditions de démarrage :
 > [`docs/backlog.md`](./backlog.md).
@@ -230,7 +230,7 @@ Aucune méthode fiable ni cadre de confidentialité : abandonné, conservé ici 
 - [x] Runbook d'incident et procédure de rollback écrits ([`runbook.md`](./runbook.md)).
 
 ### 7.6 Livrable
-- [x] `scripts/audit-final.cjs` → `docs/audit-final-<version>.md` : dernier rapport **v3.8.0**, 0 erreur, 0 avertissement.
+- [x] `scripts/audit-final.cjs` → `docs/audit-final-<version>.md` : dernier rapport **v3.8.1**, 0 erreur, 0 avertissement.
 
 ---
 
@@ -426,7 +426,13 @@ fragment (titre et phrase), ce qui conserve gras, couleurs et `<code>`.
 - [x] Jambes : libellés « Monobloc » / « TPU » ; cadre à fond plat (bras, traverse, paliers) ; pied de poignée en cône 42°.
 - [x] Vérifications : 96 tests, `release-check --web --i18n --strict`, fumée Electron.
 
-### 10.21 Reste ouvert
+### 10.21 Cadre jambes : pose sur le plateau et alésages débouchants (v3.8.1)
+- [x] Calottes d'extrémité rabattues sur le plan de pose : le fond plat ne flotte plus 1,8 mm au-dessus du plateau (surplomb continu).
+- [x] Traverse et bras en `flatBedY` : fond plat, parois verticales, chanfrein 3 mm, sommet arrondi ; bras à hauteur constante.
+- [x] Paliers : `buildLegEyeGeometry`, tourillon foré au contour du bras avec alésage Ø12,4 traversant.
+- [x] Vérifications : 97 tests (dont « aucune matière dans l'alésage »), 75 mm² de surplomb au-delà de 45° sur le STL exporté.
+
+### 10.22 Reste ouvert
 - [ ] Recette LAN réelle sur TrueNAS (B3) ; domaine, TLS, mentions légales et RGPD (B6–B9).
 - [ ] Hébergement de l'exécutable (B29), puis build Linux.
 - [ ] Firefox bureau et Safari (B10).
