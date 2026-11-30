@@ -23,6 +23,16 @@
   --color-clay-400: #e07a5f;
   --color-clay-500: #d16042;
   --color-clay-600: #b84a2d;
+
+  --color-warning-surface: #fff2d6;
+  --color-warning-border: #dfc58e;
+  --color-warning-ink: #714b18;
+  --color-safety-surface: #fff4df;
+  --color-safety-border: #dfc58e;
+  --color-safety-ink: #69563c;
+  --color-export-surface: #343e47;
+  --color-export-panel: #414b54;
+  --color-export-ink: #f3f5f6;
 }
 
 /* La couleur de bordure par défaut de Tailwind 4 est `currentcolor` :

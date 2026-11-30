@@ -122,7 +122,7 @@ import { buildSeparatedZipArchive } from './export/zip-pipeline.js';
       threadClearance: 0.25,    // 0.15 | 0.25 | 0.40 mm (3 crans)
       padPockets: false,        // empreintes antidérapantes (berceau sous-occipital uniquement)
       explodedView: false,
-      color: '#517c6a',
+      color: '#3b4650',
       wireframe: false,
       autoRotate: true,
       safetyAccepted: false,
@@ -217,7 +217,7 @@ import { buildSeparatedZipArchive } from './export/zip-pipeline.js';
       }
       enforceAssemblyMode();
       if (typeof raw.color === 'string' && /^#[0-9a-fA-F]{6}$/.test(raw.color)) {
-        state.color = raw.color;
+        state.color = raw.color.toLowerCase() === '#517c6a' ? '#3b4650' : raw.color;
       }
       if (typeof raw.wireframe === 'boolean') {
         state.wireframe = raw.wireframe;
@@ -1209,7 +1209,7 @@ import { buildSeparatedZipArchive } from './export/zip-pipeline.js';
       const hex = String(bodyHex || '').toLowerCase();
       // Contraste toujours l'embout souple TPU avec le corps rigide
       if (hex === '#d16042') return '#475569'; // Corps terracotta -> TPU anthracite doux
-      return '#e07a5f'; // Corps sauge / cobalt / anthracite -> TPU terracotta doux
+      return '#e07a5f'; // Corps graphite / cobalt / anthracite -> TPU terracotta doux
     }
 
 
