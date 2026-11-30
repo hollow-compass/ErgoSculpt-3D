@@ -7,7 +7,7 @@ const pkg = require('../package.json');
 // fenêtre oubliait `sandbox: true`. À appeler avant `app.whenReady()`.
 app.enableSandbox();
 
-const VALID_ZONES = new Set(['neck', 'shoulders', 'lumbar', 'foot', 'forearm', 'legs']);
+const VALID_ZONES = new Set(['neck', 'shoulders', 'lumbar', 'foot', 'legs']);
 const VALID_SLICERS = new Set(['bambu', 'orca', 'prusa', 'cura', 'creality', 'generic']);
 const INTENSITY_STEPS = [15, 55, 95];
 const SCALE_STEPS = [80, 100, 120];

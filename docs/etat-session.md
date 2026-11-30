@@ -1,6 +1,6 @@
 # État de session et reprise — ErgoSculpt 3D
 
-**Dernière mise à jour :** 30 novembre 2026 — **version 3.7.1**, tag annoté `v3.7.1`,
+**Dernière mise à jour :** 30 novembre 2026 — **version 3.8.0**, tag annoté `v3.8.0`,
 arbre propre.
 
 Ce fichier est le point de reprise : il résume l'état livré, les décisions prises et ce
@@ -14,20 +14,27 @@ incidents et le retour arrière, [`runbook.md`](./runbook.md).
 
 | Élément | Valeur |
 | --- | --- |
-| Version | **3.7.1** (lockstep : package.json, lock, changelog.js, CHANGELOG, app/index.html, README, notes) |
+| Version | **3.8.0** (lockstep : package.json, lock, changelog.js, CHANGELOG, app/index.html, README, notes) |
 | Licence du code | **MIT** (`LICENSE`, titulaire « Portfolio Dev ») — bascule postérieure à la 3.5.9, pas encore reprise dans les notes de version |
-| Exe | `release/ErgoSculpt-3D-v3.7.1-Portable.exe` — 109,9 Mo |
-| SHA-256 | `6e857c41021ef990efe9af1a423609b4d274964eaf3a4dd5102831fe6a55ec44` |
-| Tag | `v3.7.1` (annoté) — 34 tags, `v2.6.0` → `v3.7.1` |
-| Tests | `node --test` - **100/100** |
+| Exe | `release/ErgoSculpt-3D-v3.8.0-Portable.exe` — 109,9 Mo |
+| SHA-256 | `e8f2c849651255ce1c492baa294c38729e2c3f78528c118513797d6d965d74f3` |
+| Tag | `v3.8.0` (annoté) — 35 tags, `v2.6.0` → `v3.8.0` |
+| Tests | `node --test` — **96/96** |
 | Contrôles | `release-check --release --web --i18n --strict` — **29/29** (28 hors tests) + **fumée du bundle** |
-| Audit | `docs/audit-final-3.7.1.md` — **0 erreur / 0 avertissement** |
+| Audit | `docs/audit-final-3.8.0.md` — à générer après le tag |
 | Bundle web | `dist/` 1,21 Mo, 16 fichiers : `/` présentation, `/app/` application ; CSP stricte validée |
 | Dépôt | local, branche `main`, **aucun remote**, arbre propre |
 
 ---
 
 ## 2. Ce qui a été fait récemment
+
+### v3.8.0 — Cinq zones : avant-bras retiré, cadre à fond plat
+- **Zone Avant-bras & Poignets retirée** (option 3) : **5 zones × 2 modes, 10 variantes** ;
+  présentation, catalogue, `VALID_ZONES`, tests et documentation suivent.
+- **Jambes** : libellés « Monobloc » / « TPU » ; cadre à **fond plat** (bras, traverse,
+  paliers) pour supprimer le remplissage de surplomb du slicer ; pied de poignée en cône 42°.
+- **Vérifications** : 96 tests, `release-check --web --i18n --strict`, fumée Electron.
 
 ### v3.7.1 — Jambes : Monobloc en premier, poignée auto-portante
 - **Points d'appui** : « Monobloc (rigide) » en premier et par défaut, « TPU souple » en second, comme les autres zones.
@@ -366,7 +373,7 @@ node scripts/audit-final.cjs
 | Fichier | Rôle |
 | --- | --- |
 | `src/app.js` | état, UI, modales, aiguillage des 12 variantes, exports, verrou nuque |
-| `src/data/zones.js` | 6 zones × 2 modes, instructions (2 variantes nuque), `isScrewOnlyModel()` |
+| `src/data/zones.js` | 5 zones × 2 modes, instructions (2 variantes nuque), `isScrewOnlyModel()` |
 | `src/license/models.js` | licence CC BY-NC-SA 4.0, attribution, métadonnées 3MF, en-tête STL |
 | `src/geometry/*` | géométrie pure (aucun `state`/`document`) |
 | `src/export/*` | validation, STL, 3MF (objets à l'origine), ZIP |

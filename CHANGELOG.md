@@ -4,6 +4,18 @@ Toutes les évolutions notables d'**ErgoSculpt 3D** sont documentées dans ce fi
 
 ---
 
+## [3.8.0] — 2026-11-30 — Cinq zones : avant-bras retiré, cadre à fond plat
+
+### Retiré
+- Zone **Avant-bras & Poignets** retirée (auto-massage peu utile, option 3) : **5 zones × 2 modes, 10 variantes**. La présentation, le catalogue et les tests suivent.
+
+### Changé
+- Jambes : libellés **« Monobloc »** et **« TPU »** (sans « rigide » ni « souple »).
+- Cadre à **fond plat** (D-section) : bras, traverse et paliers posés à plat ; le remplissage de surplomb du slicer disparaît. Le pied de poignée reste un cône à 42°.
+
+### Vérifications
+- **96 tests** ; `release-check --web --i18n --strict` ; fumée Electron.
+
 ## [3.7.1] — 2026-11-30 — Jambes : Monobloc en premier, poignée auto-portante
 
 ### Changé

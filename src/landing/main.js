@@ -58,12 +58,12 @@ const LANGS = {
     'how.lead':
       'The app builds the geometry from your choices: no modelling software, no technical setup to learn.',
     'how.1.title': 'Choose the area',
-    'how.1.desc': 'Neck, shoulders, lower back, arch of the foot, forearms or legs: the shape changes with the area.',
+    'how.1.desc': 'Neck, shoulders, lower back, arch of the foot or legs: the shape changes with the area.',
     'how.2.title': 'Adjust',
     'how.2.desc': 'Size, contact roundness, colour, assembly mode: the model updates live.',
     'how.3.title': 'Export',
     'how.3.desc': 'Download a .STL or .3MF with the recommended print settings, then open it in your slicer.',
-    'zones.title': 'Six body areas, two ways to use them',
+    'zones.title': 'Five body areas, two ways to use them',
     'zones.lead':
       'Every area exists in self-massage and in “by someone else” mode: the shape, contact points and instructions change.',
     'zones.neck': 'Neck and cervicals',
@@ -74,10 +74,8 @@ const LANGS = {
     'zones.lumbar.desc': 'Sculpted roller, pressure either side of the spine.',
     'zones.foot': 'Arch of the foot',
     'zones.foot.desc': 'Double-tip stylus, gentle pressure.',
-    'zones.forearm': 'Forearms and wrists',
-    'zones.forearm.desc': 'Rollers and grip domes.',
     'zones.legs': 'Legs (thighs and calves)',
-    'zones.legs.desc': 'Double-handle sticks, rounded sections.',
+    'zones.legs.desc': 'Pistol-grip roller, free drum.',
     'print.title': 'Made for a home printer',
     'print.lead':
       'Models fit a common build plate, need no supports on most variants, and the settings are repeated in the export.',
@@ -98,7 +96,7 @@ const LANGS = {
     'footer.app': 'Open the app',
     'footer.donate': 'Support the project',
     title: 'ErgoSculpt 3D — 3D-printable muscle-relaxation accessories',
-    meta: 'Six body areas, two usage modes, wellness accessories you can 3D print and export as .STL / .3MF. Free web app, no account.',
+    meta: 'Five body areas, two usage modes, wellness accessories you can 3D print and export as .STL / .3MF. Free web app, no account.',
   },
   es: {
     skip: 'Ir al contenido',
@@ -111,7 +109,7 @@ const LANGS = {
     'hero.badge': 'Uso de bienestar — no médico',
     'hero.title': 'Accesorios de descanso, adaptados a tu cuerpo e impresos en casa.',
     'hero.lead':
-      'Elige una zona, ajusta la morfología y el contacto, y exporta un archivo listo para laminar. Seis zonas, dos modos de uso, sin cuenta y sin enviar datos.',
+      'Elige una zona, ajusta la morfología y el contacto, y exporta un archivo listo para laminar. Cinco zonas, dos modos de uso, sin cuenta y sin enviar datos.',
     'hero.cta': 'Usar en el navegador',
     'hero.compare': 'Comparar las dos versiones',
     'versions.title': 'Dos formas de usarlo',
@@ -145,12 +143,12 @@ const LANGS = {
     'how.lead':
       'La aplicación construye la geometría a partir de tus elecciones: ni software de modelado ni ajustes técnicos que aprender.',
     'how.1.title': 'Elegir la zona',
-    'how.1.desc': 'Nuca, hombros, lumbares, planta del pie, antebrazos o piernas: la forma cambia con la zona.',
+    'how.1.desc': 'Nuca, hombros, lumbares, planta del pie o piernas: la forma cambia con la zona.',
     'how.2.title': 'Ajustar',
     'how.2.desc': 'Tamaño, redondeo de los puntos de contacto, color, montaje: el modelo se actualiza en directo.',
     'how.3.title': 'Exportar',
     'how.3.desc': 'Descarga un .STL o .3MF con los ajustes de impresión recomendados y ábrelo en tu laminador.',
-    'zones.title': 'Seis zonas, dos formas de usarlas',
+    'zones.title': 'Cinco zonas, dos formas de usarlas',
     'zones.lead':
       'Cada zona existe en automasaje y en modo «por otra persona»: cambian la forma, los puntos de apoyo y las instrucciones.',
     'zones.neck': 'Nuca y cervicales',
@@ -161,10 +159,8 @@ const LANGS = {
     'zones.lumbar.desc': 'Rodillo esculpido, apoyo a ambos lados de la columna.',
     'zones.foot': 'Planta del pie',
     'zones.foot.desc': 'Estilete de doble punta, presiones suaves.',
-    'zones.forearm': 'Antebrazos y muñecas',
-    'zones.forearm.desc': 'Rodillos y cúpulas de agarre.',
     'zones.legs': 'Piernas (muslos y pantorrillas)',
-    'zones.legs.desc': 'Bastones de doble mango, tramos redondeados.',
+    'zones.legs.desc': 'Rodillo con empuñadura de pistola, tambor libre.',
     'print.title': 'Pensado para una impresora doméstica',
     'print.lead':
       'Los modelos caben en una cama habitual, casi no necesitan soportes y los ajustes se repiten en la exportación.',
@@ -185,7 +181,7 @@ const LANGS = {
     'footer.app': 'Abrir la aplicación',
     'footer.donate': 'Apoyar el proyecto',
     title: 'ErgoSculpt 3D — Accesorios de relajación muscular imprimibles en 3D',
-    meta: 'Seis zonas del cuerpo, dos modos de uso y accesorios de bienestar imprimibles en 3D, exportables en .STL / .3MF. Aplicación web gratuita, sin cuenta.',
+    meta: 'Cinco zonas del cuerpo, dos modos de uso y accesorios de bienestar imprimibles en 3D, exportables en .STL / .3MF. Aplicación web gratuita, sin cuenta.',
   },
   de: {
     skip: 'Zum Inhalt',
@@ -198,7 +194,7 @@ const LANGS = {
     'hero.badge': 'Wellness-Nutzung — nicht medizinisch',
     'hero.title': 'Komfort-Accessoires, auf deinen Körper abgestimmt und zu Hause gedruckt.',
     'hero.lead':
-      'Zone wählen, Form und Kontakt anpassen, dann eine slicerfertige Datei exportieren. Sechs Zonen, zwei Nutzungsmodi, kein Konto, keine Datenübertragung.',
+      'Zone wählen, Form und Kontakt anpassen, dann eine slicerfertige Datei exportieren. Fünf Zonen, zwei Nutzungsmodi, kein Konto, keine Datenübertragung.',
     'hero.cta': 'Im Browser nutzen',
     'hero.compare': 'Beide Versionen vergleichen',
     'versions.title': 'Zwei Arten der Nutzung',
@@ -232,12 +228,12 @@ const LANGS = {
     'how.lead':
       'Die App baut die Geometrie aus deinen Angaben: keine Modellierungssoftware, keine technischen Einstellungen zu lernen.',
     'how.1.title': 'Zone wählen',
-    'how.1.desc': 'Nacken, Schultern, Lendenwirbel, Fußgewölbe, Unterarme oder Beine: die Form folgt der Zone.',
+    'how.1.desc': 'Nacken, Schultern, Lendenwirbel, Fußgewölbe oder Beine: die Form folgt der Zone.',
     'how.2.title': 'Anpassen',
     'how.2.desc': 'Größe, Rundung der Kontaktpunkte, Farbe, Montage: das Modell aktualisiert sich live.',
     'how.3.title': 'Exportieren',
     'how.3.desc': 'Lade eine .STL- oder .3MF-Datei mit den empfohlenen Druckeinstellungen und öffne sie im Slicer.',
-    'zones.title': 'Sechs Körperzonen, zwei Nutzungsarten',
+    'zones.title': 'Fünf Körperzonen, zwei Nutzungsarten',
     'zones.lead':
       'Jede Zone gibt es zur Selbstmassage und im Modus „durch eine andere Person“: Form, Kontaktpunkte und Anleitung ändern sich.',
     'zones.neck': 'Nacken und Halswirbel',
@@ -248,10 +244,8 @@ const LANGS = {
     'zones.lumbar.desc': 'Modellierte Rolle, Druck beiderseits der Wirbelsäule.',
     'zones.foot': 'Fußgewölbe',
     'zones.foot.desc': 'Stift mit zwei Spitzen, sanfter Druck.',
-    'zones.forearm': 'Unterarme und Handgelenke',
-    'zones.forearm.desc': 'Rollen und Griffkuppeln.',
     'zones.legs': 'Beine (Oberschenkel und Waden)',
-    'zones.legs.desc': 'Stäbe mit zwei Griffen, gerundete Abschnitte.',
+    'zones.legs.desc': 'Rolle mit Pistolengriff, freie Trommel.',
     'print.title': 'Für einen Heimdrucker gemacht',
     'print.lead':
       'Die Modelle passen auf ein übliches Druckbett, brauchen meist keine Stützen, und die Einstellungen stehen im Export.',
@@ -272,7 +266,7 @@ const LANGS = {
     'footer.app': 'App öffnen',
     'footer.donate': 'Projekt unterstützen',
     title: 'ErgoSculpt 3D — 3D-druckbare Accessoires zur Muskelentspannung',
-    meta: 'Sechs Körperzonen, zwei Nutzungsmodi und 3D-druckbare Wellness-Accessoires als .STL / .3MF. Kostenlose Web-App, kein Konto.',
+    meta: 'Fünf Körperzonen, zwei Nutzungsmodi und 3D-druckbare Wellness-Accessoires als .STL / .3MF. Kostenlose Web-App, kein Konto.',
   },
 };
 

@@ -6,7 +6,7 @@ Vue d'ensemble en une page. Pour les ancres `fichier:ligne`, utiliser **`codemap
 ## Rôle
 
 Application Electron + bundle web statique qui génère des accessoires de bien-être
-imprimables en 3D : **6 zones × 2 modes d'usage** (soi-même / partenaire), export
+imprimables en 3D : **5 zones × 2 modes d'usage** (soi-même / partenaire), export
 `.STL` (pièce, archive `.ZIP` de pièces séparées) et `.3MF` multi-objets.
 Interface en français par défaut, traduite en anglais, espagnol et allemand.
 
@@ -18,11 +18,11 @@ index.html            page de présentation statique servie à `/`
 src/landing/main.js   présentation : i18n, choix de langue partagé, liens exe
 src/bootstrap.js      démarrage : polices, styles, version, puis importe app.js
 src/app.js            état, thème, sécurité, scène Three.js, rebuild3DModel(),
-                      aiguillage des 12 variantes, exports, modales
+                      aiguillage des 10 variantes, exports, modales
 src/changelog.js      historique affiché dans l'application (titres traduits)
-src/data/zones.js     catalogue 6 zones × 2 modes (titres, instructions, cotes)
+src/data/zones.js     catalogue 5 zones × 2 modes (titres, instructions, cotes)
 src/geometry/*        géométrie pure : tubes, coques, filetages, goupilles, noyaux,
-                      profils de demi-pièces (profiles.js) et les 12 variantes
+                      profils de demi-pièces (profiles.js) et les 10 variantes
                       zone × mode (variants.js, sorties de app.js)
 src/export/*          validation de maillage, STL, 3MF, ZIP, collecte des unités
                       (units.js), contrôle (validation.js), assembleurs 3MF
@@ -47,7 +47,7 @@ Le build Vite a **deux entrées** : `index.html` (présentation, chunk `main-*`)
 - **Déjà séparé** : `src/geometry/*` (pur, sans `state`/`document`/`window`, matériau
   injecté), `src/export/*`, `src/data/zones.js`, `src/i18n/*`, `src/license/models.js`,
   `src/landing/main.js`. `src/app.js` ne construit **aucune géométrie de pièce** : les
-  12 variantes (`src/geometry/variants.js`) appellent `src/geometry/*` et assemblent un
+  10 variantes (`src/geometry/variants.js`) appellent `src/geometry/*` et assemblent un
   `THREE.Group` ; seuls les objets de scène (caméra, lumières, plan d'ombre) sont créés
   localement.
 - **Encore dans `src/app.js`** : l'état unique (`const state`), la scène Three (`initThree`),
@@ -130,7 +130,7 @@ Le build Vite a **deux entrées** : `index.html` (présentation, chunk `main-*`)
 
 | Commande | Rôle |
 | --- | --- |
-| `node --test` | tests unitaires (100) : export et sa validation, auto-intersection, recette des 12 variantes, i18n et langues, unités, slug, nuque, empreintes, licence |
+| `node --test` | tests unitaires (96) : export et sa validation, auto-intersection, recette des 10 variantes, i18n et langues, unités, slug, nuque, empreintes, licence |
 | `node scripts/release-check.cjs` | syntaxe, versions, codemap, tests, parité `CHANGELOG.md` ↔ `src/changelog.js` (CSP et bundle web avec `--web`) |
 | `node scripts/release-check.cjs --release` | exe, documentation, notes |
 | `node scripts/release-check.cjs --i18n --strict` | chaque littéral `t()` présent dans les 3 dictionnaires + parité des dictionnaires de la présentation (`src/landing/main.js` ↔ `index.html`) |

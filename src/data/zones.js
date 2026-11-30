@@ -113,39 +113,12 @@ export const ZONES = [
         }
       },
       {
-        id: 'forearm',
-        name: 'Avant-bras & Poignets',
-        icon: `<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 15l7-7 7 7"/>`,
-        self: {
-          title: 'Pince de Détente Unilatérale en C',
-          subtitle: 'Nervure dorsale • Patin d’appui externe & flanc plat',
-          instructions: 'Glissez votre avant-bras à l’intérieur de l’anneau en C et appuyez doucement le patin dorsal sur votre cuisse ou votre bureau tout en tournant le poignet.',
-          materials: ['PETG', 'TPU 95A'],
-          infill: '35% Gyroïde',
-          perimeters: 4,
-          supports: 'Aucun support requis (orientée à plat sur flanc plat)',
-          baseWeight: 58,
-          baseMinutes: 110
-        },
-        partner: {
-          title: 'Selle de Massage Avant-Bras',
-          subtitle: 'Poignée supérieure sculptée • Collerettes & flanc plat',
-          instructions: 'Posez la gorge courbe sur l’avant-bras du receveur et glissez lentement du poignet vers le coude avec une pression légère.',
-          materials: ['PETG'],
-          infill: '30% Gyroïde',
-          perimeters: 4,
-          supports: 'Aucun support requis (orientée à plat sur flanc plat)',
-          baseWeight: 62,
-          baseMinutes: 118
-        }
-      },
-      {
         id: 'legs',
         name: 'Jambes (cuisses & mollets)',
         icon: `<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 3h8l-1 7 3 11h-4l-2-7-2 7H6l3-11-1-7z"/>`,
         self: {
           title: 'Rouleau de Jambe à Poignée Pistolet',
-          subtitle: 'Une main • Tambour libre rigide ou TPU',
+          subtitle: 'Une main • Tambour libre Monobloc ou TPU',
           instructions: 'Tenez la poignée, posez le tambour sur la cuisse ou le mollet et faites-le rouler lentement. L\'autre main stabilise la jambe. Évitez les genoux et les os ; pression légère et progressive.',
           materials: ['PETG', 'TPU 95A'],
           infill: '35% Gyroïde',

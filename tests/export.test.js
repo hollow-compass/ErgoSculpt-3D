@@ -38,7 +38,7 @@ const cube = [
 ].map((triangle) => triangle.map(([x, y, z]) => ({ x, y, z })));
 
 test('zone catalog adds legs for thighs and calves in both usage modes', () => {
-  assert.equal(ZONES.length, 6);
+  assert.equal(ZONES.length, 5);
   const legs = ZONES.find((zone) => zone.id === 'legs');
   assert.ok(legs);
   assert.match(legs.name, /cuisses.*mollets/i);

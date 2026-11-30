@@ -1160,198 +1160,6 @@ export function footPartner(ctx) {
 
 }
 
-/** Variante forearm / self. */
-export function forearmSelf(ctx) {
-  const {
-    pose,
-    materials,
-    addPart,
-    addMesh,
-    addPlanarPart,
-    createScrewedTpuCapMesh,
-    getThreadSpecs,
-    quaternions: q,
-    intensityNorm,
-    scaleFactor,
-    tipRadius,
-    isScrewed,
-    splitKind,
-    isSplitLong,
-    isSplitTrans,
-    explodedView: explodedViewOption,
-    padPockets: padPocketsOption,
-    scalePercent: scaleOption,
-    threadClearance: threadClearanceOption
-  } = ctx;
-
-  // 9. PINCE DE DÉTENTE UNILATÉRALE EN C — 1 pièce flanc plat OU 2 moitiés 360° + clavette courbe en C
-  pose.printQuaternion = q.qFlatBack.clone();
-  const cPts = [];
-  const arcSteps = 44;
-  const maxAngle = isScrewed ? Math.PI * 0.60 : Math.PI * 0.72;
-  for (let i = 0; i <= arcSteps; i++) {
-    const angle = -maxAngle + (i / arcSteps) * (maxAngle * 2);
-    cPts.push(new Vector3(Math.cos(angle) * 2.55, Math.sin(angle) * 2.55 - 0.5, 0));
-  }
-
-  const tipR = 0.76 + intensityNorm * 0.14;
-  const stud = isScrewed ? getThreadSpecs(tipR, scaleFactor) : null;
-  const flatZ = isScrewed ? -Math.min(0.40, stud.studCore - 0.01) : -0.46;
-
-  const baseWidth = (t) => {
-    if (isScrewed) return 0.70 + ((t < 0.14 || t > 0.86) ? 0.06 : 0);
-    const endNodule = (t < 0.16 || t > 0.84) ? (0.28 + intensityNorm * 0.18) * Math.pow(Math.cos(t * Math.PI), 4) : 0;
-    return 0.68 + endNodule;
-  };
-
-  const cClamp = addPlanarPart(
-    cPts,
-    {
-      radiusFn: baseWidth,
-      widthRightFn: (t) => {
-        const w = baseWidth(t);
-        const spineRest = Math.exp(-Math.pow((t - 0.5) / 0.16, 2)) * 0.22;
-        const gripNotches = (t > 0.25 && t < 0.75)
-          ? Math.sin(((t - 0.25) / 0.50) * Math.PI * 6) * 0.045
-          : 0;
-        return w + spineRest + gripNotches;
-      },
-      widthLeftFn: (t) => baseWidth(t),
-      topHeightFn: (t) => 0.62 + 0.12 * Math.sin(t * Math.PI),
-      collars: [
-        { t: 0.14, width: 0.035, height: 0.08 },
-        { t: 0.86, width: 0.035, height: 0.08 }
-      ],
-      dorsalRib: 0.14,
-      dorsalRibRange: [0.12, 0.88],
-      flatZMin: flatZ,
-      chamfer: 0.14,
-      tubularSegments: 96,
-      radialSegments: 52,
-      startStud: stud,
-      endStud: stud
-    },
-    { tPositions: [0.22, 0.5, 0.78] }
-  );
-
-  if (isScrewed) {
-    const padRadius = 0.88 + intensityNorm * 0.16;
-    addMesh(createScrewedTpuCapMesh(cClamp.userData.anchors.start, stud, {
-      outerRadius: padRadius,
-      capHeight: Math.max(stud.studLength + 0.46, padRadius * 1.06)
-    }));
-    addMesh(createScrewedTpuCapMesh(cClamp.userData.anchors.end, stud, {
-      outerRadius: padRadius,
-      capHeight: Math.max(stud.studLength + 0.46, padRadius * 1.06)
-    }));
-  }
-
-}
-
-/** Variante forearm / partner. */
-export function forearmPartner(ctx) {
-  const {
-    pose,
-    materials,
-    addPart,
-    addMesh,
-    addPlanarPart,
-    createScrewedTpuCapMesh,
-    getThreadSpecs,
-    quaternions: q,
-    intensityNorm,
-    scaleFactor,
-    tipRadius,
-    isScrewed,
-    splitKind,
-    isSplitLong,
-    isSplitTrans,
-    explodedView: explodedViewOption,
-    padPockets: padPocketsOption,
-    scalePercent: scaleOption,
-    threadClearance: threadClearanceOption
-  } = ctx;
-
-  // 10. SELLE DE MASSAGE AVANT-BRAS — 1 pièce flanc plat OU 2 moitiés 360° + clavette courbe en U
-  pose.printQuaternion = q.qFlatBack.clone();
-  const tipR = tipRadius * 0.86;
-  const stud = isScrewed ? getThreadSpecs(tipR, scaleFactor) : null;
-  const flatZ = isScrewed ? -Math.min(0.40, stud.studCore - 0.01) : -0.46;
-
-  const saddlePts = isScrewed
-    ? [
-        new Vector3(-2.45, -1.35, 0),
-        new Vector3(-1.72, 0.46, 0),
-        new Vector3(0, 1.48, 0),
-        new Vector3(1.72, 0.46, 0),
-        new Vector3(2.45, -1.35, 0)
-      ]
-    : [
-        new Vector3(-2.60, -1.75, 0),
-        new Vector3(-1.72, 0.46, 0),
-        new Vector3(0, 1.48, 0),
-        new Vector3(1.72, 0.46, 0),
-        new Vector3(2.60, -1.75, 0)
-      ];
-
-  const baseWidth = (t) => {
-    const endBlend = Math.pow(Math.cos(t * Math.PI), 4);
-    const gripR = 0.74 + Math.sin(t * Math.PI) * 0.28;
-    return tipR * endBlend + gripR * (1 - endBlend);
-  };
-
-  const saddle = addPlanarPart(
-    saddlePts,
-    {
-      radiusFn: baseWidth,
-      widthLeftFn: (t) => {
-        const w = baseWidth(t);
-        const palmIndents = (t > 0.28 && t < 0.72)
-          ? -Math.sin(((t - 0.28) / 0.44) * Math.PI * 2) * Math.sin(((t - 0.28) / 0.44) * Math.PI * 2) * 0.075
-          : 0;
-        return Math.max(0.32, w + palmIndents);
-      },
-      widthRightFn: (t) => baseWidth(t),
-      topHeightFn: (t) => 0.64 + 0.14 * Math.sin(t * Math.PI),
-      collars: [
-        { t: 0.16, width: 0.04, height: 0.08 },
-        { t: 0.84, width: 0.04, height: 0.08 }
-      ],
-      dorsalRib: 0.13,
-      dorsalRibRange: [0.14, 0.86],
-      flatZMin: flatZ,
-      chamfer: 0.14,
-      tubularSegments: 88,
-      radialSegments: 52,
-      startStud: stud,
-      endStud: stud
-    },
-    { tPositions: [0.22, 0.5, 0.78] }
-  );
-
-  if (isScrewed) {
-    addMesh(createScrewedTpuCapMesh(saddle.userData.anchors.start, stud, {
-      outerRadius: tipR * 1.06,
-      capHeight: Math.max(stud.studLength + 0.48, tipR * 1.14)
-    }));
-    addMesh(createScrewedTpuCapMesh(saddle.userData.anchors.end, stud, {
-      outerRadius: tipR * 1.06,
-      capHeight: Math.max(stud.studLength + 0.48, tipR * 1.14)
-    }));
-  }
-
-}
-
-/* ──────────────────────────────────────────────────────────────────────────
- * Jambes / auto-massage — deux prototypes comparables.
- * A) Bâton à double poignée : deux poignées fixes + tambour libre.
- * B) Poignée pistolet : cadre une main + tambour libre.
- * Principe commun : le contact est un tambour TPU creux qui tourne librement
- * autour d'un axe ; la main ne porte que le guidage (plus de rotation solidaire).
- * ────────────────────────────────────────────────────────────────────────── */
-
-/** Tube creux de révolution : paroi extérieure (cannelures optionnelles), faces, alésage.
- *  `bearingPocket = { radius, depth }` ajoute un chambrage de roulement aux deux extrémités. */
 export function buildLegHollowTubeGeometry({
   halfLen,
   outerR,
@@ -1505,7 +1313,7 @@ function addLegPistolFrame(ctx) {
   const { addMesh, addPart, materials } = ctx;
   const cross = createSculptedTube(
     [new Vector3(-2.6, 0, -2.9), new Vector3(-2.6, 0, 2.9)],
-    { radiusFn: () => 0.55, tubularSegments: 28, radialSegments: 32 }
+    { radiusFn: () => 0.55, tubularSegments: 28, radialSegments: 32, flatBaseY: -0.45 }
   );
   cross.userData.partGroup = 'main';
   addMesh(cross);
@@ -1517,14 +1325,14 @@ function addLegPistolFrame(ctx) {
         new Vector3(0.2, 0.16, side * 3.62),
         new Vector3(3.2, 0, side * 3.78)
       ],
-      { radiusFn: () => 0.55, tubularSegments: 36, radialSegments: 32 }
+      { radiusFn: () => 0.55, tubularSegments: 36, radialSegments: 32, flatBaseY: -0.45 }
     );
     arm.userData.partGroup = 'main';
     addMesh(arm);
 
     const sleeveGeo = buildLegHollowTubeGeometry({
       halfLen: 0.375,
-      outerR: 0.56,
+      outerR: 0.45,
       boreR: 0.344,
       radialSegments: 36,
       steps: 6,
@@ -1612,6 +1420,7 @@ function addLegAxleCap(ctx, stud) {
   return mesh;
 }
 
+/** Variante legs / self — rouleau à poignée pistolet, tambour libre. */
 /** Variante legs / self — rouleau à poignée pistolet, tambour libre. */
 export function legsSelf(ctx) {
   const { pose, quaternions: q, getThreadSpecs, scaleFactor, intensityNorm, legsContact, legsBearings } = ctx;
@@ -1716,8 +1525,6 @@ export const VARIANTS = {
   'lumbar/partner': lumbarPartner,
   'foot/self': footSelf,
   'foot/partner': footPartner,
-  'forearm/self': forearmSelf,
-  'forearm/partner': forearmPartner,
   'legs/self': legsSelf,
   'legs/partner': legsPartner
 };

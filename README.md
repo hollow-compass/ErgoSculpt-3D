@@ -1,4 +1,4 @@
-# ErgoSculpt 3D v3.7.1
+# ErgoSculpt 3D v3.8.0
 
 **ErgoSculpt 3D** est un générateur paramétrique 3D d'accessoires de **bien-être, détente musculaire et récupération sportive** imprimables en 3D (`.STL` et `.3MF`), livré sous forme d'exécutable Windows portable **100 % hors-ligne**.
 
@@ -8,7 +8,7 @@
 
 ## Fonctionnalités clés
 
-- **12 variantes paramétriques** : 6 zones (*Nuque & Cervicales*, *Trapèzes & Épaules*, *Bas du dos / Lombaires*, *Voûte plantaire*, *Avant-bras & Poignets*, *Jambes — cuisses & mollets*) × 2 modes (*Auto-massage* et *Par un proche*). Les exports vérifient les triangles dégénérés, les arêtes ouvertes et l’orientation des arêtes; ce contrôle ne constitue pas une certification d’imprimabilité ni un contrôle des auto-intersections.
+- **10 variantes paramétriques** : 5 zones (*Nuque & Cervicales*, *Trapèzes & Épaules*, *Bas du dos / Lombaires*, *Voûte plantaire*, *Jambes — cuisses & mollets*) × 2 modes (*Auto-massage* et *Par un proche*). Les exports vérifient les triangles dégénérés, les arêtes ouvertes et l’orientation des arêtes; ce contrôle ne constitue pas une certification d’imprimabilité ni un contrôle des auto-intersections.
 - **Découpe en `2 moitiés à coller` (coupe et pose à plat proposées; à vérifier dans le slicer)** :
   - **Coupe longitudinale + goupilles d’alignement Ø 6 mm** proposée sur les outils manuels coplanaires (2 extrémités + milieu, **4ᵉ goupille dans la base de la Canne J-Hook** ; logements percés dans les deux plans de joint : aucun sens de montage possible). Les goupilles font **2 × la profondeur du logement − 1 mm** (9 mm pour un logement de 5 mm) : ce jeu axial laisse les 2 faces de collage se plaquer, sans jour visible.
   - **Coupe transversale + goupille cannelée 45°** proposée sur certains modèles de révolution.
@@ -31,7 +31,7 @@
 - **Soutenir le projet** : carte dans l’onglet *À propos & Sécurité*, modal détaillée et icône ♥ dans l’en-tête — un simple lien `https://` (aucun SDK, aucun cookie, aucune donnée collectée ; le paiement se fait chez PayPal). L’interface reste masquée tant qu’aucune adresse de don n’est configurée (`DONATION_URL` dans `src/app.js`).
 - **Cotes 3D** : affichage autour du modèle de la largeur, profondeur et hauteur en millimètres, recalculées selon les paramètres; bouton pour masquer les cotes, automatiquement masquées en vue éclatée ou dans une petite fenêtre.
 - **Pas de pré-slicer** : l'application ne saisit pas la taille du plateau, ne range pas les pièces et ne vérifie pas « ça rentre ». Elle fournit les modèles et les options ; le slicer arrange, oriente, ajoute les supports et signale ce qui dépasse.
-- **Zone Jambes** : rouleau à poignée pistolet (une main, l'autre stabilise la jambe), tambour libre sur axe Ø 12, contact **monobloc rigide** ou **TPU**, et option **roulements 6901** (12 × 24 × 6 mm) sur le tambour rigide.
+- **Zone Jambes** : rouleau à poignée pistolet (une main, l'autre stabilise la jambe), tambour libre sur axe Ø 12, contact **Monobloc** ou **TPU**, et option **roulements 6901** (12 × 24 × 6 mm) sur le tambour monobloc.
 
 Les réglages et matériaux affichés sont des recommandations indicatives. La géométrie doit être inspectée dans le slicer et la pièce imprimée doit être validée pour l’usage et la machine envisagés. Les fichiers `.3MF` contiennent la géométrie et un mémo; ils ne configurent pas automatiquement le slicer.
 
@@ -39,7 +39,7 @@ Les réglages et matériaux affichés sont des recommandations indicatives. La g
 
 ## Utilisation rapide (Windows Portable)
 
-1. Ouvrez le dossier `release/` et double-cliquez sur **`ErgoSculpt-3D-v3.7.1-Portable.exe`**.
+1. Ouvrez le dossier `release/` et double-cliquez sur **`ErgoSculpt-3D-v3.8.0-Portable.exe`**.
 2. Aucune installation ni connexion Internet n'est nécessaire.
 3. Vos préférences d'interface et de configuration sont enregistrées automatiquement dans `settings/settings.json` (les 3 cases de sécurité restent toujours à confirmer avant téléchargement).
 
@@ -59,7 +59,7 @@ site. Déploiement et recette : [`deploy/truenas/README.md`](./deploy/truenas/RE
 
 ```text
 release/
-├── ErgoSculpt-3D-v3.7.1-Portable.exe   # Application portable Windows (x64)
+├── ErgoSculpt-3D-v3.8.0-Portable.exe   # Application portable Windows (x64)
 ├── SHA256SUMS.txt                      # Empreinte SHA-256 de l'exécutable
 ├── ErgoSculpt-3D.ico                   # Icône Windows dédiée
 ├── README.md                           # Ce guide rapide
@@ -76,7 +76,7 @@ release/
 **Vérifier l'intégrité du téléchargement** (PowerShell, depuis `release/`) :
 
 ```powershell
-Get-FileHash .\ErgoSculpt-3D-v3.7.1-Portable.exe -Algorithm SHA256
+Get-FileHash .\ErgoSculpt-3D-v3.8.0-Portable.exe -Algorithm SHA256
 Get-Content .\SHA256SUMS.txt
 ```
 
@@ -117,13 +117,13 @@ node scripts/generate-codemap.cjs                # Régénère codemap.md
 
 ## Documentation
 
-- [CHANGELOG.md](./CHANGELOG.md) - historique complet (`v1.0.0` → `v3.7.1`).
+- [CHANGELOG.md](./CHANGELOG.md) - historique complet (`v1.0.0` → `v3.8.0`).
 - [RELEASE_NOTES.md](./RELEASE_NOTES.md) — toutes les notes de version, de la plus récente à la 1.8.1, dans un **fichier unique** (versions antérieures : voir le CHANGELOG) : à la racine du dépôt et du dossier portable.
 - `docs/roadmap.md` - feuille de route produit (livrée dans `documentation/` ; source du dossier portable).
 - `docs/backlog.md` - backlog priorisé : P0 à P3, état prêt/bloqué, effort et ordre recommandé.
 - `docs/etat-session.md` - état livré, décisions, points ouverts et ordre de release : point de reprise d'une session.
 - `docs/architecture.md` (livré dans `documentation/`) — vue d'ensemble en une page : modules, flux d'export, invariants, ajouter une zone.
-- `docs/audit-final-3.7.1.md` - dernier rapport d'audit (versions, liens, encodage, bundle, tags, livrable), généré par `node scripts/audit-final.cjs`.
+- `docs/audit-final-3.8.0.md` - dernier rapport d'audit (versions, liens, encodage, bundle, tags, livrable), généré par `node scripts/audit-final.cjs`.
 - [LICENSE-MODELS.md](./LICENSE-MODELS.md) - licence des modèles exportés (CC BY-NC-SA 4.0) en quatre langues, avec la forme d'attribution.
 - `deploy/truenas/README.md` - héberger le bundle web sur TrueNAS SCALE (Docker, nginx, réseau local), avec la procédure de mise à jour.
-- `codemap.md` — index de navigation du code (ancres `fichier:ligne`, sections de `src/app.js` et `src/geometry/`, 12 variantes zone × mode, contrat DOM). Généré par `node scripts/generate-codemap.cjs` ; fichier local non versionné (`.gitignore`) et non livré avec l'exe.
+- `codemap.md` — index de navigation du code (ancres `fichier:ligne`, sections de `src/app.js` et `src/geometry/`, 10 variantes zone × mode, contrat DOM). Généré par `node scripts/generate-codemap.cjs` ; fichier local non versionné (`.gitignore`) et non livré avec l'exe.

@@ -1709,9 +1709,9 @@ import { buildSeparatedZipArchive } from './export/zip-pipeline.js';
       if (legsSelfActive) {
         const rigid = state.legsContact === 'rigid';
         document.getElementById('model-title').textContent = 'Rouleau de Jambe à Poignée Pistolet';
-        document.getElementById('model-subtitle').textContent = `Une main • Tambour ${rigid ? 'rigide' : 'TPU'} libre Ø 62 mm • Axe Ø 12 mm${state.legsBearings && rigid ? ' • roulements 6901' : ''}`;
+        document.getElementById('model-subtitle').textContent = `Une main • Tambour ${rigid ? 'monobloc' : 'TPU'} libre Ø 62 mm • Axe Ø 12 mm${state.legsBearings && rigid ? ' • roulements 6901' : ''}`;
         document.getElementById('usage-instructions').textContent = rigid
-          ? "Tenez la poignée, posez le tambour rigide sur la cuisse ou le mollet et faites-le rouler lentement. Le contact est plus ferme : commencez par le cran « Large & Doux », lubrifiez sec l'axe si le tambour tourne mal. Évitez les genoux et les os."
+          ? "Tenez la poignée, posez le tambour monobloc sur la cuisse ou le mollet et faites-le rouler lentement. Le contact est plus ferme : commencez par le cran « Large & Doux », lubrifiez sec l'axe si le tambour tourne mal. Évitez les genoux et les os."
           : "Tenez la poignée, posez le tambour TPU sur la cuisse ou le mollet et faites-le rouler lentement. L'autre main stabilise la jambe. Évitez les genoux et les os ; pression légère et progressive.";
       }
 
@@ -1807,7 +1807,7 @@ import { buildSeparatedZipArchive } from './export/zip-pipeline.js';
       row.classList.toggle('hidden', !available);
       const rigid = state.legsContact === 'rigid';
       const badge = document.getElementById('legs-contact-badge');
-      if (badge) badge.textContent = rigid ? 'Tambour rigide' : 'Tambour TPU';
+      if (badge) badge.textContent = rigid ? 'Tambour monobloc' : 'Tambour TPU';
       const activeCls = 'px-3 py-2 rounded-lg text-xs font-bold transition-all bg-white dark:bg-slate-900 text-slate-900 dark:text-white shadow-xs cursor-pointer';
       const inactiveCls = 'px-3 py-2 rounded-lg text-xs font-bold transition-all text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white cursor-pointer';
       const tpuBtn = document.getElementById('btn-legs-contact-tpu');

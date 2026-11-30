@@ -1,6 +1,6 @@
 {
   "title": "Code map — ErgoSculpt 3D",
-  "subtitle": "> Générateur paramétrique d'accessoires de bien-être / détente musculaire imprimables en 3D (.STL/.3MF) — app Electron portable, 100 % hors-ligne. 6 zones × 2 modes, 12 variantes de géométrie.",
+  "subtitle": "> Générateur paramétrique d'accessoires de bien-être / détente musculaire imprimables en 3D (.STL/.3MF) — app Electron portable, 100 % hors-ligne. 5 zones × 2 modes, 10 variantes de géométrie.",
   "exclude": ["release/**", "build/**", "public/**"],
   "entryPoints": ["electron/main.cjs", "src/bootstrap.js", "src/app.js"],
   "domScan": [
@@ -15,7 +15,7 @@
     "electron"
   ],
   "roles": {
-    "src/app.js": "Application : état, thème, sécurité, scène Three.js, aiguillage des 12 variantes via `VARIANTS`, exports STL/3MF.",
+    "src/app.js": "Application : état, thème, sécurité, scène Three.js, aiguillage des 10 variantes via `VARIANTS`, exports STL/3MF.",
     "src/geometry/variants.js": "12 builders zone × mode (un par combinaison), exposés dans `VARIANTS` et branchés sur la scène par `src/app.js`.",
     "src/geometry/mesh-builders.js": "Briques de maillage fermé : winding extérieur, anneaux de révolution, tore.",
     "src/geometry/threads.js": "Filetage hélicoïdal imprimable : profil, enveloppe, jeu réglable.",
@@ -26,7 +26,7 @@
     "src/geometry/cores.js": "Noyaux rigides des rouleaux (bas du dos, voûte plantaire).",
     "src/geometry/material.js": "Matériau partagé injecté par `src/app.js` (les générateurs restent importables hors navigateur).",
     "src/export/self-intersection.js": "Analyseur d’auto-intersection (grille spatiale + test triangle-triangle), indépendant du validateur topologique.",
-    "src/data/zones.js": "6 zones × 2 modes : libellés FR, instructions, matériaux, poids/minutes de base.",
+    "src/data/zones.js": "5 zones × 2 modes : libellés FR, instructions, matériaux, poids/minutes de base.",
     "src/export/mesh-validation.js": "Validation maillage : ouvert / non-manifold / dégénéré (tolérance 1e-5 mm).",
     "src/export/stl.js": "Encodeur STL binaire.",
     "src/export/zip.js": "Encodeur ZIP maison (sans dépendance).",
@@ -47,8 +47,8 @@
     "scripts/generate-codemap.cjs": "Générateur de cette carte (copie du moteur partagé `I:\\IA Apps\\.codemap`)."
   },
   "jumpTable": [
-    { "task": "Aiguillage des 12 variantes zone × mode", "file": "src/app.js", "token": "const variant = VARIANTS[" },
-    { "task": "Géométrie d’une variante précise (12 variantes)", "file": "src/geometry/variants.js", "token": "export const VARIANTS = {" },
+    { "task": "Aiguillage des 10 variantes zone × mode", "file": "src/app.js", "token": "const variant = VARIANTS[" },
+    { "task": "Géométrie d’une variante précise (10 variantes)", "file": "src/geometry/variants.js", "token": "export const VARIANTS = {" },
     { "task": "Moteur géométrique : tube sculpté (corps principal)", "file": "src/geometry/tube.js", "token": "export function createSculptedTube(" },
     { "task": "Moteur géométrique : révolution / plateau de base", "file": "src/geometry/shells.js", "token": "export function createSculptedRevolutionGeometry(" },
     { "task": "Moteur géométrique : base vissée rigide", "file": "src/geometry/shells.js", "token": "export function createSculptedBasePlate(" },
@@ -114,8 +114,6 @@
       "lumbarPartner",
       "footSelf",
       "footPartner",
-      "forearmSelf",
-      "forearmPartner",
       "legsSelf",
       "legsPartner",
       "VARIANTS"
@@ -191,8 +189,6 @@
       "lumbarPartner": "Rouleau lombaire à manche (2 moitiés, goupilles).",
       "footSelf": "Double rouleau plantaire (noyau + manchon TPU taraudé).",
       "footPartner": "Rouleau plantaire à poignée (2 moitiés ou outil à manche).",
-      "forearmSelf": "Rouleau d’avant-bras (moitiés transversales).",
-      "forearmPartner": "Selle de massage avant-bras (manche + collerettes).",
       "legsSelf": "Rouleau de jambe (manche + têtes arrondies).",
       "legsPartner": "Outil à double tête arrondie pour un proche."
     },

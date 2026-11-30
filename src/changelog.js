@@ -4,6 +4,30 @@ export const APP_VERSION = pkg.version;
 
 export const CHANGELOG = [
   {
+    version: '3.8.0',
+    date: '30 novembre 2026',
+    title: 'Cinq zones : avant-bras retiré, cadre à fond plat',
+    sections: [
+      {
+        heading: 'Retiré',
+        items: [
+          'Zone **Avant-bras & Poignets** retirée (auto-massage peu utile, option 3) : **5 zones × 2 modes, 10 variantes**. La présentation, le catalogue et les tests suivent.',
+        ],
+      },
+      {
+        heading: 'Changé',
+        items: [
+          'Jambes : libellés **« Monobloc »** et **« TPU »** (sans « rigide » ni « souple »).',
+          'Cadre à **fond plat** (D-section) : bras, traverse et paliers posés à plat ; le remplissage de surplomb du slicer disparaît. Le pied de poignée reste un cône à 42°.',
+        ],
+      },
+      {
+        heading: 'Vérifications',
+        items: ['**96 tests** ; `release-check --web --i18n --strict` et fumée Electron.'],
+      },
+    ],
+  },
+  {
     version: '3.7.1',
     date: '30 novembre 2026',
     title: 'Jambes : Monobloc en premier, poignée auto-portante',

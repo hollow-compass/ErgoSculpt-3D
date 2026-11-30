@@ -7,6 +7,25 @@ antérieures à la version 1.8.1 n'ont pas de notes séparées : voir le
 Ce fichier est mis à jour à chaque version : la nouvelle section est ajoutée en tête,
 juste après ce préambule.
 
+## v3.8.0 — 30 novembre 2026
+
+**Distribution :** application Windows portable x64 + bundle web statique.
+
+Le catalogue passe à **5 zones** et le cadre jambes s'imprime à plat.
+
+### Ce qui a été retiré
+
+- **Zone Avant-bras & Poignets** : l'auto-massage en C était peu utile ; la zone entière est retirée (option 3). Il reste 5 zones × 2 modes, 10 variantes.
+
+### Ce qui a changé
+
+- **Jambes** : libellés « Monobloc » et « TPU ».
+- **Cadre à fond plat** (D-section) : bras, traverse et paliers posés à plat ; le remplissage de surplomb du slicer disparaît. Le pied de poignée reste un cône à 42°.
+
+### Comment c'est vérifié
+
+- **96 tests** au vert ; `release-check --web --i18n --strict` et fumée Electron.
+
 ## v3.7.1 — 30 novembre 2026
 
 **Distribution :** application Windows portable x64 + bundle web statique.
