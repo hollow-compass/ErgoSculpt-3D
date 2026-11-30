@@ -4,6 +4,30 @@ export const APP_VERSION = pkg.version;
 
 export const CHANGELOG = [
   {
+    version: '3.5.9',
+    date: '30 novembre 2026',
+    title: 'Repli d\'aperçu honnête et contrôle de fumée du bundle',
+    sections: [
+      {
+        heading: 'Corrigé',
+        items: [
+          'Le repli de l\'aperçu ne présente plus toute erreur comme un refus WebGL : une erreur de l\'application affiche « L\'aperçu n\'a pas pu démarrer ; les détails sont dans la console » au lieu d\'un message WebGL faux. C\'est ce message qui avait rendu la régression de la 3.5.7 difficile à identifier.',
+          'Le panneau « Aperçu 3D indisponible » emploie un texte neutre ; la cause précise reste dans le message affiché. Traductions FR/EN/ES/DE à jour.',
+        ],
+      },
+      {
+        heading: 'Outillage',
+        items: [
+          'Nouveau contrôle de fumée (`scripts/smoke-bundle.cjs`) : le bundle est chargé dans Electron et échoue si l\'aperçu ne s\'affiche pas alors que WebGL est disponible, ou si une exception JavaScript survient. Intégré à `release-check`.',
+        ],
+      },
+      {
+        heading: 'Tests',
+        items: ['**104** tests au vert ; contrôle de fumée validé par un échec provoqué.'],
+      },
+    ],
+  },
+  {
     version: '3.5.8',
     date: '30 novembre 2026',
     title: 'Aperçu 3D réparé (régression de la 3.5.7)',

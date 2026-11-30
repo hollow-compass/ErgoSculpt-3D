@@ -1009,6 +1009,26 @@ import { buildSeparatedZipArchive } from './export/zip-pipeline.js';
       }
     }
 
+    /**
+     * three lève « Error creating WebGL context. » quand le contexte est refusé. Toute
+     * autre exception survenue dans `initThree()` est un défaut de l'application et ne
+     * doit pas prendre le message du repli WebGL : c'est ce qui a masqué la régression
+     * 3.5.7 (`ReferenceError` sur `plateFitTimer`).
+     */
+    function isWebGLContextError(error) {
+      const message = String((error && (error.message || error.name)) || error || '');
+      return /webgl|graphics context/i.test(message);
+    }
+
+    /**
+     * Expose l'échec pour le contrôle de fumée (`scripts/smoke-bundle.cjs`), qui charge
+     * le bundle dans Electron et refuse un aperçu absent pour une autre raison que WebGL.
+     */
+    function reportPreviewFailure(error) {
+      if (typeof window === 'undefined') return;
+      window.__ergosculptPreviewError = String((error && (error.stack || error.message)) || error || '');
+    }
+
     function updateCameraPosition() {
       const sinPhi = Math.sin(spherical.phi);
       camera.position.x = cameraTarget.x + spherical.radius * sinPhi * Math.sin(spherical.theta);
@@ -3088,20 +3108,30 @@ import { buildSeparatedZipArchive } from './export/zip-pipeline.js';
         settingsLoaded = true;
         // Première passe de traduction sur le DOM statique (sans effet en français).
         translateTree(document.body);
-        // three est une dépendance statique (bundlée) : seul un échec d'initialisation
-        // WebGL (contexte refusé, pilote absent) justifie le repli. Le modèle est
-        // construit sans renderer, donc réglable et exportable.
+        // three est une dépendance statique (bundlée) : seul un refus de contexte WebGL
+        // justifie le repli. Le modèle est construit sans renderer, donc réglable et
+        // exportable. Toute autre exception est un défaut de l'application : elle ne doit
+        // pas être déguisée en « WebGL refusé » (régression 3.5.7, un ReferenceError est
+        // resté invisible pendant une release).
         try {
           initThree();
         } catch (error) {
           console.error(error);
+          const webglRefused = isWebGLContextError(error);
           showViewportFallback();
           ensureModelGraph();
           rebuild3DModel();
           showToast(
             t('Aperçu 3D indisponible'),
-            t('Le contexte graphique WebGL n’a pas pu être créé sur cet appareil. Le modèle se règle et s’exporte normalement ; seul l’aperçu est masqué.')
+            webglRefused
+              ? t('Le contexte graphique WebGL n’a pas pu être créé sur cet appareil. Le modèle se règle et s’exporte normalement ; seul l’aperçu est masqué.')
+              : t('L’aperçu n’a pas pu démarrer ; les détails sont dans la console. Le modèle se règle et s’exporte normalement.')
           );
+          if (!webglRefused) {
+            // Rien à masquer : le défaut doit rester visible pour l'équipe, pas seulement
+            // dans une console que personne n'ouvre sur un exécutable portable.
+            reportPreviewFailure(error);
+          }
         }
       });
     }

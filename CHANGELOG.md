@@ -4,6 +4,21 @@ Toutes les évolutions notables d'**ErgoSculpt 3D** sont documentées dans ce fi
 
 ---
 
+## [3.5.9] — 2026-11-30 — Repli d'aperçu honnête et contrôle de fumée du bundle
+
+### Corrigé
+- Le repli de l'aperçu **ne présente plus toute exception comme un refus WebGL** : `initThree()` est classé (`isWebGLContextError`), et une erreur applicative affiche « L'aperçu n'a pas pu démarrer ; les détails sont dans la console » au lieu du message WebGL, qui était faux. C'est ce message trompeur qui a masqué la régression 3.5.7.
+- Le panneau `#viewport-fallback` porte un **texte neutre** (l'aperçu n'a pas pu démarrer sur cet appareil) ; la cause précise reste dans le toast. Traductions FR/EN/ES/DE complétées.
+- L'échec applicatif est exposé dans `window.__ergosculptPreviewError` pour le contrôle de fumée.
+
+### Outillage
+- Nouveau `scripts/smoke-bundle.cjs` : charge `dist/app/index.html` dans Electron (fenêtre invisible) et échoue sur toute `ReferenceError`/`TypeError`, sur un repli affiché alors que WebGL est disponible, ou sur un échec applicatif signalé. Sans WebGL sur la machine, il sort en SKIP (pas en échec).
+- `release-check` exécute ce contrôle (section « Fumée du bundle ») après les tests ; `--no-smoke` le saute, et l'absence du binaire Electron donne un avertissement. `node --test` ne couvrait pas le démarrage de l'interface : la 3.5.7 passait 104/104 en cassant l'aperçu.
+
+### Vérifications
+- Contrôle négatif : un `ReferenceError` injecté dans `rebuild3DModel()` fait sortir le fumeur en **FAIL (code 1)** avec le message ; code retiré, le même build ressort **OK**.
+- `node --test` **104/104** ; `release-check --release --web --i18n` (15 contrôles hors release) ; `audit-final`.
+
 ## [3.5.8] — 2026-11-30 — Aperçu 3D réparé (régression de la 3.5.7)
 
 ### Corrigé

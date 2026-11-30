@@ -1,6 +1,6 @@
 # État de session et reprise — ErgoSculpt 3D
 
-**Dernière mise à jour :** 30 novembre 2026 — **version 3.5.8**, tag annoté `v3.5.8`,
+**Dernière mise à jour :** 30 novembre 2026 — **version 3.5.9**, tag annoté `v3.5.9`,
 arbre propre.
 
 Ce fichier est le point de reprise : il résume l'état livré, les décisions prises et ce
@@ -14,19 +14,33 @@ incidents et le retour arrière, [`runbook.md`](./runbook.md).
 
 | Élément | Valeur |
 | --- | --- |
-| Version | **3.5.8** (lockstep : package.json, lock, changelog.js, CHANGELOG, app/index.html, README, notes) |
-| Exe | `release/ErgoSculpt-3D-v3.5.8-Portable.exe` — 109,9 Mo |
-| SHA-256 | `382289441b12dbb88d4612933e6f8ad08d8e84cebc5d46b2d5d84d12db70fe64` |
-| Tag | `v3.5.8` (annoté) — 28 tags, `v2.6.0` → `v3.5.8` |
+| Version | **3.5.9** (lockstep : package.json, lock, changelog.js, CHANGELOG, app/index.html, README, notes) |
+| Exe | `release/ErgoSculpt-3D-v3.5.9-Portable.exe` — 109,9 Mo |
+| SHA-256 | `24d564879acf9d5c7403403a3e42954e608c7cd79854bc904ff9f5a8db975e48` |
+| Tag | `v3.5.9` (annoté) — 29 tags, `v2.6.0` → `v3.5.9` |
 | Tests | `node --test` — **104/104** |
-| Contrôles | `release-check --release --web --i18n --strict` — **28/28** (27 hors tests) |
-| Audit | `docs/audit-final-3.5.8.md` — **0 erreur / 0 avertissement** |
+| Contrôles | `release-check --release --web --i18n --strict` — **28/28** (27 hors tests) + **fumée du bundle** |
+| Audit | `docs/audit-final-3.5.9.md` — **0 erreur / 0 avertissement** |
 | Bundle web | `dist/` 1,19 Mo, 16 fichiers : `/` présentation (20 Ko CSS), `/app/` application ; CSP stricte validée |
 | Dépôt | local, branche `main`, **aucun remote**, arbre propre |
 
 ---
 
 ## 2. Ce qui a été fait récemment
+
+### v3.5.9 — Repli d'aperçu honnête et contrôle de fumée du bundle
+- **Repli classé** : `isWebGLContextError()` distingue le refus de contexte WebGL d'une
+  erreur applicative ; une erreur applicative affiche « L'aperçu n'a pas pu démarrer ; les
+  détails sont dans la console » et le panneau `#viewport-fallback` porte un texte neutre
+  (la cause précise reste dans le toast). C'est ce message trompeur qui avait masqué la
+  régression 3.5.7.
+- **`window.__ergosculptPreviewError`** expose l'échec applicatif au contrôle de fumée.
+- **`scripts/smoke-bundle.cjs`** charge `dist/app/index.html` dans Electron et échoue sur
+  toute `ReferenceError`/`TypeError`, sur un repli affiché alors que WebGL est disponible,
+  ou sur un échec applicatif signalé ; SKIP (jamais échec) sans WebGL sur la machine.
+  Intégré à `release-check` (« Fumée du bundle », `--no-smoke` pour le sauter).
+- **Contrôle négatif** : `ReferenceError` injecté dans `rebuild3DModel()` → FAIL code 1 ;
+  retiré → OK. `node --test` ne lançait pas l'interface : la 3.5.7 passait 104/104.
 
 ### v3.5.8 — Aperçu 3D réparé (régression de la 3.5.7)
 - **Cause** : la 3.5.7 a déclaré `plateFitTimer` dans `src/export/units.js` alors que
@@ -275,8 +289,11 @@ node scripts/audit-final.cjs
 ### Pièges connus
 - Le `catch` autour de `initThree()` ne distingue pas WebGL d'une autre erreur : toute
   exception survenue dans la construction de l'aperçu s'affiche comme « WebGL refusé »
-  (régression 3.5.7, `ReferenceError` sur un identifiant déplacé). Lire la console avant
-  de croire le message.
+  (régression 3.5.7, `ReferenceError` sur un identifiant déplacé). Depuis 3.5.9 le repli
+  est classé par `isWebGLContextError()` et le contrôle de fumée refuse ce cas ; en cas de
+  doute, lire la console avant de croire le message.
+- `release-check` lance Electron pour la « Fumée du bundle » : sur une machine sans WebGL
+  c'est un avertissement (SKIP), pas un échec ; `--no-smoke` le saute.
 - Le hook `pre-commit` refuse un `codemap.md` périmé : régénérer, jamais `--no-verify`.
 - Empreintes de `tests/variant-smoke.test.js` : sensibles à la version majeure de Node (V8
   `Math.sin`/`Math.cos`, hachage des float32 bruts). Recalées sous **Node 26.13.1** ; en cas

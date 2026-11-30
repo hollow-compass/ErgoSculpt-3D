@@ -407,4 +407,6 @@ export default {
   "Texte juridique": "Lizenztext",
   "Aperçu 3D indisponible": "3D-Vorschau nicht verfügbar",
   "Le contexte graphique WebGL n’a pas pu être créé sur cet appareil. Le modèle se règle et s’exporte normalement ; seul l’aperçu est masqué.": "Der WebGL-Grafikkontext konnte auf diesem Gerät nicht erstellt werden. Das Modell lässt sich weiterhin einstellen und exportieren; nur die Vorschau ist ausgeblendet.",
+  "L’aperçu n’a pas pu démarrer sur cet appareil. Le modèle se règle et s’exporte normalement ; seul l’aperçu est masqué.": "Die Vorschau konnte auf diesem Gerät nicht gestartet werden. Das Modell lässt sich weiterhin einstellen und exportieren; nur die Vorschau ist ausgeblendet.",
+  "L’aperçu n’a pas pu démarrer ; les détails sont dans la console. Le modèle se règle et s’exporte normalement.": "Die Vorschau konnte nicht gestartet werden; Einzelheiten stehen in der Konsole. Das Modell lässt sich weiterhin einstellen und exportieren.",
 };

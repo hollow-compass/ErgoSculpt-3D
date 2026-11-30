@@ -7,6 +7,28 @@ antérieures à la version 1.8.1 n'ont pas de notes séparées : voir le
 Ce fichier est mis à jour à chaque version : la nouvelle section est ajoutée en tête,
 juste après ce préambule.
 
+## v3.5.9 — 30 novembre 2026
+
+**Distribution :** application Windows portable x64 + bundle web statique.
+
+Suite directe de la 3.5.8 : le correctif de l'aperçu reste identique, et l'application ne prétend plus que « WebGL est en cause » quand ce n'est pas vrai.
+
+### Ce qui a été corrigé
+
+- **Message de repli honnête.** Quand l'aperçu ne démarre pas, l'application distinguait mal un refus de contexte WebGL d'une erreur de son propre code : les deux affichaient « le contexte graphique WebGL n'a pas pu être créé ». C'est ce message qui a rendu la régression de la 3.5.7 difficile à trouver. Désormais, une erreur applicative affiche « L'aperçu n'a pas pu démarrer ; les détails sont dans la console », et le panneau de repli porte un texte neutre. Aucun réglage, aucune cote, aucun export ne change.
+- **Cause précise visible dans le message** pour le cas WebGL, conservée.
+
+### Ce qui a été ajouté (outillage)
+
+- **Contrôle de fumée du bundle** : le build de production est chargé dans Electron, fenêtre invisible, et le contrôle échoue si l'aperçu est masqué alors que WebGL est disponible, ou si une exception JavaScript survient au démarrage. Il tourne dans `release-check` et sort en « ignoré » sur une machine sans WebGL, jamais en échec. Motif : `node --test` ne lance pas l'interface, d'où une 3.5.7 verte en tests et cassée à l'écran.
+- Le contrôle a été **validé par un échec provoqué** : une référence volontairement inexistante dans le code de reconstruction fait sortir le contrôle en échec (code 1) avec l'erreur ; retirée, il repasse au vert.
+
+### Comment c'est vérifié
+
+- **104 tests** au vert, `release-check --release --web --i18n` et `audit-final` sans erreur, contrôle de fumée vert sur le build livré.
+
+---
+
 ## v3.5.8 — 30 novembre 2026
 
 **Distribution :** application Windows portable x64 + bundle web statique.

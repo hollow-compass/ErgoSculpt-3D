@@ -1,6 +1,6 @@
 # Roadmap Produit & Cadre Réglementaire — ErgoSculpt 3D
 
-Ce document suit les évolutions d'**ErgoSculpt 3D** jusqu'à la version **v3.5.8**, dans le respect du positionnement bien-être et des précautions de fabrication.
+Ce document suit les évolutions d'**ErgoSculpt 3D** jusqu'à la version **v3.5.9**, dans le respect du positionnement bien-être et des précautions de fabrication.
 
 > File d'attente opérationnelle, priorités et conditions de démarrage :
 > [`docs/backlog.md`](./backlog.md).
@@ -315,7 +315,7 @@ fragment (titre et phrase), ce qui conserve gras, couleurs et `<code>`.
 
 ---
 
-## 10. Matière, dépendances et publication web (v3.2.0 → v3.5.8) ✅
+## 10. Matière, dépendances et publication web (v3.2.0 → v3.5.9) ✅
 
 > Détail par version : [`CHANGELOG.md`](../CHANGELOG.md) et [`RELEASE_NOTES.md`](../RELEASE_NOTES.md).
 > Points ouverts correspondants : [`backlog.md`](./backlog.md) (B3, B10, B27, B29).
@@ -390,7 +390,12 @@ fragment (titre et phrase), ce qui conserve gras, couleurs et `<code>`.
 - [x] `renderer.shadowMap.type` aligné sur three r187 : `PCFShadowMap` (`PCFSoftShadowMap` retiré, avertissement console supprimé).
 - [x] Vérifié sur le build de production chargé dans Electron : repli masqué, canvas présent, cotes calculées, aucune erreur console. Aucun maillage ni export modifié.
 
-### 10.14 Reste ouvert
+### 10.14 Repli d'aperçu honnête et contrôle de fumée (v3.5.9)
+- [x] Repli classé : `isWebGLContextError()` sépare le refus WebGL d'une erreur applicative ; panneau de repli neutre, cause précise dans le toast, traductions FR/EN/ES/DE.
+- [x] `scripts/smoke-bundle.cjs` : le build est chargé dans Electron, échec sur exception ou sur aperçu absent alors que WebGL est disponible, SKIP sans WebGL. Branché dans `release-check` (`--no-smoke`).
+- [x] Contrôle négatif : `ReferenceError` injecté → FAIL code 1 ; retiré → OK.
+
+### 10.15 Reste ouvert
 - [ ] Recette LAN réelle sur TrueNAS (B3) ; domaine, TLS, mentions légales et RGPD (B6–B9).
 - [ ] Hébergement de l'exécutable (B29), puis build Linux.
 - [ ] Firefox bureau et Safari (B10).

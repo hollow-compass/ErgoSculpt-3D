@@ -8,6 +8,7 @@
  *   node scripts/release-check.cjs --release       # + contrôle du dossier release/ (exe, documentation)
  *   node scripts/release-check.cjs --deps          # + veille dépendances (npm outdated + npm audit)
  *   node scripts/release-check.cjs --no-tests      # saute la suite node --test (2e passage)
+ *   node scripts/release-check.cjs --no-smoke      # saute le contrôle de fumée du bundle (Electron)
  *   node scripts/release-check.cjs --fix           # supprime les fichiers temporaires détectés
  *
  * Code de sortie : 0 = tout est cohérent, 1 = au moins une vérification a échoué.
@@ -22,6 +23,7 @@ const wantRelease = argv.has('--release');
 const wantWeb = argv.has('--web');
 const wantI18n = argv.has('--i18n');
 const skipTests = argv.has('--no-tests');
+const skipSmoke = argv.has('--no-smoke');
 const fixTemp = argv.has('--fix');
 const wantDeps = argv.has('--deps');
 
@@ -700,6 +702,40 @@ if (!skipTests) {
   const failed = (out.match(/^(?:#|\u2139)\s*fail (\d+)/m) || [])[1];
   if (res.status === 0 && failed === '0') pass(`Tests node --test (${passed}/${Number(passed) + Number(failed)})`);
   else fail('Tests node --test', `${failed || '?'} échec(s) — relancer : node --test`);
+}
+
+// --- 8. Fumée du bundle (Electron) ------------------------------------------
+// `node --test` couvre la géométrie, pas le démarrage de l'interface : la régression
+// 3.5.7 passait les 104 tests et cassait l'aperçu. Le bundle est donc chargé pour de
+// vrai dans Electron (`scripts/smoke-bundle.cjs`). Un poste sans WebGL est un SKIP, pas
+// un échec ; un poste sans binaire Electron est un avertissement.
+if (!skipSmoke) {
+  if (!exists('dist/app/index.html')) {
+    warn('Fumée du bundle', 'dist/app/index.html absent — lancer vite build');
+  } else {
+    const binaryProbe = spawnSync(process.execPath, [rel('scripts/smoke-bundle.cjs'), '--print-binary'], {
+      cwd: root, encoding: 'utf8', timeout: 60000,
+    });
+    const binary = (binaryProbe.stdout || '').trim().split(/\r?\n/).pop();
+    if (binaryProbe.status !== 0 || !binary || !fs.existsSync(binary)) {
+      warn('Fumée du bundle', 'binaire Electron absent — contrôle ignoré');
+    } else {
+      const smoke = spawnSync(binary, [rel('scripts/smoke-bundle.cjs')], {
+        cwd: root, encoding: 'utf8', timeout: 120000, windowsHide: true,
+      });
+      const out = `${smoke.stdout || ''}\n${smoke.stderr || ''}`;
+      const line = out.match(/^SMOKE (OK|SKIP|FAIL) (.*)$/m) || [];
+      let payload = {};
+      try {
+        payload = JSON.parse(line[2] || '{}');
+      } catch (_) {
+        payload = {};
+      }
+      if (line[1] === 'OK') pass('Fumée du bundle', `aperçu rendu — ${payload.dims || 'cotes calculées'}`);
+      else if (line[1] === 'SKIP') warn('Fumée du bundle', payload.reason || 'contrôle ignoré (WebGL indisponible)');
+      else fail('Fumée du bundle', `${payload.reason || 'échec sans diagnostic'} — lancer : <electron> scripts/smoke-bundle.cjs`);
+    }
+  }
 }
 
 // --- Rapport ----------------------------------------------------------------

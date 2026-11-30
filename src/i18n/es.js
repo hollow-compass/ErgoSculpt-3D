@@ -407,4 +407,6 @@ export default {
   "Texte juridique": "Texto legal",
   "Aperçu 3D indisponible": "Vista previa 3D no disponible",
   "Le contexte graphique WebGL n’a pas pu être créé sur cet appareil. Le modèle se règle et s’exporte normalement ; seul l’aperçu est masqué.": "No se ha podido crear el contexto gráfico WebGL en este dispositivo. El modelo se ajusta y se exporta con normalidad; solo se oculta la vista previa.",
+  "L’aperçu n’a pas pu démarrer sur cet appareil. Le modèle se règle et s’exporte normalement ; seul l’aperçu est masqué.": "La vista previa no se ha podido iniciar en este dispositivo. El modelo se ajusta y se exporta con normalidad; solo se oculta la vista previa.",
+  "L’aperçu n’a pas pu démarrer ; les détails sont dans la console. Le modèle se règle et s’exporte normalement.": "La vista previa no se ha podido iniciar; los detalles están en la consola. El modelo se ajusta y se exporta con normalidad.",
 };
