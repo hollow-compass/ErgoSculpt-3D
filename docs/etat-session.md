@@ -1,6 +1,6 @@
 # État de session et reprise — ErgoSculpt 3D
 
-**Dernière mise à jour :** 1er décembre 2026 — **version 3.9.3**, tag annoté `v3.9.3`,
+**Dernière mise à jour :** 1er décembre 2026 — **version 3.9.4**, tag annoté `v3.9.4`,
 arbre propre.
 
 Ce fichier est le point de reprise : il résume l'état livré, les décisions prises et ce
@@ -14,20 +14,32 @@ incidents et le retour arrière, [`runbook.md`](./runbook.md).
 
 | Élément | Valeur |
 | --- | --- |
-| Version | **3.9.3** (lockstep : package.json, lock, changelog.js, CHANGELOG, app/index.html, README, notes) |
+| Version | **3.9.4** (lockstep : package.json, lock, changelog.js, CHANGELOG, app/index.html, README, notes) |
 | Licence du code | **MIT** (`LICENSE`, titulaire « Hollow Compass ») — bascule postérieure à la 3.5.9, pas encore reprise dans les notes de version |
-| Exe | `release/ErgoSculpt-3D-v3.9.3-Portable.exe` — 109,9 Mo |
-| SHA-256 | `cd6c43aaca9b81b96848bf99b4f2cc3a768597eae842c92453380f1fb02f017a` |
-| Tag | `v3.9.3` (annoté) — 42 tags, `v2.6.0` → `v3.9.3` |
+| Exe | `release/ErgoSculpt-3D-v3.9.4-Portable.exe` — 109,9 Mo |
+| SHA-256 | `200d8a9142f2bd44fbc61e8978ced5e178c3e6f68068ad00eb33c30ff4d03ef3` |
+| Tag | `v3.9.4` (annoté) — 43 tags, `v2.6.0` → `v3.9.4` |
 | Tests | `node --test` — **97/97** |
 | Contrôles | `release-check --release --web --i18n --strict` — **28/28** |
-| Audit | `docs/audit-final-3.9.3.md` — 12/12 |
-| Bundle web | `dist/` 1,21 Mo, 17 fichiers : `/` présentation, `/app/` application ; CSP stricte validée |
+| Audit | `docs/audit-final-3.9.4.md` — 12/12 |
+| Bundle web | `dist/` 1,24 Mo, 17 fichiers : `/` présentation, `/app/` application ; CSP stricte validée |
 | Dépôt | local, **aucun remote**, branche `main`, arbre propre |
 
 ---
 
 ## 2. Ce qui a été fait récemment
+
+### v3.9.4 — Mentions lisibles et colonnes rééquilibrées
+- **Mentions & sécurité à 15 px / 1,5** (contre 10,5 px / 1,14) : les trois engagements se lisent
+  d’un trait avant l’export.
+- **Échelle de lecture unique** — marque 24, section 18, libellé 15/600, courant 15/1,5,
+  secondaire 14, légende 12, valeurs techniques 13 monospace. Plus rien sous 12 px, modales
+  comprises.
+- **Colonnes dès 1600 px** : 360 / centre flexible / 480, gouttière 16 px ; répartition
+  intermédiaire conservée entre 1250 et 1600 px, empilement inchangé en dessous.
+- **Vérifications** : 97 tests ; `release-check --release --web --i18n --strict` **28/28** ;
+  mesures à 1920×1080 (colonnes 360 / 981 / 480, aucun défilement de page, exports visibles,
+  aperçu 714 px, zéro texte < 12 px) et à 1440, 1366, 1024, 768.
 
 ### v3.9.3 — Échelle d’interface et précautions en flux
 - **Échelle unique** : texte, espacements, icônes et contrôles suivent la largeur (1× à 1440,
