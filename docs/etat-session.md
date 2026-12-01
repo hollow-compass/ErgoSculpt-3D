@@ -1,7 +1,7 @@
 # État de session et reprise — ErgoSculpt 3D
 
-**Dernière mise à jour :** 1er décembre 2026 — **version 3.13.0** : documentation en
-lockstep, exe à reconstruire et tag `v3.13.0` à poser après le commit de release.
+**Dernière mise à jour :** 1er décembre 2026 — **version 3.14.0** : documentation en
+lockstep, exe à reconstruire et tag `v3.14.0` à poser après le commit de release.
 
 Ce fichier est le point de reprise : il résume l'état livré, les décisions prises et ce
 qui reste ouvert. Pour le détail historique, voir [`roadmap.md`](./roadmap.md) ; pour la
@@ -14,21 +14,37 @@ incidents et le retour arrière, [`runbook.md`](./runbook.md).
 
 | Élément | Valeur |
 | --- | --- |
-| Version | **3.13.0** (lockstep : package.json, lock, changelog.js, CHANGELOG, app/index.html, README, notes) |
+| Version | **3.14.0** (lockstep : package.json, lock, changelog.js, CHANGELOG, app/index.html, README, notes) |
 | Licence du code | **MIT** (`LICENSE`, titulaire « Hollow Compass ») — consignée dans les notes en 3.10.1 |
 | Licence des modèles | **CC BY 4.0** (`LICENSE-MODELS.md`, 4 langues) — attribution obligatoire, usage commercial autorisé |
-| Exe | `release/ErgoSculpt-3D-v3.13.0-Portable.exe` — **à reconstruire** (dernier livré : 3.10.1, 109,9 Mo) |
+| Exe | `release/ErgoSculpt-3D-v3.14.0-Portable.exe` — **à reconstruire** (dernier livré : 3.10.1, 109,9 Mo) |
 | SHA-256 | à recalculer après packaging (celui de la 3.10.1 est périmé) |
-| Tag | `v3.13.0` **à poser** après le commit de release (45 tags jusqu'à `v3.10.1`) |
-| Tests | `node --test` — **106/106** |
+| Tag | `v3.14.0` **à poser** après le commit de release (48 tags jusqu'à `v3.13.0`) |
+| Tests | `node --test` — **97/97** |
 | Contrôles | `release-check --no-tests` vert sur la documentation en lockstep ; `--release --web --i18n --strict` à repasser après packaging |
 | Audit | `docs/audit-final-3.10.1.md` — 11 conformes + 1 avertissement (arbre non propre : un fichier non suivi hors dépôt) |
 | Bundle web | `dist/` 1,24 Mo, 17 fichiers : `/` présentation, `/app/` application ; CSP stricte validée |
-| Dépôt | local, **aucun remote**, branche `main` — modifications de la 3.13.0 **non commitées** (commit et tag à poser) |
+| Dépôt | local, **aucun remote**, branche `main` — modifications de la 3.14.0 **non commitées** (commit et tag à poser) |
 
 ---
 
 ## 2. Ce qui a été fait récemment
+
+### v3.14.0 — Moules et transport retirés
+- **Décision** : les moules de rangement et le transport sont **abandonnés**. Le moule ne
+  pouvait être ni refermé ni porté — la rainure de liaison, parallèle au plan de joint, ne
+  retenait que le glissement latéral. Refermer aurait demandé une rainure verticale, une clé
+  et un arceau-poignée dimensionné à chaque variante ; l'utilisateur a tranché.
+- **Retiré** : `src/geometry/molds.js` et `tests/molds.test.js`, le bouton d'export
+  « Moule de rangement .STL » (`#btn-export-mold`) et la chaîne de l'archive ZIP du moule,
+  le bouton « Moule » de la barre d'affichage (`#btn-mold-preview`, action
+  `toggleMoldPreview`), son groupe `mold-preview` et sa mise en cache par variante, les
+  17 entrées i18n du moule dans `en.js` / `es.js` / `de.js`, et les cinq maquettes
+  `docs/mockup-etui-*` (non suivies).
+- **Inchangé** : exports d'outils (`.STL`, `.ZIP`, `.3MF`), géométrie des 10 variantes,
+  verrou nuque, licence ; le viewport et le cadrage reviennent au seul groupe d'outils.
+- **Vérifications** : **97 tests** (les 9 tests du moule ont disparu avec leur fichier),
+  `release-check` vert, `src/app.js` s'importe sans erreur ; documentation en lockstep.
 
 ### v3.13.0 — Aperçu du moule dans la vue 3D
 - **Bouton « Moule »** dans la barre d'affichage du viewport (`app/index.html`, action
@@ -429,7 +445,7 @@ incidents et le retour arrière, [`runbook.md`](./runbook.md).
 | Hébergement | Test local **HTTP** TrueNAS, pas d'exposition Internet tant que TLS/domaine/RGPD ne sont pas faits. |
 | Structure du site | **`/` = présentation**, **`/app/` = application** ; l'exe ouvre directement l'application. |
 | Bundle | CSP stricte, zéro `on*=`, zéro requête réseau hors licence/don (liens statiques). |
-| Moule de rangement | **Livré en 3.12.0** : deux moitiés calculées (cavité du dessous / du dessus), coupe à mi-hauteur, archive séparée. **Liaison livrée** : rainure en queue d'aronde sur les deux joues longues de chaque moitié (2,4 mm de profondeur, 4 mm de haut, 0,6 mm de rentrée, à 3 mm du dos plat, ouverte aux deux bouts) et **clé séparée** de 60 mm (1,1 g, section en os de chien), une par jonction. Les moules de bord gardent leurs joues nues. |
+| Moule de rangement | **Retiré en 3.14.0** : le moule ne pouvait être ni refermé ni porté — la rainure de liaison, parallèle au plan de joint, n'empêchait que le glissement latéral, et le refermer aurait demandé une rainure verticale, une clé et un arceau-poignée par variante. |
 
 ---
 
@@ -441,7 +457,6 @@ incidents et le retour arrière, [`runbook.md`](./runbook.md).
 - **Recette manuelle** : [`recette-manuelle-3.5.4.md`](./recette-manuelle-3.5.4.md) — navigateur vérifié le 29/11 (12 variantes, verrou nuque, pose plateau 220 mm, exports vissés) ; restent le repli WebGL en navigateur de bureau, l'impression, le slicer, le LAN et Lighthouse hébergé.
 - **Recette LAN TrueNAS** : déployer, vérifier console, exports, licence, langues, en-têtes.
 - **URL PayPal** → `DONATION_URL` dans `src/app.js` active le bouton de don.
-- **Recette moule 3.12.0** : imprimer une paire (moitié basse + moitié haute) et la clé, vérifier que la paire se referme autour de l'outil, sans contact ni jour, et que la clé glisse dans les rainures de deux moules voisins.
 
 ### P1 — publication
 - Domaine + TLS + HSTS + 301 ; `security.txt` ; mentions légales ; RGPD/analytics.

@@ -1,6 +1,6 @@
 # Roadmap Produit & Cadre Réglementaire — ErgoSculpt 3D
 
-Ce document suit les évolutions d'**ErgoSculpt 3D** jusqu'à la version **v3.10.1**, dans le respect du positionnement bien-être et des précautions de fabrication.
+Ce document suit les évolutions d'**ErgoSculpt 3D** jusqu'à la version **v3.14.0**, dans le respect du positionnement bien-être et des précautions de fabrication.
 
 > File d'attente opérationnelle, priorités et conditions de démarrage :
 > [`docs/backlog.md`](./backlog.md).
@@ -479,3 +479,13 @@ fragment (titre et phrase), ce qui conserve gras, couleurs et `<code>`.
 - [ ] Hébergement de l'exécutable (B29), puis build Linux.
 - [ ] Firefox bureau et Safari (B10).
 - [x] Lighthouse performance mesuré le 29/11 (Lighthouse 12.8, Edge headless, mobile simulé) : présentation **99**, application **64** (LCP 3,7 s, CLS 0,33) — à revérifier après mise en ligne.
+
+---
+
+## 11. Moules de rangement : abandon et retrait (v3.14.0)
+
+- [x] Ligne « moule de rangement » ouverte en v3.11.0 (deux moitiés calculées, archive séparée), complétée en v3.12.0 (rainure en queue d'aronde, clé de liaison) puis en v3.13.0 (aperçu dans la vue 3D) — **abandonnée en v3.14.0**.
+- [x] Motif : le moule ne pouvait être ni refermé ni porté. La rainure de liaison, parallèle au plan de joint, ne retenait que le glissement latéral ; refermer aurait demandé une rainure verticale, une clé et un arceau-poignée dimensionné à chaque variante.
+- [x] Retrait complet : module `src/geometry/molds.js` et ses tests, bouton d'export « Moule de rangement .STL » et archive ZIP dédiée, bouton « Moule » de la barre d'affichage (`toggleMoldPreview`, groupe `mold-preview`, cache par variante), 17 entrées de traduction, maquettes `docs/mockup-etui-*`.
+- [x] Le transport est abandonné avec le moule : aucune poche ni étui n'est livré.
+- [x] Exports d'outils (`.STL`, `.ZIP`, `.3MF`) et géométrie des 10 variantes inchangés ; **97 tests**.

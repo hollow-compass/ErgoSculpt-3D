@@ -7,6 +7,16 @@ antérieures à la version 1.8.1 n'ont pas de notes séparées : voir le
 Ce fichier est mis à jour à chaque version : la nouvelle section est ajoutée en tête,
 juste après ce préambule.
 
+## v3.14.0 — 1er décembre 2026
+
+**Distribution :** application Windows portable x64 + bundle web statique.
+
+Les **moules de rangement et le transport** quittent l'application. Le moule ne pouvait être ni refermé ni porté : sa rainure de liaison court parallèlement au plan de joint et ne retenait que le glissement latéral. Refermer aurait demandé une rainure verticale, une clé et un arceau-poignée dimensionné pour chaque variante ; le surcoût de calcul, de pièces et de réglages n'était pas à la hauteur du service rendu.
+
+Disparaissent donc le module de calcul des deux moitiés, la clé de liaison, l'archive ZIP dédiée, le bouton d'export **Moule de rangement .STL**, le bouton *Moule* de la barre d'affichage, son groupe de vue séparé, sa mise en cache par variante et les dix-sept traductions du moule. Le viewport et le cadrage reviennent au seul groupe d'outils, et les exports (`.STL`, `.ZIP`, `.3MF`) restent identiques.
+
+**Comment c'est vérifié :** **97 tests**, `release-check` vert, exports d'outils inchangés.
+
 ## v3.13.0 — 1er décembre 2026
 
 **Distribution :** application Windows portable x64 + bundle web statique.

@@ -4,6 +4,16 @@ Toutes les évolutions notables d'**ErgoSculpt 3D** sont documentées dans ce fi
 
 ---
 
+## [3.14.0] — 2026-12-01 — Moules et transport retirés
+
+### Retiré
+- **Moules de rangement retirés** : le module de calcul des deux moitiés, la clé de liaison, l’archive ZIP dédiée et le bouton d’export disparaissent. Le moule ne pouvait être ni refermé ni porté — la rainure de liaison, parallèle au plan de joint, n’empêchait que le glissement latéral.
+- **Aperçu du moule retiré** : le bouton *Moule* de la barre d’affichage, son groupe séparé et sa mise en cache par variante sont supprimés. Le viewport et le cadrage reviennent au seul groupe d’outils.
+- Entrées de traduction du moule retirées des trois dictionnaires.
+
+### Vérifications
+- **97 tests**, `release-check` vert, exports d’outils inchangés.
+
 ## [3.13.0] — 2026-12-01 — Aperçu du moule dans la vue 3D
 
 ### Ajouté

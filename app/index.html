@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="description" content="Accessoires de bien-être et détente musculaire imprimables en 3D : 5 zones, 2 modes, exports .STL / .3MF prêts pour votre slicer." />
-  <title>ErgoSculpt 3D v3.13.0 - Générateur d'Accessoires de Bien-être & Massage 3D</title>
+  <title>ErgoSculpt 3D v3.14.0 - Générateur d'Accessoires de Bien-être & Massage 3D</title>
   <link rel="icon" type="image/png" href="../icon.png" />
   <script type="module" src="/src/bootstrap.js"></script>
 </head>
@@ -667,12 +667,6 @@
                   </button>
                 </div>
 
-                <button id="btn-mold-preview" type="button" data-action="toggleMoldPreview" aria-pressed="false" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white text-xs font-semibold transition-all cursor-pointer" title="Afficher la moitié basse du moule de rangement autour de l'outil">
-                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 8h16v8a2 2 0 01-2 2H6a2 2 0 01-2-2V8zm0 0l8-4 8 4M9 14h6" />
-                  </svg>
-                  <span>Moule</span>
-                </button>
 
                 <button id="btn-autorotate" type="button" data-action="toggleAutoRotate" class="p-2 rounded-lg bg-brand-50 dark:bg-brand-900/50 border border-brand-200 dark:border-brand-700 text-brand-700 dark:text-brand-300 hover:bg-brand-100 dark:hover:bg-brand-900/80 transition-colors cursor-pointer" title="Rotation automatique">
                   <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -913,17 +907,6 @@
                 </div>
               </button>
             </div>
-
-            <!-- Moule de rangement : deux moitiés calculées, téléchargement séparé -->
-            <button id="btn-export-mold" type="button" disabled data-action="handleMoldExport" class="mt-2 w-full py-2.5 px-3.5 rounded-xl bg-slate-800/60 text-slate-400 border border-slate-700/80 opacity-60 cursor-not-allowed transition-all flex items-center justify-center gap-2.5 text-left">
-              <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 7l-8-4-8 4m16 0v10l-8 4m8-14l-8 4m0 0L4 7m8 4v10" />
-              </svg>
-              <div class="min-w-0">
-                <div class="text-xs sm:text-sm font-bold leading-tight">Moule de rangement .STL</div>
-                <div class="text-[10px] opacity-80 leading-tight mt-0.5">2 moitiés + clé, ZIP séparé</div>
-              </div>
-            </button>
 
             <!-- Récapitulatif de sortie : pièces, assemblage, matières et estimation, au plus près du clic -->
             <div id="export-recap" class="hidden" aria-live="polite" aria-atomic="true">
