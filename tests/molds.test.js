@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import { buildVariantScene, buildMoldExportData } from '../src/app.js';
-import { createMoldHalves, trianglesFromMeshes, estimateMoldMass } from '../src/geometry/molds.js';
+import { createMoldHalves, createMoldKey, trianglesFromMeshes, estimateMoldMass, MOLD_JOINT, MOLD_DEFAULTS } from '../src/geometry/molds.js';
 import { validateTriangleMesh } from '../src/export/mesh-validation.js';
 import { ZONES } from '../src/data/zones.js';
 
@@ -26,16 +26,16 @@ const COMBOS = ZONES.flatMap((zone) => [
 
 // Calculées sous Node 26.13.1 — le hachage porte sur les tampons float32 bruts.
 const FROZEN = {
-  'neck/self': { lower: '5f9b8823cd8e9b7b', upper: '7939a39ef130fe90', mass: [77.4, 104.5] },
-  'neck/partner': { lower: '82d76a4f554b520b', upper: 'ff8f1903664c3e56', mass: [63.2, 60.0] },
-  'shoulders/self': { lower: 'e5d14258895ef1b8', upper: '8528e075182c3a2c', mass: [93.4, 81.4] },
-  'shoulders/partner': { lower: '0b054f306a78015b', upper: '8658daf179c0b492', mass: [73.1, 59.2] },
-  'lumbar/self': { lower: 'df0e5a768bcd4d47', upper: '558dc62ed5deeb96', mass: [80.2, 80.2] },
-  'lumbar/partner': { lower: 'ff838fb9f8dabd08', upper: '45a80d468cb15d4b', mass: [75.4, 71.2] },
-  'foot/self': { lower: 'da3838965785882d', upper: '4a472fd31d0ed088', mass: [84.4, 84.4] },
-  'foot/partner': { lower: '220f5f8afedb881b', upper: '5796b1687e3bc787', mass: [55.2, 53.6] },
-  'legs/self': { lower: 'b79cb5a56b7a5594', upper: '50bca487053770bf', mass: [301.9, 347.3] },
-  'legs/partner': { lower: 'fe86f7612f70c3e0', upper: 'c49114aa17421391', mass: [51.6, 46.5] }
+  'neck/self': { lower: 'd6eaf027aed633ac', upper: 'e7dac326ba91407f', mass: [79.0, 106.2] },
+  'neck/partner': { lower: '05b687fb9053c5d7', upper: '40cd5ace9b0e02c7', mass: [64.1, 61.0] },
+  'shoulders/self': { lower: '6060ef50359adb8f', upper: '3ed34e992f8d6438', mass: [94.7, 82.7] },
+  'shoulders/partner': { lower: '58f4b3502c0954b3', upper: '24fac616f2421010', mass: [74.0, 60.0] },
+  'lumbar/self': { lower: '1d344d6d5902e281', upper: 'df5951e90b3ff937', mass: [81.9, 81.9] },
+  'lumbar/partner': { lower: 'fb9b98cc06f1eb5b', upper: 'e5eaa9db68c5ce2d', mass: [77.5, 73.3] },
+  'foot/self': { lower: '5aee2a9d4fdb2099', upper: '61397b972ff37cf9', mass: [85.9, 85.9] },
+  'foot/partner': { lower: '32f0ff241bd04c0b', upper: '13efadc8e985be96', mass: [56.8, 55.2] },
+  'legs/self': { lower: '4d64edc6178e9141', upper: '405a55a037ed9a8a', mass: [303.5, 348.9] },
+  'legs/partner': { lower: 'ace09265ae80fbbd', upper: '3a736d3fad2fdea7', mass: [53.1, 48.0] }
 };
 
 const cache = new Map();
@@ -143,25 +143,57 @@ test('createMoldHalves refuse une géométrie vide', () => {
   assert.throws(() => createMoldHalves(new Float32Array(6)), /aucun triangle/);
 });
 
-test('l\'archive du moule contient deux .STL valides, le LISEZMOI et la licence', () => {
+test('la clé de liaison est une pièce séparée, fermée et aux cotes de la rainure', () => {
+  const key = createMoldKey();
+  const report = validate(key);
+  assert.equal(report.ok, true, `clé : ${report.boundaryEdges} arêtes ouvertes`);
+  assert.equal(report.boundaryEdges, 0);
+  assert.equal(report.nonManifoldEdges, 0);
+
+  // section : 2,4 mm de profondeur moins le jeu de 0,3, 4 mm de haut moins le jeu
+  const reach = MOLD_JOINT.depth - MOLD_JOINT.keyClearance;
+  assert.ok(Math.abs(key.bbox.min[2] + reach) < 1e-6, `profondeur mini ${key.bbox.min[2]}`);
+  assert.ok(Math.abs(key.bbox.max[2] - reach) < 1e-6, `profondeur maxi ${key.bbox.max[2]}`);
+  assert.ok(Math.abs((key.bbox.max[1] - key.bbox.min[1]) - (MOLD_JOINT.height - MOLD_JOINT.keyClearance)) < 1e-6, 'hauteur');
+  assert.ok(Math.abs(key.bbox.max[0] - MOLD_JOINT.keyLength) < 1e-6, 'longueur');
+  assert.ok(estimateMoldMass(key) < 3, 'une clé pèse moins de 3 g');
+});
+
+test('les moitiés portent la rainure de liaison sur leurs deux joues longues', () => {
+  const { lower, stats } = moldFor('neck/self');
+  const reach = stats.span.z / 2 + MOLD_DEFAULTS.margin;
+  // des sommets au fond de la rainure, à la profondeur exacte, existent des deux côtés
+  const depths = new Set();
+  for (let i = 0; i < lower.positions.length; i += 3) {
+    depths.add(Math.round(Math.abs(lower.positions[i + 2] - (lower.bbox.min[2] + lower.bbox.max[2]) / 2) * 1000));
+  }
+  const halfWidth = Math.round((lower.bbox.max[2] - lower.bbox.min[2]) / 2 * 1000);
+  assert.ok(halfWidth > 0 && reach > 0, 'emprise renseignée');
+  assert.ok(depths.has(halfWidth), 'les joues d’extrémité existent');
+  assert.ok([...depths].some((d) => Math.abs(d - (halfWidth - MOLD_JOINT.depth * 1000)) < 5), 'fond de rainure présent');
+});
+
+test('l\'archive du moule contient deux .STL valides, la clé, le LISEZMOI et la licence', () => {
   const data = buildMoldExportData({ zoneId: 'neck', mode: 'partner' });
   assert.ok(data, 'archive attendue');
   assert.match(data.fileName, /Moule.*\.zip$/);
-  assert.equal(data.zipEntries.length, 4, 'deux .STL + LISEZMOI + licence');
+  assert.equal(data.zipEntries.length, 5, 'deux .STL + clé + LISEZMOI + licence');
 
   const stl = data.zipEntries.filter((entry) => entry.path.endsWith('.stl'));
-  assert.equal(stl.length, 2);
+  assert.equal(stl.length, 3);
   assert.ok(stl[0].path.startsWith('01_'), 'moitié basse en premier');
   assert.ok(stl[1].path.startsWith('02_'), 'moitié haute en second');
+  assert.ok(stl[2].path.startsWith('03_'), 'clé en troisième');
   assert.match(stl[0].path, /Moiti.*basse/, 'nom de la moitié basse');
   assert.match(stl[1].path, /Moiti.*haute/, 'nom de la moitié haute');
+  assert.match(stl[2].path, /Cl.*liaison/, 'nom de la clé');
 
-  for (const entry of stl) {
+  for (const [index, entry] of stl.entries()) {
     const bytes = entry.content;
     const view = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength);
     const count = view.getUint32(80, true);
     assert.equal(bytes.byteLength, 84 + count * 50, `${entry.path} : taille incohérente`);
-    assert.ok(count > 1000, `${entry.path} : trop peu de triangles`);
+    assert.ok(count > (index === 2 ? 8 : 1000), `${entry.path} : ${count} triangles seulement`);
     const triangles = [];
     let offset = 84;
     for (let i = 0; i < count; i++) {

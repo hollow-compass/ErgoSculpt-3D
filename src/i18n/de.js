@@ -431,4 +431,7 @@ export default {
   "Moule téléchargé : {file}": "Form heruntergeladen: {file}",
   "Deux moitiés ({lower} + {upper}) — dos plat sur le plateau, 3 parois, 15–20 % Gyroïde.": "Zwei Hälften ({lower} + {upper}) — flacher Rücken auf der Platte, 3 Wände, 15–20 % Gyroid.",
   "Veuillez cocher les 3 engagements « Mentions & Sécurité » avant de télécharger le moule.": "Bitte bestätigen Sie die 3 Punkte „Rechtliches & Sicherheit“, bevor Sie die Form herunterladen.",
+  "Clé de liaison": "Verbindungsschlüssel",
+  "Clé de liaison : une par jonction, à glisser dans les rainures de deux moules voisins. Les joues des moules de bord restent nues.": "Verbindungsschlüssel: einer pro Stoß, in die Nuten zweier benachbarter Formen geschoben. Randformen bleiben an ihren Seiten glatt.",
+  "2 moitiés + clé, ZIP séparé": "2 Hälften + Schlüssel, separates ZIP",
 };

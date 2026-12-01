@@ -13,13 +13,24 @@
  * sans DOM, sans état — le module reste testable sous `node --test`.
  */
 
+/** Rainure de liaison et clé séparée : mêmes cotes pour tous les moules. */
+export const MOLD_JOINT = Object.freeze({
+  depth: 2.4,      // profondeur de la rainure (mm) — multiple du pas de maillage
+  height: 4.0,     // hauteur de la rainure (mm)
+  undercut: 0.6,   // rentrée de la queue d'aronde au droit du plan de joint (mm)
+  offset: 3.0,     // distance entre le dos plat et le bas de la rainure (mm)
+  keyLength: 60,   // longueur de la clé (mm)
+  keyClearance: 0.3
+});
+
 /** Paramètres par défaut, en millimètres. */
 export const MOLD_DEFAULTS = Object.freeze({
   cell: 0.8,        // pas du maillage de l'empreinte
   margin: 4,        // épaisseur de matière autour de l'outil
   clearance: 0.3,   // jeu minimum entre l'outil et la cavité
   smoothPasses: 2,  // passes binomiales sur le réseau de sommets
-  floor: 2          // épaisseur du fond de la moitié
+  floor: 2,         // épaisseur du fond de la moitié
+  joint: MOLD_JOINT // rainure de liaison (null : bloc nu)
 });
 
 /** Paramètres par défaut du calcul de masse (paroi, densité, remplissage). */
@@ -171,8 +182,14 @@ function nodeGrid(grid, nx, nz) {
 
 /**
  * Bloc fermé : dessus libre, dessous et joues plates.
+ *
+ * Avec `joint`, les deux joues longues portent une rainure en queue d'aronde
+ * ouverte aux deux bouts ; une clé séparée y glisse et lie deux moules voisins.
+ * La rive de la rainure est subdivisée aux stations de la grille **des deux
+ * côtés** (joue longue et joue d'extrémité) : sans ça les chaînes de sommets
+ * diffèrent et le maillage laisse des arêtes ouvertes.
  */
-function buildSlab(field, nodes, zFloor) {
+function buildSlab(field, nodes, zFloor, joint) {
   const { nx, nz, x0, z0, cell, zCut } = field;
   const positions = [];
   const indices = [];
@@ -203,6 +220,7 @@ function buildSlab(field, nodes, zFloor) {
     );
   };
   const tri = (a, b, c) => { indices.push(a, b, c); addArea(a, b, c); };
+  const quad = (a, b, c, d) => { tri(a, b, c); tri(a, c, d); };
 
   for (let i = 0; i < nx - 1; i++) {
     for (let j = 0; j < nz - 1; j++) {
@@ -213,18 +231,121 @@ function buildSlab(field, nodes, zFloor) {
     }
   }
 
-  for (let i = 0; i < nx - 1; i++) {
-    tri(topV(i, 0), botV(i, 0), botV(i + 1, 0)); tri(topV(i, 0), botV(i + 1, 0), topV(i + 1, 0));
-    const j = nz - 1;
-    tri(topV(i, j), topV(i + 1, j), botV(i + 1, j)); tri(topV(i, j), botV(i + 1, j), botV(i, j));
+  if (!joint) {
+    for (let i = 0; i < nx - 1; i++) {
+      tri(topV(i, 0), botV(i, 0), botV(i + 1, 0)); tri(topV(i, 0), botV(i + 1, 0), topV(i + 1, 0));
+      const j = nz - 1;
+      tri(topV(i, j), topV(i + 1, j), botV(i + 1, j)); tri(topV(i, j), botV(i + 1, j), botV(i, j));
+    }
+    for (let j = 0; j < nz - 1; j++) {
+      tri(topV(0, j), topV(0, j + 1), botV(0, j + 1)); tri(topV(0, j), botV(0, j + 1), botV(0, j));
+      const i = nx - 1;
+      tri(topV(i, j), botV(i, j), botV(i, j + 1)); tri(topV(i, j), botV(i, j + 1), topV(i, j + 1));
+    }
+    return { positions, indices, area };
   }
-  for (let j = 0; j < nz - 1; j++) {
-    tri(topV(0, j), topV(0, j + 1), botV(0, j + 1)); tri(topV(0, j), botV(0, j + 1), botV(0, j));
-    const i = nx - 1;
-    tri(topV(i, j), botV(i, j), botV(i, j + 1)); tri(topV(i, j), botV(i, j + 1), topV(i, j + 1));
+
+  const y0 = zFloor + joint.offset;
+  const y1 = Math.min(y0 + joint.height, zCut - 1.2);
+  const ch = Math.min(joint.undercut, (y1 - y0) / 4);
+  const dCells = Math.max(1, Math.min(Math.round(joint.depth / cell), Math.floor((nz - 1) / 2)));
+  const depth = dCells * cell;
+  // 1 au droit du bout, 0 au fond de la rainure
+  const taper = (j) => {
+    if (j <= dCells) return 1 - j / dCells;
+    if (j >= nz - 1 - dCells) return 1 - (nz - 1 - j) / dCells;
+    return 0;
+  };
+  const rimLow = (j) => y0 + ch * taper(j);
+  const rimHigh = (j) => y1 - ch * taper(j);
+
+  // joues longues : montant, rive haute, fond de rainure, rive basse, bas
+  for (const side of [-1, 1]) {
+    const j = side < 0 ? 0 : nz - 1;
+    const zf = zAt(j);
+    const inward = side < 0 ? 1 : -1;
+    const W = (i, tag, y, off) => vert(`w${side}|${i}|${tag}`, xAt(i), y, zf + inward * off);
+
+    for (let i = 0; i < nx - 1; i++) {
+      // au-dessus de la rainure
+      quad(topV(i, j), topV(i + 1, j), W(i + 1, 'mh', rimHigh(j), 0), W(i, 'mh', rimHigh(j), 0));
+      // rive haute (du bord vers le fond), subdivisée comme la joue d'extrémité
+      for (let jr = 0; jr < dCells; jr++) {
+        const ja = side < 0 ? jr : nz - 1 - jr;
+        const jb = side < 0 ? jr + 1 : nz - 1 - jr - 1;
+        quad(
+          W(i, 'rh' + jr, rimHigh(ja), Math.abs(zAt(ja) - zf)),
+          W(i + 1, 'rh' + jr, rimHigh(ja), Math.abs(zAt(ja) - zf)),
+          W(i + 1, 'rh' + jr + 1, rimHigh(jb), Math.abs(zAt(jb) - zf)),
+          W(i, 'rh' + jr + 1, rimHigh(jb), Math.abs(zAt(jb) - zf))
+        );
+      }
+      // fond de rainure
+      quad(
+        W(i, 'rh' + dCells, y1, depth),
+        W(i + 1, 'rh' + dCells, y1, depth),
+        W(i + 1, 'rl' + dCells, y0, depth),
+        W(i, 'rl' + dCells, y0, depth)
+      );
+      // rive basse (du fond vers le bord)
+      for (let jr = 0; jr < dCells; jr++) {
+        const ja = side < 0 ? jr : nz - 1 - jr;
+        const jb = side < 0 ? jr + 1 : nz - 1 - jr - 1;
+        quad(
+          W(i, 'rl' + jr + 1, rimLow(jb), Math.abs(zAt(jb) - zf)),
+          W(i + 1, 'rl' + jr + 1, rimLow(jb), Math.abs(zAt(jb) - zf)),
+          W(i + 1, 'rl' + jr, rimLow(ja), Math.abs(zAt(ja) - zf)),
+          W(i, 'rl' + jr, rimLow(ja), Math.abs(zAt(ja) - zf))
+        );
+      }
+      // sous la rainure
+      quad(botV(i, j), W(i, 'ml', rimLow(j), 0), W(i + 1, 'ml', rimLow(j), 0), botV(i + 1, j));
+    }
+  }
+
+  // joues d'extrémité : mêmes rives, mêmes stations, donc mêmes arêtes.
+  // Toutes les cellules sont fendues à y0 et y1 : une arête verticale reste
+  // ainsi toujours composée des trois mêmes segments, et aucune jonction en T
+  // n'apparaît entre une cellule de rainure et sa voisine.
+  for (const i of [0, nx - 1]) {
+    const E = (j, tag, y) => vert(`e${i}|${j}|${tag}`, xAt(i), y, zAt(j));
+    for (let j = 0; j < nz - 1; j++) {
+      const notch = j < dCells || j >= nz - 1 - dCells;
+      quad(botV(i, j), botV(i, j + 1), E(j + 1, 'l', notch ? rimLow(j + 1) : y0), E(j, 'l', notch ? rimLow(j) : y0));
+      if (!notch) {
+        quad(E(j, 'l', y0), E(j + 1, 'l', y0), E(j + 1, 'h', y1), E(j, 'h', y1));
+      }
+      quad(topV(i, j), topV(i, j + 1), E(j + 1, 'h', notch ? rimHigh(j + 1) : y1), E(j, 'h', notch ? rimHigh(j) : y1));
+    }
   }
 
   return { positions, indices, area };
+}
+
+/**
+ * Fusionne les sommets confondus avant l'orientation : les joues d'extrémité
+ * sont construites avec des sommets propres, sans quoi `fixWinding` les traite
+ * comme un composant séparé et peut les retourner indépendamment du reste.
+ */
+function weld(positions, indices, tolerance) {
+  const map = new Map();
+  const remap = new Int32Array(positions.length / 3);
+  const pos = [];
+  for (let v = 0; v < positions.length / 3; v++) {
+    const key = Math.round(positions[v * 3] / tolerance) + ','
+      + Math.round(positions[v * 3 + 1] / tolerance) + ','
+      + Math.round(positions[v * 3 + 2] / tolerance);
+    let id = map.get(key);
+    if (id === undefined) {
+      id = pos.length / 3;
+      pos.push(positions[v * 3], positions[v * 3 + 1], positions[v * 3 + 2]);
+      map.set(key, id);
+    }
+    remap[v] = id;
+  }
+  const idx = new Array(indices.length);
+  for (let i = 0; i < indices.length; i++) idx[i] = remap[indices[i]];
+  return { positions: pos, indices: idx };
 }
 
 /**
@@ -328,9 +449,10 @@ export function createMoldHalves(triangles, options = {}) {
   const { nx, nz, zCut, zFloor } = field;
   const half = (grid, label) => {
     const nodes = smoothDown(nodeGrid(grid, nx, nz), nx, nz, opts.smoothPasses);
-    const slab = buildSlab(field, nodes, zFloor);
-    const volume = fixWinding(slab.positions, slab.indices);
-    return { mesh: toMesh(slab.positions, slab.indices, slab.area, volume, label), nodes };
+    const slab = buildSlab(field, nodes, zFloor, opts.joint);
+    const merged = weld(slab.positions, slab.indices, 1e-6);
+    const volume = fixWinding(merged.positions, merged.indices);
+    return { mesh: toMesh(merged.positions, merged.indices, slab.area, volume, label), nodes };
   };
 
   /** Dépassement de l'outil dans la matière, en mm (0 = cavité franche). */
@@ -406,4 +528,112 @@ export function estimateMoldMass(mesh, opts = {}) {
   const density = opts.density ?? MOLD_MASS_DEFAULTS.density;
   const infill = opts.infill ?? MOLD_MASS_DEFAULTS.infill;
   return mesh.area * wall / 1000 * density + mesh.volume / 1000 * infill * density;
+}
+
+
+/**
+ * Triangulation d'un polygone simple (ear clipping), pour la section concave de
+ * la clé de liaison.
+ */
+function triangulatePolygon(points) {
+  const n = points.length;
+  const out = [];
+  if (n < 3) return out;
+  const cross = (a, b, c) => (b.x - a.x) * (c.y - a.y) - (c.x - a.x) * (b.y - a.y);
+  let sum = 0;
+  for (let i = 0; i < n; i++) {
+    const a = points[i], b = points[(i + 1) % n];
+    sum += a.x * b.y - b.x * a.y;
+  }
+  const poly = points.map((_, i) => i);
+  if (sum < 0) poly.reverse();
+  let guard = 0;
+  while (poly.length > 3 && guard++ < 4 * n) {
+    let clipped = false;
+    for (let i = 0; i < poly.length; i++) {
+      const i0 = poly[(i + poly.length - 1) % poly.length];
+      const i1 = poly[i];
+      const i2 = poly[(i + 1) % poly.length];
+      const a = points[i0], b = points[i1], c = points[i2];
+      if (cross(a, b, c) <= 1e-12) continue;
+      let blocked = false;
+      for (const k of poly) {
+        if (k === i0 || k === i1 || k === i2) continue;
+        const p = points[k];
+        if (cross(a, b, p) >= 0 && cross(b, c, p) >= 0 && cross(c, a, p) >= 0) { blocked = true; break; }
+      }
+      if (blocked) continue;
+      out.push(i0, i1, i2);
+      poly.splice(i, 1);
+      clipped = true;
+      break;
+    }
+    if (!clipped) break;
+  }
+  if (poly.length === 3) out.push(poly[0], poly[1], poly[2]);
+  return out;
+}
+
+/**
+ * Clé de liaison : une pièce **séparée**, en queue d'aronde double, qui glisse
+ * dans les rainures de deux moules voisins et les tient. Les moules de bord
+ * n'en reçoivent aucune — leurs joues restent nues.
+ *
+ * @param {object} [options] { joint, length }
+ * @returns {object} maillage { positions, indices, area, volume, bbox, label }
+ */
+export function createMoldKey(options = {}) {
+  const joint = { ...MOLD_JOINT, ...(options.joint || {}) };
+  const length = options.length ?? joint.keyLength;
+  const half = joint.keyClearance / 2;
+  const reach = joint.depth - joint.keyClearance;
+  const y0 = half;
+  const y1 = joint.height - half;
+  const waistLo = joint.undercut + half;
+  const waistHi = joint.height - joint.undercut - half;
+
+  // section en os de chien : étroite au plan de joint, large au fond des rainures
+  const section = [
+    { x: -reach, y: y0 },
+    { x: -reach, y: y1 },
+    { x: 0, y: waistHi },
+    { x: reach, y: y1 },
+    { x: reach, y: y0 },
+    { x: 0, y: waistLo }
+  ];
+  const patches = triangulatePolygon(section);
+
+  const positions = [];
+  const indices = [];
+  const capA = section.map((p) => {
+    positions.push(0, p.y, p.x);
+    return positions.length / 3 - 1;
+  });
+  const capB = section.map((p) => {
+    positions.push(length, p.y, p.x);
+    return positions.length / 3 - 1;
+  });
+  for (let t = 0; t < patches.length; t += 3) {
+    indices.push(capA[patches[t]], capA[patches[t + 1]], capA[patches[t + 2]]);
+    indices.push(capB[patches[t]], capB[patches[t + 2]], capB[patches[t + 1]]);
+  }
+  for (let i = 0; i < section.length; i++) {
+    const j = (i + 1) % section.length;
+    indices.push(capA[i], capA[j], capB[j]);
+    indices.push(capA[i], capB[j], capB[i]);
+  }
+
+  let area = 0;
+  for (let t = 0; t < indices.length; t += 3) {
+    const A = indices[t] * 3, B = indices[t + 1] * 3, C = indices[t + 2] * 3;
+    const ux = positions[B] - positions[A];
+    const uy = positions[B + 1] - positions[A + 1];
+    const uz = positions[B + 2] - positions[A + 2];
+    const wx = positions[C] - positions[A];
+    const wy = positions[C + 1] - positions[A + 1];
+    const wz = positions[C + 2] - positions[A + 2];
+    area += 0.5 * Math.hypot(uy * wz - uz * wy, uz * wx - ux * wz, ux * wy - uy * wx);
+  }
+  const volume = fixWinding(positions, indices);
+  return toMesh(positions, indices, area, volume, 'key');
 }

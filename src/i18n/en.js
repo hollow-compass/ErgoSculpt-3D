@@ -474,4 +474,7 @@ export default {
   "Moule téléchargé : {file}": "Mold downloaded: {file}",
   "Deux moitiés ({lower} + {upper}) — dos plat sur le plateau, 3 parois, 15–20 % Gyroïde.": "Two halves ({lower} + {upper}) — flat back on the plate, 3 walls, 15–20 % gyroid.",
   "Veuillez cocher les 3 engagements « Mentions & Sécurité » avant de télécharger le moule.": "Please tick the 3 « Legal & Safety » commitments before downloading the mold.",
+  "Clé de liaison": "Joining key",
+  "Clé de liaison : une par jonction, à glisser dans les rainures de deux moules voisins. Les joues des moules de bord restent nues.": "Joining key: one per joint, slid into the grooves of two neighbouring molds. Edge molds keep their sides plain.",
+  "2 moitiés + clé, ZIP séparé": "2 halves + key, separate ZIP",
 };

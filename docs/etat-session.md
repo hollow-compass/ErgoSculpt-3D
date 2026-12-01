@@ -1,7 +1,7 @@
 # État de session et reprise — ErgoSculpt 3D
 
-**Dernière mise à jour :** 1er décembre 2026 — **version 3.11.0** : documentation en
-lockstep, exe à reconstruire et tag `v3.11.0` à poser après le commit de release.
+**Dernière mise à jour :** 1er décembre 2026 — **version 3.12.0** : documentation en
+lockstep, exe à reconstruire et tag `v3.12.0` à poser après le commit de release.
 
 Ce fichier est le point de reprise : il résume l'état livré, les décisions prises et ce
 qui reste ouvert. Pour le détail historique, voir [`roadmap.md`](./roadmap.md) ; pour la
@@ -14,21 +14,40 @@ incidents et le retour arrière, [`runbook.md`](./runbook.md).
 
 | Élément | Valeur |
 | --- | --- |
-| Version | **3.11.0** (lockstep : package.json, lock, changelog.js, CHANGELOG, app/index.html, README, notes) |
+| Version | **3.12.0** (lockstep : package.json, lock, changelog.js, CHANGELOG, app/index.html, README, notes) |
 | Licence du code | **MIT** (`LICENSE`, titulaire « Hollow Compass ») — consignée dans les notes en 3.10.1 |
 | Licence des modèles | **CC BY 4.0** (`LICENSE-MODELS.md`, 4 langues) — attribution obligatoire, usage commercial autorisé |
-| Exe | `release/ErgoSculpt-3D-v3.11.0-Portable.exe` — **à reconstruire** (dernier livré : 3.10.1, 109,9 Mo) |
+| Exe | `release/ErgoSculpt-3D-v3.12.0-Portable.exe` — **à reconstruire** (dernier livré : 3.10.1, 109,9 Mo) |
 | SHA-256 | à recalculer après packaging (celui de la 3.10.1 est périmé) |
-| Tag | `v3.11.0` **à poser** après le commit de release (45 tags jusqu'à `v3.10.1`) |
-| Tests | `node --test` — **104/104** |
+| Tag | `v3.12.0` **à poser** après le commit de release (45 tags jusqu'à `v3.10.1`) |
+| Tests | `node --test` — **106/106** |
 | Contrôles | `release-check --no-tests` vert sur la documentation en lockstep ; `--release --web --i18n --strict` à repasser après packaging |
 | Audit | `docs/audit-final-3.10.1.md` — 11 conformes + 1 avertissement (arbre non propre : un fichier non suivi hors dépôt) |
 | Bundle web | `dist/` 1,24 Mo, 17 fichiers : `/` présentation, `/app/` application ; CSP stricte validée |
-| Dépôt | local, **aucun remote**, branche `main` — modifications de la 3.11.0 **non commitées** (commit et tag à poser) |
+| Dépôt | local, **aucun remote**, branche `main` — modifications de la 3.12.0 **non commitées** (commit et tag à poser) |
 
 ---
 
 ## 2. Ce qui a été fait récemment
+
+### v3.12.0 — Liaison entre moules : rainure et clé séparée
+- **`src/geometry/molds.js`** : `createMoldKey()` et l'option `MOLD_JOINT` (activée par
+  défaut). Les deux moitiés portent une **rainure en queue d'aronde** sur leurs deux joues
+  longues — 2,4 mm de profondeur, 4 mm de haut, 0,6 mm de rentrée au droit du plan de joint,
+  à 3 mm du dos plat, ouverte aux deux bouts. Les moules de bord restent nus.
+- **Clé de liaison séparée** : 60 mm de long, section en os de chien (2,5 mm au plan de
+  joint, 3,7 mm au fond), 1,1 g. Une clé par jonction, glissée dans les rainures de deux
+  moules voisins ; l'archive du moule contient désormais **3 `.STL`** (moitié basse, moitié
+  haute, clé) + LISEZMOI + licence.
+- **Masses** : 1 973 g pour les 20 moitiés (la rainure ajoute ≈ 29 g aux 1 944 g de la
+  3.11.0), de 48 à 349 g par moitié.
+- **Correction** : la rive de la rainure est subdivisée aux mêmes stations sur la joue longue
+  et sur la joue d'extrémité, et les sommets confondus sont soudés **avant** le calcul
+  d'orientation (`fixWinding` traitait sinon la joue d'extrémité comme un composant séparé).
+  Les 20 moitiés passent de 48 arêtes ouvertes à **0**.
+- **Vérifications** : **106 tests**, dont **9** sur le moule (`tests/molds.test.js`), avec la
+  revalidation des 3 `.STL` de l'archive et le contrôle des cotes de la clé contre celles de
+  la rainure.
 
 ### v3.11.0 — Moule de rangement : deux moitiés calculées, archive séparée
 - **`src/geometry/molds.js`** : `createMoldHalves(triangles, options)` construit deux moitiés
@@ -393,7 +412,7 @@ incidents et le retour arrière, [`runbook.md`](./runbook.md).
 | Hébergement | Test local **HTTP** TrueNAS, pas d'exposition Internet tant que TLS/domaine/RGPD ne sont pas faits. |
 | Structure du site | **`/` = présentation**, **`/app/` = application** ; l'exe ouvre directement l'application. |
 | Bundle | CSP stricte, zéro `on*=`, zéro requête réseau hors licence/don (liens statiques). |
-| Moule de rangement | **Version simple livrée en 3.11.0** : deux moitiés calculées (cavité du dessous / du dessus), coupe à mi-hauteur, archive séparée. **Pas de rainure de liaison** : la liaison entre moules (indexage des deux moitiés) reste un incrément séparé. |
+| Moule de rangement | **Livré en 3.12.0** : deux moitiés calculées (cavité du dessous / du dessus), coupe à mi-hauteur, archive séparée. **Liaison livrée** : rainure en queue d'aronde sur les deux joues longues de chaque moitié (2,4 mm de profondeur, 4 mm de haut, 0,6 mm de rentrée, à 3 mm du dos plat, ouverte aux deux bouts) et **clé séparée** de 60 mm (1,1 g, section en os de chien), une par jonction. Les moules de bord gardent leurs joues nues. |
 
 ---
 
@@ -405,8 +424,7 @@ incidents et le retour arrière, [`runbook.md`](./runbook.md).
 - **Recette manuelle** : [`recette-manuelle-3.5.4.md`](./recette-manuelle-3.5.4.md) — navigateur vérifié le 29/11 (12 variantes, verrou nuque, pose plateau 220 mm, exports vissés) ; restent le repli WebGL en navigateur de bureau, l'impression, le slicer, le LAN et Lighthouse hébergé.
 - **Recette LAN TrueNAS** : déployer, vérifier console, exports, licence, langues, en-têtes.
 - **URL PayPal** → `DONATION_URL` dans `src/app.js` active le bouton de don.
-- **Recette moule 3.11.0** : imprimer une paire (moitié basse + moitié haute) et vérifier qu'elle se referme autour de l'outil, sans contact ni jour.
-- **Liaison entre moules** : hors périmètre de la 3.11.0 — rainure d'indexage à cadrer (forme, jeu, impression) comme incrément séparé.
+- **Recette moule 3.12.0** : imprimer une paire (moitié basse + moitié haute) et la clé, vérifier que la paire se referme autour de l'outil, sans contact ni jour, et que la clé glisse dans les rainures de deux moules voisins.
 
 ### P1 — publication
 - Domaine + TLS + HSTS + 301 ; `security.txt` ; mentions légales ; RGPD/analytics.

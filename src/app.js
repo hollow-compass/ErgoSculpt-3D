@@ -39,7 +39,7 @@ import { createSculptedTube } from './geometry/tube.js';
 import { flatKeyProfileFn, createAlignmentDowelMesh, appendSocketRings, rayHitsSolid, findBlockedDowelsInPieces } from './geometry/dowels.js';
 import { DOWEL_DIAMETER_MM, DOWEL_BORE_DEPTH_MM, DOWEL_CLEARANCE_MM, TRANSVERSE_KEY_FLAT_FRAC, KEY_AZIMUTH_HALF_A, KEY_AZIMUTH_HALF_B } from './geometry/dowel-specs.js';
 import { setGeometryMaterial } from './geometry/material.js';
-import { createMoldHalves, trianglesFromMeshes, estimateMoldMass, MOLD_DEFAULTS, MOLD_MASS_DEFAULTS } from './geometry/molds.js';
+import { createMoldHalves, createMoldKey, trianglesFromMeshes, estimateMoldMass, MOLD_DEFAULTS, MOLD_MASS_DEFAULTS } from './geometry/molds.js';
 import { collectExportUnits as collectNamedUnits, addTriTo, makeBounds } from './export/units.js';
 import { findInvalidUnits } from './export/validation.js';
 import { build3mfArchive } from './export/pipeline.js';
@@ -2831,8 +2831,9 @@ import { buildSeparatedZipArchive } from './export/zip-pipeline.js';
       }
 
       const halves = [
-        { mesh: mold.lower, label: t('Moitié basse'), suffix: fileSlug('Moitié basse'), flip: false },
-        { mesh: mold.upper, label: t('Moitié haute'), suffix: fileSlug('Moitié haute'), flip: true }
+        { mesh: mold.lower, label: t('Moitié basse'), suffix: fileSlug('Moitié basse'), flip: false, mass: null },
+        { mesh: mold.upper, label: t('Moitié haute'), suffix: fileSlug('Moitié haute'), flip: true, mass: null },
+        { mesh: createMoldKey(), label: t('Clé de liaison'), suffix: fileSlug('Clé de liaison'), flip: false, mass: null }
       ];
       const zipEntries = [];
       const masses = [];
@@ -2859,9 +2860,10 @@ import { buildSeparatedZipArchive } from './export/zip-pipeline.js';
           clearance: fmtNum(MOLD_DEFAULTS.clearance, 1)
         }),
         t('Impression : une moitié par plateau, dos plat sur le lit, 3 parois minimum, remplissage 15–20 % Gyroïde, sans support.'),
+        t('Clé de liaison : une par jonction, à glisser dans les rainures de deux moules voisins. Les joues des moules de bord restent nues.'),
         '',
         t('Liste des fichiers inclus :'),
-        ...zipEntries.map((entry, idx) => `${entry.path} — ${halves[idx].label}`)
+        ...zipEntries.map((entry, idx) => `${entry.path} — ${[...halves.map((h) => h.label), t('Clé de liaison')][idx]}`)
       ].join('\n');
 
       const locale = getLocale();

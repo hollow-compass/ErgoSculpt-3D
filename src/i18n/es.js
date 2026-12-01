@@ -431,4 +431,7 @@ export default {
   "Moule téléchargé : {file}": "Molde descargado: {file}",
   "Deux moitiés ({lower} + {upper}) — dos plat sur le plateau, 3 parois, 15–20 % Gyroïde.": "Dos mitades ({lower} + {upper}): dorso plano sobre la placa, 3 paredes, 15–20 % giroide.",
   "Veuillez cocher les 3 engagements « Mentions & Sécurité » avant de télécharger le moule.": "Marque los 3 compromisos « Aviso y seguridad » antes de descargar el molde.",
+  "Clé de liaison": "Llave de unión",
+  "Clé de liaison : une par jonction, à glisser dans les rainures de deux moules voisins. Les joues des moules de bord restent nues.": "Llave de unión: una por junta, se desliza en las ranuras de dos moldes vecinos. Los moldes de borde quedan con las caras lisas.",
+  "2 moitiés + clé, ZIP séparé": "2 mitades + llave, ZIP aparte",
 };

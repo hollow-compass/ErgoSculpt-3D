@@ -1,4 +1,4 @@
-# ErgoSculpt 3D v3.11.0
+# ErgoSculpt 3D v3.12.0
 
 **ErgoSculpt 3D** est un générateur paramétrique 3D d'accessoires de **bien-être, détente musculaire et récupération sportive** imprimables en 3D (`.STL` et `.3MF`), livré sous forme d'exécutable Windows portable **100 % hors-ligne**.
 
@@ -26,7 +26,7 @@
   - Fenêtre 3D fluide s'adaptant automatiquement à la taille de l'écran et de la fenêtre + bouton **`Agrandir`** plein cadre (`Échap`).
   - **`.STL`** : pièce unique ou **archive `.ZIP` de fichiers `.STL` séparés** (1 fichier `.STL` indépendant par pièce + téléchargement direct pièce par pièce), à organiser dans votre slicer.
   - **`.3MF`** multi-objets : **1 `<object>` par pièce physique**, centré à l'origine avec sa pose d'impression. Le slicer arrange, oriente et supporte les objets.
-  - **Moule de rangement** (`.STL`, deux moitiés) : archive séparée contenant la moitié basse (cavité du dessous de l'outil) et la moitié haute (cavité du dessus), chacune fermée et manifold.
+  - **Moule de rangement** (`.STL`, deux moitiés + clé de liaison) : archive séparée contenant la moitié basse (cavité du dessous de l'outil) et la moitié haute (cavité du dessus), chacune fermée et manifold, plus la clé qui glisse dans les rainures en queue d'aronde de leurs deux joues longues.
 - **Interface confort & sécurité intégrée** : Mode Jour / Nuit, bascule `Plein | Filaire`, validation obligatoire des 3 engagements *Mentions & Sécurité* avant tout téléchargement, et sauvegarde portable automatique dans `settings/settings.json`.
 - **Durcissement (v2.6.0)** : politique de sécurité **CSP stricte** injectée au build (`script-src 'self'`, `connect-src 'self'`, aucun script tiers possible), contrôles pilotés par un dispatcher unique (aucun gestionnaire inline), et application Electron **sandboxée** avec permissions refusées, `webview` désactivée et **aucune requête réseau** possible.
 - **Soutenir le projet** : carte dans l’onglet *À propos & Sécurité*, modal détaillée et icône ♥ dans l’en-tête — un simple lien `https://` (aucun SDK, aucun cookie, aucune donnée collectée ; le paiement se fait chez PayPal). L’interface reste masquée tant qu’aucune adresse de don n’est configurée (`DONATION_URL` dans `src/app.js`).
@@ -40,7 +40,7 @@ Les réglages et matériaux affichés sont des recommandations indicatives. La g
 
 ## Utilisation rapide (Windows Portable)
 
-1. Ouvrez le dossier `release/` et double-cliquez sur **`ErgoSculpt-3D-v3.11.0-Portable.exe`**.
+1. Ouvrez le dossier `release/` et double-cliquez sur **`ErgoSculpt-3D-v3.12.0-Portable.exe`**.
 2. Aucune installation ni connexion Internet n'est nécessaire.
 3. Vos préférences d'interface et de configuration sont enregistrées automatiquement dans `settings/settings.json` (les 3 cases de sécurité restent toujours à confirmer avant téléchargement).
 
@@ -60,7 +60,7 @@ site. Déploiement et recette : [`deploy/truenas/README.md`](./deploy/truenas/RE
 
 ```text
 release/
-├── ErgoSculpt-3D-v3.11.0-Portable.exe   # Application portable Windows (x64)
+├── ErgoSculpt-3D-v3.12.0-Portable.exe   # Application portable Windows (x64)
 ├── SHA256SUMS.txt                      # Empreinte SHA-256 de l'exécutable
 ├── ErgoSculpt-3D.ico                   # Icône Windows dédiée
 ├── README.md                           # Ce guide rapide
@@ -79,7 +79,7 @@ release/
 **Vérifier l'intégrité du téléchargement** (PowerShell, depuis `release/`) :
 
 ```powershell
-Get-FileHash .\ErgoSculpt-3D-v3.11.0-Portable.exe -Algorithm SHA256
+Get-FileHash .\ErgoSculpt-3D-v3.12.0-Portable.exe -Algorithm SHA256
 Get-Content .\SHA256SUMS.txt
 ```
 
@@ -108,7 +108,7 @@ ci-dessous appellent Node directement. Node **26** est requis (`engines.node` :
 ```bash
 node node_modules/vite/bin/vite.js              # Serveur de développement Vite
 node node_modules/vite/bin/vite.js build        # Build de production hors-ligne (dist/)
-node --test                                      # Tests unitaires (104)
+node --test                                      # Tests unitaires (106)
 node node_modules/electron-builder/out/cli/cli.js --win portable  # exe portable
 node scripts/clean-release.cjs                   # Prépare release/ (docs, SHA-256, settings/)
 node scripts/release-check.cjs --web --i18n --strict  # Contrôles avant/après build
@@ -121,7 +121,7 @@ node scripts/generate-codemap.cjs                # Régénère codemap.md
 
 ## Documentation
 
-- [CHANGELOG.md](./CHANGELOG.md) - historique complet (`v1.0.0` → `v3.11.0`).
+- [CHANGELOG.md](./CHANGELOG.md) - historique complet (`v1.0.0` → `v3.12.0`).
 - [RELEASE_NOTES.md](./RELEASE_NOTES.md) — toutes les notes de version, de la plus récente à la 1.8.1, dans un **fichier unique** (versions antérieures : voir le CHANGELOG) : à la racine du dépôt et du dossier portable.
 - `docs/roadmap.md` - feuille de route produit (livrée dans `documentation/` ; source du dossier portable).
 - `docs/backlog.md` - backlog priorisé : P0 à P3, état prêt/bloqué, effort et ordre recommandé.

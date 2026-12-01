@@ -4,6 +4,33 @@ export const APP_VERSION = pkg.version;
 
 export const CHANGELOG = [
   {
+    version: '3.12.0',
+    date: '1er décembre 2026',
+    title: 'Liaison entre moules : rainure et clé séparée',
+    sections: [
+      {
+        heading: 'Ajouté',
+        items: [
+          '**Rainure en queue d’aronde** sur les deux joues longues des deux moitiés — 2,4 mm de profondeur, 4 mm de haut, 0,6 mm de rentrée, à 3 mm du dos plat, ouverte aux deux bouts. Les moules de bord gardent leurs joues nues.',
+          '**Clé de liaison séparée** (60 mm, 1,1 g, section en os de chien) : une par jonction, glissée dans les rainures de deux moules voisins. Elle est livrée dans l’archive du moule, qui contient désormais trois `.STL`.',
+          'Masse totale des vingt moitiés : **1 973 g**, de 48 à 349 g par moitié.',
+        ],
+      },
+      {
+        heading: 'Corrigé',
+        items: [
+          'Le maillage des joues rainurées laissait 48 arêtes ouvertes : la rive de la rainure est maintenant subdivisée aux mêmes stations sur la joue longue et sur la joue d’extrémité, et les sommets confondus sont soudés **avant** le calcul d’orientation — `fixWinding` traitait sinon la joue d’extrémité comme un composant séparé. **20 moitiés fermées et manifold, 0 arête ouverte.**',
+        ],
+      },
+      {
+        heading: 'Vérifications',
+        items: [
+          '**106 tests**, dont 9 sur le moule : archive relue et revalidée, cotes de la clé contrôlées contre celles de la rainure.',
+        ],
+      },
+    ],
+  },
+  {
     version: '3.11.0',
     date: '1er décembre 2026',
     title: 'Moule de rangement : deux moitiés calculées, archive séparée',

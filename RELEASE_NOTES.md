@@ -7,6 +7,18 @@ antérieures à la version 1.8.1 n'ont pas de notes séparées : voir le
 Ce fichier est mis à jour à chaque version : la nouvelle section est ajoutée en tête,
 juste après ce préambule.
 
+## v3.12.0 — 1er décembre 2026
+
+**Distribution :** application Windows portable x64 + bundle web statique.
+
+Les deux moitiés du moule de rangement portent désormais une **rainure en queue d’aronde** sur leurs deux joues longues : 2,4 mm de profondeur, 4 mm de haut, 0,6 mm de rentrée au droit du plan de joint, à 3 mm du dos plat et ouverte aux deux bouts. Les moules de bord restent nus — aucune attache n’est imposée à une joue libre.
+
+La **clé de liaison est une pièce séparée** : 60 mm de long, section en os de chien (2,5 mm au plan de joint, 3,7 mm au fond), 1,1 g. Elle glisse dans les rainures de deux moules voisins, une par jonction, et l’archive du moule contient désormais **trois `.STL`** (moitié basse, moitié haute, clé) en plus du LISEZMOI et de la licence.
+
+La rainure ajoute environ 29 g aux 1 944 g de la 3.11.0 : les vingt moitiés pèsent **1 973 g**, de 48 à 349 g chacune. Le maillage des joues rainurées laissait 48 arêtes ouvertes ; la rive de la rainure est maintenant subdivisée aux mêmes stations sur la joue longue et sur la joue d’extrémité, et les sommets confondus sont soudés **avant** le calcul d’orientation (`fixWinding` traitait sinon la joue d’extrémité comme un composant séparé). Les **20 moitiés sont fermées et manifold, 0 arête ouverte**.
+
+**Comment c’est vérifié :** **106 tests**, dont 9 sur le moule — archive relue et revalidée, cotes de la clé contrôlées contre celles de la rainure.
+
 ## v3.11.0 — 1er décembre 2026
 
 **Distribution :** application Windows portable x64 + bundle web statique.
