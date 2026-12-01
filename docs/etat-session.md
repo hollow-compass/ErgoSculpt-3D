@@ -21,7 +21,7 @@ incidents et le retour arrière, [`runbook.md`](./runbook.md).
 | Tag | `v3.10.1` (annoté) — 45 tags, `v2.6.0` → `v3.10.1` |
 | Tests | `node --test` — **97/97** |
 | Contrôles | `release-check --release --web --i18n --strict` — **29/29** |
-| Audit | `docs/audit-final-3.10.1.md` — généré après le tag |
+| Audit | `docs/audit-final-3.10.1.md` — 11 conformes + 1 avertissement (arbre non propre : un fichier non suivi hors dépôt) |
 | Bundle web | `dist/` 1,24 Mo, 17 fichiers : `/` présentation, `/app/` application ; CSP stricte validée |
 | Dépôt | local, **aucun remote**, branche `main`, arbre propre |
 
