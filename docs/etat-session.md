@@ -552,7 +552,7 @@ node scripts/audit-final.cjs
 
 | Fichier | Rôle |
 | --- | --- |
-| `src/app.js` | état, UI, modales, aiguillage des 12 variantes, exports, verrou nuque |
+| `src/app.js` | état, UI, modales, aiguillage des 10 variantes, exports, verrou nuque |
 | `src/data/zones.js` | 5 zones × 2 modes, instructions (2 variantes nuque), `isScrewOnlyModel()` |
 | `src/license/models.js` | licence CC BY-NC-SA 4.0, attribution, métadonnées 3MF, en-tête STL |
 | `src/geometry/*` | géométrie pure (aucun `state`/`document`) |
