@@ -22,7 +22,7 @@ incidents et le retour arrière, [`runbook.md`](./runbook.md).
 | Tag | `v3.14.0` **posé** sur le commit de release `30a503d` — 49 tags, toutes les versions ≥ `2.6.0` couvertes |
 | Tests | `node --test` — **97/97** |
 | Contrôles | `release-check` vert (tests + fumée du bundle) ; `--release` vert (exe, `release/documentation/`) ; `--web --i18n --strict` vert |
-| Audit | `docs/audit-final-3.10.1.md` — dernier rapport (11 conformes + 1 avertissement) ; aucun rapport pour 3.11.0 → 3.14.0 |
+| Audit | rapport généré à la demande par `node scripts/audit-final.cjs` (écrit `docs/audit-final-<version>.md`, non versionné) |
 | Bundle web | `dist/` 1,24 Mo, 17 fichiers : `/` présentation, `/app/` application ; CSP stricte validée |
 | Dépôt | local, **aucun remote**, branche `main` — arbre propre ; dernier commit de release `30a503d` |
 
@@ -454,7 +454,7 @@ incidents et le retour arrière, [`runbook.md`](./runbook.md).
 ### P0 — actionnable tout de suite
 - **Recette jambes 3.7.1** : imprimer le kit B (Monobloc par défaut, puis TPU), vérifier le jeu du tambour sur l'axe Ø 12 et **l'absence de contact entre le tambour et les bras du cadre** ; contrôler que le pied de poignée (cône 42°) s'imprime sans support ; si les roulements sont activés, contrôler la mise en place des 6901 et le jeu axial.
 - **Retest nuque 3.5.3** (TPU + surface lisse) : **bloqué**, aucun filament TPU en stock ; prévoir un échantillon avant toute session de 1–2 min.
-- **Recette manuelle** : [`recette-manuelle-3.5.4.md`](./recette-manuelle-3.5.4.md) — navigateur vérifié le 29/11 (12 variantes, verrou nuque, pose plateau 220 mm, exports vissés) ; restent le repli WebGL en navigateur de bureau, l'impression, le slicer, le LAN et Lighthouse hébergé.
+- **Recette manuelle** : [`docs/archive/recette-manuelle-3.5.4.md`](./archive/recette-manuelle-3.5.4.md) — navigateur vérifié le 29/11 (12 variantes, verrou nuque, pose plateau 220 mm, exports vissés) ; restent le repli WebGL en navigateur de bureau, l'impression, le slicer, le LAN et Lighthouse hébergé.
 - **Recette LAN TrueNAS** : déployer, vérifier console, exports, licence, langues, en-têtes.
 - **URL PayPal** → `DONATION_URL` dans `src/app.js` active le bouton de don.
 

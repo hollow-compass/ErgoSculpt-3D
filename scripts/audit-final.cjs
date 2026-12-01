@@ -137,7 +137,7 @@ try {
   const mojibake = [];
   const mixedEol = [];
   // Ces fichiers documentent la vérification elle-même et citent la séquence fautive.
-  const mojibakeExempt = new Set(['docs/plan-audit-final.md', 'scripts/audit-final.cjs']);
+  const mojibakeExempt = new Set(['docs/archive/plan-audit-final.md', 'scripts/audit-final.cjs']);
   for (const file of textFiles) {
     const content = read(file);
     if (content.charCodeAt(0) === 0xfeff) bom.push(file);

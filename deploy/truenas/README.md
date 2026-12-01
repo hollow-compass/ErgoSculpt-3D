@@ -109,4 +109,4 @@ les assets hachés en cache long.
 - Sauvegarde : le site est reconstructible depuis le dépôt ; seul `settings/` de l'exe
   contient des données utilisateur, et il n'est pas concerné par l'hébergement web.
 - Le nom de domaine et les mentions légales restent à faire pour une mise en ligne
-  publique (voir `docs/plan-web-dons-securite.md`).
+  publique (voir `docs/archive/plan-web-dons-securite.md`).

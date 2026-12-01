@@ -17,3 +17,7 @@ Thumbs.db
 
 # Docs generees
 codemap.md
+docs/audit-final-*.md
+
+# Worktrees Git (locaux)
+.worktrees/

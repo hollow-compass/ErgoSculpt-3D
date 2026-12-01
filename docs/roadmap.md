@@ -120,7 +120,7 @@ Aucune méthode fiable ni cadre de confidentialité : abandonné, conservé ici 
 
 ## 5. Phase 5 — Version web, dons & sécurité ✅ (hors hébergement)
 
-> Plan détaillé, décisions à prendre et séquence : [`docs/plan-web-dons-securite.md`](./plan-web-dons-securite.md).
+> Plan détaillé, décisions à prendre et séquence : [`docs/archive/plan-web-dons-securite.md`](./archive/plan-web-dons-securite.md).
 > Livré en v2.6.0 → v2.8.0 ; restent les en-têtes TLS, le bandeau RGPD et les mentions légales,
 > qui dépendent de l'hébergeur, du domaine et du nom de l'éditeur.
 
@@ -163,7 +163,7 @@ Aucune méthode fiable ni cadre de confidentialité : abandonné, conservé ici 
 
 ## 6. Phase 6 — Internationalisation (v2.9.0 → v2.13.2) ✅
 
-> Plan détaillé, décisions et pièges : [`docs/plan-i18n.md`](./plan-i18n.md).
+> Plan détaillé, décisions et pièges : [`docs/archive/plan-i18n.md`](./archive/plan-i18n.md).
 
 ### 6.1 Socle i18n (v2.9.0)
 - [x] v2.9.0 — `src/i18n/` sans dépendance : `t()`, `translateTree()` (texte **et** attributs), `watchTranslations()` (rendus dynamiques), `fmtNum`, `setLocale`, persistance (`localStorage`).
@@ -196,7 +196,7 @@ Aucune méthode fiable ni cadre de confidentialité : abandonné, conservé ici 
 
 ## 7. Phase 7 — Audit final complet (v3.0.0 « stabilisation ») ✅
 
-> Plan détaillé, arborescence cible et runbook : [`docs/plan-audit-final.md`](./plan-audit-final.md).
+> Plan détaillé, arborescence cible et runbook : [`docs/archive/plan-audit-final.md`](./archive/plan-audit-final.md).
 > Livré en v3.0.0 ; les points non testables ici sont listés en 7.5.
 
 ### 7.1 Arborescence & noms de fichiers
@@ -237,7 +237,7 @@ Aucune méthode fiable ni cadre de confidentialité : abandonné, conservé ici 
 ## 8. Améliorations produit hors feuille de route
 
 ### 8.1 Berceau sous-occipital : antidérapant
-> Plan détaillé : [`docs/plan-nuque-antiderapant.md`](./plan-nuque-antiderapant.md).
+> Plan détaillé : [`docs/archive/plan-nuque-antiderapant.md`](./archive/plan-nuque-antiderapant.md).
 
 - [x] **Avertissement (immédiat)** — zone *Nuque / Auto-massage* : « poser sur une surface non glissante (tapis, serviette) », dans les quatre langues (v2.12.0).
 - [x] **Empreintes (v2.14.0)** — interrupteur propre au berceau, **désactivé par défaut** : 4 logements Ø 12,6 × 1,8 mm sous la semelle pour patins adhésifs Ø 12 mm. Fond triangulé avec trous (pas de heightfield), maillage fermé, +534 triangles.
@@ -373,10 +373,10 @@ fragment (titre et phrase), ce qui conserve gras, couleurs et `<code>`.
 - [x] Les **12 variantes** déplacées dans `src/geometry/variants.js` (`VARIANTS['zone/mode']`) ; `app.js` 4 920 → **3 535** lignes, sans un seul sommet déplacé.
 - [x] Vérification par **127 empreintes** avant/après (12 combinaisons × 2 assemblages × 3 intensités × 3 échelles, + empreintes antidérapantes + vue éclatée) : 0 différence.
 - [x] Builders purs : plus aucune lecture de `state` / `document` / `window` dans la géométrie.
-- [ ] Reste de B32 : pipeline d'export → `src/export/pipeline.js` (voir `docs/plan-b32.md` §3).
+- [ ] Reste de B32 : pipeline d'export → `src/export/pipeline.js` (voir `docs/archive/plan-b32.md` §3).
 
 ### 10.11 Intérieur : pipeline d'export sorti de `app.js` (v3.5.6)
-- [x] Collecte des pièces → `src/export/units.js`, contrôle de maillage → `validation.js`, assembleurs `.3MF` → `pipeline.js` et `.ZIP` des `.STL` séparés → `zip-pipeline.js` ; `app.js` 3 535 → **3 231** lignes. **B32 clos** (voir `docs/plan-b32.md`).
+- [x] Collecte des pièces → `src/export/units.js`, contrôle de maillage → `validation.js`, assembleurs `.3MF` → `pipeline.js` et `.ZIP` des `.STL` séparés → `zip-pipeline.js` ; `app.js` 3 535 → **3 231** lignes. **B32 clos** (voir `docs/archive/plan-b32.md`).
 - [x] Seul le déclenchement du téléchargement reste dans l'application ; aucun contenu de fichier n'y est plus construit.
 - [x] **24 digestes d'unités**, **6 archives `.3MF`** et **4 archives `.ZIP`** comparés avant/après : identiques au bit près. Tests 104/104.
 
