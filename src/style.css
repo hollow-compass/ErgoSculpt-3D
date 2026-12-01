@@ -8,24 +8,24 @@
 @source './**/*.{js,html}';
 
 ::-webkit-scrollbar {
-  width: 6px;
-  height: 6px;
+  width: 8px;
+  height: 8px;
 }
 ::-webkit-scrollbar-track {
   background: transparent;
 }
 ::-webkit-scrollbar-thumb {
-  background: rgba(100, 116, 139, 0.25);
+  background: rgba(76, 88, 98, 0.58);
   border-radius: 9999px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(100, 116, 139, 0.45);
+  background: rgba(76, 88, 98, 0.76);
 }
 .dark ::-webkit-scrollbar-thumb {
-  background: rgba(148, 163, 184, 0.3);
+  background: rgba(170, 178, 185, 0.58);
 }
 .dark ::-webkit-scrollbar-thumb:hover {
-  background: rgba(148, 163, 184, 0.5);
+  background: rgba(170, 178, 185, 0.76);
 }
 
 .step-slider-wrap {
@@ -197,6 +197,10 @@ body.bg-slate-50 {
   color: var(--studio-ink);
 }
 
+details:not([open]) > :not(summary) {
+  display: none !important;
+}
+
 .studio-main {
   padding-top: 0.75rem;
 }
@@ -304,7 +308,6 @@ header .bg-linear-to-br.from-brand-600 {
 
 .studio-workspace {
   width: 100%;
-  max-width: 1760px;
   margin-inline: auto;
   display: grid;
   grid-template-columns: minmax(235px, 0.8fr) minmax(0, 1.35fr) minmax(290px, 0.95fr);
@@ -326,6 +329,25 @@ header .bg-linear-to-br.from-brand-600 {
   overscroll-behavior: contain;
   scrollbar-gutter: stable;
   padding-right: 2px;
+}
+
+.studio-config-col::-webkit-scrollbar,
+.studio-confirm-stack::-webkit-scrollbar {
+  width: 8px;
+}
+
+.studio-config-col::-webkit-scrollbar-thumb,
+.studio-confirm-stack::-webkit-scrollbar-thumb {
+  background: rgba(91, 103, 113, 0.6);
+  border: 2px solid transparent;
+  background-clip: padding-box;
+}
+
+.dark .studio-config-col::-webkit-scrollbar-thumb,
+.dark .studio-confirm-stack::-webkit-scrollbar-thumb {
+  background: rgba(170, 178, 185, 0.55);
+  border: 2px solid transparent;
+  background-clip: padding-box;
 }
 
 .studio-config-stack,
@@ -749,10 +771,44 @@ html:not(.dark) .studio-confirm-stack [class*="bg-slate-900"] .text-brand-400 {
   grid-column: 1 / -1;
 }
 
+.studio-safety-notice > summary {
+  list-style: none;
+  cursor: pointer;
+  padding: 9px 12px;
+  border: 1px solid var(--color-safety-border);
+  border-radius: 12px;
+  background: var(--color-safety-surface);
+  color: var(--color-warning-ink);
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.studio-safety-notice > summary::-webkit-details-marker,
+.studio-config-col details > summary::-webkit-details-marker,
+.studio-confirm-stack details > summary::-webkit-details-marker {
+  display: none;
+}
+
+.studio-safety-notice > summary::after,
+.studio-config-col details > summary::after,
+.studio-confirm-stack details > summary::after {
+  content: "+";
+  float: right;
+  margin-left: 8px;
+  font-weight: 800;
+}
+
+.studio-safety-notice[open] > summary::after,
+.studio-config-col details[open] > summary::after,
+.studio-confirm-stack details[open] > summary::after {
+  content: "−";
+}
+
 .studio-safety-notice > div {
   background-color: var(--color-safety-surface);
   border-color: var(--color-safety-border);
   color: var(--color-safety-ink);
+  margin-top: 6px;
 }
 
 .studio-safety-notice h4,
@@ -760,9 +816,85 @@ html:not(.dark) .studio-confirm-stack [class*="bg-slate-900"] .text-brand-400 {
   color: var(--color-warning-ink);
 }
 
+#usage-guide > summary {
+  min-height: 36px;
+  color: #46515b;
+}
+
+.dark #usage-guide > summary {
+  color: #c1c8ce;
+}
+
+#usage-guide > p {
+  margin: 0;
+  padding: 0 10px 10px;
+}
+
+.studio-fabrication-details,
+.studio-print-details,
+.studio-storage-details {
+  border-top: 1px solid var(--studio-border);
+}
+
+.studio-fabrication-details > summary,
+.studio-print-details > summary,
+.studio-storage-details > summary {
+  list-style: none;
+  cursor: pointer;
+  padding: 7px 2px;
+  color: var(--studio-muted);
+  font-size: 10px;
+  font-weight: 700;
+}
+
+/* Carte d'export : fond sombre dans les deux thèmes, donc libellés clairs. */
+.studio-confirm-stack .studio-print-details > summary,
+.studio-confirm-stack .studio-storage-details > summary {
+  color: #c7cfd5;
+}
+
+html:not(.dark) .studio-confirm-stack #settings-storage-hint {
+  color: #c7cfd5;
+}
+
+.studio-print-details-body {
+  display: grid;
+  gap: 6px;
+  padding-bottom: 4px;
+}
+
+.studio-storage-details > p {
+  margin: 0;
+  padding: 0 2px 7px;
+  color: var(--studio-muted);
+  font-size: 10px;
+  line-height: 1.3;
+}
+
 @media (min-width: 861px) and (max-width: 1120px) {
   .studio-main {
     padding: 0.5rem 0.75rem 1rem;
+  }
+
+  .studio-config-col,
+  .studio-confirm-col {
+    position: static;
+    top: auto;
+    height: auto;
+    max-height: none;
+    overflow: visible;
+    overscroll-behavior: auto;
+    scrollbar-gutter: auto;
+    padding-right: 0;
+  }
+
+  .studio-confirm-stack {
+    min-height: auto;
+    flex: 0 0 auto;
+    overflow: visible;
+    overscroll-behavior: auto;
+    scrollbar-gutter: auto;
+    padding-right: 0;
   }
 
   .studio-workspace {
@@ -816,12 +948,10 @@ html:not(.dark) .studio-confirm-stack [class*="bg-slate-900"] .text-brand-400 {
   }
 
   .studio-preview-col {
+    position: relative;
+    top: auto;
     height: calc(100vh - 10.5rem);
     min-height: 480px;
-  }
-
-  .studio-confirm-col {
-    max-height: calc(100vh - 10.5rem);
   }
 
   .studio-confirm-col #safety-section {
@@ -897,7 +1027,49 @@ html:not(.dark) .studio-confirm-stack [class*="bg-slate-900"] .text-brand-400 {
   }
 }
 
-@media (max-width: 860px) {
+@media (max-width: 899px) {
+  .header-row {
+    height: auto !important;
+    min-height: 64px;
+    flex-wrap: wrap;
+    justify-content: flex-start;
+    gap: 8px;
+    padding-block: 8px;
+  }
+
+  .header-brand {
+    flex: 1 1 100%;
+    min-width: 0;
+  }
+
+  .header-brand h1 {
+    white-space: nowrap;
+  }
+
+  .header-controls {
+    width: 100%;
+    min-width: 0;
+    flex: 1 1 100%;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 6px;
+  }
+
+  .header-controls nav {
+    min-width: 0;
+    flex: 1 1 100%;
+    justify-content: center;
+  }
+
+  header > div:nth-child(2) > div:first-child {
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+
+  header > div:nth-child(2) > button {
+    white-space: nowrap;
+  }
+
   .studio-workspace {
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
     align-items: start;
@@ -1000,6 +1172,33 @@ html:not(.dark) .studio-confirm-stack [class*="bg-slate-900"] .text-brand-400 {
   header .brand-description {
     display: none;
   }
+
+  .header-controls #web-pill {
+    order: 4;
+  }
+
+  .header-controls nav {
+    justify-content: stretch;
+  }
+
+  .header-controls nav > button {
+    flex: 1 1 0;
+    padding-inline: 8px;
+    font-size: 11px;
+  }
+
+  header > div:nth-child(2) {
+    padding-inline: 10px;
+  }
+
+  header > div:nth-child(2) > div:first-child {
+    align-items: flex-start;
+  }
+
+  header > div:nth-child(2) > div:first-child > span:last-child {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
 }
 
 @media (min-width: 1121px) {
@@ -1020,14 +1219,19 @@ html:not(.dark) .studio-confirm-stack [class*="bg-slate-900"] .text-brand-400 {
   }
 
   #zone-grid > button[data-action="selectZone"] {
-    min-height: 36px;
-    padding: 5px;
-    gap: 7px;
+    min-height: 30px;
+    padding: 3px;
+    gap: 5px;
   }
 
   #zone-grid > button[data-action="selectZone"] > div {
-    width: 24px;
-    height: 24px;
+    width: 20px;
+    height: 20px;
+  }
+
+  #zone-grid > button[data-action="selectZone"] > span {
+    font-size: 11px;
+    line-height: 1.05;
   }
 
   .studio-config-col > .studio-config-stack > section:nth-child(2) > div:nth-child(2) {
@@ -1037,18 +1241,43 @@ html:not(.dark) .studio-confirm-stack [class*="bg-slate-900"] .text-brand-400 {
 
   #mode-self,
   #mode-partner {
-    padding: 8px;
+    padding: 5px;
+  }
+
+  #mode-self svg,
+  #mode-partner svg {
+    width: 16px;
+    height: 16px;
+    margin-bottom: 2px;
+  }
+
+  #mode-self > span:first-of-type,
+  #mode-partner > span:first-of-type {
+    font-size: 11px;
+    line-height: 1.1;
+  }
+
+  #mode-self > span:last-of-type,
+  #mode-partner > span:last-of-type {
+    font-size: 10px;
+    line-height: 1.1;
   }
 
   .studio-config-col #usage-guide {
     margin-top: 6px;
-    padding: 7px;
+    padding: 0;
     gap: 6px;
+  }
+
+  .studio-config-col #usage-guide > summary {
+    min-height: 32px;
+    padding: 7px;
   }
 
   .studio-config-col #usage-guide p {
     font-size: 11px;
     line-height: 1.25;
+    padding: 0 8px 8px;
   }
 
   .studio-config-col > .studio-config-stack > section:nth-child(3) {
@@ -1087,6 +1316,80 @@ html:not(.dark) .studio-confirm-stack [class*="bg-slate-900"] .text-brand-400 {
 
   .studio-config-col .step-slider-wrap {
     height: 20px;
+  }
+
+  .studio-confirm-stack {
+    gap: 7px;
+  }
+
+  .studio-confirm-col #safety-section {
+    padding: 8px;
+  }
+
+  #safety-section > * + * {
+    margin-top: 5px;
+  }
+
+  #safety-section > p {
+    font-size: 10.5px;
+    line-height: 1.18;
+  }
+
+  #safety-section > div.space-y-2 > label {
+    padding: 3px;
+    gap: 5px;
+  }
+
+  #safety-section > div.space-y-2 > label span {
+    font-size: 10.5px;
+    line-height: 1.14;
+  }
+
+  .studio-confirm-col .studio-confirm-stack > section:last-child {
+    padding: 8px;
+  }
+
+  .studio-confirm-col .studio-confirm-stack > section:last-child > div:first-child {
+    margin-bottom: 5px;
+  }
+
+  .studio-confirm-col .studio-confirm-stack > section:last-child .grid.grid-cols-2 {
+    gap: 4px;
+    margin-bottom: 5px;
+  }
+
+  .studio-confirm-col .studio-confirm-stack > section:last-child .grid.grid-cols-2 > div {
+    padding: 5px;
+  }
+
+  .studio-confirm-col .studio-confirm-stack > section:last-child .grid.grid-cols-2 > div > div:first-child {
+    font-size: 9px;
+  }
+
+  .studio-confirm-col .studio-confirm-stack > section:last-child .grid.grid-cols-2 > div > div:last-child {
+    font-size: 11px;
+  }
+
+  .export-action-dock {
+    padding: 6px;
+  }
+
+  .studio-confirm-col #export-lock-banner {
+    margin-bottom: 5px;
+    padding: 5px 6px;
+    font-size: 10px;
+    line-height: 1.15;
+  }
+
+  #btn-export-stl,
+  #btn-export-3mf {
+    min-height: 40px;
+    padding: 5px;
+  }
+
+  #btn-export-stl .text-\[10px\],
+  #btn-export-3mf .text-\[10px\] {
+    font-size: 9px;
   }
 }
 
