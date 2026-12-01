@@ -769,6 +769,23 @@ html:not(.dark) .studio-confirm-stack [class*="bg-slate-900"] .text-brand-400 {
 
 .studio-safety-notice {
   grid-column: 1 / -1;
+  position: fixed;
+  inset: auto clamp(12px, 1.67vw, 24px) 8px;
+  z-index: 28;
+  max-height: min(48vh, 460px);
+  overflow: hidden;
+}
+
+.studio-safety-notice[open] {
+  display: flex;
+  flex-direction: column;
+}
+
+.studio-safety-notice[open] > summary {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  flex: 0 0 auto;
 }
 
 .studio-safety-notice > summary {
@@ -809,6 +826,19 @@ html:not(.dark) .studio-confirm-stack [class*="bg-slate-900"] .text-brand-400 {
   border-color: var(--color-safety-border);
   color: var(--color-safety-ink);
   margin-top: 6px;
+}
+
+.studio-safety-notice[open] > div {
+  min-height: 0;
+  max-height: min(calc(48vh - 52px), 404px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.studio-safety-notice[open] > div {
+  max-height: min(calc(48vh - 44px), 416px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
 }
 
 .studio-safety-notice h4,
@@ -1391,6 +1421,19 @@ html:not(.dark) .studio-confirm-stack #settings-storage-hint {
   #btn-export-3mf .text-\[10px\] {
     font-size: 9px;
   }
+
+}
+
+@media (max-width: 1120px) {
+  #view-studio {
+    padding-bottom: 60px;
+  }
+}
+
+@media (min-width: 900px) {
+  #view-studio .studio-safety-notice[open] {
+    right: clamp(320px, calc(30vw + 36px), 800px);
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -1437,4 +1480,135 @@ html:not(.dark) .studio-confirm-stack #settings-storage-hint {
 
 .dark #changelog-modal .text-slate-500 {
   color: #aab4bc;
+}
+
+/*
+ * Typographic scale is studio-scoped (not a root/rem scale): it stays unchanged
+ * through 1440 px, adds 6 px by 1920 px, and is capped there through 2560 px.
+ * Tailwind spacing remains rem-based and therefore does not inflate with type.
+ */
+:root {
+  --studio-fluid-type-add: clamp(0px, calc(1.25vw - 18px), 6px);
+}
+
+:is(header, #view-studio, #view-concept) [class~="text-[8px]"] {
+  font-size: calc(8px + var(--studio-fluid-type-add)) !important;
+}
+
+:is(header, #view-studio, #view-concept) [class~="text-[9px]"] {
+  font-size: calc(9px + var(--studio-fluid-type-add)) !important;
+}
+
+:is(header, #view-studio, #view-concept) [class~="text-[10px]"] {
+  font-size: calc(10px + var(--studio-fluid-type-add)) !important;
+}
+
+:is(header, #view-studio, #view-concept) [class~="text-[10.5px]"] {
+  font-size: calc(10.5px + var(--studio-fluid-type-add)) !important;
+}
+
+:is(header, #view-studio, #view-concept) [class~="text-[11px]"] {
+  font-size: calc(11px + var(--studio-fluid-type-add)) !important;
+}
+
+:is(header, #view-studio, #view-concept) [class~="text-[11.5px]"] {
+  font-size: calc(11.5px + var(--studio-fluid-type-add)) !important;
+}
+
+:is(header, #view-studio, #view-concept) [class~="text-[12px]"],
+:is(header, #view-studio, #view-concept) [class~="text-xs"] {
+  font-size: calc(12px + var(--studio-fluid-type-add)) !important;
+}
+
+:is(header, #view-studio, #view-concept) [class~="text-sm"] {
+  font-size: calc(14px + var(--studio-fluid-type-add)) !important;
+}
+
+:is(header, #view-studio, #view-concept) [class~="text-base"] {
+  font-size: calc(16px + var(--studio-fluid-type-add)) !important;
+}
+
+:is(header, #view-studio, #view-concept) [class~="text-lg"] {
+  font-size: calc(18px + var(--studio-fluid-type-add)) !important;
+}
+
+:is(header, #view-studio, #view-concept) [class~="text-xl"] {
+  font-size: calc(20px + var(--studio-fluid-type-add)) !important;
+}
+
+:is(header, #view-studio, #view-concept) [class~="text-2xl"] {
+  font-size: calc(24px + var(--studio-fluid-type-add)) !important;
+}
+
+:is(header, #view-studio, #view-concept) [class~="text-3xl"] {
+  font-size: calc(30px + var(--studio-fluid-type-add)) !important;
+}
+
+@media (min-width: 640px) {
+  :is(header, #view-studio, #view-concept) [class~="sm:text-xs"] {
+    font-size: calc(12px + var(--studio-fluid-type-add)) !important;
+  }
+  :is(header, #view-studio, #view-concept) [class~="sm:text-sm"] {
+    font-size: calc(14px + var(--studio-fluid-type-add)) !important;
+  }
+  :is(header, #view-studio, #view-concept) [class~="sm:text-base"] {
+    font-size: calc(16px + var(--studio-fluid-type-add)) !important;
+  }
+  :is(header, #view-studio, #view-concept) [class~="sm:text-lg"] {
+    font-size: calc(18px + var(--studio-fluid-type-add)) !important;
+  }
+  :is(header, #view-studio, #view-concept) [class~="sm:text-xl"] {
+    font-size: calc(20px + var(--studio-fluid-type-add)) !important;
+  }
+  :is(header, #view-studio, #view-concept) [class~="sm:text-2xl"] {
+    font-size: calc(24px + var(--studio-fluid-type-add)) !important;
+  }
+  :is(header, #view-studio, #view-concept) [class~="sm:text-3xl"] {
+    font-size: calc(30px + var(--studio-fluid-type-add)) !important;
+  }
+}
+
+#dimensions-overlay .dimension-labels text {
+  font-size: calc(12px + var(--studio-fluid-type-add));
+}
+
+#safety-section > p {
+  font-size: calc(10.5px + var(--studio-fluid-type-add)) !important;
+}
+
+#safety-section > div.space-y-2 > label span {
+  font-size: calc(10.5px + var(--studio-fluid-type-add)) !important;
+}
+
+@media (max-width: 1120px) {
+  #safety-section > p {
+    font-size: calc(11px + var(--studio-fluid-type-add)) !important;
+  }
+
+  #safety-section > div.space-y-2 > label span {
+    font-size: calc(11px + var(--studio-fluid-type-add)) !important;
+  }
+}
+
+.studio-safety-notice > summary {
+  font-size: calc(11px + var(--studio-fluid-type-add)) !important;
+}
+
+.studio-config-col #usage-guide p {
+  font-size: calc(10.5px + var(--studio-fluid-type-add)) !important;
+}
+
+@media (min-width: 1121px) {
+  .studio-config-col #usage-guide p {
+    font-size: calc(11px + var(--studio-fluid-type-add)) !important;
+  }
+}
+
+.studio-config-col details > summary,
+.studio-confirm-stack details > summary {
+  font-size: calc(10px + var(--studio-fluid-type-add)) !important;
+}
+
+.studio-storage-details > p {
+  font-size: calc(10px + var(--studio-fluid-type-add)) !important;
 }
