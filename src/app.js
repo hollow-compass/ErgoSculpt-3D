@@ -1507,6 +1507,7 @@ import { buildSeparatedZipArchive } from './export/zip-pipeline.js';
         updateDimensionsOverlay();
         updateRecommendedMaterialDisplay();
         syncAssemblyUI();
+        scheduleExportRecapUpdate();
       }
     }
 
@@ -1609,6 +1610,58 @@ import { buildSeparatedZipArchive } from './export/zip-pipeline.js';
           : '';
         valueEl.textContent = `${formattedMaterials}${bearingsNote}`;
       }
+    }
+
+    /**
+     * Récapitulatif du dock d'export : nombre de pièces réellement exportées, assemblage,
+     * matières et estimation. L'estimation est lue sur l'élément déjà rempli par
+     * `syncUI()` et les matières viennent de `getGeneratedPieceMaterials()` : une seule
+     * source de vérité pour chacune. Le comptage décompose le groupe d'outils en
+     * triangles, donc il est différé pour ne pas doubler le coût de chaque reconstruction.
+     */
+    let exportRecapTimer = 0;
+
+    function scheduleExportRecapUpdate() {
+      if (exportRecapTimer) clearTimeout(exportRecapTimer);
+      exportRecapTimer = setTimeout(() => {
+        exportRecapTimer = 0;
+        updateExportRecap();
+      }, 120);
+    }
+
+    function updateExportRecap() {
+      const box = document.getElementById('export-recap');
+      const partsEl = document.getElementById('recap-parts');
+      const metaEl = document.getElementById('recap-meta');
+      if (!box || !partsEl || !metaEl) return;
+      if (!toolGroup) {
+        box.classList.add('hidden');
+        return;
+      }
+
+      let units = [];
+      try { units = collectExportUnits('all'); } catch { units = []; }
+      if (units.length < 1) {
+        box.classList.add('hidden');
+        return;
+      }
+
+      // Le modèle coupé produit deux unités « moitié » plus les goupilles qui les
+      // alignent : annoncer « 2 moitiés à coller » sans le total cacherait des pièces.
+      const halves = units.filter((unit) => unit.id === 'halfA' || unit.id === 'halfB').length;
+      const partsText = units.length === 1
+        ? t('1 pièce')
+        : t('{n} pièces', { n: fmtNum(units.length) });
+      partsEl.textContent = halves === 2
+        ? `${partsText} · ${t('2 moitiés à coller')}`
+        : partsText;
+
+      const estimateEl = document.getElementById('spec-estimate');
+      const estimate = estimateEl ? estimateEl.textContent : '';
+      metaEl.textContent = [getGeneratedPieceMaterials().join(' + '), estimate]
+        .filter(Boolean)
+        .join(' · ');
+      box.classList.remove('hidden');
     }
 
     function selectZone(zoneId) {
@@ -1758,6 +1811,7 @@ import { buildSeparatedZipArchive } from './export/zip-pipeline.js';
       syncPadPocketsUI();
       syncLegsContactUI();
       syncLegsBearingsUI();
+      scheduleExportRecapUpdate();
     }
 
     /**
