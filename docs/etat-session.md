@@ -1,6 +1,6 @@
 # État de session et reprise — ErgoSculpt 3D
 
-**Dernière mise à jour :** 1er décembre 2026 — **version 3.9.4**, tag annoté `v3.9.4`,
+**Dernière mise à jour :** 1er décembre 2026 — **version 3.10.0**, tag annoté `v3.10.0`,
 arbre propre.
 
 Ce fichier est le point de reprise : il résume l'état livré, les décisions prises et ce
@@ -14,20 +14,31 @@ incidents et le retour arrière, [`runbook.md`](./runbook.md).
 
 | Élément | Valeur |
 | --- | --- |
-| Version | **3.9.4** (lockstep : package.json, lock, changelog.js, CHANGELOG, app/index.html, README, notes) |
+| Version | **3.10.0** (lockstep : package.json, lock, changelog.js, CHANGELOG, app/index.html, README, notes) |
 | Licence du code | **MIT** (`LICENSE`, titulaire « Hollow Compass ») — bascule postérieure à la 3.5.9, pas encore reprise dans les notes de version |
-| Exe | `release/ErgoSculpt-3D-v3.9.4-Portable.exe` — 109,9 Mo |
-| SHA-256 | `200d8a9142f2bd44fbc61e8978ced5e178c3e6f68068ad00eb33c30ff4d03ef3` |
-| Tag | `v3.9.4` (annoté) — 43 tags, `v2.6.0` → `v3.9.4` |
+| Exe | `release/ErgoSculpt-3D-v3.10.0-Portable.exe` — 109,9 Mo |
+| SHA-256 | `d5ca2cbf74953f2ee5ef76dc783a85d8892a6eb303277ce4b7e3eb76d7f94049` |
+| Tag | `v3.10.0` (annoté) — 44 tags, `v2.6.0` → `v3.10.0` |
 | Tests | `node --test` — **97/97** |
 | Contrôles | `release-check --release --web --i18n --strict` — **29/29** |
-| Audit | `docs/audit-final-3.9.4.md` — 12/12 |
+| Audit | `docs/audit-final-3.10.0.md` — 12/12 |
 | Bundle web | `dist/` 1,24 Mo, 17 fichiers : `/` présentation, `/app/` application ; CSP stricte validée |
 | Dépôt | local, **aucun remote**, branche `main`, arbre propre |
 
 ---
 
 ## 2. Ce qui a été fait récemment
+
+### v3.10.0 — Récapitulatif de sortie dans le dock d’export
+- Le **dock d’export** affiche ce que le fichier va contenir, sur deux lignes sous les boutons :
+  nombre de pièces, assemblage, matières et estimation (`3 pièces · 2 moitiés à coller` /
+  `PLA+ + TPU 95A · ~64g • 1h55`).
+- Le nombre vient des **unités réellement exportées** (`collectExportUnits`) : un modèle coupé
+  annonce ses moitiés **et** les goupilles qui les alignent. La mise à jour est différée de
+  120 ms après chaque reconstruction et annoncée aux lecteurs d’écran (`aria-live`).
+- **Vérifications** : 97 tests ; `release-check --release --web --i18n --strict` **29/29** ;
+  balayage des 10 variantes zone × mode dans le bundle (3 à 8 pièces, « 2 moitiés à coller »
+  sur les 8 modèles coupés).
 
 ### v3.9.4 — Mentions lisibles et colonnes rééquilibrées
 - **Mentions & sécurité à 15 px / 1,5** (contre 10,5 px / 1,14) : les trois engagements se lisent

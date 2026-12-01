@@ -4,6 +4,34 @@ export const APP_VERSION = pkg.version;
 
 export const CHANGELOG = [
   {
+    version: '3.10.0',
+    date: '1er décembre 2026',
+    title: 'Récapitulatif de sortie dans le dock d’export',
+    sections: [
+      {
+        heading: 'Changé',
+        items: [
+          'Le bloc d’export affiche en permanence ce que le fichier va contenir : **nombre de pièces**, assemblage (« 2 moitiés à coller »), matières et estimation, sur deux lignes sous les boutons.',
+          'Le nombre vient des **unités réellement exportées** : un modèle coupé annonce ses deux moitiés **et** les goupilles qui les alignent, jamais un total incomplet.',
+          'La ligne est annoncée aux lecteurs d’écran (`aria-live`) et **différée de 120 ms** après chaque reconstruction, pour ne pas doubler le coût du rendu.',
+        ],
+      },
+      {
+        heading: 'Ajouté',
+        items: [
+          '**Trois traductions** (EN/ES/DE) : « 1 pièce », « {n} pièces », « 2 moitiés à coller ».',
+        ],
+      },
+      {
+        heading: 'Vérifications',
+        items: [
+          '**97 tests** ; `release-check --release --web --i18n --strict` **29/29**.',
+          'Les **10 variantes** zone × mode ont été balayées dans le bundle : de 3 à 8 pièces, « 2 moitiés à coller » présent sur les 8 modèles coupés, absent du berceau autonome et du kit jambes.',
+        ],
+      },
+    ],
+  },
+  {
     version: '3.9.4',
     date: '1er décembre 2026',
     title: 'Mentions lisibles et colonnes rééquilibrées',

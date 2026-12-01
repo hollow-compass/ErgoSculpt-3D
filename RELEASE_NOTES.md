@@ -7,6 +7,23 @@ antérieures à la version 1.8.1 n'ont pas de notes séparées : voir le
 Ce fichier est mis à jour à chaque version : la nouvelle section est ajoutée en tête,
 juste après ce préambule.
 
+## v3.10.0 — 1er décembre 2026
+
+**Distribution :** application Windows portable x64 + bundle web statique.
+
+Le bloc d’export dit enfin ce qu’on télécharge, à l’endroit exact où on clique.
+
+### Ce qui change
+
+- **Récapitulatif de sortie** sous les deux boutons : nombre de pièces, assemblage, matières et estimation — `3 pièces · 2 moitiés à coller` puis `PLA+ + TPU 95A · ~64g • 1h55`.
+- Le nombre **vient des unités réellement exportées** : un modèle coupé annonce ses deux moitiés **et** les goupilles qui les alignent.
+- La ligne est **annoncée aux lecteurs d’écran** (`aria-live="polite"`) et mise à jour 120 ms après chaque reconstruction, pour ne pas doubler le coût du rendu.
+
+### Comment c’est vérifié
+
+- **97 tests** ; `release-check --release --web --i18n --strict` **29/29**.
+- Balayage des **10 variantes** zone × mode dans le bundle : de 3 à 8 pièces, « 2 moitiés à coller » sur les 8 modèles coupés, absent du berceau autonome et du kit jambes.
+
 ## v3.9.4 — 1er décembre 2026
 
 **Distribution :** application Windows portable x64 + bundle web statique.

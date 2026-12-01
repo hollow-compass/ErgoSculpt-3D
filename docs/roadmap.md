@@ -1,6 +1,6 @@
 # Roadmap Produit & Cadre Réglementaire — ErgoSculpt 3D
 
-Ce document suit les évolutions d'**ErgoSculpt 3D** jusqu'à la version **v3.9.3**, dans le respect du positionnement bien-être et des précautions de fabrication.
+Ce document suit les évolutions d'**ErgoSculpt 3D** jusqu'à la version **v3.10.0**, dans le respect du positionnement bien-être et des précautions de fabrication.
 
 > File d'attente opérationnelle, priorités et conditions de démarrage :
 > [`docs/backlog.md`](./backlog.md).
@@ -460,7 +460,16 @@ fragment (titre et phrase), ce qui conserve gras, couleurs et `<code>`.
 - [x] Échelle unique appliquée au texte, aux espacements, icônes et contrôles : 1× à 1440, 1,5× dès 2040.
 - [x] Coque en trois rangées au-delà de 1120 px : ouvrir les précautions réduit l’espace de travail au lieu de le recouvrir.
 
-### 10.28 Reste ouvert
+### 10.28 Mentions lisibles et colonnes rééquilibrées (v3.9.4)
+- [x] Mentions & sécurité à 15 px / 1,5 et échelle de lecture unique (marque 24, section 18, libellé 15, secondaire 14, légende 12).
+- [x] Colonnes 360 / centre / 480 dès 1600 px ; modales sans texte à 10 ou 11 px.
+
+### 10.29 Récapitulatif de sortie dans le dock d’export (v3.10.0)
+- [x] Deux lignes permanentes sous les boutons : nombre de pièces, assemblage, matières, estimation.
+- [x] Compte tiré des unités d’export réelles : un modèle coupé annonce ses moitiés **et** les goupilles qui les alignent.
+- [x] Mise à jour différée de 120 ms, annonce `aria-live`, trois traductions EN/ES/DE.
+
+### 10.30 Reste ouvert
 - [ ] Recette LAN réelle sur TrueNAS (B3) ; domaine, TLS, mentions légales et RGPD (B6–B9).
 - [ ] Hébergement de l'exécutable (B29), puis build Linux.
 - [ ] Firefox bureau et Safari (B10).
