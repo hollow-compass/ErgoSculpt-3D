@@ -1,6 +1,6 @@
 # État de session et reprise — ErgoSculpt 3D
 
-**Dernière mise à jour :** 1er décembre 2026 — **version 3.9.1**, tag annoté `v3.9.1`,
+**Dernière mise à jour :** 1er décembre 2026 — **version 3.9.2**, tag annoté `v3.9.2`,
 arbre propre.
 
 Ce fichier est le point de reprise : il résume l'état livré, les décisions prises et ce
@@ -14,20 +14,29 @@ incidents et le retour arrière, [`runbook.md`](./runbook.md).
 
 | Élément | Valeur |
 | --- | --- |
-| Version | **3.9.1** (lockstep : package.json, lock, changelog.js, CHANGELOG, app/index.html, README, notes) |
+| Version | **3.9.2** (lockstep : package.json, lock, changelog.js, CHANGELOG, app/index.html, README, notes) |
 | Licence du code | **MIT** (`LICENSE`, titulaire « Hollow Compass ») — bascule postérieure à la 3.5.9, pas encore reprise dans les notes de version |
-| Exe | `release/ErgoSculpt-3D-v3.9.1-Portable.exe` — 109,9 Mo |
-| SHA-256 | `928f49c3374b3fba67a945e350045b0eae063ecbdd0acc02ca05cfd0ae1214a1` |
-| Tag | `v3.9.1` (annoté) — 40 tags, `v2.6.0` → `v3.9.1` |
+| Exe | `release/ErgoSculpt-3D-v3.9.2-Portable.exe` — 109,9 Mo |
+| SHA-256 | `3dfc219b116f5122cd0d1ff3a940b6d4cb5e07edf906ad800d6930ce0b2a844b` |
+| Tag | `v3.9.2` (annoté) — 41 tags, `v2.6.0` → `v3.9.2` |
 | Tests | `node --test` — **97/97** |
 | Contrôles | `release-check --release --web --i18n --strict` — **28/28** |
-| Audit | `docs/audit-final-3.9.1.md` — 12/12 |
+| Audit | `docs/audit-final-3.9.2.md` — 12/12 |
 | Bundle web | `dist/` 1,21 Mo, 17 fichiers : `/` présentation, `/app/` application ; CSP stricte validée |
 | Dépôt | local, **aucun remote**, branche `main`, arbre propre |
 
 ---
 
 ## 2. Ce qui a été fait récemment
+
+### v3.9.2 — Texte fluide et précautions toujours visibles
+- **Typographie** : échelle dédiée à la largeur (0 px jusqu’à 1440, +6 px à 1920, plafond) ;
+  le plus petit texte passe de 10 à 16 px en 1920×1080, sans toucher aux espacements `rem`.
+- **Pied de page** : « Précautions importantes & Limites d’usage » est fixé 8 px au-dessus du
+  bord, replié par défaut ; ouvert, il remonte et défile dans son panneau (48 vh au plus).
+- **Vérifications** : 97 tests ; `release-check --release --web --i18n --strict` **28/28** ;
+  mesures à 1024, 1280, 1440, 1920 et 2560 de large, sans débordement horizontal, barre sans
+  recouvrement avec l’export même page défilée au bas.
 
 ### v3.9.1 — Mise en page adaptative : plus de texte coupé
 - **Hauteur respectée** : au-dessus de 1120 px, aucun défilement interne dans le rail de

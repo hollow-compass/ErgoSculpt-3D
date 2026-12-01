@@ -4,6 +4,20 @@ Toutes les évolutions notables d'**ErgoSculpt 3D** sont documentées dans ce fi
 
 ---
 
+## [3.9.2] — 2026-12-01 — Texte fluide et précautions toujours visibles
+
+### Changé
+- L’**échelle typographique suit la largeur** : nulle jusqu’à 1440 px, +6 px à 1920 px, plafonnée ensuite. À 1920×1080 le plus petit texte passe de 10 à 16 px, les titres restent à 24 px. L’échelle porte sur le texte seul — l’espacement Tailwind reste en `rem` et n’enfle pas.
+- « Précautions importantes & Limites d’usage » devient une **barre fixée en bas** de la fenêtre, repliée par défaut ; ouverte, elle s’étend vers le haut et défile dans son panneau (48 % de la hauteur au plus).
+
+### Corrigé
+- Le pied de page ne déborde plus sous la fenêtre quand il est ouvert.
+- Réserve de 60 px sous 1120 px pour que la barre ne masque pas les derniers contrôles.
+
+### Vérifications
+- **97 tests** ; `release-check --web --i18n --strict` **26/26**.
+- Mesures à 1024×700, 1280×800, 1440×900, 1920×1080 et 2560×1440 : aucun débordement horizontal ; aucun texte coupé à 1440×900 et 1280×800 ; barre repliée à 8 px du bord, sans recouvrement avec les exports même page défilée au bas.
+
 ## [3.9.1] — 2026-12-01 — Mise en page adaptative : plus de texte coupé
 
 ### Changé

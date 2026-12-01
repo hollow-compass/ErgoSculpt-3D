@@ -7,6 +7,27 @@ antérieures à la version 1.8.1 n'ont pas de notes séparées : voir le
 Ce fichier est mis à jour à chaque version : la nouvelle section est ajoutée en tête,
 juste après ce préambule.
 
+## v3.9.2 — 1er décembre 2026
+
+**Distribution :** application Windows portable x64 + bundle web statique.
+
+Le texte grandit avec l’écran, et les précautions ne quittent plus le bas de la fenêtre.
+
+### Ce qui change
+
+- **Échelle typographique fluide** : 0 px d’ajout jusqu’à 1440 px de large, +6 px à 1920 px, plafonnée ensuite. À 1920×1080, le plus petit texte passe de 10 à 16 px et les titres restent à 24 px ; seuls les textes grossissent, pas les marges.
+- **Précautions épinglées** : la barre « Précautions importantes & Limites d’usage » reste au bas de la fenêtre, repliée par défaut. Ouverte, elle remonte et défile dans son panneau, sans jamais passer sous le bord.
+
+### Ce qui est corrigé
+
+- Le panneau de précautions ne déborde plus sous la fenêtre.
+- Sous 1120 px, une réserve de 60 px empêche la barre de masquer les derniers contrôles.
+
+### Comment c'est vérifié
+
+- **97 tests** au vert ; `release-check --web --i18n --strict` **26/26**.
+- Mesures à 1024×700, 1280×800, 1440×900, 1920×1080 et 2560×1440 : aucun débordement horizontal, aucun texte coupé à 1440 et 1280, barre à 8 px du bord sans recouvrement avec l’export.
+
 ## v3.9.1 — 1er décembre 2026
 
 **Distribution :** application Windows portable x64 + bundle web statique.
