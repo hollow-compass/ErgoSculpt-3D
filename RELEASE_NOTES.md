@@ -7,6 +7,28 @@ antérieures à la version 1.8.1 n'ont pas de notes séparées : voir le
 Ce fichier est mis à jour à chaque version : la nouvelle section est ajoutée en tête,
 juste après ce préambule.
 
+## v3.10.1 — 1er décembre 2026
+
+**Distribution :** application Windows portable x64 + bundle web statique.
+
+Le bouton de téléchargement du `.STL` redevient lisible en mode jour, et les pastilles
+d’étape passent le seuil de contraste AA.
+
+### Ce qui est corrigé
+
+- **Télécharger le fichier .STL** (modale des paramètres d’impression) : la règle de recolor des fonds de marque du thème jour attrapait les variantes `dark:bg-brand-*`, pourtant inactives de jour, et repeignait le bouton en clair sous un texte blanc (**1,2:1**). Il garde son fond graphite : **17,8:1**.
+- **Badges d’étape** (1, 2, 3, 5) : `#a94f3b` → `#a34a36` sur `#f2e3dd`, soit **4,34:1 → 4,68:1** (AA exige 4,5:1 pour 12 px gras).
+
+### Documentation
+
+- Licence du code consignée : **MIT** (`LICENSE`), en remplacement du freeware explicite de la v3.5.2.
+
+### Comment c’est vérifié
+
+- **97 tests** ; `release-check --release --web --i18n --strict` **29/29**.
+- Audit de contraste Electron sur le bundle réel — **14 états × 2 thèmes** (5 zones, self/proche, monobloc/vissé, vue Concept, 5 modales) : **0 échec**, minimum 4,68:1 de jour et 4,73:1 de nuit.
+- Fumée du bundle : aperçu rendu (157 × 58 × 93 mm).
+
 ## v3.10.0 — 1er décembre 2026
 
 **Distribution :** application Windows portable x64 + bundle web statique.

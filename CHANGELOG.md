@@ -4,6 +4,20 @@ Toutes les évolutions notables d'**ErgoSculpt 3D** sont documentées dans ce fi
 
 ---
 
+## [3.10.1] — 2026-12-01 — Mode jour : boutons STL et badges d’étape lisibles
+
+### Corrigé
+- Le bouton **Télécharger le fichier .STL** (modale des paramètres d’impression) redevenait blanc sur blanc en mode jour : la règle de recolor des fonds de marque attrapait les variantes `dark:bg-brand-*`, pourtant inactives de jour, et repeignait le bouton en clair sous un texte blanc. Il garde son fond graphite — **1,2:1 → 17,8:1**.
+- Les **badges d’étape** (1, 2, 3, 5) passent de `#a94f3b` à `#a34a36` sur leur pastille `#f2e3dd` : **4,34:1 → 4,68:1**, au-dessus du seuil AA de 4,5:1 pour 12 px gras.
+
+### Documentation
+- **Licence du code consignée** : MIT (`LICENSE`), en remplacement du freeware explicite de la v3.5.2.
+
+### Vérifications
+- **97 tests** ; `release-check --release --web --i18n --strict` **29/29**.
+- Audit de contraste Electron sur le bundle réel — **14 états × 2 thèmes** (5 zones, self/proche, monobloc/vissé, vue Concept, 5 modales) : **0 échec**, minimum 4,68:1 de jour et 4,73:1 de nuit.
+- Fumée du bundle : aperçu rendu (157 × 58 × 93 mm).
+
 ## [3.10.0] — 2026-12-01 — Récapitulatif de sortie dans le dock d’export
 
 ### Changé

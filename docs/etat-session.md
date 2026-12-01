@@ -1,6 +1,6 @@
 # État de session et reprise — ErgoSculpt 3D
 
-**Dernière mise à jour :** 1er décembre 2026 — **version 3.10.0**, tag annoté `v3.10.0`,
+**Dernière mise à jour :** 1er décembre 2026 — **version 3.10.1**, tag annoté `v3.10.1`,
 arbre propre.
 
 Ce fichier est le point de reprise : il résume l'état livré, les décisions prises et ce
@@ -14,20 +14,34 @@ incidents et le retour arrière, [`runbook.md`](./runbook.md).
 
 | Élément | Valeur |
 | --- | --- |
-| Version | **3.10.0** (lockstep : package.json, lock, changelog.js, CHANGELOG, app/index.html, README, notes) |
-| Licence du code | **MIT** (`LICENSE`, titulaire « Hollow Compass ») — bascule postérieure à la 3.5.9, pas encore reprise dans les notes de version |
-| Exe | `release/ErgoSculpt-3D-v3.10.0-Portable.exe` — 109,9 Mo |
-| SHA-256 | `d5ca2cbf74953f2ee5ef76dc783a85d8892a6eb303277ce4b7e3eb76d7f94049` |
-| Tag | `v3.10.0` (annoté) — 44 tags, `v2.6.0` → `v3.10.0` |
+| Version | **3.10.1** (lockstep : package.json, lock, changelog.js, CHANGELOG, app/index.html, README, notes) |
+| Licence du code | **MIT** (`LICENSE`, titulaire « Hollow Compass ») — consignée dans les notes en 3.10.1 |
+| Exe | `release/ErgoSculpt-3D-v3.10.1-Portable.exe` — 109,9 Mo |
+| SHA-256 | `54100bf68d60daacfe9890566d1509d5fae483dbf96e8eaefd4fc068d11aa63e` |
+| Tag | `v3.10.1` (annoté) — 45 tags, `v2.6.0` → `v3.10.1` |
 | Tests | `node --test` — **97/97** |
 | Contrôles | `release-check --release --web --i18n --strict` — **29/29** |
-| Audit | `docs/audit-final-3.10.0.md` — 12/12 |
+| Audit | `docs/audit-final-3.10.1.md` — généré après le tag |
 | Bundle web | `dist/` 1,24 Mo, 17 fichiers : `/` présentation, `/app/` application ; CSP stricte validée |
 | Dépôt | local, **aucun remote**, branche `main`, arbre propre |
 
 ---
 
 ## 2. Ce qui a été fait récemment
+
+### v3.10.1 — Mode jour : boutons STL et badges d’étape lisibles
+- **Bouton « Télécharger le fichier .STL »** (modale des paramètres d’impression) : la règle
+  de recolor des fonds de marque du thème jour capturait `[class*=" dark:bg-brand-"]` et
+  repeignait en clair les éléments `bg-slate-900 dark:bg-brand-600` — texte blanc sur
+  `#e8ebed`, **1,2:1**. Les variantes `dark:` ne sont plus prises en compte que par la règle
+  `html.dark` : fond graphite conservé, **17,8:1**.
+- **Badges d’étape** (1, 2, 3, 5) : `#a94f3b` → `#a34a36` sur `#f2e3dd`, **4,34:1 → 4,68:1**
+  (AA 4,5:1 pour 12 px gras).
+- **Vérifications** : 97 tests ; audit de contraste Electron sur **14 états × 2 thèmes**
+  (5 zones, self/proche, monobloc/vissé, vue Concept, 5 modales) : **0 échec**, minimum
+  4,68:1 de jour, 4,73:1 de nuit ; `release-check --release --web --i18n --strict` **29/29**.
+- **Licence** : bascule MIT consignée dans `CHANGELOG.md`, `src/changelog.js` et
+  `RELEASE_NOTES.md` (dette soldée).
 
 ### v3.10.0 — Récapitulatif de sortie dans le dock d’export
 - Le **dock d’export** affiche ce que le fichier va contenir, sur deux lignes sous les boutons :
@@ -374,9 +388,8 @@ incidents et le retour arrière, [`runbook.md`](./runbook.md).
 - Firefox bureau et Safari (non testables ici : WebGL headless / Windows).
 
 ### Dette technique
-- **Bascule MIT hors notes de version** : elle n'a pas de section dans `CHANGELOG.md`,
-  `src/changelog.js` ni `RELEASE_NOTES.md` (la dernière mention de licence y est la
-  section v3.5.2, qui décrit encore le freeware) ; à consigner à la prochaine version.
+- ~~Bascule MIT hors notes de version~~ : consignée en **3.10.1** dans `CHANGELOG.md`,
+  `src/changelog.js` et `RELEASE_NOTES.md`, et dans le tableau §1 de ce fichier.
 - ~~Migration `three` 0.128 → r18x~~ : faite (0.187) et livrée en 3.4.0.
 - Budget bundle : tree-shaking puis polices réduites (polices 118 Ko) ; total **1,19 Mo** avec la page de présentation, cible 800 Ko abandonnée.
 - Lighthouse : accessibilité / bonnes pratiques / SEO à 1,0. Performance mesurée le

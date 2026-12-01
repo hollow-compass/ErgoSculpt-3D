@@ -1,6 +1,6 @@
 # Roadmap Produit & Cadre Réglementaire — ErgoSculpt 3D
 
-Ce document suit les évolutions d'**ErgoSculpt 3D** jusqu'à la version **v3.10.0**, dans le respect du positionnement bien-être et des précautions de fabrication.
+Ce document suit les évolutions d'**ErgoSculpt 3D** jusqu'à la version **v3.10.1**, dans le respect du positionnement bien-être et des précautions de fabrication.
 
 > File d'attente opérationnelle, priorités et conditions de démarrage :
 > [`docs/backlog.md`](./backlog.md).
@@ -469,7 +469,12 @@ fragment (titre et phrase), ce qui conserve gras, couleurs et `<code>`.
 - [x] Compte tiré des unités d’export réelles : un modèle coupé annonce ses moitiés **et** les goupilles qui les alignent.
 - [x] Mise à jour différée de 120 ms, annonce `aria-live`, trois traductions EN/ES/DE.
 
-### 10.30 Reste ouvert
+### 10.30 Mode jour : boutons STL et badges d’étape lisibles (v3.10.1)
+- [x] Recolor des fonds de marque limité aux variantes actives du thème : le bouton `.STL` du modal garde son fond graphite (17,8:1 au lieu de 1,2:1).
+- [x] Badges d’étape `#a94f3b` → `#a34a36` sur `#f2e3dd` : 4,68:1 (AA 4,5:1).
+- [x] Licence du code consignée dans les notes (MIT).
+
+### 10.31 Reste ouvert
 - [ ] Recette LAN réelle sur TrueNAS (B3) ; domaine, TLS, mentions légales et RGPD (B6–B9).
 - [ ] Hébergement de l'exécutable (B29), puis build Linux.
 - [ ] Firefox bureau et Safari (B10).
