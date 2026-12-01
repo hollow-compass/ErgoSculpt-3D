@@ -4,6 +4,37 @@ export const APP_VERSION = pkg.version;
 
 export const CHANGELOG = [
   {
+    version: '3.9.0',
+    date: '1er décembre 2026',
+    title: 'Interface atelier : trois colonnes, graphite et terre cuite',
+    sections: [
+      {
+        heading: 'Changé',
+        items: [
+          'Studio réorganisé en **trois colonnes** : définir (zones, mode, forme), inspecter (aperçu 3D), confirmer (mentions & sécurité, export). Les trois engagements et les boutons d’export restent visibles sans défiler.',
+          'Palette : le vert sauge laisse place à des **neutres graphite** et à un accent **terre cuite** réservé aux appuis TPU. L’ambre reste seul sur la sécurité, les limites d’usage et le verrou d’export ; les thèmes clair et sombre suivent.',
+          'Couleur de filament par défaut passée au **graphite** ; l’ancienne valeur sauge est migrée à la lecture des réglages enregistrés.',
+        ],
+      },
+      {
+        heading: 'Corrigé',
+        items: [
+          '**Contraste** : valeurs de la carte d’export, étiquette de format `.STL / .3MF`, titres du changelog, pastille « Kit multi-pièces », cercle d’étape, sous-titre du modèle et carte « Comment utiliser l’objet » ramenés au-dessus de **4,5:1** dans les deux thèmes.',
+          '**Aperçu 3D** : la pastille de mode ne recouvre plus le bouton « Cotes » ; la légende TPU masque l’aide au geste au lieu d’être tronquée.',
+          'Les boutons d’export **verrouillés** retrouvent un état visuellement distinct des boutons actifs.',
+        ],
+      },
+      {
+        heading: 'Vérifications',
+        items: [
+          '**97 tests** ; `release-check --web --i18n --strict` **26/26**, dont la fumée du bundle Electron.',
+          'Audit de contraste WCAG 2.1 : **877 nœuds de texte par thème**, aucune paire sous 4,5:1 (3:1 pour le grand texte).',
+          'Contrat DOM préservé : **126 IDs** et attributs `data-action` inchangés.',
+        ],
+      },
+    ],
+  },
+  {
     version: '3.8.3',
     date: '30 novembre 2026',
     title: 'Licences tierces : police Inter et composants documentés',

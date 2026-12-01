@@ -7,6 +7,30 @@ antérieures à la version 1.8.1 n'ont pas de notes séparées : voir le
 Ce fichier est mis à jour à chaque version : la nouvelle section est ajoutée en tête,
 juste après ce préambule.
 
+## v3.9.0 — 1er décembre 2026
+
+**Distribution :** application Windows portable x64 + bundle web statique.
+
+Une interface d’atelier : trois colonnes, palette graphite et terre cuite.
+
+### Ce qui change
+
+- **Trois colonnes** : définir (zones, mode, forme), inspecter (aperçu 3D), confirmer (mentions & sécurité, export). Les trois engagements et les boutons d’export restent visibles sans défiler.
+- **Palette** : le vert sauge laisse place aux neutres graphite, avec un accent terre cuite réservé aux appuis TPU. L’ambre reste seul sur la sécurité, les limites d’usage et le verrou d’export.
+- **Couleur de filament** par défaut au graphite ; l’ancienne valeur sauge est migrée à la lecture des réglages enregistrés.
+
+### Ce qui est corrigé
+
+- Contraste des valeurs de la carte d’export, de l’étiquette de format, des titres du changelog, de la pastille « Kit multi-pièces », du cercle d’étape, du sous-titre du modèle et de la carte « Comment utiliser l’objet » : **4,5:1 minimum** dans les deux thèmes.
+- Aperçu 3D : la pastille de mode ne recouvre plus le bouton « Cotes » ; la légende TPU masque l’aide au geste au lieu d’être tronquée.
+- Les boutons d’export verrouillés retrouvent un état visuellement distinct.
+
+### Comment c'est vérifié
+
+- **97 tests** au vert ; `release-check --web --i18n --strict` **26/26**, fumée Electron comprise.
+- Audit de contraste WCAG 2.1 : **877 nœuds de texte par thème**, aucune paire sous 4,5:1 (3:1 pour le grand texte).
+- Contrat DOM : **126 IDs** et attributs `data-action` préservés.
+
 ## v3.8.3 — 30 novembre 2026
 
 **Distribution :** application Windows portable x64 + bundle web statique.

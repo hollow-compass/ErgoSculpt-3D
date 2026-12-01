@@ -1,6 +1,6 @@
 # Roadmap Produit & Cadre Réglementaire — ErgoSculpt 3D
 
-Ce document suit les évolutions d'**ErgoSculpt 3D** jusqu'à la version **v3.8.3**, dans le respect du positionnement bien-être et des précautions de fabrication.
+Ce document suit les évolutions d'**ErgoSculpt 3D** jusqu'à la version **v3.9.0**, dans le respect du positionnement bien-être et des précautions de fabrication.
 
 > File d'attente opérationnelle, priorités et conditions de démarrage :
 > [`docs/backlog.md`](./backlog.md).
@@ -441,7 +441,13 @@ fragment (titre et phrase), ce qui conserve gras, couleurs et `<code>`.
 - [x] Texte OFL 1.1 livré dans `resources/` de l'application, à la racine de `release/` et dans le bundle web.
 - [x] `release-check` exige `THIRD_PARTY.md` et `OFL.txt` à la racine de `release/`.
 
-### 10.24 Reste ouvert
+### 10.24 Interface atelier (v3.9.0)
+- [x] Studio en trois colonnes : définir / inspecter / confirmer ; engagements et exports toujours visibles.
+- [x] Palette graphite et terre cuite, ambre réservé à la sécurité ; thèmes clair et sombre.
+- [x] Audit de contraste WCAG 2.1 : 877 nœuds par thème, aucune paire sous 4,5:1.
+- [x] Contrat DOM préservé : 126 IDs et attributs data-action intacts.
+
+### 10.25 Reste ouvert
 - [ ] Recette LAN réelle sur TrueNAS (B3) ; domaine, TLS, mentions légales et RGPD (B6–B9).
 - [ ] Hébergement de l'exécutable (B29), puis build Linux.
 - [ ] Firefox bureau et Safari (B10).
