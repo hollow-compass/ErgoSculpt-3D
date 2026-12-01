@@ -7,6 +7,29 @@ antérieures à la version 1.8.1 n'ont pas de notes séparées : voir le
 Ce fichier est mis à jour à chaque version : la nouvelle section est ajoutée en tête,
 juste après ce préambule.
 
+## v3.9.1 — 1er décembre 2026
+
+**Distribution :** application Windows portable x64 + bundle web statique.
+
+La mise en page suit la taille de la fenêtre : plus rien n’est coupé en bas.
+
+### Ce qui change
+
+- À partir de **1120 px de large**, les trois colonnes tiennent dans la hauteur : aucun défilement interne dans le rail de configuration ni dans la colonne de confirmation, plus aucun texte coupé à 1440×900 comme à 1280×800, engagements et exports visibles.
+- En dessous, la page devient le **seul défilement** ; sous 900 px les colonnes s’empilent et l’en-tête se replie sans débordement horizontal.
+- Guide d’usage, options de fabrication, détails d’impression et précautions deviennent des **sections repliables**, avec la barre « Précautions importantes & Limites d’usage » toujours accessible en bas.
+
+### Ce qui est corrigé
+
+- Contraste des libellés `Info .STL` et « Réglages enregistrés » dans la carte d’export (thème clair).
+- « Impression séparée » reste déplié par défaut quand les embouts vissés sont actifs.
+
+### Comment c'est vérifié
+
+- **97 tests** au vert ; `release-check --web --i18n --strict` **26/26**.
+- Mesures à 1440×900, 1280×800, 1100×800, 1024×700, 900×800, 760×900 et 390×844 : aucun débordement horizontal, aucun défilement interne au-dessus de 1120 px.
+- Contraste : 99 nœuds par thème sections ouvertes, aucune paire sous 4,5:1.
+
 ## v3.9.0 — 1er décembre 2026
 
 **Distribution :** application Windows portable x64 + bundle web statique.

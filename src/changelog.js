@@ -4,6 +4,36 @@ export const APP_VERSION = pkg.version;
 
 export const CHANGELOG = [
   {
+    version: '3.9.1',
+    date: '1er décembre 2026',
+    title: 'Mise en page adaptative : plus de texte coupé',
+    sections: [
+      {
+        heading: 'Changé',
+        items: [
+          'À partir de **1120 px**, la hauteur de l’écran est respectée : plus de défilement interne dans le rail de configuration ni dans la colonne de confirmation, et **plus aucun texte coupé** à 1440×900 comme à 1280×800. Les engagements et les exports restent visibles.',
+          'En dessous de 1120 px, la page devient le **seul défilement** ; sous 900 px les colonnes s’empilent et l’en-tête se replie sans débordement horizontal.',
+          'Guide d’usage, options de fabrication, détails d’impression et précautions passent en **sections repliables** ; la barre « Précautions importantes & Limites d’usage » reste accessible en bas de page.',
+        ],
+      },
+      {
+        heading: 'Corrigé',
+        items: [
+          'Contraste des libellés `Info .STL` et « Réglages enregistrés » dans la carte d’export, en thème clair.',
+          'Le panneau « Impression séparée » reste déplié par défaut quand les embouts vissés sont actifs.',
+        ],
+      },
+      {
+        heading: 'Vérifications',
+        items: [
+          '**97 tests** ; `release-check --web --i18n --strict` **26/26**.',
+          'Mesures à 1440×900, 1280×800, 1100×800, 1024×700, 900×800, 760×900 et 390×844 : aucun débordement horizontal, aucun défilement interne au-dessus de 1120 px.',
+          'Contraste : **99 nœuds** par thème avec les sections ouvertes, aucune paire sous 4,5:1.',
+        ],
+      },
+    ],
+  },
+  {
     version: '3.9.0',
     date: '1er décembre 2026',
     title: 'Interface atelier : trois colonnes, graphite et terre cuite',
