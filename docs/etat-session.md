@@ -1,7 +1,7 @@
 # État de session et reprise — ErgoSculpt 3D
 
-**Dernière mise à jour :** 1er décembre 2026 — **version 3.8.3** livrée (tag `v3.8.3`) ;
-chantier interface en cours sur la branche `ui/graphite-terracotta`, non fusionnée.
+**Dernière mise à jour :** 1er décembre 2026 — **version 3.9.0**, tag annoté `v3.9.0`,
+arbre propre.
 
 Ce fichier est le point de reprise : il résume l'état livré, les décisions prises et ce
 qui reste ouvert. Pour le détail historique, voir [`roadmap.md`](./roadmap.md) ; pour la
@@ -14,37 +14,33 @@ incidents et le retour arrière, [`runbook.md`](./runbook.md).
 
 | Élément | Valeur |
 | --- | --- |
-| Version | **3.8.3** (lockstep : package.json, lock, changelog.js, CHANGELOG, app/index.html, README, notes) |
+| Version | **3.9.0** (lockstep : package.json, lock, changelog.js, CHANGELOG, app/index.html, README, notes) |
 | Licence du code | **MIT** (`LICENSE`, titulaire « Hollow Compass ») — bascule postérieure à la 3.5.9, pas encore reprise dans les notes de version |
-| Exe | `release/ErgoSculpt-3D-v3.8.3-Portable.exe` — 109,9 Mo |
-| SHA-256 | `0ed0bc97fd94db79e1336ecdf28bf4cd0a335a6a3a4619019e564c132ce53693` |
-| Tag | `v3.8.3` (annoté) — 38 tags, `v2.6.0` → `v3.8.3` |
+| Exe | `release/ErgoSculpt-3D-v3.9.0-Portable.exe` — 109,9 Mo |
+| SHA-256 | `441d9fffca1942d2a27c34e62833601c07908fc9dc1f2ba22bd1ee14114e4dac` |
+| Tag | `v3.9.0` (annoté) — 39 tags, `v2.6.0` → `v3.9.0` |
 | Tests | `node --test` — **97/97** |
-| Contrôles | `release-check --release --web --i18n --strict` — à compléter après packaging |
-| Audit | `docs/audit-final-3.8.3.md` — à générer après le tag |
-| Bundle web | `dist/` 1,21 Mo, 16 fichiers : `/` présentation, `/app/` application ; CSP stricte validée |
-| Dépôt | local, **aucun remote** ; `main` figée à `4e0b753`, chantier UI sur `ui/graphite-terracotta` |
+| Contrôles | `release-check --release --web --i18n --strict` — **28/28** |
+| Audit | `docs/audit-final-3.9.0.md` — 12/12 |
+| Bundle web | `dist/` 1,21 Mo, 17 fichiers : `/` présentation, `/app/` application ; CSP stricte validée |
+| Dépôt | local, **aucun remote**, branche `main`, arbre propre |
 
 ---
 
 ## 2. Ce qui a été fait récemment
 
-### Chantier en cours — interface « atelier » graphite / terre cuite (branche)
-- **Direction validée** : trois colonnes définir / inspecter / confirmer ; palette graphite et
-  terre cuite (ambre réservé à la sécurité et au verrou d'export), thèmes clair et sombre.
-  Maquettes sources dans `%TEMP%\opencode\ergosculpt-mockup\`, hors dépôt.
-- **Portage** : `app/index.html` (regroupement), `src/style.css` (grille, densités, états),
-  `src/theme.css` (tokens sémantiques avertissement / sécurité / export), `src/app.js`
-  (couleur de filament par défaut graphite + alias de migration de l'ancien `#517c6a`).
-- **Vérifié** : 126/126 IDs, `data-action` intacts, 97 tests, `release-check --web --i18n --strict`
-  26/26, captures 1280×800 et 1024×700 en clair et sombre, recouvrements pastilles / cotes /
-  légende corrigés, aucun vert résiduel dans le style calculé.
-- **Contrastes (WCAG 2.1)** : audit des vues studio, concept et notes de version dans les deux
-  thèmes — 877 nœuds de texte distincts par thème, aucune paire sous 4,5:1 (3:1 pour le grand
-  texte) ; seuls restent non mesurables les deux textes posés sur le dégradé du viewport.
-- **Reste avant fusion** : densité du rail gauche (il défile encore à 1280×800 et coupe
-  « Morphologie & Intensité »), en-tête qui se casse sous 860 px (antérieur au portage),
-  montée de version + notes de version, recette des 10 variantes.
+### v3.9.0 — Interface atelier : trois colonnes, graphite et terre cuite
+- **Studio** : trois colonnes définir / inspecter / confirmer ; les trois engagements et les
+  exports restent visibles sans défiler, le viewport occupe le centre.
+- **Palette** : neutres graphite et accent terre cuite pour le TPU ; l'ambre reste seul sur la
+  sécurité, les limites d'usage et le verrou d'export ; thèmes clair et sombre alignés.
+- **Données** : couleur de filament par défaut passée au graphite, ancienne valeur sauge migrée
+  à la lecture des réglages ; 126 IDs et `data-action` préservés.
+- **Vérifications** : 97 tests ; `release-check --release --web --i18n --strict` **28/28** ;
+  audit final **12/12** ; audit de contraste WCAG (877 nœuds par thème, aucune paire sous 4,5:1).
+- **Reste ouvert** : densité du rail gauche (il défile encore à 1280×800 et coupe « Morphologie
+  & Intensité »), en-tête qui se casse sous 860 px (antérieur au portage), recette manuelle des
+  10 variantes sur le livrable.
 
 ### v3.8.3 — Licences tierces : police Inter et composants documentés
 - **`THIRD_PARTY.md`** : three.js, Electron, Vite, Tailwind CSS et police Inter (licence,
