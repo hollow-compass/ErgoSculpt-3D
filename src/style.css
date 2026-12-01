@@ -835,12 +835,6 @@ html:not(.dark) .studio-confirm-stack [class*="bg-slate-900"] .text-brand-400 {
   overscroll-behavior: contain;
 }
 
-.studio-safety-notice[open] > div {
-  max-height: min(calc(48vh - 44px), 416px);
-  overflow-y: auto;
-  overscroll-behavior: contain;
-}
-
 .studio-safety-notice h4,
 .studio-safety-notice ul {
   color: var(--color-warning-ink);
@@ -1482,133 +1476,502 @@ html:not(.dark) .studio-confirm-stack #settings-storage-hint {
   color: #aab4bc;
 }
 
-/*
- * Typographic scale is studio-scoped (not a root/rem scale): it stays unchanged
- * through 1440 px, adds 6 px by 1920 px, and is capped there through 2560 px.
- * Tailwind spacing remains rem-based and therefore does not inflate with type.
- */
+/* One shared UI scale: 1× through 1440 px; the wide-window rule bounds it at 1.5×. */
 :root {
-  --studio-fluid-type-add: clamp(0px, calc(1.25vw - 18px), 6px);
+  --ui-scale: 1px;
 }
 
 :is(header, #view-studio, #view-concept) [class~="text-[8px]"] {
-  font-size: calc(8px + var(--studio-fluid-type-add)) !important;
+  font-size: calc(8 * var(--ui-scale)) !important;
 }
 
 :is(header, #view-studio, #view-concept) [class~="text-[9px]"] {
-  font-size: calc(9px + var(--studio-fluid-type-add)) !important;
+  font-size: calc(9 * var(--ui-scale)) !important;
 }
 
 :is(header, #view-studio, #view-concept) [class~="text-[10px]"] {
-  font-size: calc(10px + var(--studio-fluid-type-add)) !important;
+  font-size: calc(10 * var(--ui-scale)) !important;
 }
 
 :is(header, #view-studio, #view-concept) [class~="text-[10.5px]"] {
-  font-size: calc(10.5px + var(--studio-fluid-type-add)) !important;
+  font-size: calc(10.5 * var(--ui-scale)) !important;
 }
 
 :is(header, #view-studio, #view-concept) [class~="text-[11px]"] {
-  font-size: calc(11px + var(--studio-fluid-type-add)) !important;
+  font-size: calc(11 * var(--ui-scale)) !important;
 }
 
 :is(header, #view-studio, #view-concept) [class~="text-[11.5px]"] {
-  font-size: calc(11.5px + var(--studio-fluid-type-add)) !important;
+  font-size: calc(11.5 * var(--ui-scale)) !important;
 }
 
 :is(header, #view-studio, #view-concept) [class~="text-[12px]"],
 :is(header, #view-studio, #view-concept) [class~="text-xs"] {
-  font-size: calc(12px + var(--studio-fluid-type-add)) !important;
+  font-size: calc(12 * var(--ui-scale)) !important;
 }
 
 :is(header, #view-studio, #view-concept) [class~="text-sm"] {
-  font-size: calc(14px + var(--studio-fluid-type-add)) !important;
+  font-size: calc(14 * var(--ui-scale)) !important;
 }
 
 :is(header, #view-studio, #view-concept) [class~="text-base"] {
-  font-size: calc(16px + var(--studio-fluid-type-add)) !important;
+  font-size: calc(16 * var(--ui-scale)) !important;
 }
 
 :is(header, #view-studio, #view-concept) [class~="text-lg"] {
-  font-size: calc(18px + var(--studio-fluid-type-add)) !important;
+  font-size: calc(18 * var(--ui-scale)) !important;
 }
 
 :is(header, #view-studio, #view-concept) [class~="text-xl"] {
-  font-size: calc(20px + var(--studio-fluid-type-add)) !important;
+  font-size: calc(20 * var(--ui-scale)) !important;
 }
 
 :is(header, #view-studio, #view-concept) [class~="text-2xl"] {
-  font-size: calc(24px + var(--studio-fluid-type-add)) !important;
+  font-size: calc(24 * var(--ui-scale)) !important;
 }
 
 :is(header, #view-studio, #view-concept) [class~="text-3xl"] {
-  font-size: calc(30px + var(--studio-fluid-type-add)) !important;
+  font-size: calc(30 * var(--ui-scale)) !important;
 }
 
 @media (min-width: 640px) {
   :is(header, #view-studio, #view-concept) [class~="sm:text-xs"] {
-    font-size: calc(12px + var(--studio-fluid-type-add)) !important;
+    font-size: calc(12 * var(--ui-scale)) !important;
   }
   :is(header, #view-studio, #view-concept) [class~="sm:text-sm"] {
-    font-size: calc(14px + var(--studio-fluid-type-add)) !important;
+    font-size: calc(14 * var(--ui-scale)) !important;
   }
   :is(header, #view-studio, #view-concept) [class~="sm:text-base"] {
-    font-size: calc(16px + var(--studio-fluid-type-add)) !important;
+    font-size: calc(16 * var(--ui-scale)) !important;
   }
   :is(header, #view-studio, #view-concept) [class~="sm:text-lg"] {
-    font-size: calc(18px + var(--studio-fluid-type-add)) !important;
+    font-size: calc(18 * var(--ui-scale)) !important;
   }
   :is(header, #view-studio, #view-concept) [class~="sm:text-xl"] {
-    font-size: calc(20px + var(--studio-fluid-type-add)) !important;
+    font-size: calc(20 * var(--ui-scale)) !important;
   }
   :is(header, #view-studio, #view-concept) [class~="sm:text-2xl"] {
-    font-size: calc(24px + var(--studio-fluid-type-add)) !important;
+    font-size: calc(24 * var(--ui-scale)) !important;
   }
   :is(header, #view-studio, #view-concept) [class~="sm:text-3xl"] {
-    font-size: calc(30px + var(--studio-fluid-type-add)) !important;
+    font-size: calc(30 * var(--ui-scale)) !important;
   }
 }
 
 #dimensions-overlay .dimension-labels text {
-  font-size: calc(12px + var(--studio-fluid-type-add));
+  font-size: calc(12 * var(--ui-scale));
 }
 
 #safety-section > p {
-  font-size: calc(10.5px + var(--studio-fluid-type-add)) !important;
+  font-size: calc(10.5 * var(--ui-scale)) !important;
 }
 
 #safety-section > div.space-y-2 > label span {
-  font-size: calc(10.5px + var(--studio-fluid-type-add)) !important;
+  font-size: calc(10.5 * var(--ui-scale)) !important;
 }
 
 @media (max-width: 1120px) {
   #safety-section > p {
-    font-size: calc(11px + var(--studio-fluid-type-add)) !important;
+    font-size: calc(11 * var(--ui-scale)) !important;
   }
 
   #safety-section > div.space-y-2 > label span {
-    font-size: calc(11px + var(--studio-fluid-type-add)) !important;
+    font-size: calc(11 * var(--ui-scale)) !important;
   }
 }
 
 .studio-safety-notice > summary {
-  font-size: calc(11px + var(--studio-fluid-type-add)) !important;
+  font-size: calc(11 * var(--ui-scale)) !important;
 }
 
 .studio-config-col #usage-guide p {
-  font-size: calc(10.5px + var(--studio-fluid-type-add)) !important;
+  font-size: calc(10.5 * var(--ui-scale)) !important;
 }
 
 @media (min-width: 1121px) {
   .studio-config-col #usage-guide p {
-    font-size: calc(11px + var(--studio-fluid-type-add)) !important;
+    font-size: calc(11 * var(--ui-scale)) !important;
   }
 }
 
 .studio-config-col details > summary,
 .studio-confirm-stack details > summary {
-  font-size: calc(10px + var(--studio-fluid-type-add)) !important;
+  font-size: calc(10 * var(--ui-scale)) !important;
 }
 
 .studio-storage-details > p {
-  font-size: calc(10px + var(--studio-fluid-type-add)) !important;
+  font-size: calc(10 * var(--ui-scale)) !important;
+}
+
+/*
+ * Large-window studio: one bounded scale drives rem geometry and text.
+ * --ui-scale stores the scale factor in px for length arithmetic:
+ * clamp(1px, -0.2px + 0.000833333 × viewport-width, 1.5px).
+ * It is 1× at 1440, 1.4× at 1920, capped at 1.5× from 2040 onward.
+ * The shell is header / workspace / in-flow safety row; opening precautions
+ * gives height to that row and takes it from the minmax(0, 1fr) workspace.
+ */
+@media (min-width: 1441px) {
+  :root {
+    --ui-scale: clamp(1px, calc(0.000833333 * 100vw - 0.2px), 1.5px);
+    font-size: calc(16 * var(--ui-scale));
+  }
+
+  :is(header, #view-studio, #view-concept) [class~="text-[8px]"] {
+    font-size: max(14px, calc(8 * var(--ui-scale))) !important;
+  }
+
+  :is(header, #view-studio, #view-concept) [class~="text-[9px]"] {
+    font-size: max(14px, calc(9 * var(--ui-scale))) !important;
+  }
+
+  :is(header, #view-studio, #view-concept) [class~="text-[10px]"] {
+    font-size: max(14px, calc(10 * var(--ui-scale))) !important;
+  }
+
+  :is(header, #view-studio, #view-concept) [class~="text-[10.5px]"] {
+    font-size: max(14px, calc(10.5 * var(--ui-scale))) !important;
+  }
+
+  :is(header, #view-studio, #view-concept) [class~="text-[11px]"] {
+    font-size: max(14px, calc(11 * var(--ui-scale))) !important;
+  }
+
+  :is(header, #view-studio, #view-concept) [class~="text-[11.5px]"] {
+    font-size: max(14px, calc(11.5 * var(--ui-scale))) !important;
+  }
+
+  :is(header, #view-studio, #view-concept) [class~="text-[12px]"],
+  :is(header, #view-studio, #view-concept) [class~="text-xs"] {
+    font-size: max(14px, calc(12 * var(--ui-scale))) !important;
+  }
+
+  :is(header, #view-studio, #view-concept) [class~="text-sm"] {
+    font-size: calc(14 * var(--ui-scale)) !important;
+  }
+
+  :is(header, #view-studio, #view-concept) [class~="text-base"] {
+    font-size: calc(16 * var(--ui-scale)) !important;
+  }
+
+  :is(header, #view-studio, #view-concept) [class~="text-lg"] {
+    font-size: calc(18 * var(--ui-scale)) !important;
+  }
+
+  :is(header, #view-studio, #view-concept) [class~="text-xl"] {
+    font-size: calc(20 * var(--ui-scale)) !important;
+  }
+
+  :is(header, #view-studio, #view-concept) [class~="text-2xl"] {
+    font-size: calc(24 * var(--ui-scale)) !important;
+  }
+
+  :is(header, #view-studio, #view-concept) [class~="text-3xl"] {
+    font-size: calc(30 * var(--ui-scale)) !important;
+  }
+
+  @media (min-width: 640px) {
+    :is(header, #view-studio, #view-concept) [class~="sm:text-xs"] {
+      font-size: max(14px, calc(12 * var(--ui-scale))) !important;
+    }
+    :is(header, #view-studio, #view-concept) [class~="sm:text-sm"] {
+      font-size: calc(14 * var(--ui-scale)) !important;
+    }
+    :is(header, #view-studio, #view-concept) [class~="sm:text-base"] {
+      font-size: calc(16 * var(--ui-scale)) !important;
+    }
+    :is(header, #view-studio, #view-concept) [class~="sm:text-lg"] {
+      font-size: calc(18 * var(--ui-scale)) !important;
+    }
+    :is(header, #view-studio, #view-concept) [class~="sm:text-xl"] {
+      font-size: calc(20 * var(--ui-scale)) !important;
+    }
+    :is(header, #view-studio, #view-concept) [class~="sm:text-2xl"] {
+      font-size: calc(24 * var(--ui-scale)) !important;
+    }
+    :is(header, #view-studio, #view-concept) [class~="sm:text-3xl"] {
+      font-size: calc(30 * var(--ui-scale)) !important;
+    }
+  }
+
+  #safety-section > p,
+  #safety-section > div.space-y-2 > label span,
+  .studio-safety-notice > summary,
+  .studio-config-col #usage-guide p,
+  .studio-config-col details > summary,
+  .studio-confirm-stack details > summary {
+    font-size: max(14px, calc(10 * var(--ui-scale))) !important;
+  }
+
+  .studio-config-col #usage-guide p,
+  #safety-section > p,
+  #safety-section > div.space-y-2 > label span,
+  .studio-safety-notice > summary {
+    line-height: 1.35;
+  }
+
+  .studio-confirm-col .studio-confirm-stack > section:last-child .grid.grid-cols-2 > div > div:first-child {
+    font-size: max(14px, calc(9 * var(--ui-scale))) !important;
+  }
+}
+
+@media (min-width: 1120px) {
+  html,
+  body {
+    height: 100%;
+  }
+
+  body {
+    height: 100vh;
+    display: grid;
+    grid-template-rows: auto minmax(0, 1fr);
+    overflow: hidden;
+  }
+
+  body > header {
+    position: relative;
+    top: auto;
+    z-index: 30;
+  }
+
+  body:has(#view-concept:not(.hidden)) {
+    height: auto;
+    min-height: 100vh;
+    display: block;
+    overflow: auto;
+  }
+
+  body:has(#view-concept:not(.hidden)) > header {
+    position: sticky;
+    top: 0;
+  }
+
+  #view-studio {
+    min-height: 0;
+    height: 100%;
+    display: grid;
+    grid-template-rows: minmax(0, 1fr);
+    overflow: hidden;
+    padding-block: 0.5rem;
+  }
+
+  .studio-workspace {
+    height: 100%;
+    min-height: 0;
+    grid-template-rows: minmax(0, 1fr) auto;
+    align-items: stretch;
+  }
+
+  .studio-config-col {
+    grid-row: 1;
+    position: static;
+    top: auto;
+    height: 100%;
+    min-height: 0;
+    max-height: none;
+    overflow: auto;
+    overscroll-behavior: contain;
+    scrollbar-gutter: stable;
+    padding-right: 2px;
+  }
+
+  .studio-config-stack {
+    min-height: 100%;
+    justify-content: space-between;
+  }
+
+  .studio-preview-col {
+    grid-row: 1;
+    height: 100%;
+    min-height: 0;
+    position: relative;
+    top: auto;
+  }
+
+  .studio-confirm-col {
+    grid-row: 1;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    min-height: 0;
+    max-height: 100%;
+    overflow: hidden;
+    position: relative;
+    top: auto;
+  }
+
+  .studio-confirm-stack {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow: auto;
+    overscroll-behavior: contain;
+    scrollbar-gutter: stable;
+  }
+
+  .export-action-dock {
+    flex: 0 0 auto;
+    margin-top: auto;
+  }
+
+  .studio-safety-notice {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    position: relative;
+    inset: auto;
+    z-index: auto;
+    width: 100%;
+    max-height: 40vh;
+    overflow: hidden;
+  }
+
+  #view-studio .studio-safety-notice[open] {
+    inset: auto;
+  }
+
+  .studio-safety-notice[open] {
+    display: flex;
+    flex-direction: column;
+    max-height: 40vh;
+  }
+
+  .studio-safety-notice[open] > summary {
+    position: relative;
+    top: auto;
+    flex: 0 0 auto;
+  }
+
+  .studio-safety-notice[open] > div {
+    flex: 1 1 auto;
+    min-height: 0;
+    max-height: calc(40vh - 58px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+
+  @media (min-width: 1441px) {
+    #zone-grid > button[data-action="selectZone"] {
+      min-height: calc(36 * var(--ui-scale));
+      padding: calc(5 * var(--ui-scale));
+      gap: calc(6 * var(--ui-scale));
+    }
+
+    #zone-grid > button[data-action="selectZone"] > div {
+      width: calc(24 * var(--ui-scale));
+      height: calc(24 * var(--ui-scale));
+    }
+
+    #zone-grid > button[data-action="selectZone"] > span {
+      font-size: max(14px, calc(11 * var(--ui-scale))) !important;
+      line-height: 1.12;
+    }
+
+    #mode-self,
+    #mode-partner {
+      min-height: calc(84 * var(--ui-scale));
+      padding: calc(8 * var(--ui-scale));
+    }
+
+    #mode-self svg,
+    #mode-partner svg {
+      width: calc(20 * var(--ui-scale));
+      height: calc(20 * var(--ui-scale));
+    }
+
+    #mode-self > span:first-of-type,
+    #mode-partner > span:first-of-type {
+      font-size: max(14px, calc(11 * var(--ui-scale))) !important;
+    }
+
+    #mode-self > span:last-of-type,
+    #mode-partner > span:last-of-type {
+      font-size: max(14px, calc(10 * var(--ui-scale))) !important;
+    }
+
+    .studio-config-col .step-slider-wrap {
+      height: calc(20 * var(--ui-scale));
+    }
+
+    #btn-export-stl,
+    #btn-export-3mf {
+      min-height: calc(40 * var(--ui-scale));
+      padding: calc(8 * var(--ui-scale));
+    }
+
+    .studio-safety-notice > summary {
+      padding: calc(9 * var(--ui-scale)) calc(12 * var(--ui-scale));
+    }
+  }
+}
+
+@media (max-width: 1119.98px) {
+  body {
+    height: auto;
+    min-height: 100%;
+    display: block;
+    overflow: visible;
+  }
+
+  body > header {
+    position: sticky;
+    top: 0;
+  }
+
+  #view-studio {
+    height: auto;
+    min-height: 0;
+    display: block;
+    overflow: visible;
+    padding-bottom: 1rem;
+  }
+
+  .studio-safety-notice,
+  .studio-safety-notice[open] {
+    position: static;
+    inset: auto;
+    z-index: auto;
+    width: auto;
+    max-height: none;
+    overflow: visible;
+  }
+
+  .studio-safety-notice[open] > div {
+    max-height: none;
+    overflow: visible;
+  }
+}
+
+/*
+ * Coque en trois rangées au-delà de 1120 px : l'espace de travail occupe la
+ * hauteur restante et le panneau de précautions est une rangée de la grille.
+ * Ouvrir le panneau rétrécit donc l'espace de travail au lieu de le recouvrir.
+ */
+@media (min-width: 1121px) {
+  body > div.min-h-screen {
+    height: 100dvh;
+    overflow: hidden;
+  }
+
+  .studio-main {
+    min-height: 0;
+  }
+
+  .studio-workspace {
+    height: 100%;
+    min-height: 0;
+    grid-template-rows: minmax(0, 1fr) auto;
+  }
+
+  .studio-config-col,
+  .studio-confirm-col {
+    position: static;
+    height: 100%;
+    min-height: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+
+  .studio-safety-notice {
+    position: static;
+    max-height: 40vh;
+  }
 }
