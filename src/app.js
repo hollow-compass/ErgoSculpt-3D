@@ -39,6 +39,7 @@ import { createSculptedTube } from './geometry/tube.js';
 import { flatKeyProfileFn, createAlignmentDowelMesh, appendSocketRings, rayHitsSolid, findBlockedDowelsInPieces } from './geometry/dowels.js';
 import { DOWEL_DIAMETER_MM, DOWEL_BORE_DEPTH_MM, DOWEL_CLEARANCE_MM, TRANSVERSE_KEY_FLAT_FRAC, KEY_AZIMUTH_HALF_A, KEY_AZIMUTH_HALF_B } from './geometry/dowel-specs.js';
 import { setGeometryMaterial } from './geometry/material.js';
+import { createMoldHalves, trianglesFromMeshes, estimateMoldMass, MOLD_DEFAULTS, MOLD_MASS_DEFAULTS } from './geometry/molds.js';
 import { collectExportUnits as collectNamedUnits, addTriTo, makeBounds } from './export/units.js';
 import { findInvalidUnits } from './export/validation.js';
 import { build3mfArchive } from './export/pipeline.js';
@@ -571,6 +572,14 @@ import { buildSeparatedZipArchive } from './export/zip-pipeline.js';
 
       const btnStl = document.getElementById('btn-export-stl');
       const btn3mf = document.getElementById('btn-export-3mf');
+      const btnMold = document.getElementById('btn-export-mold');
+
+      if (btnMold) {
+        btnMold.disabled = !allValid;
+        btnMold.className = allValid
+          ? 'mt-2 w-full py-2.5 px-3.5 rounded-xl bg-slate-800 hover:bg-slate-700 active:scale-[0.99] text-white border border-slate-600/90 transition-all flex items-center justify-center gap-2.5 text-left cursor-pointer'
+          : 'mt-2 w-full py-2.5 px-3.5 rounded-xl bg-slate-800/60 text-slate-400 border border-slate-700/80 opacity-60 cursor-not-allowed transition-all flex items-center justify-center gap-2.5 text-left';
+      }
 
       if (btnStl) {
         btnStl.disabled = !allValid;
@@ -2750,6 +2759,160 @@ import { buildSeparatedZipArchive } from './export/zip-pipeline.js';
     }
 
     /**
+     * Moule de rangement : bloc autour de l'outil, forme soustraite, coupe à
+     * mi-hauteur. Les deux moitiés sont **différentes** — la basse porte la cavité
+     * du dessous de l'outil, la haute celle du dessus : imprimer deux fois la même
+     * ne refermerait pas le moule. Téléchargement séparé : les exports d'outils
+     * restent identiques.
+     */
+    function buildMoldHalvesForExport(overrides = {}) {
+      const scale = overrides.scale ?? state.scale;
+      const mmPerUnit = (scale / 100) * 18;
+      // Scène assemblée, sans éclaté : le moule doit refermer l'outil réel.
+      try {
+        const meshes = buildVariantScene({ ...overrides, explodedView: false });
+        const triangles = trianglesFromMeshes(meshes, mmPerUnit);
+        return createMoldHalves(triangles);
+      } finally {
+        // `buildVariantScene()` vide le groupe en rendant la main : on réaffiche.
+        rebuild3DModel();
+      }
+    }
+
+    /**
+     * Triangulation prête pour le slicer : Z vers le haut, pièce centrée et posée
+     * à Z = 0, même convention que `src/export/units.js`. La moitié haute est
+     * retournée pour poser son dos plat sur le plateau.
+     */
+    function moldPrintTriangles(mesh, flip = false) {
+      const p = mesh.positions;
+      const idx = mesh.indices;
+      // scène (Y vers le haut) → impression (Z vers le haut), même convention
+      // que `src/export/units.js` ; le retournement est une rotation de 180°
+      // autour de X, donc l'orientation des facettes reste bonne.
+      const mapPt = (v) => {
+        const x = p[v * 3], y = p[v * 3 + 1], z = p[v * 3 + 2];
+        return flip ? { x, y: z, z: -y } : { x, y: -z, z: y };
+      };
+      const min = { x: Infinity, y: Infinity, z: Infinity };
+      const max = { x: -Infinity, y: -Infinity, z: -Infinity };
+      for (let v = 0; v < p.length / 3; v++) {
+        const q = mapPt(v);
+        for (const axis of ['x', 'y', 'z']) {
+          if (q[axis] < min[axis]) min[axis] = q[axis];
+          if (q[axis] > max[axis]) max[axis] = q[axis];
+        }
+      }
+      const ox = -(min.x + max.x) / 2;
+      const oy = -(min.y + max.y) / 2;
+      const oz = -min.z;
+      const shift = (q) => ({ x: q.x + ox, y: q.y + oy, z: q.z + oz });
+      const triangles = [];
+      for (let t = 0; t < idx.length; t += 3) {
+        triangles.push([shift(mapPt(idx[t])), shift(mapPt(idx[t + 1])), shift(mapPt(idx[t + 2]))]);
+      }
+      return triangles;
+    }
+
+    /**
+     * Archive du moule, sans DOM : deux .STL (moitié basse, moitié haute), la
+     * licence et un LISEZMOI. Renvoie `null` si la variante ne se referme pas.
+     */
+    function buildMoldExportData(overrides = {}) {
+      const zone = ZONES.find((z) => z.id === (overrides.zoneId || state.zoneId)) || ZONES[0];
+      const mode = overrides.mode || state.mode;
+      const baseName = `ErgoSculpt_3D_${zoneNameSlug(zone)}_${fileSlug('Moule')}`;
+
+      let mold;
+      try {
+        mold = buildMoldHalvesForExport(overrides);
+      } catch {
+        return null;
+      }
+
+      const halves = [
+        { mesh: mold.lower, label: t('Moitié basse'), suffix: fileSlug('Moitié basse'), flip: false },
+        { mesh: mold.upper, label: t('Moitié haute'), suffix: fileSlug('Moitié haute'), flip: true }
+      ];
+      const zipEntries = [];
+      const masses = [];
+      for (const [idx, half] of halves.entries()) {
+        const triangles = moldPrintTriangles(half.mesh, half.flip);
+        if (!validateExportUnits([{ label: half.label, triangles }])) return null;
+        const solidName = `${baseName}_${half.suffix}`;
+        zipEntries.push({
+          path: `${String(idx + 1).padStart(2, '0')}_${solidName}.stl`,
+          content: buildStlExport(solidName, triangles)
+        });
+        masses.push(estimateMoldMass(half.mesh));
+      }
+
+      const grams = (value) => `${fmtNum(value, 0)} g`;
+      const readme = [
+        t('ErgoSculpt 3D — Moules de rangement ({n} moitiés)', { n: 2 }),
+        t('Pièce : {title} ({zone})', { title: t(zone[mode].title), zone: t(zone.name) }),
+        t('Le bloc entoure l\'outil, sa forme est soustraite, la coupe passe à mi-hauteur. Les deux moitiés sont différentes : chacune porte la cavité de son côté de l\'outil.'),
+        t('Moitié basse : {lower} · moitié haute : {upper} (paroi {wall} mm, jeu {clearance} mm).', {
+          lower: grams(masses[0]),
+          upper: grams(masses[1]),
+          wall: fmtNum(MOLD_MASS_DEFAULTS.wall, 1),
+          clearance: fmtNum(MOLD_DEFAULTS.clearance, 1)
+        }),
+        t('Impression : une moitié par plateau, dos plat sur le lit, 3 parois minimum, remplissage 15–20 % Gyroïde, sans support.'),
+        '',
+        t('Liste des fichiers inclus :'),
+        ...zipEntries.map((entry, idx) => `${entry.path} — ${halves[idx].label}`)
+      ].join('\n');
+
+      const locale = getLocale();
+      const licenseName = licenseFileName(locale);
+      zipEntries.push({ path: `${fileSlug(t('LISEZMOI RÉGLAGES IMPRESSION'))}.txt`, content: readme });
+      zipEntries.push({ path: licenseName, content: modelLicenseText(locale, { title: baseName }) });
+
+      const fileName = `${baseName}_${fileSlug('STL séparés')}.zip`;
+      return { fileName, zipEntries, masses, baseName };
+    }
+
+    function exportMoldZip() {
+      const data = buildMoldExportData();
+      if (!data) {
+        showToast(t('Moule indisponible'), t('La géométrie de cette variante ne permet pas de calculer le moule.'));
+        return;
+      }
+      const grams = (value) => `${fmtNum(value, 0)} g`;
+      const blob = buildZipArchive(data.zipEntries, 'application/zip');
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = data.fileName;
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      setTimeout(() => URL.revokeObjectURL(url), 4000);
+
+      showToast(
+        t('Moule téléchargé : {file}', { file: data.fileName }),
+        t('Deux moitiés ({lower} + {upper}) — dos plat sur le plateau, 3 parois, 15–20 % Gyroïde.', {
+          lower: grams(data.masses[0]),
+          upper: grams(data.masses[1])
+        })
+      );
+    }
+
+    function handleMoldExport() {
+      validateSafetyCheckboxes();
+      if (!isSafetyValid()) {
+        scrollToSafetySection();
+        showToast(
+          t('Validation requise'),
+          t('Veuillez cocher les 3 engagements « Mentions & Sécurité » avant de télécharger le moule.')
+        );
+        return;
+      }
+      exportMoldZip();
+    }
+
+    /**
      * ============================================================================
      * CHANGELOG / RELEASE NOTES MODAL
      * ============================================================================
@@ -2933,6 +3096,7 @@ const UI_ACTIONS = {
   copyStlSettingsToClipboard,
   dismissWebPill,
   handleExportClick,
+  handleMoldExport,
   openChangelogModal,
   openDonateModal,
   openLicenseModal,
@@ -3019,4 +3183,4 @@ if (typeof window !== 'undefined') {
 }
 
 // Geometry generators exported for the Node regression tests (tests/export.test.js).
-export { createSculptedTube, createRigidThreadedBossGeometry, getThreadSpecs, createAlignmentDowelMesh, createSculptedRevolutionGeometry, appendSocketRings, flatKeyProfileFn, TRANSVERSE_KEY_FLAT_FRAC, KEY_AZIMUTH_HALF_A, KEY_AZIMUTH_HALF_B, findBlockedDowelsInPieces, rayHitsSolid, buildVariantScene, buildExportUnits, build3mfArchiveForTest, buildSeparatedZipForTest };
+export { createSculptedTube, createRigidThreadedBossGeometry, getThreadSpecs, createAlignmentDowelMesh, createSculptedRevolutionGeometry, appendSocketRings, flatKeyProfileFn, TRANSVERSE_KEY_FLAT_FRAC, KEY_AZIMUTH_HALF_A, KEY_AZIMUTH_HALF_B, findBlockedDowelsInPieces, rayHitsSolid, buildVariantScene, buildExportUnits, build3mfArchiveForTest, buildSeparatedZipForTest, buildMoldExportData };

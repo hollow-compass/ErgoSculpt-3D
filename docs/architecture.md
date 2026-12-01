@@ -27,7 +27,7 @@ src/geometry/*        géométrie pure : tubes, coques, filetages, goupilles, no
 src/export/*          validation de maillage, STL, 3MF, ZIP, collecte des unités
                       (units.js), contrôle (validation.js), assembleurs 3MF
                       (pipeline.js) et ZIP (zip-pipeline.js), auto-intersection
-src/license/models.js licence des modèles exportés (CC BY-NC-SA 4.0, 4 langues) :
+src/license/models.js licence des modèles exportés (CC BY 4.0, 4 langues) :
                       attribution, texte, métadonnées 3MF, en-tête STL
 src/i18n/index.js     t(), translateTree(), watchTranslations(), fmtNum(),
                       findMissingTranslations()
@@ -100,7 +100,7 @@ Le build Vite a **deux entrées** : `index.html` (présentation, chunk `main-*`)
 - **Traduction par fragments** : les textes à balises (gras, couleurs) sont
   passés à `t()` par morceau ; `data-t` reste l'exception. Une clé absente
   retombe sur le français.
-- **Licence** : chaque export porte la licence **CC BY-NC-SA 4.0** des modèles —
+- **Licence** : chaque export porte la licence **CC BY 4.0** des modèles —
   `LICENCE.txt` dans le `.ZIP`, métadonnées `Designer` / `Copyright` /
   `License Terms` et `Metadata/LICENSE.txt` dans le `.3MF`, en-tête de 80 octets
   du `.STL`. `src/license/models.js` est l'unique source : interface, exports et

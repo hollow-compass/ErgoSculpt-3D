@@ -91,7 +91,7 @@ const LANGS = {
     'safety.avoid':
       'Never press directly on the spine, bones, front of the neck, an inflamed area or a wound.',
     'safety.stop': 'Stop immediately on dizziness, nausea or pain — and get up slowly.',
-    'safety.license': 'Models licensed CC BY-NC-SA 4.0: non-commercial sharing and modification with attribution.',
+    'safety.license': 'Models are licensed CC BY 4.0: sharing and modification allowed, including commercially, with attribution.',
     'footer.medical': 'non-medical wellness accessories',
     'footer.app': 'Open the app',
     'footer.donate': 'Support the project',
@@ -176,7 +176,7 @@ const LANGS = {
     'safety.avoid':
       'Nunca presiones directamente sobre la columna, los huesos, la parte delantera del cuello, una zona inflamada o una herida.',
     'safety.stop': 'Detente de inmediato ante mareo, náuseas o dolor, y levántate despacio.',
-    'safety.license': 'Modelos con licencia CC BY-NC-SA 4.0: compartir y modificar sin uso comercial, con atribución.',
+    'safety.license': 'Modelos con licencia CC BY 4.0: compartir y modificar permitido, incluso con uso comercial, con atribución.',
     'footer.medical': 'accesorios de bienestar no médicos',
     'footer.app': 'Abrir la aplicación',
     'footer.donate': 'Apoyar el proyecto',
@@ -261,7 +261,7 @@ const LANGS = {
     'safety.avoid':
       'Nie direkt auf Wirbelsäule, Knochen, die Vorderseite des Halses, entzündete Stellen oder Wunden drücken.',
     'safety.stop': 'Bei Schwindel, Übelkeit oder Schmerz sofort aufhören — und langsam aufstehen.',
-    'safety.license': 'Modelle unter CC BY-NC-SA 4.0: nicht kommerzielles Teilen und Bearbeiten mit Namensnennung.',
+    'safety.license': 'Modelle unter CC BY 4.0: Teilen und Bearbeiten erlaubt, auch kommerziell, mit Namensnennung.',
     'footer.medical': 'nicht medizinische Wellness-Accessoires',
     'footer.app': 'App öffnen',
     'footer.donate': 'Projekt unterstützen',

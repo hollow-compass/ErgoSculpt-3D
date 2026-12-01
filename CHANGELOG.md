@@ -4,6 +4,20 @@ Toutes les évolutions notables d'**ErgoSculpt 3D** sont documentées dans ce fi
 
 ---
 
+## [3.11.0] — 2026-12-01 — Moule de rangement : deux moitiés calculées, archive séparée
+
+### Ajouté
+- **Moule de rangement** : un bouton dédié dans le dock d’export produit une archive de deux `.STL` — la moitié basse (cavité du dessous de l’outil), la moitié haute (cavité du dessus). Bloc plein, forme soustraite, coupe à mi-hauteur, marge 4 mm, jeu 0,3 mm, paroi 0,8 mm, maillage 0,8 mm, champ de hauteur lissé.
+- Les deux moitiés sont **différentes**, et c’est mesuré : imprimer deux fois la même ne referme pas le moule — le dessus de l’outil traverse la copie retournée sur 8 variantes sur 10, jusqu’à 124 mm. La cavité ne mord jamais sur l’outil : `intrusion = 0` sur les dix variantes.
+- Chaque moitié sort **fermée et manifold** du validateur du projet (1e-5 mm) ; masse indicative dans le LISEZMOI de l’archive, de 46 g à 347 g par moitié.
+
+### Licence
+- **Les modèles générés passent de CC BY-NC-SA 4.0 à CC BY 4.0** : attribution seule, usage commercial désormais autorisé, partage sans obligation de même licence. Le module de licence, la modale, l’en-tête `.STL`, l’archive `.ZIP`, le `.3MF`, la landing et la documentation lisent tous la même source.
+- La licence reste **non exclusive** : l’auteur conserve le droit de commercialiser les modèles et les impressions, comme n’importe quel utilisateur de la licence. Le code de l’application reste sous MIT, hors du périmètre de cette licence.
+
+### Vérifications
+- **104 tests** (7 nouveaux sur le module de moule et l’archive `.STL`).
+
 ## [3.10.1] — 2026-12-01 — Mode jour : boutons STL et badges d’étape lisibles
 
 ### Corrigé

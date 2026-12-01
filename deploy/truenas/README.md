@@ -72,7 +72,7 @@ Ouvrir `http://<ip-truenas>:8088/` depuis un autre poste du réseau.
 | 4 | Modèle 3D | rendu WebGL, rotation, zoom |
 | 5 | Zones / modes | 6 × 2 variantes se reconstruisent |
 | 6 | Exports | `.STL`, `.ZIP`, `.3MF` téléchargés, non vides |
-| 7 | Licence | pastille `CC BY-NC-SA` en haut, modale lisible |
+| 7 | Licence | pastille `CC BY 4.0` en haut, modale lisible |
 | 8 | Langues | présentation FR/EN/ES/DE ; application FR → EN → ES → DE |
 | 9 | En-têtes | `curl -I http://<ip>:8088/` → `X-Content-Type-Options`, `X-Frame-Options`, `Referrer-Policy` |
 

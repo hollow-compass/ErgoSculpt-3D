@@ -18,7 +18,7 @@ Ce fichier est la file d'attente opérationnelle. La feuille de route
 | B3 | **Recette LAN TrueNAS** (`Pool1/AppData/ErgoSculpt3D`) | valide l'hébergement web réel | 🔜 | `deploy/truenas/` + recette automatisée `scripts/check-lan.cjs` (19 contrôles, présentation + application) ; déploiement et exécution sur le NAS à faire | S |
 | B28 | **Page de présentation publique** (`/` + app sous `/app/`) | expliquer l'objet avant d'ouvrir l'outil ; URL crédible | ✅ | livrée en 3.5.0 ; **deux versions présentées** en 3.5.1 (navigateur / Windows portable, Linux annoncé) | M |
 | B29 | **Héberger l'exécutable** (Windows maintenant, Linux ensuite) | active le bouton « Télécharger » de la présentation | ⛔ | décision d'hébergement (volume TrueNAS exposé ou service de fichiers) ; l'URL se règle dans `WINDOWS_URL` (`src/landing/main.js`) | M |
-| B4 | **Contact pour autorisations commerciales** | la licence CC BY-NC-SA interdit la vente aux tiers ; il faut une porte de sortie | ⛔ | adresse e-mail ou page à publier | S |
+| B4 | ~~**Contact pour autorisations commerciales**~~ | obsolète : les modèles sont sous CC BY 4.0, l'usage commercial est autorisé pour tous, sans autorisation préalable | ✅ | — | S |
 | B5 | **URL PayPal** (`DONATION_URL`) | active le bouton de don, masqué aujourd'hui | ⛔ | lien PayPal fourni | S |
 
 ## P1 — Mise en ligne publique

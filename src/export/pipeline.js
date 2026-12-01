@@ -112,7 +112,7 @@ ${buildItemsXml.join('\n')}
         t('Supports : à vérifier dans le slicer selon l’orientation et la machine.'),
         '',
         attributionLine(locale, baseName),
-        t('Licence : partage et modification autorisés à des fins non commerciales, attribution requise. Voir {file}.', { file: licenseFileName(locale) })
+        t('Licence : partage et modification autorisés, y compris commercialement, attribution requise. Voir {file}.', { file: licenseFileName(locale) })
       ].join('\n');
 
       const splitTag = isSplitActive ? `${fileSlug('2 moitiés')}_` : '';

@@ -16,10 +16,11 @@ import {
 const LOCALES = ['fr', 'en', 'es', 'de'];
 const read = (path) => readFileSync(new URL(`../${path}`, import.meta.url), 'utf8');
 
-test('licence des modèles : identité et liens CC BY-NC-SA 4.0', () => {
-  assert.equal(MODEL_LICENSE.id, 'CC-BY-NC-SA-4.0');
+test('licence des modèles : identité et liens CC BY 4.0', () => {
+  assert.equal(MODEL_LICENSE.id, 'CC-BY-4.0');
+  assert.equal(MODEL_LICENSE.label, 'CC BY 4.0');
   assert.equal(MODEL_LICENSE.author, 'ErgoSculpt 3D');
-  assert.match(MODEL_LICENSE.url, /^https:\/\/creativecommons\.org\/licenses\/by-nc-sa\/4\.0\/$/);
+  assert.match(MODEL_LICENSE.url, /^https:\/\/creativecommons\.org\/licenses\/by\/4\.0\/$/);
   for (const locale of LOCALES) {
     assert.match(licenseDeedUrl(locale), /\/deed\.(fr|en|es|de)$/);
     assert.match(licenseLegalUrl(locale), /\/legalcode\.(fr|en|es|de)$/);
@@ -31,17 +32,20 @@ test('licence des modèles : texte complet dans les quatre langues', () => {
     const text = modelLicenseText(locale, { title: 'Berceau sous-occipital' });
     assert.ok(text.length > 600, `${locale}: texte trop court`);
     assert.match(text, /ErgoSculpt 3D/, `${locale}: auteur absent`);
-    assert.match(text, /CC BY-NC-SA 4\.0/, `${locale}: identifiant de licence absent`);
+    assert.match(text, /CC BY 4\.0/, `${locale}: identifiant de licence absent`);
     assert.match(text, new RegExp(MODEL_LICENSE.url.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')), `${locale}: lien absent`);
     assert.match(text, /Berceau sous-occipital/, `${locale}: titre absurde`);
     assert.ok(!/\bTODO\b|<AUTEUR>|\{\{/.test(text), `${locale}: gabarit non résolu`);
   }
-  assert.match(licenseBody('fr'), /Pas d’utilisation commerciale/i, 'FR: usage commercial exclu');
-  assert.match(licenseBody('fr'), /mêmes conditions/i, 'FR: partage à l’identique annoncé');
-  assert.match(licenseBody('fr'), /autorisation écrite/i, 'FR: autorisation commerciale requise');
-  assert.match(licenseBody('en'), /NonCommercial/);
-  assert.match(licenseBody('es'), /NoComercial/);
-  assert.match(licenseBody('de'), /Nicht-kommerziell/);
+  assert.match(licenseBody('fr'), /commerciale/i, 'FR: usage commercial autorisé');
+  assert.match(licenseBody('en'), /commercially/i, 'EN: usage commercial autorisé');
+  assert.match(licenseBody('es'), /comercial/i, 'ES: uso comercial autorizado');
+  assert.match(licenseBody('de'), /kommerziell/i, 'DE: kommerzielle Nutzung erlaubt');
+  for (const locale of LOCALES) {
+    const body = licenseBody(locale);
+    assert.ok(!/Pas d’utilisation commerciale|NonCommercial|NoComercial|Nicht-kommerziell/i.test(body), `${locale}: clause non commerciale résiduelle`);
+    assert.ok(!/partage à l’identique|ShareAlike|CompartirIgual|Weitergabe unter gleichen Bedingungen/i.test(body), `${locale}: clause de partage à l’identique résiduelle`);
+  }
 });
 
 test('licence des modèles : attribution et noms de fichiers localisés', () => {
@@ -66,7 +70,7 @@ test('licence des modèles : métadonnées 3MF et en-tête STL', () => {
   const header = stlHeader('Berceau sous-occipital');
   assert.ok(header.length <= 80, 'en-tête STL limité à 80 octets');
   assert.match(header, /^[\x20-\x7E]+$/, 'en-tête STL ASCII');
-  assert.match(header, /CC BY-NC-SA 4\.0/);
+  assert.match(header, /CC BY 4\.0/);
   assert.ok(!/^solid/i.test(header), 'ne doit pas ressembler à un STL ASCII');
 });
 
@@ -74,7 +78,7 @@ test('licence des modèles : câblage UI, exports et documentation', () => {
   const html = read('app/index.html');
   assert.match(html, /id="license-modal"/, 'modale de licence présente');
   assert.match(html, /data-action="openLicenseModal"/, 'déclencheur de la modale');
-  assert.match(html, /CC BY-NC-SA 4\.0/, 'mention de licence visible');
+  assert.match(html, /CC BY 4\.0/, 'mention de licence visible');
   assert.ok(!/usage personnel/i.test(html), 'l’ancienne mention « usage personnel » doit disparaître');
 
   const app = read('src/app.js');
@@ -87,6 +91,6 @@ test('licence des modèles : câblage UI, exports et documentation', () => {
   assert.match(read('src/export/pipeline.js'), /licenseMetadata\(\)/, '.3MF : métadonnées de licence');
   assert.match(app, /stlHeader\(/, '.STL : en-tête d’attribution');
 
-  assert.match(read('LICENSE-MODELS.md'), /CC BY-NC-SA 4\.0/);
+  assert.match(read('LICENSE-MODELS.md'), /CC BY 4\.0/);
   assert.match(read('LICENSE'), /ErgoSculpt 3D/);
 });

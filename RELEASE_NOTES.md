@@ -7,6 +7,20 @@ antérieures à la version 1.8.1 n'ont pas de notes séparées : voir le
 Ce fichier est mis à jour à chaque version : la nouvelle section est ajoutée en tête,
 juste après ce préambule.
 
+## v3.11.0 — 1er décembre 2026
+
+**Distribution :** application Windows portable x64 + bundle web statique.
+
+Le dock d’export gagne un bouton de **moule de rangement** : il produit une archive séparée de deux `.STL`, la moitié basse portant la cavité du dessous de l’outil et la moitié haute celle du dessus. Chaque moitié est un bloc plein autour de l’outil, forme soustraite et coupe à mi-hauteur, avec 4 mm de marge, 0,3 mm de jeu, 0,8 mm de paroi, un maillage de 0,8 mm et un champ de hauteur lissé.
+
+Les deux moitiés sont **différentes**, et c’est mesuré : imprimer deux fois la même ne referme pas le moule, le dessus de l’outil traversant la copie retournée sur 8 variantes sur 10, jusqu’à 124 mm. La cavité ne mord jamais sur l’outil.
+
+Chaque moitié sort **fermée et manifold** du validateur du projet (tolérance 1e-5 mm), et le LISEZMOI de l’archive indique une masse indicative de 46 g à 347 g par moitié.
+
+**Comment c’est vérifié :** **104 tests**, dont 7 nouveaux sur le module de moule et l’archive `.STL` relue et revalidée.
+
+**Licence des modèles :** les `.STL` / `.3MF` exportés passent de **CC BY-NC-SA 4.0** à **CC BY 4.0** — attribution seule, usage commercial autorisé, partage sans obligation de même licence. La licence reste non exclusive : l’auteur conserve le droit de commercialiser les modèles et les impressions, comme n’importe quel utilisateur. Le code de l’application reste sous **MIT**, hors du périmètre de cette licence. La modale, l’en-tête `.STL`, l’archive `.ZIP`, le `.3MF`, la landing et la documentation lisent la même source unique.
+
 ## v3.10.1 — 1er décembre 2026
 
 **Distribution :** application Windows portable x64 + bundle web statique.

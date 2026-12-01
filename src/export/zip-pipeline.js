@@ -59,7 +59,7 @@
       readmeLines.push(
         '',
         attributionLine(locale, baseName),
-        t('Licence : partage et modification autorisés à des fins non commerciales, attribution requise. Voir {file}.', { file: licenseName })
+        t('Licence : partage et modification autorisés, y compris commercialement, attribution requise. Voir {file}.', { file: licenseName })
       );
 
       const readmeContent = readmeLines.join('\n');

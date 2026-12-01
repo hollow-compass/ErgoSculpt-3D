@@ -1,4 +1,4 @@
-# ErgoSculpt 3D v3.10.1
+# ErgoSculpt 3D v3.11.0
 
 **ErgoSculpt 3D** est un générateur paramétrique 3D d'accessoires de **bien-être, détente musculaire et récupération sportive** imprimables en 3D (`.STL` et `.3MF`), livré sous forme d'exécutable Windows portable **100 % hors-ligne**.
 
@@ -26,6 +26,7 @@
   - Fenêtre 3D fluide s'adaptant automatiquement à la taille de l'écran et de la fenêtre + bouton **`Agrandir`** plein cadre (`Échap`).
   - **`.STL`** : pièce unique ou **archive `.ZIP` de fichiers `.STL` séparés** (1 fichier `.STL` indépendant par pièce + téléchargement direct pièce par pièce), à organiser dans votre slicer.
   - **`.3MF`** multi-objets : **1 `<object>` par pièce physique**, centré à l'origine avec sa pose d'impression. Le slicer arrange, oriente et supporte les objets.
+  - **Moule de rangement** (`.STL`, deux moitiés) : archive séparée contenant la moitié basse (cavité du dessous de l'outil) et la moitié haute (cavité du dessus), chacune fermée et manifold.
 - **Interface confort & sécurité intégrée** : Mode Jour / Nuit, bascule `Plein | Filaire`, validation obligatoire des 3 engagements *Mentions & Sécurité* avant tout téléchargement, et sauvegarde portable automatique dans `settings/settings.json`.
 - **Durcissement (v2.6.0)** : politique de sécurité **CSP stricte** injectée au build (`script-src 'self'`, `connect-src 'self'`, aucun script tiers possible), contrôles pilotés par un dispatcher unique (aucun gestionnaire inline), et application Electron **sandboxée** avec permissions refusées, `webview` désactivée et **aucune requête réseau** possible.
 - **Soutenir le projet** : carte dans l’onglet *À propos & Sécurité*, modal détaillée et icône ♥ dans l’en-tête — un simple lien `https://` (aucun SDK, aucun cookie, aucune donnée collectée ; le paiement se fait chez PayPal). L’interface reste masquée tant qu’aucune adresse de don n’est configurée (`DONATION_URL` dans `src/app.js`).
@@ -39,7 +40,7 @@ Les réglages et matériaux affichés sont des recommandations indicatives. La g
 
 ## Utilisation rapide (Windows Portable)
 
-1. Ouvrez le dossier `release/` et double-cliquez sur **`ErgoSculpt-3D-v3.10.1-Portable.exe`**.
+1. Ouvrez le dossier `release/` et double-cliquez sur **`ErgoSculpt-3D-v3.11.0-Portable.exe`**.
 2. Aucune installation ni connexion Internet n'est nécessaire.
 3. Vos préférences d'interface et de configuration sont enregistrées automatiquement dans `settings/settings.json` (les 3 cases de sécurité restent toujours à confirmer avant téléchargement).
 
@@ -59,14 +60,14 @@ site. Déploiement et recette : [`deploy/truenas/README.md`](./deploy/truenas/RE
 
 ```text
 release/
-├── ErgoSculpt-3D-v3.10.1-Portable.exe   # Application portable Windows (x64)
+├── ErgoSculpt-3D-v3.11.0-Portable.exe   # Application portable Windows (x64)
 ├── SHA256SUMS.txt                      # Empreinte SHA-256 de l'exécutable
 ├── ErgoSculpt-3D.ico                   # Icône Windows dédiée
 ├── README.md                           # Ce guide rapide
 ├── CHANGELOG.md                        # Historique complet des versions
 ├── RELEASE_NOTES.md                    # Notes de version (section la plus récente en tête)
 ├── LICENSE                             # Licence du code (MIT)
-├── LICENSE-MODELS.md                   # Licence des modèles (CC BY-NC-SA 4.0)
+├── LICENSE-MODELS.md                   # Licence des modèles (CC BY 4.0)
 ├── THIRD_PARTY.md                      # Bibliothèques et ressources tierces
 ├── OFL.txt                             # Licence SIL OFL 1.1 de la police Inter
 ├── deploy/                             # Guides d'hébergement du bundle web (TrueNAS)
@@ -78,7 +79,7 @@ release/
 **Vérifier l'intégrité du téléchargement** (PowerShell, depuis `release/`) :
 
 ```powershell
-Get-FileHash .\ErgoSculpt-3D-v3.10.1-Portable.exe -Algorithm SHA256
+Get-FileHash .\ErgoSculpt-3D-v3.11.0-Portable.exe -Algorithm SHA256
 Get-Content .\SHA256SUMS.txt
 ```
 
@@ -88,7 +89,7 @@ Les deux empreintes doivent être identiques.
 
 ## Licence
 
-- **Modèles générés** (`.STL`, `.3MF` exportés et objets imprimés) : [CC BY-NC-SA 4.0](./LICENSE-MODELS.md) — partage et modification autorisés à des fins **non commerciales**, **attribution** obligatoire, partage à l'identique pour les versions modifiées. La **vente** des fichiers et des impressions reste réservée à l'auteur.
+- **Modèles générés** (`.STL`, `.3MF` exportés et objets imprimés) : [CC BY 4.0](./LICENSE-MODELS.md) — partage et modification autorisés, **y compris commercialement**, **attribution** obligatoire, signalement des modifications. La **vente** des fichiers et des impressions est ouverte à tous, y compris à l'auteur.
 - **Code de l'application** : licence **MIT** — usage, modification et redistribution autorisés, y compris commercialement, avec conservation de la mention de copyright et du texte de la licence — voir [LICENSE](./LICENSE).
 - Aucun droit n'est concédé sur le nom, le logo ou les marques ErgoSculpt 3D.
 - **Ressources tierces** (three.js, Electron, Vite, Tailwind CSS, police Inter) : voir [THIRD_PARTY.md](./THIRD_PARTY.md). La police Inter est livrée avec son texte OFL 1.1 dans [public/fonts/OFL.txt](./public/fonts/OFL.txt).
@@ -120,13 +121,13 @@ node scripts/generate-codemap.cjs                # Régénère codemap.md
 
 ## Documentation
 
-- [CHANGELOG.md](./CHANGELOG.md) - historique complet (`v1.0.0` → `v3.10.1`).
+- [CHANGELOG.md](./CHANGELOG.md) - historique complet (`v1.0.0` → `v3.11.0`).
 - [RELEASE_NOTES.md](./RELEASE_NOTES.md) — toutes les notes de version, de la plus récente à la 1.8.1, dans un **fichier unique** (versions antérieures : voir le CHANGELOG) : à la racine du dépôt et du dossier portable.
 - `docs/roadmap.md` - feuille de route produit (livrée dans `documentation/` ; source du dossier portable).
 - `docs/backlog.md` - backlog priorisé : P0 à P3, état prêt/bloqué, effort et ordre recommandé.
 - `docs/etat-session.md` - état livré, décisions, points ouverts et ordre de release : point de reprise d'une session.
 - `docs/architecture.md` (livré dans `documentation/`) — vue d'ensemble en une page : modules, flux d'export, invariants, ajouter une zone.
 - `docs/audit-final-3.10.1.md` - dernier rapport d'audit (versions, liens, encodage, bundle, tags, livrable), généré par `node scripts/audit-final.cjs`.
-- [LICENSE-MODELS.md](./LICENSE-MODELS.md) - licence des modèles exportés (CC BY-NC-SA 4.0) en quatre langues, avec la forme d'attribution.
+- [LICENSE-MODELS.md](./LICENSE-MODELS.md) - licence des modèles exportés (CC BY 4.0) en quatre langues, avec la forme d'attribution.
 - `deploy/truenas/README.md` - héberger le bundle web sur TrueNAS SCALE (Docker, nginx, réseau local), avec la procédure de mise à jour.
 - `codemap.md` — index de navigation du code (ancres `fichier:ligne`, sections de `src/app.js` et `src/geometry/`, 10 variantes zone × mode, contrat DOM). Généré par `node scripts/generate-codemap.cjs` ; fichier local non versionné (`.gitignore`) et non livré avec l'exe.

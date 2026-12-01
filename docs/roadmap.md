@@ -290,15 +290,15 @@ fragment (titre et phrase), ce qui conserve gras, couleurs et `<code>`.
 ## 9. Licence, dépôt et hébergement (v3.1.x) ✅
 
 ### 9.1 Licence des modèles (v3.1.0)
-- [x] Modèles exportés sous **CC BY-NC-SA 4.0** : partage et modification autorisés à des fins **non commerciales**, attribution obligatoire, partage à l'identique pour les versions modifiées.
-- [x] Vente réservée à l'auteur, qui peut accorder des autorisations commerciales séparées.
+- [x] Modèles exportés sous **CC BY 4.0** : partage et modification autorisés, y compris commercialement, attribution obligatoire.
+- [x] Vente ouverte à tous, y compris à l'auteur (licence non exclusive).
 - [x] Source unique `src/license/models.js` (4 langues) ; code applicatif propriétaire (`LICENSE`).
 - [x] Licence dans les `.ZIP` (`LICENCE.txt` + LISEZMOI), les `.3MF` (métadonnées `Designer` / `Copyright` / `License Terms` + `Metadata/LICENSE.txt`) et l'en-tête des `.STL`.
-- [ ] Adresse de contact pour les **autorisations commerciales**.
+- [x] Adresse de contact pour les autorisations commerciales — sans objet en CC BY 4.0 : plus aucune autorisation à demander.
 - [ ] Relecture juridique externe du texte (l'auteur n'est pas juriste).
 
 ### 9.2 Visibilité dans l'interface (v3.1.1)
-- [x] Pastille `CC BY-NC-SA` dans l'en-tête, à côté du numéro de version.
+- [x] Pastille `CC BY 4.0` dans l'en-tête, à côté du numéro de version.
 - [x] Ligne + lien « Licence des modèles » dans les modales `.STL` et `.3MF`.
 - [x] Encadré sous les boutons d'export (mention, lien, rappel sécurité).
 - [x] Modale accessible : focus piégé, `Échap`, retour au déclencheur ; vérifiée dans Chromium.
@@ -350,7 +350,7 @@ fragment (titre et phrase), ce qui conserve gras, couleurs et `<code>`.
 - [x] Section « Deux façons de l'utiliser » : navigateur (sans installation) vs application Windows portable (hors-ligne, Linux annoncé).
 
 ### 10.6 Licence freeware explicite (v3.5.2)
-- [x] `LICENSE` remplacé : usage gratuit, exécutable officiel redistribuable à l'identique, code source non licencié ; clause CC BY-NC-SA des modèles conservée.
+- [x] `LICENSE` remplacé : usage gratuit, exécutable officiel redistribuable à l'identique, code source non licencié ; clause restrictive des modèles conservée à l'époque (voir §9.1, passée depuis en CC BY 4.0).
 - [x] README, architecture, état de session et portfolio alignés.
 - [x] Aucun changement de code, de géométrie ni d'export ; tests 74/74.
 

@@ -1,7 +1,7 @@
 # État de session et reprise — ErgoSculpt 3D
 
-**Dernière mise à jour :** 1er décembre 2026 — **version 3.10.1**, tag annoté `v3.10.1`,
-arbre propre.
+**Dernière mise à jour :** 1er décembre 2026 — **version 3.11.0** : documentation en
+lockstep, exe à reconstruire et tag `v3.11.0` à poser après le commit de release.
 
 Ce fichier est le point de reprise : il résume l'état livré, les décisions prises et ce
 qui reste ouvert. Pour le détail historique, voir [`roadmap.md`](./roadmap.md) ; pour la
@@ -14,22 +14,45 @@ incidents et le retour arrière, [`runbook.md`](./runbook.md).
 
 | Élément | Valeur |
 | --- | --- |
-| Version | **3.10.1** (lockstep : package.json, lock, changelog.js, CHANGELOG, app/index.html, README, notes) |
+| Version | **3.11.0** (lockstep : package.json, lock, changelog.js, CHANGELOG, app/index.html, README, notes) |
 | Licence du code | **MIT** (`LICENSE`, titulaire « Hollow Compass ») — consignée dans les notes en 3.10.1 |
-| Exe | `release/ErgoSculpt-3D-v3.10.1-Portable.exe` — 109,9 Mo |
-| SHA-256 | `54100bf68d60daacfe9890566d1509d5fae483dbf96e8eaefd4fc068d11aa63e` |
-| Tag | `v3.10.1` (annoté) — 45 tags, `v2.6.0` → `v3.10.1` |
-| Tests | `node --test` — **97/97** |
-| Contrôles | `release-check --release --web --i18n --strict` — **29/29** |
+| Licence des modèles | **CC BY 4.0** (`LICENSE-MODELS.md`, 4 langues) — attribution obligatoire, usage commercial autorisé |
+| Exe | `release/ErgoSculpt-3D-v3.11.0-Portable.exe` — **à reconstruire** (dernier livré : 3.10.1, 109,9 Mo) |
+| SHA-256 | à recalculer après packaging (celui de la 3.10.1 est périmé) |
+| Tag | `v3.11.0` **à poser** après le commit de release (45 tags jusqu'à `v3.10.1`) |
+| Tests | `node --test` — **104/104** |
+| Contrôles | `release-check --no-tests` vert sur la documentation en lockstep ; `--release --web --i18n --strict` à repasser après packaging |
 | Audit | `docs/audit-final-3.10.1.md` — 11 conformes + 1 avertissement (arbre non propre : un fichier non suivi hors dépôt) |
 | Bundle web | `dist/` 1,24 Mo, 17 fichiers : `/` présentation, `/app/` application ; CSP stricte validée |
-| Dépôt | local, **aucun remote**, branche `main`, arbre propre |
+| Dépôt | local, **aucun remote**, branche `main` — modifications de la 3.11.0 **non commitées** (commit et tag à poser) |
 
 ---
 
 ## 2. Ce qui a été fait récemment
 
-### v3.10.1 — Mode jour : boutons STL et badges d’étape lisibles
+### v3.11.0 — Moule de rangement : deux moitiés calculées, archive séparée
+- **`src/geometry/molds.js`** : `createMoldHalves(triangles, options)` construit deux moitiés
+  — bloc plein autour de l'outil, forme soustraite, coupe à mi-hauteur — marge 4 mm, jeu
+  0,3 mm, paroi 0,8 mm, maillage 0,8 mm, champ de hauteur lissé (2 passes binomiales bornées
+  par le dessous : la cavité ne peut que s'élargir).
+- **Moitiés distinctes** : la basse porte la cavité du dessous, la haute celle du dessus ;
+  réutiliser deux fois la même met le dessus de l'outil en collision sur 8 variantes sur 10,
+  jusqu'à 124 mm.
+- **UI et export** : bouton `#btn-export-mold` dans le dock, même verrou des 3 cases de
+  sécurité, archive ZIP séparée (2 `.STL` + LISEZMOI + licence), `buildMoldExportData()`
+  exporté pour les tests. Masses : 46 à 347 g par moitié, ≈ 1 944 g pour les 20 moitiés.
+- **Vérifications** : **104 tests**, dont 7 dans `tests/molds.test.js` (moitiés fermées et
+  manifold, plan de joint partagé, `intrusion = 0`, empreintes figées, archive relue).
+
+### Licence des modèles : CC BY 4.0 (01/12)
+- Modèles exportés passés de **CC BY-NC-SA 4.0** à **CC BY 4.0** (licence 3.10.1) :
+  partage, modification et vente autorisés, attribution obligatoire.
+- `LICENSE-MODELS.md` (4 langues), `LICENSE`, `src/license/models.js`, interface,
+  exports (`.ZIP`, `.3MF`, `.STL`), tests et `release-check` alignés.
+- Les fichiers exportés ou distribués avant le 01/12 restent sous les termes NC : une
+  licence Creative Commons est irrévocable.
+
+### v3.10.1 - Mode jour : boutons STL et badges d'étape lisibles
 - **Bouton « Télécharger le fichier .STL »** (modale des paramètres d’impression) : la règle
   de recolor des fonds de marque du thème jour capturait `[class*=" dark:bg-brand-"]` et
   repeignait en clair les éléments `bg-slate-900 dark:bg-brand-600` — texte blanc sur
@@ -358,7 +381,7 @@ incidents et le retour arrière, [`runbook.md`](./runbook.md).
 
 | Sujet | Décision |
 | --- | --- |
-| Licence des modèles | **CC BY-NC-SA 4.0** (choix explicite après hésitation avec BY-SA). Auteur crédité « ErgoSculpt 3D », **aucune URL** pour l'instant. |
+| Licence des modèles | **CC BY 4.0** depuis le 01/12 (licence 3.10.1), après CC BY-NC-SA 4.0 jusqu'à la 3.10.0 : partage, modification et vente autorisés, attribution obligatoire. Auteur crédité « ErgoSculpt 3D », **aucune URL** pour l'instant. |
 | Licence du code | **MIT** (`LICENSE`) : usage, modification et redistribution autorisés, y compris commercialement, avec conservation de la mention de copyright et du texte de la licence. Remplace le freeware explicite de la v3.5.2. |
 | Calibration plateau / pré-slicer | **Retirés** (v3.5.2 pour la calibration, **v3.7.0** pour le pré-slicer) : l'app ne saisit ni taille de plateau, ni placement, ni débordement ; le slicer arrange, oriente, ajoute les supports et vérifie « ça rentre ». La morphologie par photo reste sans méthode fiable ni cadre de confidentialité. |
 | Nuque auto-massage | **Pas de monobloc**, uniquement embouts TPU vissés (retour nausées). |
@@ -370,6 +393,7 @@ incidents et le retour arrière, [`runbook.md`](./runbook.md).
 | Hébergement | Test local **HTTP** TrueNAS, pas d'exposition Internet tant que TLS/domaine/RGPD ne sont pas faits. |
 | Structure du site | **`/` = présentation**, **`/app/` = application** ; l'exe ouvre directement l'application. |
 | Bundle | CSP stricte, zéro `on*=`, zéro requête réseau hors licence/don (liens statiques). |
+| Moule de rangement | **Version simple livrée en 3.11.0** : deux moitiés calculées (cavité du dessous / du dessus), coupe à mi-hauteur, archive séparée. **Pas de rainure de liaison** : la liaison entre moules (indexage des deux moitiés) reste un incrément séparé. |
 
 ---
 
@@ -380,8 +404,9 @@ incidents et le retour arrière, [`runbook.md`](./runbook.md).
 - **Retest nuque 3.5.3** (TPU + surface lisse) : **bloqué**, aucun filament TPU en stock ; prévoir un échantillon avant toute session de 1–2 min.
 - **Recette manuelle** : [`recette-manuelle-3.5.4.md`](./recette-manuelle-3.5.4.md) — navigateur vérifié le 29/11 (12 variantes, verrou nuque, pose plateau 220 mm, exports vissés) ; restent le repli WebGL en navigateur de bureau, l'impression, le slicer, le LAN et Lighthouse hébergé.
 - **Recette LAN TrueNAS** : déployer, vérifier console, exports, licence, langues, en-têtes.
-- **Contact commercial** (adresse ou page) pour les demandes de licence.
 - **URL PayPal** → `DONATION_URL` dans `src/app.js` active le bouton de don.
+- **Recette moule 3.11.0** : imprimer une paire (moitié basse + moitié haute) et vérifier qu'elle se referme autour de l'outil, sans contact ni jour.
+- **Liaison entre moules** : hors périmètre de la 3.11.0 — rainure d'indexage à cadrer (forme, jeu, impression) comme incrément séparé.
 
 ### P1 — publication
 - Domaine + TLS + HSTS + 301 ; `security.txt` ; mentions légales ; RGPD/analytics.

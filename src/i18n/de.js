@@ -403,10 +403,10 @@ export default {
   "profondeur +{n} mm": "Tiefe +{n} mm",
   "hauteur +{n} mm": "Höhe +{n} mm",
 
-  // — Modelllizenz (CC BY-NC-SA 4.0) —
+  // — Modelllizenz (CC BY 4.0) —
   "Licence des modèles": "Modelllizenz",
-  "Modèles exportés sous licence CC BY-NC-SA 4.0 : partage autorisé à des fins non commerciales, attribution requise.": "Modelle stehen unter CC BY-NC-SA 4.0: Weitergabe für nicht-kommerzielle Zwecke erlaubt, Namensnennung erforderlich.",
-  "Licence : partage et modification autorisés à des fins non commerciales, attribution requise. Voir {file}.": "Lizenz: Weitergabe und Bearbeitung für nicht-kommerzielle Zwecke erlaubt, Namensnennung erforderlich. Siehe {file}.",
+  "Modèles exportés sous licence CC BY 4.0 : partage et modification autorisés, y compris commercialement, attribution requise.": "Modelle unter CC BY 4.0: Teilen und Bearbeiten erlaubt, auch kommerziell, mit Namensnennung.",
+  "Licence : partage et modification autorisés, y compris commercialement, attribution requise. Voir {file}.": "Lizenz: Teilen und Bearbeiten erlaubt, auch kommerziell, mit Namensnennung. Siehe {file}.",
   "Texte juridique": "Lizenztext",
   "Aperçu 3D indisponible": "3D-Vorschau nicht verfügbar",
   "Le contexte graphique WebGL n’a pas pu être créé sur cet appareil. Le modèle se règle et s’exporte normalement ; seul l’aperçu est masqué.": "Der WebGL-Grafikkontext konnte auf diesem Gerät nicht erstellt werden. Das Modell lässt sich weiterhin einstellen und exportieren; nur die Vorschau ist ausgeblendet.",
@@ -419,4 +419,16 @@ export default {
   "Plusieurs pièces": "Mehrere Teile",
   "Utilisez le ZIP des .STL séparés ou le .3MF : le slicer organise les objets.": "Verwenden Sie das ZIP der separaten .STL oder die .3MF: Der Slicer ordnet die Objekte an.",
   "# Objets séparés : {n} (à organiser dans le slicer)": "# Separate Objekte: {n} (im Slicer anordnen)",
+  "Moule": "Form",
+  "Moitié basse": "Untere Hälfte",
+  "Moitié haute": "Obere Hälfte",
+  "Moule indisponible": "Form nicht verfügbar",
+  "La géométrie de cette variante ne permet pas de calculer le moule.": "Die Geometrie dieser Variante erlaubt keine Formberechnung.",
+  "ErgoSculpt 3D — Moules de rangement ({n} moitiés)": "ErgoSculpt 3D — Aufbewahrungsformen ({n} Hälften)",
+  "Le bloc entoure l'outil, sa forme est soustraite, la coupe passe à mi-hauteur. Les deux moitiés sont différentes : chacune porte la cavité de son côté de l'outil.": "Der Block umschließt das Werkzeug, seine Form wird abgezogen, der Schnitt liegt auf halber Höhe. Die beiden Hälften sind verschieden: jede trägt die Kavität ihrer Werkzeugseite.",
+  "Moitié basse : {lower} · moitié haute : {upper} (paroi {wall} mm, jeu {clearance} mm).": "Untere Hälfte: {lower} · obere Hälfte: {upper} (Wand {wall} mm, Spiel {clearance} mm).",
+  "Impression : une moitié par plateau, dos plat sur le lit, 3 parois minimum, remplissage 15–20 % Gyroïde, sans support.": "Druck: eine Hälfte pro Platte, flacher Rücken auf dem Bett, mindestens 3 Wände, 15–20 % Gyroid-Füllung, ohne Stützen.",
+  "Moule téléchargé : {file}": "Form heruntergeladen: {file}",
+  "Deux moitiés ({lower} + {upper}) — dos plat sur le plateau, 3 parois, 15–20 % Gyroïde.": "Zwei Hälften ({lower} + {upper}) — flacher Rücken auf der Platte, 3 Wände, 15–20 % Gyroid.",
+  "Veuillez cocher les 3 engagements « Mentions & Sécurité » avant de télécharger le moule.": "Bitte bestätigen Sie die 3 Punkte „Rechtliches & Sicherheit“, bevor Sie die Form herunterladen.",
 };
