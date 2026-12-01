@@ -477,4 +477,6 @@ export default {
   "Clé de liaison": "Joining key",
   "Clé de liaison : une par jonction, à glisser dans les rainures de deux moules voisins. Les joues des moules de bord restent nues.": "Joining key: one per joint, slid into the grooves of two neighbouring molds. Edge molds keep their sides plain.",
   "2 moitiés + clé, ZIP séparé": "2 halves + key, separate ZIP",
+  "Aperçu du moule": "Mold preview",
+  "Repassez en vue assemblée pour afficher le moule autour de l’outil.": "Switch back to the assembled view to show the mold around the tool.",
 };

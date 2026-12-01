@@ -434,4 +434,6 @@ export default {
   "Clé de liaison": "Verbindungsschlüssel",
   "Clé de liaison : une par jonction, à glisser dans les rainures de deux moules voisins. Les joues des moules de bord restent nues.": "Verbindungsschlüssel: einer pro Stoß, in die Nuten zweier benachbarter Formen geschoben. Randformen bleiben an ihren Seiten glatt.",
   "2 moitiés + clé, ZIP séparé": "2 Hälften + Schlüssel, separates ZIP",
+  "Aperçu du moule": "Formvorschau",
+  "Repassez en vue assemblée pour afficher le moule autour de l’outil.": "Wechseln Sie zurück zur montierten Ansicht, um die Form um das Werkzeug zu zeigen.",
 };

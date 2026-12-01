@@ -1,6 +1,8 @@
 import {
   ACESFilmicToneMapping,
   Box3,
+  BufferAttribute,
+  BufferGeometry,
   CatmullRomCurve3,
   Color,
   DirectionalLight,
@@ -123,6 +125,7 @@ import { buildSeparatedZipArchive } from './export/zip-pipeline.js';
       threadClearance: 0.25,    // 0.15 | 0.25 | 0.40 mm (3 crans)
       padPockets: false,        // empreintes antidérapantes (berceau sous-occipital uniquement)
       explodedView: false,
+      moldPreview: false,
       color: '#3b4650',
       wireframe: false,
       autoRotate: true,
@@ -836,6 +839,11 @@ import { buildSeparatedZipArchive } from './export/zip-pipeline.js';
      * ============================================================================
      */
     let scene, camera, renderer, toolGroup, filamentMaterial, tpuMaterial, gridHelper, hemiLight, rimLight, shadowPlane;
+// Aperçu du moule de rangement : groupe séparé du groupe d'outils, pour ne pas
+// polluer `collectExportUnits()` (les exports d'outils restent inchangés).
+let moldPreviewGroup = null;
+let moldMaterial = null;
+let moldPreviewKey = null;
     // Vrai quand le contexte WebGL a été refusé : le modèle reste utilisable, l'aperçu non.
     let viewportUnavailable = false;
     let viewportResizeObserver = null;
@@ -910,6 +918,19 @@ import { buildSeparatedZipArchive } from './export/zip-pipeline.js';
       if (!toolGroup) {
         toolGroup = new Group();
         scene.add(toolGroup);
+      }
+      if (!moldPreviewGroup) {
+        moldPreviewGroup = new Group();
+        moldPreviewGroup.name = 'mold-preview';
+        moldPreviewGroup.visible = false;
+        scene.add(moldPreviewGroup);
+      }
+      if (!moldMaterial) {
+        moldMaterial = new MeshStandardMaterial({
+          color: 0xe7dcc6,
+          roughness: 0.92,
+          metalness: 0.0
+        });
       }
     }
 
@@ -1332,6 +1353,12 @@ import { buildSeparatedZipArchive } from './export/zip-pipeline.js';
     };
 
     function rebuild3DModel() {
+      // un aperçu de moule ne survit pas à un changement de variante
+      if (state.moldPreview) {
+        state.moldPreview = false;
+        clearMoldPreview();
+        syncMoldPreviewButton();
+      }
       if (!toolGroup) return;
       enforceAssemblyMode();
       clearToolGroup();
@@ -2124,7 +2151,7 @@ import { buildSeparatedZipArchive } from './export/zip-pipeline.js';
     function computeFitCameraRadius() {
       if (!toolGroup || !camera) return 22;
       toolGroup.updateMatrixWorld(true);
-      const box = new Box3().setFromObject(toolGroup);
+      const box = sceneFitBox();
       if (box.isEmpty()) return 22;
       const sphere = new Sphere();
       box.getBoundingSphere(sphere);
@@ -2133,13 +2160,25 @@ import { buildSeparatedZipArchive } from './export/zip-pipeline.js';
       const hFovRad = 2 * Math.atan(Math.tan(vFovRad * 0.5) * aspect);
       const minHalfFov = Math.min(vFovRad, hFovRad) * 0.5;
       const fitDist = (sphere.radius / Math.sin(minHalfFov)) * 1.18;
-      return Math.max(12, Math.min(54, fitDist));
+      const maxDistance = moldPreviewGroup && moldPreviewGroup.visible ? 90 : 54;
+      return Math.max(12, Math.min(maxDistance, fitDist));
+    }
+
+    /** Emprise cadrée : l'outil seul, plus l'aperçu du moule quand il est affiché. */
+    function sceneFitBox() {
+      const box = new Box3();
+      if (toolGroup) box.expandByObject(toolGroup);
+      if (moldPreviewGroup && moldPreviewGroup.visible && moldPreviewGroup.children.length) {
+        moldPreviewGroup.updateMatrixWorld(true);
+        box.expandByObject(moldPreviewGroup);
+      }
+      return box;
     }
 
     function fitCameraToScene(resetAngles = false) {
       if (!toolGroup || !camera) return;
       toolGroup.updateMatrixWorld(true);
-      const box = new Box3().setFromObject(toolGroup);
+      const box = sceneFitBox();
       if (!box.isEmpty()) {
         const center = new Vector3();
         box.getCenter(center);
@@ -2901,6 +2940,106 @@ import { buildSeparatedZipArchive } from './export/zip-pipeline.js';
       );
     }
 
+    /**
+     * Aperçu du moule dans le viewport : la moitié basse, autour de l'outil
+     * affiché. Groupe séparé du groupe d'outils — les exports ne la voient pas —
+     * et géométrie mise en cache tant que la variante ne change pas.
+     */
+    function moldPreviewStateKey() {
+      return [
+        state.zoneId, state.mode, state.scale, state.intensity, state.splitMode,
+        state.assemblyMode, state.legsContact, state.legsBearings,
+        state.threadClearance, state.padPockets
+      ].join('|');
+    }
+
+    function clearMoldPreview() {
+      if (!moldPreviewGroup) return;
+      for (const child of [...moldPreviewGroup.children]) {
+        if (child.geometry) child.geometry.dispose();
+        moldPreviewGroup.remove(child);
+      }
+      moldPreviewGroup.visible = false;
+      moldPreviewKey = null;
+    }
+
+    function syncMoldPreviewButton() {
+      const btn = document.getElementById('btn-mold-preview');
+      if (!btn) return;
+      btn.setAttribute('aria-pressed', state.moldPreview ? 'true' : 'false');
+      btn.className = state.moldPreview
+        ? 'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-brand-600 text-white border border-brand-600 text-xs font-semibold transition-all cursor-pointer'
+        : 'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white text-xs font-semibold transition-all cursor-pointer';
+    }
+
+    function toggleMoldPreview() {
+      if (state.moldPreview) {
+        state.moldPreview = false;
+        clearMoldPreview();
+        syncMoldPreviewButton();
+        if (camera) fitCameraToScene(false);
+        return;
+      }
+      if (state.explodedView) {
+        showToast(
+          t('Aperçu du moule'),
+          t('Repassez en vue assemblée pour afficher le moule autour de l’outil.')
+        );
+        return;
+      }
+      ensureModelGraph();
+      const key = moldPreviewStateKey();
+      if (key !== moldPreviewKey || moldPreviewGroup.children.length === 0) {
+        clearMoldPreview();
+        const mmPerUnit = (state.scale / 100) * 18;
+        toolGroup.updateMatrixWorld(true);
+        const meshes = [];
+        toolGroup.traverse((object) => {
+          if (object.isMesh && object.geometry) meshes.push(object);
+        });
+        let mold;
+        try {
+          mold = createMoldHalves(trianglesFromMeshes(meshes, mmPerUnit));
+        } catch {
+          showToast(
+            t('Moule indisponible'),
+            t('La géométrie de cette variante ne permet pas de calculer le moule.')
+          );
+          return;
+        }
+        const geometry = new BufferGeometry();
+        // le moule est calculé en millimètres ; la scène travaille en unités
+        // (1 unité = mmPerUnit mm), sinon il arrive 18 fois trop grand.
+        const scaleToScene = 1 / mmPerUnit;
+        const positions = new Float32Array(mold.lower.positions.length);
+        for (let i = 0; i < positions.length; i++) {
+          positions[i] = mold.lower.positions[i] * scaleToScene;
+        }
+        geometry.setAttribute('position', new BufferAttribute(positions, 3));
+        geometry.setIndex(new BufferAttribute(mold.lower.indices, 1));
+        geometry.computeVertexNormals();
+
+        // posé à côté de la pièce, pas autour : même plan de pose, aligné en Z
+        const toolBox = new Box3().setFromObject(toolGroup);
+        const moldBox = new Box3().setFromBufferAttribute(geometry.attributes.position);
+        const gap = 18 / mmPerUnit;
+        geometry.translate(
+          toolBox.max.x - moldBox.min.x + gap,
+          toolBox.min.y - moldBox.min.y,
+          (toolBox.min.z + toolBox.max.z) / 2 - (moldBox.min.z + moldBox.max.z) / 2
+        );
+        const half = new Mesh(geometry, moldMaterial);
+        half.castShadow = true;
+        half.receiveShadow = true;
+        moldPreviewGroup.add(half);
+        moldPreviewKey = key;
+      }
+      state.moldPreview = true;
+      moldPreviewGroup.visible = true;
+      syncMoldPreviewButton();
+      if (camera) fitCameraToScene(false);
+    }
+
     function handleMoldExport() {
       validateSafetyCheckboxes();
       if (!isSafetyValid()) {
@@ -3118,6 +3257,7 @@ const UI_ACTIONS = {
   switchTab,
   toggleAutoRotate,
   toggleDimensions,
+  toggleMoldPreview,
   toggleTheme,
   toggleViewportExpand,
   validateSafetyCheckboxes

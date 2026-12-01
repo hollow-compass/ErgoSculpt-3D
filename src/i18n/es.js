@@ -434,4 +434,6 @@ export default {
   "Clé de liaison": "Llave de unión",
   "Clé de liaison : une par jonction, à glisser dans les rainures de deux moules voisins. Les joues des moules de bord restent nues.": "Llave de unión: una por junta, se desliza en las ranuras de dos moldes vecinos. Los moldes de borde quedan con las caras lisas.",
   "2 moitiés + clé, ZIP séparé": "2 mitades + llave, ZIP aparte",
+  "Aperçu du moule": "Vista previa del molde",
+  "Repassez en vue assemblée pour afficher le moule autour de l’outil.": "Vuelve a la vista ensamblada para mostrar el molde alrededor de la herramienta.",
 };
