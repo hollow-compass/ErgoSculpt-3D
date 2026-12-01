@@ -4,6 +4,20 @@ Toutes les évolutions notables d'**ErgoSculpt 3D** sont documentées dans ce fi
 
 ---
 
+## [3.9.3] — 2026-12-01 — Échelle d’interface et précautions en flux
+
+### Changé
+- Une **échelle unique** agrandit texte, espacements, icônes et contrôles avec la fenêtre : 1× jusqu’à 1440 px, 1,5× dès 2040 px. En **1920×1080**, le plus petit texte passe à **14 px**, les boutons de zone à **50 px** et les exports à **69 px**.
+- La coque occupe la hauteur de la fenêtre en **trois rangées** au-delà de 1120 px : en-tête, espace de travail, précautions. Ouvrir le panneau **réduit la rangée de travail** d’environ 150 px au lieu de la recouvrir ; sous 1120 px, le panneau reste dans le flux de la page.
+
+### Corrigé
+- Plus de superposition du panneau de précautions avec l’aperçu ou les rails.
+- Les barres de défilement latérales n’apparaissent que si l’ouverture du panneau réduit la hauteur disponible.
+
+### Vérifications
+- **97 tests** ; `release-check --web --i18n --strict` **26/26**.
+- Mesures à 1024×700, 1280×800, 1440×900, 1920×1080 et 2560×1440 : aucun débordement horizontal, aucun texte coupé ; à 1280 et 1440, ajustement inchangé sans défilement.
+
 ## [3.9.2] — 2026-12-01 — Texte fluide et précautions toujours visibles
 
 ### Changé

@@ -1,6 +1,6 @@
 # Roadmap Produit & Cadre Réglementaire — ErgoSculpt 3D
 
-Ce document suit les évolutions d'**ErgoSculpt 3D** jusqu'à la version **v3.9.2**, dans le respect du positionnement bien-être et des précautions de fabrication.
+Ce document suit les évolutions d'**ErgoSculpt 3D** jusqu'à la version **v3.9.3**, dans le respect du positionnement bien-être et des précautions de fabrication.
 
 > File d'attente opérationnelle, priorités et conditions de démarrage :
 > [`docs/backlog.md`](./backlog.md).
@@ -456,7 +456,11 @@ fragment (titre et phrase), ce qui conserve gras, couleurs et `<code>`.
 - [x] Échelle de texte dédiée : +0 px jusqu’à 1440, +6 px à 1920, plafonnée ; espacement rem inchangé.
 - [x] Barre de précautions fixée au bas de la fenêtre, repliée par défaut, panneau défilable de 48 vh au plus.
 
-### 10.27 Reste ouvert
+### 10.27 Échelle d’interface et précautions en flux (v3.9.3)
+- [x] Échelle unique appliquée au texte, aux espacements, icônes et contrôles : 1× à 1440, 1,5× dès 2040.
+- [x] Coque en trois rangées au-delà de 1120 px : ouvrir les précautions réduit l’espace de travail au lieu de le recouvrir.
+
+### 10.28 Reste ouvert
 - [ ] Recette LAN réelle sur TrueNAS (B3) ; domaine, TLS, mentions légales et RGPD (B6–B9).
 - [ ] Hébergement de l'exécutable (B29), puis build Linux.
 - [ ] Firefox bureau et Safari (B10).

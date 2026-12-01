@@ -7,6 +7,27 @@ antérieures à la version 1.8.1 n'ont pas de notes séparées : voir le
 Ce fichier est mis à jour à chaque version : la nouvelle section est ajoutée en tête,
 juste après ce préambule.
 
+## v3.9.3 — 1er décembre 2026
+
+**Distribution :** application Windows portable x64 + bundle web statique.
+
+Toute l’interface grandit avec la fenêtre, et les précautions prennent leur place au lieu de recouvrir.
+
+### Ce qui change
+
+- **Échelle d’interface** : texte, espacements, icônes et contrôles suivent la largeur (1× jusqu’à 1440 px, 1,5× dès 2040 px). En 1920×1080, le plus petit texte mesure 14 px, les zones 50 px, les exports 69 px.
+- **Précautions en flux** : au-delà de 1120 px la coque est en trois rangées ; ouvrir le panneau réduit l’espace de travail d’environ 150 px au lieu de le couvrir. En dessous, il reste à la fin de la page.
+
+### Ce qui est corrigé
+
+- Plus de panneau superposé à l’aperçu ou aux rails.
+- Les barres de défilement latérales n’apparaissent que si le panneau ouvert réduit la hauteur.
+
+### Comment c'est vérifié
+
+- **97 tests** au vert ; `release-check --web --i18n --strict` **26/26**.
+- Mesures à 1024×700, 1280×800, 1440×900, 1920×1080 et 2560×1440 : pas de débordement horizontal, aucun texte coupé ; 1280 et 1440 inchangés.
+
 ## v3.9.2 — 1er décembre 2026
 
 **Distribution :** application Windows portable x64 + bundle web statique.

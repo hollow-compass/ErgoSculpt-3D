@@ -1,6 +1,6 @@
 # État de session et reprise — ErgoSculpt 3D
 
-**Dernière mise à jour :** 1er décembre 2026 — **version 3.9.2**, tag annoté `v3.9.2`,
+**Dernière mise à jour :** 1er décembre 2026 — **version 3.9.3**, tag annoté `v3.9.3`,
 arbre propre.
 
 Ce fichier est le point de reprise : il résume l'état livré, les décisions prises et ce
@@ -14,20 +14,28 @@ incidents et le retour arrière, [`runbook.md`](./runbook.md).
 
 | Élément | Valeur |
 | --- | --- |
-| Version | **3.9.2** (lockstep : package.json, lock, changelog.js, CHANGELOG, app/index.html, README, notes) |
+| Version | **3.9.3** (lockstep : package.json, lock, changelog.js, CHANGELOG, app/index.html, README, notes) |
 | Licence du code | **MIT** (`LICENSE`, titulaire « Hollow Compass ») — bascule postérieure à la 3.5.9, pas encore reprise dans les notes de version |
-| Exe | `release/ErgoSculpt-3D-v3.9.2-Portable.exe` — 109,9 Mo |
-| SHA-256 | `3dfc219b116f5122cd0d1ff3a940b6d4cb5e07edf906ad800d6930ce0b2a844b` |
-| Tag | `v3.9.2` (annoté) — 41 tags, `v2.6.0` → `v3.9.2` |
+| Exe | `release/ErgoSculpt-3D-v3.9.3-Portable.exe` — 109,9 Mo |
+| SHA-256 | `cd6c43aaca9b81b96848bf99b4f2cc3a768597eae842c92453380f1fb02f017a` |
+| Tag | `v3.9.3` (annoté) — 42 tags, `v2.6.0` → `v3.9.3` |
 | Tests | `node --test` — **97/97** |
 | Contrôles | `release-check --release --web --i18n --strict` — **28/28** |
-| Audit | `docs/audit-final-3.9.2.md` — 12/12 |
+| Audit | `docs/audit-final-3.9.3.md` — 12/12 |
 | Bundle web | `dist/` 1,21 Mo, 17 fichiers : `/` présentation, `/app/` application ; CSP stricte validée |
 | Dépôt | local, **aucun remote**, branche `main`, arbre propre |
 
 ---
 
 ## 2. Ce qui a été fait récemment
+
+### v3.9.3 — Échelle d’interface et précautions en flux
+- **Échelle unique** : texte, espacements, icônes et contrôles suivent la largeur (1× à 1440,
+  1,5× dès 2040). En 1920×1080 : texte ≥ 14 px, zones 50 px, exports 69 px.
+- **Coque en trois rangées** au-delà de 1120 px : ouvrir les précautions réduit la rangée de
+  travail d’environ 150 px au lieu de la recouvrir ; sous 1120 px, panneau en fin de page.
+- **Vérifications** : 97 tests ; `release-check --release --web --i18n --strict` **28/28** ;
+  mesures à 1024, 1280, 1440, 1920 et 2560 sans débordement horizontal ni texte coupé.
 
 ### v3.9.2 — Texte fluide et précautions toujours visibles
 - **Typographie** : échelle dédiée à la largeur (0 px jusqu’à 1440, +6 px à 1920, plafond) ;
