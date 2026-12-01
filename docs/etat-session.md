@@ -1,6 +1,6 @@
 # État de session et reprise — ErgoSculpt 3D
 
-**Dernière mise à jour :** 1er décembre 2026 — **version 3.9.0**, tag annoté `v3.9.0`,
+**Dernière mise à jour :** 1er décembre 2026 — **version 3.9.1**, tag annoté `v3.9.1`,
 arbre propre.
 
 Ce fichier est le point de reprise : il résume l'état livré, les décisions prises et ce
@@ -14,20 +14,34 @@ incidents et le retour arrière, [`runbook.md`](./runbook.md).
 
 | Élément | Valeur |
 | --- | --- |
-| Version | **3.9.0** (lockstep : package.json, lock, changelog.js, CHANGELOG, app/index.html, README, notes) |
+| Version | **3.9.1** (lockstep : package.json, lock, changelog.js, CHANGELOG, app/index.html, README, notes) |
 | Licence du code | **MIT** (`LICENSE`, titulaire « Hollow Compass ») — bascule postérieure à la 3.5.9, pas encore reprise dans les notes de version |
-| Exe | `release/ErgoSculpt-3D-v3.9.0-Portable.exe` — 109,9 Mo |
-| SHA-256 | `441d9fffca1942d2a27c34e62833601c07908fc9dc1f2ba22bd1ee14114e4dac` |
-| Tag | `v3.9.0` (annoté) — 39 tags, `v2.6.0` → `v3.9.0` |
+| Exe | `release/ErgoSculpt-3D-v3.9.1-Portable.exe` — 109,9 Mo |
+| SHA-256 | `928f49c3374b3fba67a945e350045b0eae063ecbdd0acc02ca05cfd0ae1214a1` |
+| Tag | `v3.9.1` (annoté) — 40 tags, `v2.6.0` → `v3.9.1` |
 | Tests | `node --test` — **97/97** |
 | Contrôles | `release-check --release --web --i18n --strict` — **28/28** |
-| Audit | `docs/audit-final-3.9.0.md` — 12/12 |
+| Audit | `docs/audit-final-3.9.1.md` — 12/12 |
 | Bundle web | `dist/` 1,21 Mo, 17 fichiers : `/` présentation, `/app/` application ; CSP stricte validée |
 | Dépôt | local, **aucun remote**, branche `main`, arbre propre |
 
 ---
 
 ## 2. Ce qui a été fait récemment
+
+### v3.9.1 — Mise en page adaptative : plus de texte coupé
+- **Hauteur respectée** : au-dessus de 1120 px, aucun défilement interne dans le rail de
+  configuration ni dans la colonne de confirmation ; plus aucun texte coupé à 1440×900 et
+  1280×800, engagements et exports visibles.
+- **Un seul défilement** sous 1120 px : la page défile, les colonnes s'empilent sous 900 px et
+  l'en-tête se replie sans débordement horizontal (vérifié jusqu'à 390 px).
+- **Sections repliables** : guide d'usage, options de fabrication, détails d'impression,
+  précautions — la barre « Précautions importantes & Limites d'usage » reste en bas de page.
+- **Vérifications** : 97 tests ; `release-check --release --web --i18n --strict` **28/28** ;
+  mesures à 1440×900, 1280×800, 1100×800, 1024×700, 900×800, 760×900 et 390×844 sans
+  débordement horizontal ; contraste reconstaté à 99 nœuds par thème, sections ouvertes.
+- **Reste ouvert** : recette manuelle des 10 variantes sur le livrable ; en dessous de 1120 px
+  l'export demande un défilement de page (assumé, la barre de sécurité reste en tête).
 
 ### v3.9.0 — Interface atelier : trois colonnes, graphite et terre cuite
 - **Studio** : trois colonnes définir / inspecter / confirmer ; les trois engagements et les
@@ -38,9 +52,6 @@ incidents et le retour arrière, [`runbook.md`](./runbook.md).
   à la lecture des réglages ; 126 IDs et `data-action` préservés.
 - **Vérifications** : 97 tests ; `release-check --release --web --i18n --strict` **28/28** ;
   audit final **12/12** ; audit de contraste WCAG (877 nœuds par thème, aucune paire sous 4,5:1).
-- **Reste ouvert** : densité du rail gauche (il défile encore à 1280×800 et coupe « Morphologie
-  & Intensité »), en-tête qui se casse sous 860 px (antérieur au portage), recette manuelle des
-  10 variantes sur le livrable.
 
 ### v3.8.3 — Licences tierces : police Inter et composants documentés
 - **`THIRD_PARTY.md`** : three.js, Electron, Vite, Tailwind CSS et police Inter (licence,
