@@ -205,8 +205,12 @@ details:not([open]) > :not(summary) {
   padding-top: 0.75rem;
 }
 
-/* Recolor base brand utilities without swallowing hover-only variants. */
-html:not(.dark) :is([class^="bg-brand-"], [class*=" bg-brand-"], [class^="dark:bg-brand-"], [class*=" dark:bg-brand-"]) {
+/* Recolor base brand utilities without swallowing hover-only variants.
+   En thème jour, les variantes `dark:bg-brand-*` sont inactives : les inclure
+   repeignait en clair tout élément dont le fond jour est autre (boutons
+   `bg-slate-900 dark:bg-brand-600` du modal .STL → blanc sur blanc, 1,2:1).
+   Elles ne sont donc prises en compte que par la règle `html.dark` ci-dessous. */
+html:not(.dark) :is([class^="bg-brand-"], [class*=" bg-brand-"]) {
   background-color: #e8ebed;
 }
 html.dark :is([class^="bg-brand-"], [class*=" bg-brand-"], [class^="dark:bg-brand-"], [class*=" dark:bg-brand-"]) {
@@ -387,12 +391,13 @@ header .bg-linear-to-br.from-brand-600 {
 
 .studio-step-number {
   background-color: #f2e3dd;
-  color: #a94f3b;
+  /* #a94f3b ne donnait que 4,34:1 sur #f2e3dd ; AA exige 4,5:1 (12 px gras). */
+  color: #a34a36;
 }
 
 .studio-step-number-dark {
   background-color: #f2e3dd;
-  color: #a94f3b;
+  color: #a34a36;
 }
 
 .dark .studio-step-number,
