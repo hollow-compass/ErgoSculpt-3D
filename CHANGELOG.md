@@ -4,6 +4,22 @@ Toutes les évolutions notables d'**ErgoSculpt 3D** sont documentées dans ce fi
 
 ---
 
+## [3.9.4] — 2026-12-01 — Mentions lisibles et colonnes rééquilibrées
+
+### Changé
+- Les **mentions & sécurité** passent de 10,5 px à **15 px** avec un interligne de 1,5 : les trois engagements se lisent d'un trait avant l'export.
+- Nouvelle **échelle de lecture** : marque 24 px, titres de section 18 px, libellés 15 px, texte secondaire 14 px, légendes 12 px. **Plus aucun texte sous 12 px**, modales comprises.
+- **Colonnes rééquilibrées** dès 1600 px : 360 px pour la configuration, l'aperçu au centre, 480 px pour la sécurité et les exports, gouttière de 16 px.
+- Les valeurs d'impression (matériau, remplissage, parois, estimation) passent en **13 px monospace** pour se distinguer des libellés.
+
+### Corrigé
+- Les modales — choix du slicer, paramètres .STL, notes de version, licence, soutien — n'ont plus de textes à 10 ou 11 px.
+- Le sous-titre du modèle et les libellés de curseurs suivent la même échelle que le reste de l'interface.
+
+### Vérifications
+- **97 tests** ; `release-check` **15/15**.
+- Mesures à **1920×1080** : colonnes 360 / 981 / 480, aucun défilement de page, exports entièrement visibles, aperçu 3D de 714 px, aucun texte sous 12 px. Contrôlé aussi à 1440, 1366, 1024 et 768 px.
+
 ## [3.9.3] — 2026-12-01 — Échelle d’interface et précautions en flux
 
 ### Changé

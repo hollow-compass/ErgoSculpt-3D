@@ -7,6 +7,29 @@ antérieures à la version 1.8.1 n'ont pas de notes séparées : voir le
 Ce fichier est mis à jour à chaque version : la nouvelle section est ajoutée en tête,
 juste après ce préambule.
 
+## v3.9.4 — 1er décembre 2026
+
+**Distribution :** application Windows portable x64 + bundle web statique.
+
+Les engagements de sécurité se lisent enfin sans effort, et chaque colonne a la largeur de son contenu.
+
+### Ce qui change
+
+- **Mentions & sécurité à 15 px** (contre 10,5 px) avec un interligne de 1,5 : les trois cases et leurs explications se lisent d'un trait avant de télécharger.
+- **Échelle de lecture cohérente** : marque 24 px, titres de section 18 px, libellés 15 px, texte secondaire 14 px, légendes 12 px. Aucun texte d'interface ne descend sous **12 px**, modales comprises.
+- **Colonnes rééquilibrées** dès 1600 px de large : 360 px pour la configuration, l'aperçu 3D au centre, 480 px pour la sécurité et les exports, 16 px entre les colonnes.
+- **Valeurs d'impression** (matériau, remplissage, parois, estimation) en 13 px monospace, pour ne plus les confondre avec les libellés.
+
+### Ce qui est corrigé
+
+- Les modales (choix du slicer, paramètres .STL, notes de version, licence, soutien) n'ont plus de textes à 10 ou 11 px.
+- Le sous-titre du modèle et les libellés des curseurs suivent la même échelle que le reste de l'interface.
+
+### Comment c'est vérifié
+
+- **97 tests** au vert ; `release-check` **15/15**.
+- Mesures à 1920×1080 : colonnes 360 / 981 / 480, aucun défilement de page, exports entièrement visibles, aperçu 3D de 714 px, aucun texte sous 12 px. Contrôlé aussi à 1440, 1366, 1024 et 768 px.
+
 ## v3.9.3 — 1er décembre 2026
 
 **Distribution :** application Windows portable x64 + bundle web statique.
