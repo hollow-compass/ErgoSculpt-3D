@@ -20,7 +20,7 @@ incidents et le retour arrière, [`runbook.md`](./runbook.md).
 | SHA-256 | `200d8a9142f2bd44fbc61e8978ced5e178c3e6f68068ad00eb33c30ff4d03ef3` |
 | Tag | `v3.9.4` (annoté) — 43 tags, `v2.6.0` → `v3.9.4` |
 | Tests | `node --test` — **97/97** |
-| Contrôles | `release-check --release --web --i18n --strict` — **28/28** |
+| Contrôles | `release-check --release --web --i18n --strict` — **29/29** |
 | Audit | `docs/audit-final-3.9.4.md` — 12/12 |
 | Bundle web | `dist/` 1,24 Mo, 17 fichiers : `/` présentation, `/app/` application ; CSP stricte validée |
 | Dépôt | local, **aucun remote**, branche `main`, arbre propre |
@@ -37,7 +37,7 @@ incidents et le retour arrière, [`runbook.md`](./runbook.md).
   comprises.
 - **Colonnes dès 1600 px** : 360 / centre flexible / 480, gouttière 16 px ; répartition
   intermédiaire conservée entre 1250 et 1600 px, empilement inchangé en dessous.
-- **Vérifications** : 97 tests ; `release-check --release --web --i18n --strict` **28/28** ;
+- **Vérifications** : 97 tests ; `release-check --release --web --i18n --strict` **29/29** ;
   mesures à 1920×1080 (colonnes 360 / 981 / 480, aucun défilement de page, exports visibles,
   aperçu 714 px, zéro texte < 12 px) et à 1440, 1366, 1024, 768.
 

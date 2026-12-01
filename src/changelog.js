@@ -27,7 +27,7 @@ export const CHANGELOG = [
       {
         heading: 'Vérifications',
         items: [
-          '**97 tests** ; `release-check` **15/15**.',
+          '**97 tests** ; `release-check --release --web --i18n --strict` **29/29**.',
           'Mesures à **1920×1080** : colonnes 360 / 981 / 480, aucun défilement de page, exports entièrement visibles, aperçu 3D de 714 px, aucun texte sous 12 px. Contrôlé aussi à 1440, 1366, 1024 et 768 px.',
         ],
       },
