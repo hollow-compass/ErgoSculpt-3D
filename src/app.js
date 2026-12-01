@@ -2907,7 +2907,7 @@ let moldPreviewKey = null;
 
       const locale = getLocale();
       const licenseName = licenseFileName(locale);
-      zipEntries.push({ path: `${fileSlug(t('LISEZMOI RÉGLAGES IMPRESSION'))}.txt`, content: readme });
+      zipEntries.push({ path: `${fileSlug(t('LISEZMOI Réglages impression'))}.txt`, content: readme });
       zipEntries.push({ path: licenseName, content: modelLicenseText(locale, { title: baseName }) });
 
       const fileName = `${baseName}_${fileSlug('STL séparés')}.zip`;

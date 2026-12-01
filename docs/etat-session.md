@@ -1,7 +1,7 @@
 # État de session et reprise — ErgoSculpt 3D
 
-**Dernière mise à jour :** 1er décembre 2026 — **version 3.12.0** : documentation en
-lockstep, exe à reconstruire et tag `v3.12.0` à poser après le commit de release.
+**Dernière mise à jour :** 1er décembre 2026 — **version 3.13.0** : documentation en
+lockstep, exe à reconstruire et tag `v3.13.0` à poser après le commit de release.
 
 Ce fichier est le point de reprise : il résume l'état livré, les décisions prises et ce
 qui reste ouvert. Pour le détail historique, voir [`roadmap.md`](./roadmap.md) ; pour la
@@ -14,21 +14,38 @@ incidents et le retour arrière, [`runbook.md`](./runbook.md).
 
 | Élément | Valeur |
 | --- | --- |
-| Version | **3.12.0** (lockstep : package.json, lock, changelog.js, CHANGELOG, app/index.html, README, notes) |
+| Version | **3.13.0** (lockstep : package.json, lock, changelog.js, CHANGELOG, app/index.html, README, notes) |
 | Licence du code | **MIT** (`LICENSE`, titulaire « Hollow Compass ») — consignée dans les notes en 3.10.1 |
 | Licence des modèles | **CC BY 4.0** (`LICENSE-MODELS.md`, 4 langues) — attribution obligatoire, usage commercial autorisé |
-| Exe | `release/ErgoSculpt-3D-v3.12.0-Portable.exe` — **à reconstruire** (dernier livré : 3.10.1, 109,9 Mo) |
+| Exe | `release/ErgoSculpt-3D-v3.13.0-Portable.exe` — **à reconstruire** (dernier livré : 3.10.1, 109,9 Mo) |
 | SHA-256 | à recalculer après packaging (celui de la 3.10.1 est périmé) |
-| Tag | `v3.12.0` **à poser** après le commit de release (45 tags jusqu'à `v3.10.1`) |
+| Tag | `v3.13.0` **à poser** après le commit de release (45 tags jusqu'à `v3.10.1`) |
 | Tests | `node --test` — **106/106** |
 | Contrôles | `release-check --no-tests` vert sur la documentation en lockstep ; `--release --web --i18n --strict` à repasser après packaging |
 | Audit | `docs/audit-final-3.10.1.md` — 11 conformes + 1 avertissement (arbre non propre : un fichier non suivi hors dépôt) |
 | Bundle web | `dist/` 1,24 Mo, 17 fichiers : `/` présentation, `/app/` application ; CSP stricte validée |
-| Dépôt | local, **aucun remote**, branche `main` — modifications de la 3.12.0 **non commitées** (commit et tag à poser) |
+| Dépôt | local, **aucun remote**, branche `main` — modifications de la 3.13.0 **non commitées** (commit et tag à poser) |
 
 ---
 
 ## 2. Ce qui a été fait récemment
+
+### v3.13.0 — Aperçu du moule dans la vue 3D
+- **Bouton « Moule »** dans la barre d'affichage du viewport (`app/index.html`, action
+  `toggleMoldPreview`, avec `aria-pressed`) : il pose la **moitié basse du moule à côté de la
+  pièce** — même plan de pose, alignée en Z, décalée de la largeur de la pièce + 18 mm — puis
+  recadre la caméra sur l'ensemble pièce + moule.
+- **Groupe séparé** `mold-preview` : `collectExportUnits()` ne le voit pas, les exports
+  d'outils (`.STL`, `.ZIP`, `.3MF`) sont inchangés. Géométrie **mise en cache par variante**
+  (zone, mode, échelle, intensité, assemblage, contacts, jeu de filetage, empreintes) et
+  **invalidée dès qu'un réglage change** : l'aperçu s'éteint plutôt que de recalculer
+  ~150 000 triangles à chaque mouvement de curseur.
+- **Corrections** : le moule était calculé en millimètres puis ajouté à une scène où 1 unité =
+  `mmPerUnit` mm (18 mm au gabarit 100 %), il arrivait donc **18 fois trop grand** (caméra dans
+  la cavité) — les positions sont désormais remises à l'échelle de la scène ; et le cadrage ne
+  prenait que le groupe d'outils, laissant le moule hors du champ.
+- **Vérifications** : **106 tests**, `release-check` **15/15**, fumée du bundle avec aperçu
+  rendu.
 
 ### v3.12.0 — Liaison entre moules : rainure et clé séparée
 - **`src/geometry/molds.js`** : `createMoldKey()` et l'option `MOLD_JOINT` (activée par

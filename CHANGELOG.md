@@ -4,6 +4,18 @@ Toutes les évolutions notables d'**ErgoSculpt 3D** sont documentées dans ce fi
 
 ---
 
+## [3.13.0] — 2026-12-01 — Aperçu du moule dans la vue 3D
+
+### Ajouté
+- **Bouton Moule** dans la barre d’affichage : pose la moitié basse du moule **à côté** de la pièce, même plan de pose, et recadre la caméra sur l’ensemble.
+- Le moule est rendu dans un **groupe séparé** : les exports d’outils (`.STL`, `.ZIP`, `.3MF`) sont inchangés. Géométrie mise en cache par variante, invalidée dès qu’un réglage change.
+
+### Corrigé
+- L’aperçu arrivait **18 fois trop grand** — le moule est calculé en millimètres, la scène travaille en unités de 18 mm au gabarit 100 % — et la caméra se retrouvait dans sa cavité. Les positions sont désormais remises à l’échelle de la scène.
+
+### Vérifications
+- **106 tests**, `release-check` **15/15**, fumée du bundle avec aperçu rendu.
+
 ## [3.12.0] — 2026-12-01 — Liaison entre moules : rainure et clé séparée
 
 ### Ajouté

@@ -4,6 +4,32 @@ export const APP_VERSION = pkg.version;
 
 export const CHANGELOG = [
   {
+    version: '3.13.0',
+    date: '1er décembre 2026',
+    title: 'Aperçu du moule dans la vue 3D',
+    sections: [
+      {
+        heading: 'Ajouté',
+        items: [
+          '**Bouton Moule** dans la barre d’affichage : pose la moitié basse du moule **à côté** de la pièce, même plan de pose, et recadre la caméra sur l’ensemble.',
+          'Le moule est rendu dans un **groupe séparé** : les exports d’outils (`.STL`, `.ZIP`, `.3MF`) sont inchangés. Géométrie mise en cache par variante, invalidée dès qu’un réglage change.',
+        ],
+      },
+      {
+        heading: 'Corrigé',
+        items: [
+          'L’aperçu arrivait **18 fois trop grand** — le moule est calculé en millimètres, la scène travaille en unités de 18 mm au gabarit 100 % — et la caméra se retrouvait dans sa cavité. Les positions sont désormais remises à l’échelle de la scène.',
+        ],
+      },
+      {
+        heading: 'Vérifications',
+        items: [
+          '**106 tests**, `release-check` **15/15**, fumée du bundle avec aperçu rendu.',
+        ],
+      },
+    ],
+  },
+  {
     version: '3.12.0',
     date: '1er décembre 2026',
     title: 'Liaison entre moules : rainure et clé séparée',

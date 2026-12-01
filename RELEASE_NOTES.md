@@ -7,6 +7,18 @@ antérieures à la version 1.8.1 n'ont pas de notes séparées : voir le
 Ce fichier est mis à jour à chaque version : la nouvelle section est ajoutée en tête,
 juste après ce préambule.
 
+## v3.13.0 — 1er décembre 2026
+
+**Distribution :** application Windows portable x64 + bundle web statique.
+
+La barre d’affichage du viewport gagne un **bouton Moule** : il pose la moitié basse du moule de rangement **à côté** de la pièce, sur le même plan de pose, alignée en Z et décalée de la largeur de la pièce plus 18 mm, puis recadre la caméra sur l’ensemble pièce + moule. On voit enfin ce qui va sortir de l’archive sans quitter l’aperçu.
+
+Le moule est rendu dans un **groupe séparé** (`mold-preview`) que `collectExportUnits()` ne voit pas : les exports d’outils (`.STL`, `.ZIP`, `.3MF`) restent identiques au bit près. La géométrie est **mise en cache par variante** (zone, mode, échelle, intensité, assemblage, contacts, jeu de filetage, empreintes) et invalidée dès qu’un réglage change : l’aperçu s’éteint plutôt que de recalculer 150 000 triangles à chaque mouvement de curseur.
+
+Deux défauts sont corrigés au passage. Le moule était calculé en millimètres puis ajouté à une scène où 1 unité vaut 18 mm au gabarit 100 %, il arrivait donc **18 fois trop grand**, caméra dans la cavité ; les positions sont désormais remises à l’échelle de la scène. Et le cadrage ne prenait que le groupe d’outils, laissant le moule hors du champ : il englobe maintenant les deux.
+
+**Comment c’est vérifié :** **106 tests**, `release-check` **15/15**, fumée du bundle avec aperçu rendu.
+
 ## v3.12.0 — 1er décembre 2026
 
 **Distribution :** application Windows portable x64 + bundle web statique.
