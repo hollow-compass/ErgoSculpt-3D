@@ -31,7 +31,7 @@ Ce document suit les évolutions d'**ErgoSculpt 3D** jusqu'à la version **v3.14
 - [x] Tests Node.js pour maillage fermé/ouvert, STL binaire, déduplication de sommets 3MF et structure ZIP.
 - [x] Modules d’export séparés dans `src/export/`; moteur et interactions dans `src/app.js`.
 - [x] v2.5.1 — analyseur d'auto-intersection indépendant (`src/export/self-intersection.js`) appliqué aux générateurs réels (tube coupé et à plat, boss vissé, logement percé), verrouillé par 8 tests.
-- [ ] Passage de l'analyseur sur les 12 variantes complètes et dans chaque slicer cible (nécessite un harnais hors DOM pour `rebuild3DModel()`).
+- [ ] Passage de l'analyseur sur toutes les variantes (**12 au MVP, 10 depuis la 3.8.0** : zone Avant-bras retirée) et dans chaque slicer cible (nécessite un harnais hors DOM pour `rebuild3DModel()`).
 - [ ] Import et vérification manuels dans chaque slicer nommé; les recommandations restent à recopier.
 - [ ] Essais mécaniques et validation des matériaux / consignes selon l’imprimante, le filament et l’usage visé.
 
