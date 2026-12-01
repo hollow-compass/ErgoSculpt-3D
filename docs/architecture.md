@@ -53,7 +53,7 @@ Le build Vite a **deux entrées** : `index.html` (présentation, chunk `main-*`)
 - **Encore dans `src/app.js`** : l'état unique (`const state`), la scène Three (`initThree`),
   `rebuild3DModel()` (aiguillage `VARIANTS['zone/mode']` + épilogue) et la synchro UI
   (contrôles, vues, modales). Le pipeline d'export est réparti dans `src/export/*`
-  (`units`, `validation`, `pipeline`, `zip-pipeline`, `plate`, `stl`, `three-mf`) ; les
+  (`units`, `validation`, `pipeline`, `zip-pipeline`, `stl`, `three-mf`) ; les
   profils d'anneaux des demi-pièces sont dans `src/geometry/profiles.js`.
 - **Instanciation** : aucune classe, et c'est volontaire — un objet `state` muté en place,
   des fonctions à paramètres explicites et une table de délégation `UI_ACTIONS` pour le DOM.
@@ -101,10 +101,12 @@ Le build Vite a **deux entrées** : `index.html` (présentation, chunk `main-*`)
   passés à `t()` par morceau ; `data-t` reste l'exception. Une clé absente
   retombe sur le français.
 - **Licence** : chaque export porte la licence **CC BY 4.0** des modèles —
-  `LICENCE.txt` dans le `.ZIP`, métadonnées `Designer` / `Copyright` /
-  `License Terms` et `Metadata/LICENSE.txt` dans le `.3MF`, en-tête de 80 octets
-  du `.STL`. `src/license/models.js` est l'unique source : interface, exports et
-  documentation lisent le même texte, en quatre langues. Le code de l'application
+  fichier de licence localisé dans le `.ZIP` (`LICENCE.txt` en français, `LICENSE.txt`
+  en anglais), métadonnées `Designer` / `Copyright` / `License Terms` et
+  `Metadata/<fichier de licence>` dans le `.3MF`, en-tête de 80 octets
+  du `.STL`. `src/license/models.js` est l'unique source pour l'interface et les
+  exports, en quatre langues ; `LICENSE-MODELS.md` est un texte statique, dont la
+  présence et les quatre sections sont vérifiées par `release-check`. Le code de l'application
   est sous licence **MIT** (`LICENSE`) : usage, modification et redistribution autorisés,
   avec conservation de la mention de copyright et du texte de la licence.
 - **Nuque / auto-massage** : seul modèle **sans option monobloc**. `isScrewOnlyModel()`

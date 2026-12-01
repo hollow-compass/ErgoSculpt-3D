@@ -70,7 +70,7 @@ Ouvrir `http://<ip-truenas>:8088/` depuis un autre poste du réseau.
 | 2 | Application | `/app/` : interface complète, thème clair |
 | 3 | Console `F12` | aucune erreur, aucun message CSP |
 | 4 | Modèle 3D | rendu WebGL, rotation, zoom |
-| 5 | Zones / modes | 6 × 2 variantes se reconstruisent |
+| 5 | Zones / modes | 5 × 2 variantes se reconstruisent |
 | 6 | Exports | `.STL`, `.ZIP`, `.3MF` téléchargés, non vides |
 | 7 | Licence | pastille `CC BY 4.0` en haut, modale lisible |
 | 8 | Langues | présentation FR/EN/ES/DE ; application FR → EN → ES → DE |

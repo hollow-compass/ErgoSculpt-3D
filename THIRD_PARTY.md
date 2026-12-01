@@ -13,8 +13,8 @@ les modèles exportés sont couverts par [LICENSE-MODELS.md](./LICENSE-MODELS.md
 | Vite (runtime) | 8.4 | MIT | Yuxi (Evan) You et contributeurs Vite | https://vite.dev |
 | Tailwind CSS (CSS compilé) | 4.3 | MIT | Tailwind Labs, Inc. | https://tailwindcss.com |
 
-Outils de construction non redistribués : TypeScript (Apache-2.0, Microsoft), PostCSS
-(MIT), `@tailwindcss/postcss` (MIT), `electron-builder` (MIT).
+Outils de construction non redistribués : PostCSS (MIT), `@tailwindcss/postcss` (MIT),
+`electron-builder` (MIT).
 
 ## Police
 

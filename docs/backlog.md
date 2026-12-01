@@ -1,6 +1,6 @@
 # Backlog priorisé — ErgoSculpt 3D
 
-**État :** v3.10.1 — 1er décembre 2026
+**État :** v3.14.0 — 1er décembre 2026
 
 Ce fichier est la file d'attente opérationnelle. La feuille de route
 ([`roadmap.md`](./roadmap.md)) raconte l'histoire et les décisions ; ici, seuls les
@@ -42,7 +42,7 @@ Ce fichier est la file d'attente opérationnelle. La feuille de route
 | B15 | **Veille dépendances trimestrielle** | `release-check --deps` (obsolescence + CVE) | ✅ | revue du 28/11 : aucun CVE de production ; patches appliqués (`autoprefixer` retiré avec Tailwind 4, `postcss` 8.5.34), majeures traitées (`tailwindcss` 4.3, `vite` 8.4) | S |
 | B30 | **Parité des traductions de la présentation** | `src/landing/main.js` porte 78 clés × EN/ES/DE sans contrôle automatique ; une clé oubliée laisse du français | ✅ | contrôle `i18n présentation` ajouté à `release-check --i18n` : clés utilisées dans `index.html` (dont `title` / `meta`), clés inutilisées, alignement EN/ES/DE ; clé manquante et dictionnaire désaligné vérifiés en négatif | S |
 | B31 | **Parité `CHANGELOG.md` ↔ `src/changelog.js`** | `release-check` ne comparait que la dernière version ; les 49 entrées pouvaient diverger sans alerte | ✅ | contrôle `Changelog applicatif ↔ CHANGELOG` ajouté au passage par défaut (49 = 49) ; version manquante vérifiée en négatif | S |
-| B32 | **Découpage résiduel de `src/app.js`** | terminé : seul le téléchargement reste dans le fichier | ✅ | recette des 12 combinaisons, `addPart()`, filetage → `appendThreadedStudRings()`, profils → `src/geometry/profiles.js`, 12 variantes → `src/geometry/variants.js` (127 empreintes identiques), pose plateau alignée, collecte → `src/export/units.js` (24 digestes), contrôle → `src/export/validation.js`, assembleurs 3MF/ZIP → `src/export/pipeline.js` et `zip-pipeline.js` (6 + 4 archives identiques). `app.js` : 4 920 → 3 231 lignes (3 258 aujourd'hui, après 3.5.7–3.5.9) | L |
+| B32 | **Découpage résiduel de `src/app.js`** | terminé : seul le téléchargement reste dans le fichier | ✅ | recette des 12 combinaisons, `addPart()`, filetage → `appendThreadedStudRings()`, profils → `src/geometry/profiles.js`, 12 variantes → `src/geometry/variants.js` (127 empreintes identiques), pose plateau alignée, collecte → `src/export/units.js` (24 digestes), contrôle → `src/export/validation.js`, assembleurs 3MF/ZIP → `src/export/pipeline.js` et `zip-pipeline.js` (6 + 4 archives identiques). `app.js` : 4 920 → 3 231 lignes (3 024 aujourd'hui, à la 3.14.0) | L |
 | B33 | **Garde-fou de fumée sur les actions UI** | deux régressions du même type ont été livrées (3.5.7 sur un minuteur déplacé, 3.6.2 sur des constantes de plateau) : un identifiant libre passe `node --test` et la fumée de chargement | 🔜 | étendre `scripts/smoke-bundle.cjs` à quelques actions (modale d'export, changement de zone) : l'exception n'apparaît qu'au clic | S |
 
 ## P2 — Produit

@@ -1,7 +1,7 @@
 # ErgoSculpt 3D — Agent notes
 
 ## Read this first: `codemap.md`
-`codemap.md` is the navigation index for audits: task → `file:line` anchors, `src/app.js` section map, the 12 zone×mode variant builders (`src/geometry/variants.js`), the DOM id contract and the export validation chain. **Read it instead of grepping/exploring the repo.** Regenerate it after any change to code or docs (the map counts files and lines):
+`codemap.md` is the navigation index for audits: task → `file:line` anchors, `src/app.js` section map, the 10 zone×mode variant builders (`src/geometry/variants.js`), the DOM id contract and the export validation chain. **Read it instead of grepping/exploring the repo.** Regenerate it after any change to code or docs (the map counts files and lines):
 - `node scripts/generate-codemap.cjs` — rewrites `codemap.md` from the sources (fast, deterministic, no dependency). Line numbers and anchors are re-located on every run, so the map cannot silently drift.
 
 ## Git
@@ -48,7 +48,7 @@ holds the history. Update the handoff file at the end of any session that change
 - **Numérotation** : `2.4.0` n'a jamais été utilisé (saut volontaire `2.3.0` → `2.5.0`), déclaré dans `ALLOWED_SKIPS` (`scripts/release-check.cjs`). Tout autre numéro manquant dans la suite des versions du `CHANGELOG.md` fait échouer le contrôle.
 
 ## Gotchas
-- `src/app.js` is the largest file, ~3 250 lines (exact count in `codemap.md` §2): state, theme, safety, Three.js scene, the `rebuild3DModel()` dispatch (the 12 variants live in `src/geometry/variants.js`) and the export flows. The geometry engine lives in `src/geometry/*` (pure, no DOM/state) and is re-exported by `app.js` so tests and imports keep working. Use `codemap.md` §3/§4/§5 instead of scrolling `app.js`.
+- `src/app.js` is the largest file, 3 024 lines (exact count in `codemap.md` §2): state, theme, safety, Three.js scene, the `rebuild3DModel()` dispatch (the 10 variants live in `src/geometry/variants.js`) and the export flows. The geometry engine lives in `src/geometry/*` (pure, no DOM/state) and is re-exported by `app.js` so tests and imports keep working. Use `codemap.md` §3/§4/§5 instead of scrolling `app.js`.
 - `src/app.js` runs in the browser (`window`, `document`, `localStorage`); its `window` usages are guarded, so it can be imported by Node for geometry regression tests (it re-exports the geometry generators: `createSculptedTube`, `createAlignmentDowelMesh`, `appendSocketRings`, `findBlockedDowelsInPieces`… — see codemap §7 for the full list).
 - `src/geometry/*` must stay free of `state` / `document` / `window`: the rigid-body material is injected at runtime through `setGeometryMaterial()` (`src/geometry/material.js`), which is what keeps `node --test` able to build real meshes.
 - Exports are blocked by `validateExportUnits()` → `validateTriangleMesh()` (tolerance 1e-5 mm; open / non-manifold / degenerate triangles). `findSelfIntersections()` (`src/export/self-intersection.js`) is the independent self-intersection check used by the tests, not an export gate.

@@ -1,5 +1,5 @@
 /**
- * Les 12 variantes de `rebuild3DModel()` (6 zones × 2 modes), sorties de `src/app.js`.
+ * Les 10 variantes de `rebuild3DModel()` (5 zones × 2 modes), sorties de `src/app.js`.
  *
  * Module pur : aucune lecture de `state`, `document` ou `window`. Tout ce qui vient de
  * l'application (matériaux, outils d'ajout au groupe, cotes calculées) arrive par `ctx`,

@@ -16,7 +16,7 @@
   ],
   "roles": {
     "src/app.js": "Application : état, thème, sécurité, scène Three.js, aiguillage des 10 variantes via `VARIANTS`, exports STL/3MF.",
-    "src/geometry/variants.js": "12 builders zone × mode (un par combinaison), exposés dans `VARIANTS` et branchés sur la scène par `src/app.js`.",
+    "src/geometry/variants.js": "10 builders zone × mode (un par combinaison), exposés dans `VARIANTS` et branchés sur la scène par `src/app.js`.",
     "src/geometry/mesh-builders.js": "Briques de maillage fermé : winding extérieur, anneaux de révolution, tore.",
     "src/geometry/threads.js": "Filetage hélicoïdal imprimable : profil, enveloppe, jeu réglable.",
     "src/geometry/shells.js": "Enveloppes de révolution : plaques de base, capuchons vissés, boss mâles, manchons taraudés.",
@@ -35,7 +35,7 @@
     "src/bootstrap.js": "Point d’entrée ESM : injecte `window.ERGO_APP_VERSION` et `window.ERGO_CHANGELOG`.",
     "src/style.css": "Styles : utilitaires Tailwind + CSS custom.",
     "index.html": "Page de présentation statique servie à `/` (i18n FR/EN/ES/DE, liens exe et don) : ne charge pas l'application.",
-    "app/index.html": "DOM de l'application (128 ids contractuels avec `src/app.js`) : contrôles, modales, canevas 3D.",
+    "app/index.html": "DOM de l'application (129 ids contractuels avec `src/app.js`) : contrôles, modales, canevas 3D.",
     "src/landing/main.js": "Présentation : dictionnaires FR/EN/ES/DE, langue partagée `ergosculpt.locale`, lien de téléchargement Windows.",
     "src/i18n/index.js": "i18n : `t()`, `translateTree()`, `watchTranslations()`, `fmtNum()`, langue initiale depuis `navigator.languages`.",
     "electron/main.cjs": "Fenêtre Electron : menu, sauvegarde portable, dialogues natifs.",
@@ -261,9 +261,9 @@
     "Chaîne géométrique : `rebuild3DModel()` (`src/app.js`) → `src/geometry/*` → `buildClosedRingMeshGeometry()` ; aucun module de `src/geometry/` ne lit l’état ni le DOM (matériau injecté via `setGeometryMaterial()`).",
     "Chaîne d’export réelle : `exportSTL()` → `buildStlExport()` → `buildBinaryStl()` · `exportSeparatedStlZip()` → `buildZipArchive()` → `buildZip()` · `export3MF()` → `build3MFArchiveData()` → `buildZipArchive()` → `buildZip()`.",
     "Garde-fou sécurité : `handleExportClick()` appelle **2 fonctions sœurs** — `validateSafetyCheckboxes()` (erreur + scroll) et `isSafetyValid()` (test des 3 cases) — avant toute écriture de fichier. `validateSafetyCheckboxes()` ne rappelle pas `isSafetyValid()`.",
-    "`rebuild3DModel()` aiguille vers `VARIANTS['zone/mode']` — un builder par combinaison dans `src/geometry/variants.js` — voir §6 de cette carte pour les plages de lignes exactes."
+    "`rebuild3DModel()` aiguille vers `VARIANTS['zone/mode']` — un builder par combinaison dans `src/geometry/variants.js` — voir §5 de cette carte pour les plages de lignes exactes."
   ],
   "notes": [
-    "Les 12 titres produits de §6 sont lus dans `src/data/zones.js` (source unique) : ne pas les recopier dans la config."
+    "Les 10 titres produits (5 zones × 2 modes) sont lus dans `src/data/zones.js` (source unique) : ne pas les recopier dans la config."
   ]
 }

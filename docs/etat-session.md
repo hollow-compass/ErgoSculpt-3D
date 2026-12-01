@@ -1,7 +1,7 @@
 # État de session et reprise — ErgoSculpt 3D
 
-**Dernière mise à jour :** 1er décembre 2026 — **version 3.14.0** : documentation en
-lockstep, exe à reconstruire et tag `v3.14.0` à poser après le commit de release.
+**Dernière mise à jour :** 1er décembre 2026 — **version 3.14.0** livrée : documentation en
+lockstep, exe construite dans `release/`, commit de release `30a503d` et tag `v3.14.0` posés.
 
 Ce fichier est le point de reprise : il résume l'état livré, les décisions prises et ce
 qui reste ouvert. Pour le détail historique, voir [`roadmap.md`](./roadmap.md) ; pour la
@@ -17,14 +17,14 @@ incidents et le retour arrière, [`runbook.md`](./runbook.md).
 | Version | **3.14.0** (lockstep : package.json, lock, changelog.js, CHANGELOG, app/index.html, README, notes) |
 | Licence du code | **MIT** (`LICENSE`, titulaire « Hollow Compass ») — consignée dans les notes en 3.10.1 |
 | Licence des modèles | **CC BY 4.0** (`LICENSE-MODELS.md`, 4 langues) — attribution obligatoire, usage commercial autorisé |
-| Exe | `release/ErgoSculpt-3D-v3.14.0-Portable.exe` — **à reconstruire** (dernier livré : 3.10.1, 109,9 Mo) |
-| SHA-256 | à recalculer après packaging (celui de la 3.10.1 est périmé) |
-| Tag | `v3.14.0` **à poser** après le commit de release (48 tags jusqu'à `v3.13.0`) |
+| Exe | `release/ErgoSculpt-3D-v3.14.0-Portable.exe` — **construite** le 1er décembre 2026, 109,9 Mo |
+| SHA-256 | `704ab84609e1d6732df617af7399278f3040741ca4a967208a50c6103a7e92fb` (`release/SHA256SUMS.txt`, revérifié sur l'exe) |
+| Tag | `v3.14.0` **posé** sur le commit de release `30a503d` — 49 tags, toutes les versions ≥ `2.6.0` couvertes |
 | Tests | `node --test` — **97/97** |
-| Contrôles | `release-check --no-tests` vert sur la documentation en lockstep ; `--release --web --i18n --strict` à repasser après packaging |
-| Audit | `docs/audit-final-3.10.1.md` — 11 conformes + 1 avertissement (arbre non propre : un fichier non suivi hors dépôt) |
+| Contrôles | `release-check` vert (tests + fumée du bundle) ; `--release` vert (exe, `release/documentation/`) ; `--web --i18n --strict` vert |
+| Audit | `docs/audit-final-3.10.1.md` — dernier rapport (11 conformes + 1 avertissement) ; aucun rapport pour 3.11.0 → 3.14.0 |
 | Bundle web | `dist/` 1,24 Mo, 17 fichiers : `/` présentation, `/app/` application ; CSP stricte validée |
-| Dépôt | local, **aucun remote**, branche `main` — modifications de la 3.14.0 **non commitées** (commit et tag à poser) |
+| Dépôt | local, **aucun remote**, branche `main` — arbre propre ; dernier commit de release `30a503d` |
 
 ---
 
@@ -97,7 +97,7 @@ incidents et le retour arrière, [`runbook.md`](./runbook.md).
   manifold, plan de joint partagé, `intrusion = 0`, empreintes figées, archive relue).
 
 ### Licence des modèles : CC BY 4.0 (01/12)
-- Modèles exportés passés de **CC BY-NC-SA 4.0** à **CC BY 4.0** (licence 3.10.1) :
+- Modèles exportés passés de **CC BY-NC-SA 4.0** à **CC BY 4.0** (licence 3.11.0) :
   partage, modification et vente autorisés, attribution obligatoire.
 - `LICENSE-MODELS.md` (4 langues), `LICENSE`, `src/license/models.js`, interface,
   exports (`.ZIP`, `.3MF`, `.STL`), tests et `release-check` alignés.
@@ -433,7 +433,7 @@ incidents et le retour arrière, [`runbook.md`](./runbook.md).
 
 | Sujet | Décision |
 | --- | --- |
-| Licence des modèles | **CC BY 4.0** depuis le 01/12 (licence 3.10.1), après CC BY-NC-SA 4.0 jusqu'à la 3.10.0 : partage, modification et vente autorisés, attribution obligatoire. Auteur crédité « ErgoSculpt 3D », **aucune URL** pour l'instant. |
+| Licence des modèles | **CC BY 4.0** depuis le 01/12 (licence 3.11.0), après CC BY-NC-SA 4.0 jusqu'à la 3.10.1 : partage, modification et vente autorisés, attribution obligatoire. Auteur crédité « ErgoSculpt 3D », **aucune URL** pour l'instant. |
 | Licence du code | **MIT** (`LICENSE`) : usage, modification et redistribution autorisés, y compris commercialement, avec conservation de la mention de copyright et du texte de la licence. Remplace le freeware explicite de la v3.5.2. |
 | Calibration plateau / pré-slicer | **Retirés** (v3.5.2 pour la calibration, **v3.7.0** pour le pré-slicer) : l'app ne saisit ni taille de plateau, ni placement, ni débordement ; le slicer arrange, oriente, ajoute les supports et vérifie « ça rentre ». La morphologie par photo reste sans méthode fiable ni cadre de confidentialité. |
 | Nuque auto-massage | **Pas de monobloc**, uniquement embouts TPU vissés (retour nausées). |

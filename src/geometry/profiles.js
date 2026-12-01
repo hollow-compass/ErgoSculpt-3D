@@ -73,7 +73,8 @@ export function buildPeanutHalfGeometry({
 /**
  * Demi-rouleau plantaire : voûte (profil fourni par `archRadiusAt`), collerette
  * cannelée, congé de bord et logement de goupille à clé.
- */export function buildFootHalfGeometry({
+ */
+export function buildFootHalfGeometry({
   keyAzimuth,
   rCut,
   socketR,

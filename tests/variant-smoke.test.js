@@ -7,7 +7,8 @@ import { validateTriangleMesh } from '../src/export/mesh-validation.js';
 import { ZONES } from '../src/data/zones.js';
 
 /**
- * Recette des 12 variantes (6 zones × 2 modes).
+ * Recette des 10 combinaisons (5 zones × 2 modes) : Jambes / Auto-massage compte trois
+ * réglages (TPU, rigide, rigide + roulements), ce qui fige 12 empreintes.
  *
  * `buildVariantScene()` rejoue le vrai `rebuild3DModel()` sans navigateur : chaque
  * combinaison doit produire des maillages fermés (aucune arête ouverte, aucune

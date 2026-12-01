@@ -1,6 +1,6 @@
 # Licence des modèles générés — CC BY 4.0
 
-**Version :** 3.10.1 — **Date d'entrée en vigueur :** 1er décembre 2026
+**Version :** 3.11.0 — **Date d'entrée en vigueur :** 1er décembre 2026
 
 Cette licence couvre les **modèles produits par ErgoSculpt 3D** : fichiers `.STL` et
 `.3MF` exportés, ainsi que les objets imprimés à partir d'eux. Le **code de
@@ -9,7 +9,7 @@ l'application** n'est pas couvert — voir [`LICENSE`](./LICENSE).
 Le texte ci-dessous est un résumé lisible. Seul le [texte juridique
 complet](https://creativecommons.org/licenses/by/4.0/legalcode.fr) fait foi.
 
-> **Historique.** Jusqu'à la version 3.10.0 incluse, les modèles exportés étaient sous
+> **Historique.** Jusqu'à la version 3.10.1 incluse, les modèles exportés étaient sous
 > CC BY-NC-SA 4.0. Les fichiers déjà exportés ou distribués avant le 1er décembre 2026
 > restent sous ces termes : une licence Creative Commons est irrévocable.
 
