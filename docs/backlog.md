@@ -53,7 +53,7 @@ Ce fichier est la file d'attente opérationnelle. La feuille de route
 | B17 | **Assistant 3 questions** | sensibilité, huile/à sec, gabarit → réglages | ⛔ | B16 (parcours d'entrée) | M |
 | B18 | **Gravure de traçabilité** sous la base | usage bien-être visible sur l'objet imprimé | 💤 | décision de marquage | M |
 | B19 | **Lestage sable + cavité chaud/froid** | stabilité au sol, récupération | 💤 | demande utilisateur | L |
-| B34 | **Poignée articulée à 3 positions** (jambes / auto) | le cadre impose un angle fixe ; un moyeu cranté et un verrou ajoutent des pièces, pas un réglage de cote | 💤 | après essais d'usage du cadre actuel | M |
+| B34 | ~~**Poignée articulée à 3 positions** (jambes / auto)~~ | écartée : une articulation ajoute des zones de rupture (joues chargées en travers des couches, alésage servant d'axe de flexion, denture qui fluage) et 30 mm de levier, pour un réglage de morphologie fait une fois ; le cintre monobloc restait possible mais imposait de réimprimer le cadre | ✅ | décision du 3 décembre 2026 : poignée **fixe et verticale** conservée | S |
 | B21 | **PWA** (manifest + service worker) | installation mobile, hors-ligne | 💤 | trafic mobile significatif **et** B6 fait | M |
 | B22 | **Liberapay / Stripe** | second canal de don | ⛔ | B5 puis compte marchand | S |
 

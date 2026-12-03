@@ -43,9 +43,11 @@ incidents et le retour arrière, [`runbook.md`](./runbook.md).
 - **Sous-titres** : *Jambes / auto* annonçait « Ø 62 mm » pour un tambour devenu barillet —
   corrigé à « Ø 44–70 mm » dans la clé française et les trois dictionnaires.
 - **Recette** : les 12 empreintes de `tests/variant-smoke.test.js` sont recalées ; **128/128**.
-- **Hors périmètre** : la poignée articulée à trois positions (moyeu cranté + verrou) n'est pas
-  livrée — elle demande des pièces nouvelles, pas un réglage de cote. La rotation de 15° vue en
-  maquette n'a pas été reprise : elle casserait la pose d'impression du cadre.
+- **Hors périmètre, tranché** : la poignée articulée à trois positions (B34) est **écartée**
+  (3 décembre 2026) — l'articulation ajoute des zones de rupture (joues chargées en travers des
+  couches, alésage servant d'axe de flexion, denture de 0,9 mm qui fluage) et 30 mm de levier,
+  pour un réglage de morphologie fait une fois ; le cintre monobloc restait possible mais imposait
+  de réimprimer le cadre. La poignée reste **fixe et verticale**, telle que livrée.
 - **Vérifications** : `release-check --web --i18n --strict` **26/26**, packaging,
   `--release` **29/29**, fumée du bundle avec aperçu rendu (157 × 58 × 104 mm).
 
