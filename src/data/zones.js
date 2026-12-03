@@ -149,8 +149,8 @@ export const ZONES = [
           instructions: 'Tenez la poignée, posez le tambour sur la cuisse ou le mollet et faites-le rouler lentement. L\'autre main stabilise la jambe. Évitez les genoux et les os ; pression légère et progressive.',
           // Variante affichée selon le contact choisi : une seule source pour le titre,
           // le mode d'emploi, la fiche d'export et les traductions.
-          subtitleRigid: 'Une main • Tambour monobloc libre Ø 62 mm • Axe Ø 12 mm',
-          subtitleTpu: 'Une main • Tambour TPU libre Ø 62 mm • Axe Ø 12 mm',
+          subtitleRigid: 'Une main • Tambour monobloc libre Ø 44–70 mm • Axe Ø 12 mm',
+          subtitleTpu: 'Une main • Tambour TPU libre Ø 44–70 mm • Axe Ø 12 mm',
           instructionsRigid: "Tenez la poignée, posez le tambour monobloc sur la cuisse ou le mollet et faites-le rouler lentement. Le contact est plus ferme : commencez par le cran « Large & Doux », lubrifiez sec l'axe si le tambour tourne mal. Évitez les genoux et les os.",
           instructionsTpu: "Tenez la poignée, posez le tambour TPU sur la cuisse ou le mollet et faites-le rouler lentement. L'autre main stabilise la jambe. Évitez les genoux et les os ; pression légère et progressive.",
           materials: ['PETG', 'TPU 95A'],

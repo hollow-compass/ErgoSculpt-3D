@@ -27,18 +27,18 @@ const COMBOS = ZONES.flatMap((zone) => [
 
 // Renseignées par la première exécution (voir `variantFingerprint`).
 const EXPECTED = {
-  'neck/self': '8e22e505a15e97c0',
-  'neck/partner': '064906cf917241ba',
-  'shoulders/self': '6b4f728e16030115',
-  'shoulders/partner': '16fe2c113b9873cc',
-  'lumbar/self': 'f40ad06740e3ce4e',
-  'lumbar/partner': 'fd7d48be92df0626',
-  'foot/self': '9830a47784698e3c',
-  'foot/partner': 'f77acf5f53bf0ca6',
-  'legs/self/tpu': '8fdd25ed2d70586c',
-  'legs/self/rigid': '518045afbaea3d35',
-  'legs/self/rigid/bearings': 'f3407293a386fd3c',
-  'legs/partner': '3a356f6ec2e03a38',
+  'neck/self': '85f5ba87fb3ea3b2',
+  'neck/partner': '7b23cee6a00acf48',
+  'shoulders/self': 'f3d009dd933e0de2',
+  'shoulders/partner': '9e9be7ac9b56dc91',
+  'lumbar/self': 'f5384a90d6b4264c',
+  'lumbar/partner': '5dae2b87d1cb0535',
+  'foot/self': '68275b9f0c675d60',
+  'foot/partner': '2327da58a97fe1e2',
+  'legs/self/tpu': '767f8026464dd639',
+  'legs/self/rigid': '6444a073e3a03310',
+  'legs/self/rigid/bearings': 'db8d40c6ebf30fa3',
+  'legs/partner': '6df67fe8dc1606d7',
 };
 
 function trianglesOf(geometry) {

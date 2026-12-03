@@ -7,6 +7,20 @@ antérieures à la version 1.8.1 n'ont pas de notes séparées : voir le
 Ce fichier est mis à jour à chaque version : la nouvelle section est ajoutée en tête,
 juste après ce préambule.
 
+## v3.17.0 — 3 décembre 2026
+
+**Distribution :** application Windows portable x64 + bundle web statique.
+
+Les dix variantes sont retravaillées à partir des propositions comparées en 3D : chaque changement répond à un constat mesuré sur la géométrie livrée, pas à un choix esthétique.
+
+Sur la nuque, la cuvette occipitale passe de 4 à 10 mm de creux et les piliers gagnent 12 mm, avec un anneau de rehausse sous l'embout TPU : une seule empreinte de pilier couvre désormais plusieurs lordoses. Le monobloc reste interdit.
+
+Sur les outils tenus à deux mains, les manches s'allongent (nuque +27 mm, plante +12 mm), les embouts grandissent et une butée de profondeur apparaît sur la fourche occipitale. Le crochet scapulaire s'ouvre de 58 à 79 mm, le dôme palmaire gagne 7 mm et son bord se relève.
+
+Sur les rouleaux, les lobes lombaires s'élargissent de 8 %, la lame ailée s'allonge de 16 mm avec un bord épaissi, les collerettes plantaires passent de Ø 71 à Ø 84 mm et l'arche reçoit un secteur à picots. Le tambour des jambes devient un barillet de Ø 44 à 70 mm à 12 cannelures, et l'outil double tête reçoit deux têtes de tailles différentes.
+
+**Comment c'est vérifié :** **128 tests**, `release-check --web --i18n --strict`, fumée du bundle avec aperçu rendu, puis `--release` après packaging. Les 12 empreintes de la recette sont recalées sur la nouvelle géométrie.
+
 ## v3.16.3 — 3 décembre 2026
 
 **Distribution :** application Windows portable x64 + bundle web statique.

@@ -86,7 +86,7 @@ export function neckSelf(ctx) {
     waistPinch: 0.22,
     bottomChamfer: 0.16,
     topBevel: 0.22,
-    centerDip: 0.24,
+    centerDip: 0.58,
     radialSegments: 72,
     padPockets
   });
@@ -127,7 +127,7 @@ export function neckSelf(ctx) {
         [
           new Vector3(xSign, baseYMin, 0.04),
           new Vector3(xSign * 0.96, -1.35, -0.05),
-          new Vector3(xSign * 0.88, 0.52 + intensityNorm * 0.32, -0.22)
+          new Vector3(xSign * 0.88, 1.18 + intensityNorm * 0.32, -0.22)
         ],
         {
           radiusFn: (t) => {
@@ -136,6 +136,7 @@ export function neckSelf(ctx) {
           },
           collars: [
             { t: 0.32, width: 0.055, height: 0.09 },
+            { t: 0.96, width: 0.05, height: 0.16 },
             { t: 0.88, width: 0.045, height: 0.07 }
           ],
           tubularSegments: 56,
@@ -208,12 +209,12 @@ export function neckPartner(ctx) {
 
   // 2. FOURCHE OCCIPITALE ERGONOMIQUE — 1 pièce dos plat OU 2 moitiés 360° arrondies + clavettes 45°
   pose.printQuaternion = q.qFlatBack.clone();
-  const tipR = tipRadius * 0.86;
+  const tipR = tipRadius * 0.94;
   const stud = isScrewed ? getThreadSpecs(tipR, scaleFactor) : null;
   const flatZ = isScrewed ? -Math.min(0.42, stud.studCore - 0.01) : -0.48;
 
   const handlePts = [
-    new Vector3(0, -3.55, 0),
+    new Vector3(0, -5.05, 0),
     new Vector3(0, -1.75, 0),
     new Vector3(0, 0.12, 0)
   ];
@@ -265,7 +266,8 @@ export function neckPartner(ctx) {
         topHeightFn: (t) => 0.68 * (1 - t) + Math.min(0.76, tipR * 0.92) * t,
         collars: [
           { t: 0.18, width: 0.06, height: 0.08 },
-          { t: 0.84, width: 0.05, height: 0.07 }
+          { t: 0.74, width: 0.035, height: 0.20 },
+          { t: 0.88, width: 0.045, height: 0.07 }
         ],
         dorsalRib: 0.11,
         dorsalRibRange: [0.06, 0.84],
@@ -323,7 +325,7 @@ export function shouldersSelf(ctx) {
 
   // --- Tracé géométrique : manche droit + demi-tour d'arc + pointe conique ---
   const CANE_R = 0.80;                 // rayon du tube (Ø 28,8 mm)
-  const ARC_R = 2.40;                  // rayon de courbure du crochet (ouverture interne ~58 mm)
+  const ARC_R = 3.00;                  // rayon de courbure du crochet (ouverture interne ~79 mm)
   const handleBottom = new Vector3(-1.95, -3.60, 0);
   const handleTop = new Vector3(-1.95, 1.00, 0);
   const arcCenter = new Vector3(handleTop.x + ARC_R, handleTop.y, 0);
@@ -426,7 +428,7 @@ export function shouldersPartner(ctx) {
   pose.printQuaternion = q.qUpsideDown.clone();
   const tipR = tipRadius * 0.88;
   const stud = isScrewed ? getThreadSpecs(tipR, scaleFactor) : null;
-  const collarR = Math.max(tipR * 1.08, 0.98);
+  const collarR = Math.max(tipR * 1.08, 1.25);
   const ySeat = -1.42 - intensityNorm * 0.25;
   const tipStartY = -1.85 - intensityNorm * 0.42;
   // Les moitiés collées gardent l'écart d'assise fixe ; la pièce d'un seul tenant
@@ -483,10 +485,10 @@ export function shouldersPartner(ctx) {
     dowel.position.set(0, yCut, 0);
     addMesh(dowel);
   } else {
-    const yTop = 2.12;
+    const yTop = 2.52;
     const rings = [];
     appendDomeCrownRings(rings, { yTop });
-    appendDomeConeRings(rings, { yStart: 0.84, drop: 1.36, collarR });
+    appendDomeConeRings(rings, { yStart: 0.95, drop: 1.36, collarR });
     appendDomeCollarRings(rings, { collarR });
     const endY = appendDomeTipRings(rings, {
       screwed: isScrewed,
@@ -540,7 +542,7 @@ export function lumbarSelf(ctx) {
   // 5. DOUBLE ROULEAU « PEANUT » DÉCHARGÉ — Cylindrique roulant (1 pièce debout OU 2 moitiés sphériques + goupille)
   pose.printQuaternion = q.qUprightPosX.clone();
   const spinalChannel = 0.78;
-  const peakRadius = 1.66 + intensityNorm * 0.40;
+  const peakRadius = 1.80 + intensityNorm * 0.44;
   const halfLen = 4.25;
 
   if (isScrewed) {
@@ -665,13 +667,14 @@ export function lumbarSelf(ctx) {
       const rBase = lobeDist <= peakPos
         ? spinalChannel + (peakRadius - spinalChannel) * 0.5 * (1 - Math.cos((lobeDist / peakPos) * Math.PI))
         : rShoulder + (peakRadius - rShoulder) * 0.5 * (1 + Math.cos(((lobeDist - peakPos) / (1 - peakPos)) * Math.PI));
-      const collar = Math.exp(-Math.pow((Math.abs(y) - 0.56) / 0.14, 2)) * 0.038;
+      const collar = Math.exp(-Math.pow((Math.abs(y) - 0.56) / 0.14, 2)) * 0.11;
       const fluteFade = Math.sin(lobeDist * Math.PI);
       rings.push({
         y,
         rFn: (phi) => {
           const tractionFlute = Math.cos(phi * 14) * 0.024 * fluteFade;
-          return Math.max(0.45, rBase + collar + tractionFlute);
+          const facets = Math.cos(phi * 6) * 0.05 * Math.exp(-Math.pow((Math.abs(y) - 0.56) / 0.16, 2));
+          return Math.max(0.45, rBase + collar + tractionFlute + facets);
         }
       });
     }
@@ -721,11 +724,11 @@ export function lumbarPartner(ctx) {
   const flatZ = isScrewed ? -Math.min(0.40, stud.studCore - 0.01) : -0.46;
 
   const bladePts = [
-    new Vector3(-4.45, 0.92, 0),
-    new Vector3(-2.45, -0.52, 0),
+    new Vector3(-4.90, 0.92, 0),
+    new Vector3(-2.70, -0.52, 0),
     new Vector3(0, -1.08, 0),
-    new Vector3(2.45, -0.52, 0),
-    new Vector3(4.45, 0.92, 0)
+    new Vector3(2.70, -0.52, 0),
+    new Vector3(4.90, 0.92, 0)
   ];
   const bladeCurve = new CatmullRomCurve3(bladePts, false, 'centripetal', 0.5);
   // Paramètre de la lame correspondant à une abscisse donnée.
@@ -779,6 +782,7 @@ export function lumbarPartner(ctx) {
     {
       radiusFn: bladeRadiusFn,
       widthLeftFn: isScrewed ? null : (t) => bladeRadiusFn(t) + lobeAmount * lobeBump(t),
+      widthRightFn: isScrewed ? null : (t) => bladeRadiusFn(t) + 0.18,
       topHeightFn: (t) => 0.70 - 0.10 * Math.sin(t * Math.PI),
       collars: [
         { t: 0.20, width: 0.035, height: 0.09 },
@@ -888,7 +892,7 @@ export function footSelf(ctx) {
   pose.printQuaternion = q.qUprightPosX.clone();
   const halfLen = 3.85;
   const bevel = 0.24;
-  const flangeOuterR = 1.98;
+  const flangeOuterR = 2.33;
 
   const archRadiusAt = (u) => {
     const archSwell = Math.sin(u * Math.PI) * (0.58 + intensityNorm * 0.36);
@@ -1037,7 +1041,8 @@ export function footSelf(ctx) {
         y,
         rFn: (phi) => {
           const flute = Math.cos(phi * 14) * 0.028 * fade;
-          return Math.max(0.60, rBase + flute);
+          const picot = Math.max(0, Math.sin(phi)) * Math.pow(Math.sin(u * Math.PI * 9), 2) * 0.06;
+          return Math.max(0.60, rBase + flute + picot);
         }
       });
     }
@@ -1092,8 +1097,8 @@ export function footPartner(ctx) {
 
   // 8. STYLET BIEN-ÊTRE PLANTAIRE DOUBLE EMBOUT — 1 pièce à méplat OU 2 moitiés 360° + clavette 45°
   pose.printQuaternion = q.qFlatBack.clone();
-  const heelR = 0.98;
-  const archR = tipRadius * 0.78;
+  const heelR = 1.12;
+  const archR = tipRadius * 0.86;
   const startStud = isScrewed ? getThreadSpecs(heelR, scaleFactor) : null;
   const endStud = isScrewed ? getThreadSpecs(archR, scaleFactor) : null;
   const flatZ = isScrewed ? -Math.min(0.38, endStud.studCore - 0.01) : -0.44;
@@ -1106,10 +1111,10 @@ export function footPartner(ctx) {
         new Vector3(2.95, 0.72, 0)
       ]
     : [
-        new Vector3(-3.55, -0.95, 0),
+        new Vector3(-3.90, -0.95, 0),
         new Vector3(-1.35, -0.18, 0),
         new Vector3(1.25, 0.24, 0),
-        new Vector3(3.55, 0.88, 0)
+        new Vector3(3.90, 0.88, 0)
       ];
 
   const wand = addPlanarPart(
@@ -1132,7 +1137,7 @@ export function footPartner(ctx) {
       topHeightFn: (t) => 0.66 + 0.16 * Math.sin(t * Math.PI),
       collars: [
         { t: 0.22, width: 0.032, height: 0.11 },
-        { t: 0.50, width: 0.038, height: 0.07 },
+        { t: 0.56, width: 0.05, height: 0.22 },
         { t: 0.78, width: 0.032, height: 0.10 }
       ],
       dorsalRib: 0.10,
@@ -1250,8 +1255,8 @@ function addLegDrum(ctx, { x = 0, y = 0, z = 0, axis = 'x', outerR = 1.72, conta
     // (le PETG ne se comprime pas sur l'axe).
     boreR: rigid ? 0.353 : 0.347,
     flutes: 0.035,
-    fluteCount: 10,
-    barrel: 0.06,
+    fluteCount: 12,
+    barrel: -0.45,
     radialSegments: 72,
     steps: 40,
     chamfer: 0.045,
@@ -1526,7 +1531,7 @@ export function legsSelf(ctx) {
   const bearingPocket = legsBearings && contact === 'rigid'
     ? { radius: 0.664, depth: 0.3444 }
     : null;
-  const outerR = 1.80 - 0.20 * intensityNorm;
+  const outerR = 1.34 - 0.12 * intensityNorm;
   // Le cadre est déjà dans son orientation d'impression : U horizontal à plat,
   // poignée verticale. Aucune rotation de pose n'est nécessaire.
   pose.printQuaternion = q.qIdentity.clone();
@@ -1584,9 +1589,11 @@ export function legsPartner(ctx) {
       const palmGrip = Math.exp(-Math.pow((t - 0.5) / 0.15, 2));
       return (isScrewed ? 0.54 : 0.58) + endHead * (tipR * 0.42) + palmGrip * 0.14;
     },
-    widthLeftFn: (t) => 0.52 + 0.10 * Math.sin(t * Math.PI),
-    widthRightFn: (t) => 0.60 + 0.10 * Math.sin(t * Math.PI),
-    topHeightFn: (t) => 0.58 + 0.08 * Math.sin(t * Math.PI),
+    widthLeftFn: (t) => 0.52 + 0.10 * Math.sin(t * Math.PI) + 0.10 * Math.exp(-Math.pow(t / 0.14, 2)),
+    widthRightFn: (t) => 0.60 + 0.10 * Math.sin(t * Math.PI) - 0.06 * Math.exp(-Math.pow((1 - t) / 0.14, 2)),
+    topHeightFn: (t) => 0.58 + 0.08 * Math.sin(t * Math.PI)
+      + 0.06 * Math.exp(-Math.pow(t / 0.14, 2))
+      - 0.03 * Math.exp(-Math.pow((1 - t) / 0.14, 2)),
     collars: [
       { t: 0.10, width: 0.04, height: 0.07 },
       { t: 0.90, width: 0.04, height: 0.07 }

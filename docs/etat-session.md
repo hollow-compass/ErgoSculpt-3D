@@ -1,7 +1,8 @@
 # État de session et reprise — ErgoSculpt 3D
 
-**Dernière mise à jour :** 3 décembre 2026 — **version 3.16.3** livrée : documentation en
-lockstep, exe construite dans `release/`, commit de release et tag `v3.16.3` posés.
+**Dernière mise à jour :** 3 décembre 2026 — **version 3.17.0** livrée : dix variantes
+retravaillées, documentation en lockstep, exe construite dans `release/`, commit de release
+et tag `v3.17.0` posés.
 
 Ce fichier est le point de reprise : il résume l'état livré, les décisions prises et ce
 qui reste ouvert. Pour le détail historique, voir [`roadmap.md`](./roadmap.md) ; pour la
@@ -14,21 +15,39 @@ incidents et le retour arrière, [`runbook.md`](./runbook.md).
 
 | Élément | Valeur |
 | --- | --- |
-| Version | **3.16.3** (lockstep : package.json, lock, changelog.js, CHANGELOG, app/index.html, README, notes) |
+| Version | **3.17.0** (lockstep : package.json, lock, changelog.js, CHANGELOG, app/index.html, README, notes) |
 | Licence du code | **MIT** (`LICENSE`, titulaire « Hollow Compass ») — consignée dans les notes en 3.10.1 |
 | Licence des modèles | **CC BY 4.0** (`LICENSE-MODELS.md`, 4 langues) — attribution obligatoire, usage commercial autorisé |
-| Exe | `release/ErgoSculpt-3D-v3.16.3-Portable.exe` — **construite** le 3 décembre 2026, 109,9 Mo |
-| SHA-256 | `b25fcf098608f14fb13bf217409d4c3ce28d3d3d86b465d306de719857b81f35` (`release/SHA256SUMS.txt`, revérifié sur l'exe) |
-| Tag | `v3.16.3` **posé** sur le commit de release — 54 tags, toutes les versions ≥ `2.6.0` couvertes |
+| Exe | `release/ErgoSculpt-3D-v3.17.0-Portable.exe` — **construite** le 3 décembre 2026, 110,0 Mo |
+| SHA-256 | `751a7b040a848c05725ce632953bd4ae7eaffb6f197c5ea66c7fdac038de8c18` (`release/SHA256SUMS.txt`) |
+| Tag | `v3.17.0` **posé** sur le commit de release — 55 tags, toutes les versions ≥ `2.6.0` couvertes |
 | Tests | `node --test` — **128/128** |
-| Contrôles | `release-check` vert (tests + fumée du bundle, **26/26** avant packaging) ; `--web --i18n --strict` vert ; `--release` vert (exe, `release/documentation/`) — **29/29** après packaging |
+| Contrôles | `release-check --web --i18n --strict` vert (**26/26** avant packaging) ; `--release` vert (exe, `release/documentation/`) — **29/29** après packaging |
 | Audit | rapport généré à la demande par `node scripts/audit-final.cjs` (écrit `docs/audit-final-<version>.md`, non versionné) |
-| Bundle web | `dist/` 1,26 Mo, 17 fichiers : `/` présentation, `/app/` application ; CSP stricte validée |
-| Dépôt | local, **aucun remote**, branche `main` — arbre propre ; commit de release et tag `v3.16.3` |
+| Bundle web | `dist/` 1,27 Mo, 17 fichiers : `/` présentation, `/app/` application ; CSP stricte validée |
+| Dépôt | local, **aucun remote**, branche `main` — arbre propre ; commit de release et tag `v3.17.0` |
 
 ---
 
 ## 2. Ce qui a été fait récemment
+
+### v3.17.0 — Dix variantes retravaillées
+- **Géométrie** : issue des planches de proposition. Nuque / auto : cuvette de 4 → 10 mm,
+  piliers +12 mm avec anneau de rehausse sous l'embout TPU (monobloc toujours interdit).
+  Nuque / proche : manche +27 mm, embouts +9 %, butée de profondeur à 25 mm. Épaules / auto :
+  ouverture du crochet 58 → 79 mm. Épaules / proche : dôme +7 mm, bord de calotte relevé.
+  Lombaires / auto : lobes +8 %, collerettes à six méplats. Lombaires / proche : lame +16 mm,
+  bord droit épaissi de 3 mm. Plante / auto : collerettes Ø 71 → 84 mm, secteur à picots.
+  Plante / proche : talon Ø 35 → 40 mm, manche +12 mm, collerette de garde. Jambes / auto :
+  tambour barillet Ø 44–70 mm, 12 cannelures. Jambes / proche : têtes différenciées.
+- **Sous-titres** : *Jambes / auto* annonçait « Ø 62 mm » pour un tambour devenu barillet —
+  corrigé à « Ø 44–70 mm » dans la clé française et les trois dictionnaires.
+- **Recette** : les 12 empreintes de `tests/variant-smoke.test.js` sont recalées ; **128/128**.
+- **Hors périmètre** : la poignée articulée à trois positions (moyeu cranté + verrou) n'est pas
+  livrée — elle demande des pièces nouvelles, pas un réglage de cote. La rotation de 15° vue en
+  maquette n'a pas été reprise : elle casserait la pose d'impression du cadre.
+- **Vérifications** : `release-check --web --i18n --strict` **26/26**, packaging,
+  `--release` **29/29**, fumée du bundle avec aperçu rendu (157 × 58 × 104 mm).
 
 ### v3.16.3 — Filet de tests : pipelines, dispatch et parité
 - **Aucun changement de comportement** : seuls des tests et la surface d'export de

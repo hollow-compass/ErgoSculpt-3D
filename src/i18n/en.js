@@ -466,8 +466,8 @@ export default {
   "# Objets séparés : {n} (à organiser dans le slicer)": "# Separate objects: {n} (arrange them in the slicer)",
 
   // ── Validation physique et fiche d'usage ─────────────────────────────────
-  "Une main • Tambour monobloc libre Ø 62 mm • Axe Ø 12 mm": "One hand • Free rigid drum Ø 62 mm • Ø 12 mm axle",
-  "Une main • Tambour TPU libre Ø 62 mm • Axe Ø 12 mm": "One hand • Free TPU drum Ø 62 mm • Ø 12 mm axle",
+  "Une main • Tambour monobloc libre Ø 44–70 mm • Axe Ø 12 mm": "One hand • Free rigid drum Ø 44–70 mm • Ø 12 mm axle",
+  "Une main • Tambour TPU libre Ø 44–70 mm • Axe Ø 12 mm": "One hand • Free TPU drum Ø 44–70 mm • Ø 12 mm axle",
   "Tenez la poignée, posez le tambour monobloc sur la cuisse ou le mollet et faites-le rouler lentement. Le contact est plus ferme : commencez par le cran « Large & Doux », lubrifiez sec l'axe si le tambour tourne mal. Évitez les genoux et les os.": "Hold the handle, place the rigid drum on your thigh or calf and roll it slowly. Contact is firmer: start with the “Broad & soft” setting, and lubricate the axle dry if the drum turns poorly. Avoid knees and bones.",
   "Tenez la poignée, posez le tambour TPU sur la cuisse ou le mollet et faites-le rouler lentement. L'autre main stabilise la jambe. Évitez les genoux et les os ; pression légère et progressive.": "Hold the handle, place the TPU drum on your thigh or calf and roll it slowly. Your other hand stabilises the leg. Avoid knees and bones; light, progressive pressure.",
   "Testé à l’impression en monobloc rigide ; TPU, roulements 6901 et mode « par un proche » restent à valider.": "Print-tested as a rigid monobloc; TPU, 6901 bearings and “by someone else” mode remain to be validated.",

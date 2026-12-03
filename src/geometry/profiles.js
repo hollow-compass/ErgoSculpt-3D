@@ -206,8 +206,8 @@ export function appendDomeConeRings(rings, { yStart, drop, collarR, steps = 16 }
 
 /** Deux bagues de collerette en bas de cône. */
 export function appendDomeCollarRings(rings, { collarR }) {
-  rings.push({ y: -0.60, rFn: () => collarR + 0.06 });
-  rings.push({ y: -0.68, rFn: () => collarR - 0.04 });
+  rings.push({ y: -0.60, rFn: () => collarR + 0.16 });
+  rings.push({ y: -0.68, rFn: () => collarR - 0.02 });
 }
 
 /**

@@ -4,6 +4,25 @@ Toutes les évolutions notables d'**ErgoSculpt 3D** sont documentées dans ce fi
 
 ---
 
+## [3.17.0] — 2026-12-03 — Dix variantes retravaillées : appuis, prises et cotes
+
+### Modifié
+- **Nuque / auto-massage** : cuvette occipitale portée de 4 à 10 mm de creux, piliers rehaussés de 12 mm avec anneau de rehausse sous l'embout TPU. Le monobloc reste interdit.
+- **Nuque / par un proche** : manche allongé de 27 mm, embouts agrandis d'environ 9 %, butée de profondeur à 25 mm de la pointe.
+- **Épaules / auto-massage** : crochet allongé, ouverture interne de 58 à 79 mm.
+- **Épaules / par un proche** : dôme palmaire agrandi (sommet +7 mm), collerette élargie et bord de calotte relevé.
+- **Lombaires / auto-massage** : lobes élargis (rayon +8 %), collerettes à six méplats.
+- **Lombaires / par un proche** : lame allongée de 16 mm, bord droit épaissi de 3 mm.
+- **Plante / auto-massage** : collerettes portées de Ø 71 à Ø 84 mm, secteur à picots de 1 mm sur l'arche.
+- **Plante / par un proche** : talon agrandi (Ø 35 → 40 mm), manche allongé de 12 mm, collerette de garde.
+- **Jambes / auto-massage** : tambour barillet de Ø 44 à 70 mm selon l'intensité, 12 cannelures ; sous-titres corrigés.
+- **Jambes / par un proche** : têtes différenciées, une large et une étroite.
+- **Recette** : les 12 empreintes de `tests/variant-smoke.test.js` sont recalées sur la nouvelle géométrie.
+- Aucun changement d'interface, d'export ni de licence.
+
+### Vérifications
+- **128 tests**, `release-check --web --i18n --strict`, fumée du bundle avec aperçu rendu, puis `--release` après packaging.
+
 ## [3.16.3] — 2026-12-03 — Filet de tests : pipelines, dispatch et parité
 
 ### Ajouté
