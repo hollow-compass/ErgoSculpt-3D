@@ -24,7 +24,7 @@ const LANGS = {
     'hero.badge': 'Wellness use — not medical',
     'hero.title': 'Comfort accessories, shaped for your body and printed at home.',
     'hero.lead':
-      'Pick a body area, adjust fit and contact, then export a file ready for your slicer. Six areas, two usage modes, no account, no data sent anywhere.',
+      'Pick a body area, adjust fit and contact, then export a file ready for your slicer. Five areas, two usage modes, no account, no data sent anywhere.',
     'hero.cta': 'Use it in the browser',
     'hero.compare': 'Compare the two versions',
     'versions.title': 'Two ways to use it',

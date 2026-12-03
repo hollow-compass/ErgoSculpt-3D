@@ -7,6 +7,18 @@ antérieures à la version 1.8.1 n'ont pas de notes séparées : voir le
 Ce fichier est mis à jour à chaque version : la nouvelle section est ajoutée en tête,
 juste après ce préambule.
 
+## v3.15.0 — 3 décembre 2026
+
+**Distribution :** application Windows portable x64 + bundle web statique.
+
+Le produit dit désormais **ce qu'il a réellement été essayé**. Une pastille dans la barre du viewport et une métadonnée `PrintValidation` dans le `.3MF` donnent le statut d'impression de la variante : jambes / auto-massage est testé en monobloc rigide, tandis que le contact TPU, les roulements 6901 et le mode « par un proche » restent à valider. Les neuf autres variantes sont annoncées « non testées » plutôt que présentées comme validées.
+
+Le `LISEZMOI` du `.ZIP` devient une **fiche d'usage** : statut d'impression, achats externes (roulements 6901 quand l'option est active), mode d'emploi de la variante et rappel d'écoute du corps. Elle est générée depuis la même source que l'interface (`src/data/zones.js`), donc elle ne peut pas diverger.
+
+Quatre défauts sont corrigés au passage. Les réglages desktop `legsContact`, `legsBearings` et `padPockets` n'étaient pas écrits dans `settings/settings.json` et revenaient aux défauts à chaque lancement. La présentation annonçait « 6 zones » pour un catalogue à cinq. Les libellés, le mode d'emploi et l'estimation des jambes étaient recopiés dans `app.js` en plus de `zones.js`. Enfin, les clés persistées mortes `texture` et `splitMode` disparaissent, et la branche de densité `ABS` inatteignable est retirée.
+
+**Comment c'est vérifié :** **110 tests** — dont l'archive `.3MF` / `.ZIP` réelle, le câblage de chaque `data-action` et le verrou des trois engagements avant export —, `release-check --web --i18n --strict` **26/26**, fumée du bundle avec aperçu rendu.
+
 ## v3.14.0 — 1er décembre 2026
 
 **Distribution :** application Windows portable x64 + bundle web statique.

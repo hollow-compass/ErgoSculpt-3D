@@ -419,4 +419,17 @@ export default {
   "Plusieurs pièces": "Mehrere Teile",
   "Utilisez le ZIP des .STL séparés ou le .3MF : le slicer organise les objets.": "Verwenden Sie das ZIP der separaten .STL oder die .3MF: Der Slicer ordnet die Objekte an.",
   "# Objets séparés : {n} (à organiser dans le slicer)": "# Separate Objekte: {n} (im Slicer anordnen)",
+
+  // ── Validation physique et fiche d'usage ─────────────────────────────────
+  "Une main • Tambour monobloc libre Ø 62 mm • Axe Ø 12 mm": "Eine Hand • Freie starre Trommel Ø 62 mm • Achse Ø 12 mm",
+  "Une main • Tambour TPU libre Ø 62 mm • Axe Ø 12 mm": "Eine Hand • Freie TPU-Trommel Ø 62 mm • Achse Ø 12 mm",
+  "Tenez la poignée, posez le tambour monobloc sur la cuisse ou le mollet et faites-le rouler lentement. Le contact est plus ferme : commencez par le cran « Large & Doux », lubrifiez sec l'axe si le tambour tourne mal. Évitez les genoux et les os.": "Halten Sie den Griff, setzen Sie die starre Trommel auf Oberschenkel oder Wade und rollen Sie sie langsam. Der Kontakt ist fester: Beginnen Sie mit der Stufe „Breit & sanft“ und schmieren Sie die Achse trocken, wenn die Trommel schlecht dreht. Knie und Knochen meiden.",
+  "Tenez la poignée, posez le tambour TPU sur la cuisse ou le mollet et faites-le rouler lentement. L'autre main stabilise la jambe. Évitez les genoux et les os ; pression légère et progressive.": "Halten Sie den Griff, setzen Sie die TPU-Trommel auf Oberschenkel oder Wade und rollen Sie sie langsam. Die andere Hand stabilisiert das Bein. Knie und Knochen meiden; leichter, allmählicher Druck.",
+  "Testé à l’impression en monobloc rigide ; TPU, roulements 6901 et mode « par un proche » restent à valider.": "Als starrer Monoblock druckgetestet; TPU, 6901-Lager und Modus „durch eine andere Person“ sind noch zu prüfen.",
+  "Impression non testée : à valider.": "Nicht druckgetestet: noch zu prüfen.",
+  "Fiche d’usage": "Anwendungsblatt",
+  "Statut d’impression : {status}": "Druckstatus: {status}",
+  "À prévoir en plus (non imprimé) : {items}.": "Zusätzlich zu besorgen (nicht gedruckt): {items}.",
+  "Mode d’emploi :": "Anwendung:",
+  "roulements 6901": "6901-Lager",
 };

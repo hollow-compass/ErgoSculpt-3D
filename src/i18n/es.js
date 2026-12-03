@@ -419,4 +419,17 @@ export default {
   "Plusieurs pièces": "Varias piezas",
   "Utilisez le ZIP des .STL séparés ou le .3MF : le slicer organise les objets.": "Usa el ZIP de .STL separados o el .3MF: el slicer organiza los objetos.",
   "# Objets séparés : {n} (à organiser dans le slicer)": "# Objetos separados: {n} (organízalos en el slicer)",
+
+  // ── Validation physique et fiche d'usage ─────────────────────────────────
+  "Une main • Tambour monobloc libre Ø 62 mm • Axe Ø 12 mm": "Una mano • Tambor rígido libre Ø 62 mm • Eje Ø 12 mm",
+  "Une main • Tambour TPU libre Ø 62 mm • Axe Ø 12 mm": "Una mano • Tambor TPU libre Ø 62 mm • Eje Ø 12 mm",
+  "Tenez la poignée, posez le tambour monobloc sur la cuisse ou le mollet et faites-le rouler lentement. Le contact est plus ferme : commencez par le cran « Large & Doux », lubrifiez sec l'axe si le tambour tourne mal. Évitez les genoux et les os.": "Sujete el mango, coloque el tambor rígido sobre el muslo o la pantorrilla y hágalo rodar despacio. El contacto es más firme: empiece por el ajuste « Amplio y suave » y lubrique el eje en seco si el tambor gira mal. Evite las rodillas y los huesos.",
+  "Tenez la poignée, posez le tambour TPU sur la cuisse ou le mollet et faites-le rouler lentement. L'autre main stabilise la jambe. Évitez les genoux et les os ; pression légère et progressive.": "Sujete el mango, coloque el tambor TPU sobre el muslo o la pantorrilla y hágalo rodar despacio. La otra mano estabiliza la pierna. Evite las rodillas y los huesos; presión ligera y progresiva.",
+  "Testé à l’impression en monobloc rigide ; TPU, roulements 6901 et mode « par un proche » restent à valider.": "Probado en impresión como monobloque rígido; TPU, rodamientos 6901 y modo « por otra persona » quedan por validar.",
+  "Impression non testée : à valider.": "Impresión no probada: por validar.",
+  "Fiche d’usage": "Ficha de uso",
+  "Statut d’impression : {status}": "Estado de impresión: {status}",
+  "À prévoir en plus (non imprimé) : {items}.": "Además, prever (no impreso): {items}.",
+  "Mode d’emploi :": "Modo de empleo:",
+  "roulements 6901": "rodamientos 6901",
 };

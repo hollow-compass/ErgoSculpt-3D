@@ -10,11 +10,14 @@ export function build3mfArchive(ctx) {
   const {
     slicer, zone, profile, isScrewed, splitKind, perimeters, activeMat, clearText, baseName,
     locale, locales, t, fileSlug, escapeXml, buildObjectXml, licenseMetadata,
-    attributionLine, licenseFileName, modelLicenseText, collectUnits, validate,
+    attributionLine, licenseFileName, modelLicenseText, collectUnits, validate, validation,
   } = ctx;
 
   const isSplitActive = splitKind !== 'none';
   const infillPattern = /cubic/i.test(profile.infill) ? 'cubic' : 'gyroid';
+  const validationToken = validation
+    ? (validation.status === 'none' ? 'none' : `${validation.status}:${validation.scope || 'partial'}`)
+    : 'none';
 
       const objectsXml = [];
       const buildItemsXml = [];
@@ -77,6 +80,7 @@ ${licenseMetaXml}
   <metadata name="RecommendedMaterial">${escapeXml(activeMat)}</metadata>
   <metadata name="RecommendedInfill">${escapeXml(profile.infill)}</metadata>
   <metadata name="RecommendedPerimeters">${perimeters}</metadata>
+  <metadata name="PrintValidation">${escapeXml(validationToken)}</metadata>
   <resources>
 ${objectsXml.join('\n')}
   </resources>
@@ -108,12 +112,13 @@ ${buildItemsXml.join('\n')}
         t('Hauteur de couche indicative : 0,20 mm'),
         t('Motif de remplissage indicatif : {pattern}', { pattern: infillPattern }),
         t('Matériau recommandé : {material}', { material: activeMat }),
+        validation ? t('Statut d’impression : {status}', { status: t(validation.note) }) : null,
         t('Ces valeurs ne sont pas des réglages de slicer et doivent être confirmées manuellement.'),
         t('Supports : à vérifier dans le slicer selon l’orientation et la machine.'),
         '',
         attributionLine(locale, baseName),
         t('Licence : partage et modification autorisés, y compris commercialement, attribution requise. Voir {file}.', { file: licenseFileName(locale) })
-      ].join('\n');
+      ].filter((line) => line !== null).join('\n');
 
       const splitTag = isSplitActive ? `${fileSlug('2 moitiés')}_` : '';
       const biTag = isScrewed ? `${fileSlug('Bi-matière')}_` : '';

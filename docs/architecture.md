@@ -132,7 +132,7 @@ Le build Vite a **deux entrées** : `index.html` (présentation, chunk `main-*`)
 
 | Commande | Rôle |
 | --- | --- |
-| `node --test` | tests unitaires (97) : export et sa validation, auto-intersection, recette des 10 variantes, i18n et langues, unités, slug, nuque, empreintes, licence |
+| `node --test` | tests unitaires (110) : export et sa validation, auto-intersection, recette des 10 variantes, archives `.3MF`/`.ZIP` réelles, fiche d'usage, câblage UI, persistance desktop, i18n et langues, unités, slug, nuque, empreintes, licence |
 | `node scripts/release-check.cjs` | syntaxe, versions, codemap, tests, parité `CHANGELOG.md` ↔ `src/changelog.js` (CSP et bundle web avec `--web`) |
 | `node scripts/release-check.cjs --release` | exe, documentation, notes |
 | `node scripts/release-check.cjs --i18n --strict` | chaque littéral `t()` présent dans les 3 dictionnaires + parité des dictionnaires de la présentation (`src/landing/main.js` ↔ `index.html`) |

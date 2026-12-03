@@ -1,7 +1,7 @@
 # État de session et reprise — ErgoSculpt 3D
 
-**Dernière mise à jour :** 1er décembre 2026 — **version 3.14.0** livrée : documentation en
-lockstep, exe construite dans `release/`, commit de release `30a503d` et tag `v3.14.0` posés.
+**Dernière mise à jour :** 3 décembre 2026 — **version 3.15.0** livrée : documentation en
+lockstep, exe construite dans `release/`, commit de release et tag `v3.15.0` posés.
 
 Ce fichier est le point de reprise : il résume l'état livré, les décisions prises et ce
 qui reste ouvert. Pour le détail historique, voir [`roadmap.md`](./roadmap.md) ; pour la
@@ -14,21 +14,47 @@ incidents et le retour arrière, [`runbook.md`](./runbook.md).
 
 | Élément | Valeur |
 | --- | --- |
-| Version | **3.14.0** (lockstep : package.json, lock, changelog.js, CHANGELOG, app/index.html, README, notes) |
+| Version | **3.15.0** (lockstep : package.json, lock, changelog.js, CHANGELOG, app/index.html, README, notes) |
 | Licence du code | **MIT** (`LICENSE`, titulaire « Hollow Compass ») — consignée dans les notes en 3.10.1 |
 | Licence des modèles | **CC BY 4.0** (`LICENSE-MODELS.md`, 4 langues) — attribution obligatoire, usage commercial autorisé |
-| Exe | `release/ErgoSculpt-3D-v3.14.0-Portable.exe` — **construite** le 1er décembre 2026, 109,9 Mo |
-| SHA-256 | `704ab84609e1d6732df617af7399278f3040741ca4a967208a50c6103a7e92fb` (`release/SHA256SUMS.txt`, revérifié sur l'exe) |
-| Tag | `v3.14.0` **posé** sur le commit de release `30a503d` — 49 tags, toutes les versions ≥ `2.6.0` couvertes |
-| Tests | `node --test` — **97/97** |
-| Contrôles | `release-check` vert (tests + fumée du bundle) ; `--release` vert (exe, `release/documentation/`) ; `--web --i18n --strict` vert |
+| Exe | `release/ErgoSculpt-3D-v3.15.0-Portable.exe` — **construite** le 3 décembre 2026, 109,9 Mo |
+| SHA-256 | `f78f56fffdaeba8c683e7a966d56d4b01bc244c3e7e2b4653e21efcbd355cf29` (`release/SHA256SUMS.txt`, revérifié sur l'exe) |
+| Tag | `v3.15.0` **posé** sur le commit de release — 50 tags, toutes les versions ≥ `2.6.0` couvertes |
+| Tests | `node --test` — **110/110** |
+| Contrôles | `release-check` vert (tests + fumée du bundle) ; `--release` vert (exe, `release/documentation/`) ; `--web --i18n --strict` vert — **29/29** après packaging |
 | Audit | rapport généré à la demande par `node scripts/audit-final.cjs` (écrit `docs/audit-final-<version>.md`, non versionné) |
-| Bundle web | `dist/` 1,24 Mo, 17 fichiers : `/` présentation, `/app/` application ; CSP stricte validée |
-| Dépôt | local, **aucun remote**, branche `main` — arbre propre ; dernier commit de release `30a503d` |
+| Bundle web | `dist/` 1,25 Mo, 17 fichiers : `/` présentation, `/app/` application ; CSP stricte validée |
+| Dépôt | local, **aucun remote**, branche `main` — arbre propre ; commit de release et tag `v3.15.0` |
 
 ---
 
 ## 2. Ce qui a été fait récemment
+
+### v3.15.0 — Statut de validation et fiche d'usage
+- **Statut d'impression par variante** : `PRINT_VALIDATION` dans `src/data/zones.js` est la
+  source unique de la pastille `#model-validation`, de la fiche d'export et de la métadonnée
+  `PrintValidation` du `.3MF`. Jambes / auto-massage : **testé en monobloc rigide** ; TPU,
+  roulements 6901 et mode « par un proche » restent à valider. Les neuf autres variantes
+  affichent « Impression non testée : à valider. ».
+- **Fiche d'usage dans le `.ZIP`** : le `LISEZMOI` porte le statut, les achats externes
+  (roulements 6901 si l'option est active), le mode d'emploi effectif de la variante
+  (patins, contact TPU/rigide) et le rappel « Écoutez votre corps ».
+- **Réglages desktop réparés** : `legsContact`, `legsBearings` et `padPockets` sont
+  désormais écrits dans `settings/settings.json`. Les fonctions pures de persistance
+  sortent dans `electron/settings.cjs` (testables hors Electron) ; `texture` et `splitMode`
+  disparaissent du fichier.
+- **Présentation** : la statistique annonçait 6 zones pour un catalogue à 5 (et « Six
+  areas » en anglais) — corrigé.
+- **Jambes / auto-massage** : titre, sous-titre, mode d'emploi et estimation (205 g /
+  310 min) ne sont plus recopiés dans `app.js` ; ils viennent de `zones.js`. La branche de
+  densité `ABS` inatteignable est retirée et l'exposant d'estimation documenté.
+- **Filet de tests** : **110 tests** (+13). Nouveaux : `tests/settings.test.js` (6),
+  `tests/export-archive.test.js` (4, archive `.3MF`/`.ZIP` réelle et fiche),
+  `tests/export-gating.test.js` (3, verrou des trois engagements) ; la fumée du bundle
+  vérifie maintenant que chaque `data-action` a un gestionnaire et que les trois cases
+  existent.
+- **Vérifications** : **110/110**, `release-check --web --i18n --strict` **26/26**,
+  packaging puis `--release` **29/29**, fumée du bundle avec aperçu rendu.
 
 ### v3.14.0 — Moules et transport retirés
 - **Décision** : les moules de rangement et le transport sont **abandonnés**. Le moule ne
@@ -452,7 +478,7 @@ incidents et le retour arrière, [`runbook.md`](./runbook.md).
 ## 4. Ce qui reste ouvert
 
 ### P0 — actionnable tout de suite
-- **Recette jambes 3.7.1** : imprimer le kit B (Monobloc par défaut, puis TPU), vérifier le jeu du tambour sur l'axe Ø 12 et **l'absence de contact entre le tambour et les bras du cadre** ; contrôler que le pied de poignée (cône 42°) s'imprime sans support ; si les roulements sont activés, contrôler la mise en place des 6901 et le jeu axial.
+- **Recette jambes 3.7.1** : le **kit monobloc rigide a été imprimé le 3 décembre 2026** — c'est ce que déclare le statut `legs/self`. Restent à essayer : **contact TPU**, **roulements 6901** (mise en place et jeu axial) et **jambes / par un proche** ; vérifier à chaque essai le jeu du tambour sur l'axe Ø 12 et l'absence de contact avec les bras du cadre, puis mettre `PRINT_VALIDATION` à jour dans `src/data/zones.js`.
 - **Retest nuque 3.5.3** (TPU + surface lisse) : **bloqué**, aucun filament TPU en stock ; prévoir un échantillon avant toute session de 1–2 min.
 - **Recette manuelle** : [`docs/archive/recette-manuelle-3.5.4.md`](./archive/recette-manuelle-3.5.4.md) — navigateur vérifié le 29/11 (12 variantes, verrou nuque, pose plateau 220 mm, exports vissés) ; restent le repli WebGL en navigateur de bureau, l'impression, le slicer, le LAN et Lighthouse hébergé.
 - **Recette LAN TrueNAS** : déployer, vérifier console, exports, licence, langues, en-têtes.
@@ -554,7 +580,7 @@ node scripts/audit-final.cjs
 | --- | --- |
 | `src/app.js` | état, UI, modales, aiguillage des 10 variantes, exports, verrou nuque |
 | `src/data/zones.js` | 5 zones × 2 modes, instructions (2 variantes nuque), `isScrewOnlyModel()` |
-| `src/license/models.js` | licence CC BY-NC-SA 4.0, attribution, métadonnées 3MF, en-tête STL |
+| `src/license/models.js` | licence CC BY 4.0, attribution, métadonnées 3MF, en-tête STL |
 | `src/geometry/*` | géométrie pure (aucun `state`/`document`) |
 | `src/export/*` | validation, STL, 3MF (objets à l'origine), ZIP |
 | `src/i18n/{en,es,de}.js` | dictionnaires (clé = texte français exact) |

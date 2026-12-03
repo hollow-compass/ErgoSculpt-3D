@@ -29,7 +29,7 @@ import { slug } from './i18n/slug.js';
 
 /** Nom de fichier exporté : libellé localisé puis translittéré en ASCII. */
 const fileSlug = (frText) => slug(t(frText));
-import { ZONES, isScrewOnlyModel } from './data/zones.js';
+import { ZONES, isScrewOnlyModel, getPrintValidation } from './data/zones.js';
 import { buildBinaryStl } from './export/stl.js';
 import { buildZip } from './export/zip.js';
 import { build3mfObjectXml as build3mfMeshObjectXml, escapeXml as escapeXmlValue } from './export/three-mf.js';
@@ -159,7 +159,6 @@ import { buildSeparatedZipArchive } from './export/zip-pipeline.js';
         intensity: state.intensity,
         scale: state.scale,
         assemblyMode: state.assemblyMode,
-        splitMode: state.splitMode,
         threadClearance: state.threadClearance,
         padPockets: state.padPockets,
         color: state.color,
@@ -1726,6 +1725,22 @@ import { buildSeparatedZipArchive } from './export/zip-pipeline.js';
       scheduleSaveSettings();
     }
 
+    /**
+     * Pastille de validation physique : elle lit la même source (`zones.js`) que la
+     * fiche d'export. Aucune variante n'est annoncée validée sans trace d'essai.
+     */
+    function updatePrintValidation() {
+      const el = document.getElementById('model-validation');
+      if (!el) return;
+      const validation = getPrintValidation(state.zoneId, state.mode);
+      el.textContent = t(validation.note);
+      const validated = validation.status !== 'none';
+      el.classList.toggle('text-slate-500', validated);
+      el.classList.toggle('dark:text-slate-400', validated);
+      el.classList.toggle('text-amber-700', !validated);
+      el.classList.toggle('dark:text-amber-400', !validated);
+    }
+
     function syncUI() {
       const zone = ZONES.find((z) => z.id === state.zoneId) || ZONES[0];
       const profile = zone[state.mode];
@@ -1759,16 +1774,17 @@ import { buildSeparatedZipArchive } from './export/zip-pipeline.js';
         : profile.instructions;
       document.getElementById('usage-instructions').textContent = instructionsText;
 
-      // Jambes / auto-massage : deux prototypes comparables (A bâton, B pistolet).
+      // Jambes / auto-massage : deux contacts comparables, textes portés par `zones.js`.
       const legsSelfActive = state.zoneId === 'legs' && state.mode === 'self';
       if (legsSelfActive) {
         const rigid = state.legsContact === 'rigid';
-        document.getElementById('model-title').textContent = 'Rouleau de Jambe à Poignée Pistolet';
-        document.getElementById('model-subtitle').textContent = `Une main • Tambour ${rigid ? 'monobloc' : 'TPU'} libre Ø 62 mm • Axe Ø 12 mm${state.legsBearings && rigid ? ' • roulements 6901' : ''}`;
-        document.getElementById('usage-instructions').textContent = rigid
-          ? "Tenez la poignée, posez le tambour monobloc sur la cuisse ou le mollet et faites-le rouler lentement. Le contact est plus ferme : commencez par le cran « Large & Doux », lubrifiez sec l'axe si le tambour tourne mal. Évitez les genoux et les os."
-          : "Tenez la poignée, posez le tambour TPU sur la cuisse ou le mollet et faites-le rouler lentement. L'autre main stabilise la jambe. Évitez les genoux et les os ; pression légère et progressive.";
+        const bearings = state.legsBearings && rigid;
+        document.getElementById('model-subtitle').textContent =
+          `${t(rigid ? profile.subtitleRigid : profile.subtitleTpu)}${bearings ? ` • ${t('roulements 6901')}` : ''}`;
+        document.getElementById('usage-instructions').textContent =
+          t(rigid ? profile.instructionsRigid : profile.instructionsTpu);
       }
+      updatePrintValidation();
 
       const btnSelf = document.getElementById('mode-self');
       const btnPartner = document.getElementById('mode-partner');
@@ -1786,15 +1802,17 @@ import { buildSeparatedZipArchive } from './export/zip-pipeline.js';
         pillCanvas.className = 'px-2.5 py-1 rounded-lg bg-clay-500/90 backdrop-blur-xs text-[11px] font-semibold text-white shadow-xs';
       }
 
+      // Estimation indicative : l'exposant 2,3 approche la croissance masse/temps avec
+      // l'échelle (compromis surface/volume). Ce n'est pas un calcul de slicer.
       const activeMat = profile.materials[0];
-      const densityFactor = activeMat.includes('PETG') ? 1.04 : activeMat.includes('ABS') ? 0.92 : 1.0;
+      const densityFactor = activeMat.includes('PETG') ? 1.04 : 1.0;
       const scaleCube = Math.pow(state.scale / 100, 2.3);
-      const grams = legsSelfActive
-        ? Math.round((205 - (state.legsContact === 'rigid' ? 8 : 0) - (state.legsBearings ? 3 : 0)) * scaleCube * densityFactor)
-        : Math.round(profile.baseWeight * scaleCube * densityFactor);
-      const mins = legsSelfActive
-        ? Math.round((310 - (state.legsContact === 'rigid' ? 10 : 0) - (state.legsBearings ? 5 : 0)) * scaleCube)
-        : Math.round(profile.baseMinutes * scaleCube);
+      // Jambes / auto-massage : le tambour rigide et les roulements allègent le kit.
+      const legsRigid = legsSelfActive && state.legsContact === 'rigid';
+      const legsGramsSaved = legsSelfActive ? (legsRigid ? 8 : 0) + (state.legsBearings ? 3 : 0) : 0;
+      const legsMinutesSaved = legsSelfActive ? (legsRigid ? 10 : 0) + (state.legsBearings ? 5 : 0) : 0;
+      const grams = Math.round((profile.baseWeight - legsGramsSaved) * scaleCube * densityFactor);
+      const mins = Math.round((profile.baseMinutes - legsMinutesSaved) * scaleCube);
       const h = Math.floor(mins / 60);
       const m = String(mins % 60).padStart(2, '0');
       const perimeters = profile.perimeters || 4;
@@ -2421,6 +2439,7 @@ import { buildSeparatedZipArchive } from './export/zip-pipeline.js';
         perimeters: profile.perimeters || 4,
         activeMat: getGeneratedPieceMaterials().join(' + '),
         clearText: `${fmtNum(state.threadClearance, 2)}mm`,
+        validation: getPrintValidation(state.zoneId, state.mode),
         baseName: `ErgoSculpt_3D_${zoneSlug}`,
         locale: getLocale(),
         locales: LOCALES,
@@ -2640,6 +2659,15 @@ import { buildSeparatedZipArchive } from './export/zip-pipeline.js';
         buildStlExport,
         fmtNum,
         threadClearance: state.threadClearance,
+        validation: getPrintValidation(state.zoneId, state.mode),
+        usageInstructions: state.zoneId === 'neck' && state.mode === 'self' && state.padPockets && profile.instructionsWithPads
+          ? profile.instructionsWithPads
+          : state.zoneId === 'legs' && state.mode === 'self'
+            ? (state.legsContact === 'rigid' ? profile.instructionsRigid : profile.instructionsTpu)
+            : profile.instructions,
+        purchases: state.zoneId === 'legs' && state.mode === 'self' && state.legsContact === 'rigid' && state.legsBearings
+          ? ['2 roulements 6901 (12 × 24 × 6 mm)']
+          : [],
         collectUnits: () => collectExportUnits('all'),
         validate: validateExportUnits
       });

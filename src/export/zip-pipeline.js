@@ -10,7 +10,8 @@
   const {
     zone, profile, isScrewed, zoneSlug, materials, locale, t, fileSlug,
     attributionLine, licenseFileName, modelLicenseText, buildStlExport,
-    fmtNum, threadClearance, collectUnits, validate, splitKind: splitKindCtx
+    fmtNum, threadClearance, collectUnits, validate, splitKind: splitKindCtx,
+    validation, purchases = [], usageInstructions
   } = ctx;
   const splitKind = splitKindCtx || 'none';
       const isSplitActive = splitKind !== 'none';
@@ -50,6 +51,15 @@
               : t('goupille d’alignement Ø 6 mm (glisser les 3 goupilles dans les logements avant de coller)'),
           })
           : null,
+        ``,
+        // Fiche d'usage : ce qui a été essayé, ce qu'il reste à acheter, et le mode
+        // d'emploi déjà affiché dans l'application. Aucune consigne médicale.
+        t('Fiche d’usage'),
+        validation ? t('Statut d’impression : {status}', { status: t(validation.note) }) : null,
+        purchases.length ? t('À prévoir en plus (non imprimé) : {items}.', { items: purchases.join(', ') }) : null,
+        t('Mode d’emploi :'),
+        t(usageInstructions || profile.instructions),
+        `${t('Écoutez votre corps :')} ${t('arrêtez immédiatement en cas de vertige, de nausée ou de douleur, et relevez-vous doucement.')}`,
         ``,
         t('Liste des fichiers inclus :'),
         ...units.map((u, idx) => `${String(idx + 1).padStart(2, '0')}_${baseName}${u.nameSuffix}.stl — ${u.label} (${u.materialRole === 'tpu' ? 'TPU 95A' : materials[0]})`)

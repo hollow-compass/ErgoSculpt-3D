@@ -462,4 +462,17 @@ export default {
   "Plusieurs pièces": "Several parts",
   "Utilisez le ZIP des .STL séparés ou le .3MF : le slicer organise les objets.": "Use the separate .STL ZIP or the .3MF: the slicer arranges the objects.",
   "# Objets séparés : {n} (à organiser dans le slicer)": "# Separate objects: {n} (arrange them in the slicer)",
+
+  // ── Validation physique et fiche d'usage ─────────────────────────────────
+  "Une main • Tambour monobloc libre Ø 62 mm • Axe Ø 12 mm": "One hand • Free rigid drum Ø 62 mm • Ø 12 mm axle",
+  "Une main • Tambour TPU libre Ø 62 mm • Axe Ø 12 mm": "One hand • Free TPU drum Ø 62 mm • Ø 12 mm axle",
+  "Tenez la poignée, posez le tambour monobloc sur la cuisse ou le mollet et faites-le rouler lentement. Le contact est plus ferme : commencez par le cran « Large & Doux », lubrifiez sec l'axe si le tambour tourne mal. Évitez les genoux et les os.": "Hold the handle, place the rigid drum on your thigh or calf and roll it slowly. Contact is firmer: start with the “Broad & soft” setting, and lubricate the axle dry if the drum turns poorly. Avoid knees and bones.",
+  "Tenez la poignée, posez le tambour TPU sur la cuisse ou le mollet et faites-le rouler lentement. L'autre main stabilise la jambe. Évitez les genoux et les os ; pression légère et progressive.": "Hold the handle, place the TPU drum on your thigh or calf and roll it slowly. Your other hand stabilises the leg. Avoid knees and bones; light, progressive pressure.",
+  "Testé à l’impression en monobloc rigide ; TPU, roulements 6901 et mode « par un proche » restent à valider.": "Print-tested as a rigid monobloc; TPU, 6901 bearings and “by someone else” mode remain to be validated.",
+  "Impression non testée : à valider.": "Not print-tested: to be validated.",
+  "Fiche d’usage": "Usage sheet",
+  "Statut d’impression : {status}": "Print status: {status}",
+  "À prévoir en plus (non imprimé) : {items}.": "Also to source (not printed): {items}.",
+  "Mode d’emploi :": "How to use:",
+  "roulements 6901": "6901 bearings",
 };

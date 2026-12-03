@@ -4,6 +4,21 @@ Toutes les évolutions notables d'**ErgoSculpt 3D** sont documentées dans ce fi
 
 ---
 
+## [3.15.0] — 2026-12-03 — Statut de validation et fiche d’usage
+
+### Ajouté
+- **Statut d’impression par variante** : une pastille dans la barre du viewport et une métadonnée `PrintValidation` dans le `.3MF` indiquent ce qui a réellement été imprimé et essayé. Jambes / auto-massage : testé en monobloc rigide ; TPU, roulements 6901 et mode « par un proche » restent à valider. Les autres variantes sont annoncées « non testées ».
+- **Fiche d’usage dans les exports** : le `LISEZMOI` du `.ZIP` porte désormais le statut d’impression, les achats externes (roulements 6901 si l’option est active), le mode d’emploi de la variante et le rappel d’écoute du corps.
+
+### Corrigé
+- **Réglages desktop perdus** : `legsContact`, `legsBearings` et `padPockets` sont maintenant écrits dans `settings/settings.json` ; ils étaient oubliés par `sanitizeSettings` et revenaient aux défauts à chaque lancement.
+- **Présentation** : la statistique annonçait « 6 zones » alors que le catalogue en compte 5 (et « Six areas » en anglais).
+- **Jambes / auto-massage** : libellés, mode d’emploi et estimation (205 g / 310 min) étaient recopiés dans `app.js` en plus de `zones.js` ; ils n’ont plus qu’une source.
+- Clés persistées mortes retirées (`texture`, `splitMode`) ; branche de densité `ABS` inatteignable supprimée et exposant d’estimation documenté.
+
+### Vérifications
+- **110 tests** (dont l’archive 3MF/ZIP réelle, le câblage des actions UI et le verrou des trois engagements), `release-check --web --i18n --strict` **26/26**, fumée du bundle avec aperçu rendu.
+
 ## [3.14.0] — 2026-12-01 — Moules et transport retirés
 
 ### Retiré

@@ -93,12 +93,19 @@ app.whenReady().then(async () => {
       const canvas = document.createElement('canvas');
       const gl = canvas.getContext('webgl2') || canvas.getContext('webgl');
       const fallback = document.getElementById('viewport-fallback');
+      const actionNames = [...document.querySelectorAll('[data-action],[data-enter-action]')]
+        .map((el) => el.dataset.action || el.dataset.enterAction)
+        .filter(Boolean);
       return {
         webglAvailable: Boolean(gl),
         fallbackHidden: Boolean(fallback && fallback.classList.contains('hidden')),
         viewportCanvas: Boolean(document.querySelector('#viewport-container canvas')),
         dims: (document.getElementById('dim-badge') || {}).textContent || null,
         previewError: window.__ergosculptPreviewError || null,
+        missingActions: [...new Set(actionNames)].filter((name) => typeof window[name] !== 'function'),
+        safetyBoxes: ['chk-medical', 'chk-anatomy', 'chk-print']
+          .every((id) => Boolean(document.getElementById(id))),
+        lockBanner: Boolean(document.getElementById('export-lock-banner')),
       };
     })()`, true);
   } catch (error) {
@@ -112,6 +119,16 @@ app.whenReady().then(async () => {
 
   if (probe.previewError) {
     finish('FAIL', { reason: 'défaut applicatif dans l’aperçu', error: String(probe.previewError).split('\n')[0].slice(0, 240) });
+    return;
+  }
+  // Un `data-action` sans fonction ne lève rien au chargement : le bouton est mort
+  // au clic. C'est la classe de défaut des régressions 3.5.7 et 3.6.2.
+  if (probe.missingActions.length) {
+    finish('FAIL', { reason: 'actions UI sans gestionnaire', actions: probe.missingActions.slice(0, 8) });
+    return;
+  }
+  if (!probe.safetyBoxes || !probe.lockBanner) {
+    finish('FAIL', { reason: 'verrou de sécurité incomplet dans le DOM', safetyBoxes: probe.safetyBoxes, lockBanner: probe.lockBanner });
     return;
   }
   if (crashes.length) {

@@ -49,8 +49,9 @@ test('zone catalog adds legs for thighs and calves in both usage modes', () => {
 });
 
 test('Electron accepts a saved legs zone preference', () => {
-  const main = readFileSync(new URL('../electron/main.cjs', import.meta.url), 'utf8');
-  assert.match(main, /VALID_ZONES\s*=\s*new Set\(\[[^\]]*'legs'/);
+  // VALID_ZONES a été extrait avec sanitizeSettings dans electron/settings.cjs.
+  const settings = readFileSync(new URL('../electron/settings.cjs', import.meta.url), 'utf8');
+  assert.match(settings, /VALID_ZONES\s*=\s*new Set\(\[[^\]]*'legs'/);
 });
 
 test('Electron loads the app entry under dist/app/', () => {

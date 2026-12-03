@@ -1,6 +1,33 @@
 /** Zones plus exposées : un appui rigide y est mal toléré (vertiges, nausées). */
 export const isScrewOnlyModel = (zoneId, mode) => zoneId === 'neck' && mode === 'self';
 
+/**
+ * Statut de validation physique, **source unique** de la pastille de l'interface, de la
+ * fiche incluse dans les exports et des métadonnées `.3MF`.
+ *
+ * - `partial` : une partie seulement des options a été imprimée et essayée ;
+ * - `none` : aucune trace d'essai connue — à ne jamais présenter comme validé.
+ *
+ * La note est une clé de dictionnaire (`t(note)`) : elle doit exister dans en/es/de.
+ */
+export const PRINT_VALIDATION = {
+  'legs/self': {
+    status: 'partial',
+    scope: 'monobloc',
+    note: 'Testé à l’impression en monobloc rigide ; TPU, roulements 6901 et mode « par un proche » restent à valider.',
+  },
+};
+
+export const NO_PRINT_VALIDATION_NOTE = 'Impression non testée : à valider.';
+
+export function getPrintValidation(zoneId, mode) {
+  return PRINT_VALIDATION[`${zoneId}/${mode}`] || {
+    status: 'none',
+    scope: null,
+    note: NO_PRINT_VALIDATION_NOTE,
+  };
+}
+
 /** Zone profiles used by the UI, model generator and export recommendations. */
 export const ZONES = [
       {
@@ -120,6 +147,12 @@ export const ZONES = [
           title: 'Rouleau de Jambe à Poignée Pistolet',
           subtitle: 'Une main • Tambour libre Monobloc ou TPU',
           instructions: 'Tenez la poignée, posez le tambour sur la cuisse ou le mollet et faites-le rouler lentement. L\'autre main stabilise la jambe. Évitez les genoux et les os ; pression légère et progressive.',
+          // Variante affichée selon le contact choisi : une seule source pour le titre,
+          // le mode d'emploi, la fiche d'export et les traductions.
+          subtitleRigid: 'Une main • Tambour monobloc libre Ø 62 mm • Axe Ø 12 mm',
+          subtitleTpu: 'Une main • Tambour TPU libre Ø 62 mm • Axe Ø 12 mm',
+          instructionsRigid: "Tenez la poignée, posez le tambour monobloc sur la cuisse ou le mollet et faites-le rouler lentement. Le contact est plus ferme : commencez par le cran « Large & Doux », lubrifiez sec l'axe si le tambour tourne mal. Évitez les genoux et les os.",
+          instructionsTpu: "Tenez la poignée, posez le tambour TPU sur la cuisse ou le mollet et faites-le rouler lentement. L'autre main stabilise la jambe. Évitez les genoux et les os ; pression légère et progressive.",
           materials: ['PETG', 'TPU 95A'],
           infill: '35% Gyroïde',
           perimeters: 4,
