@@ -7,6 +7,16 @@ antérieures à la version 1.8.1 n'ont pas de notes séparées : voir le
 Ce fichier est mis à jour à chaque version : la nouvelle section est ajoutée en tête,
 juste après ce préambule.
 
+## v3.16.1 — 3 décembre 2026
+
+**Distribution :** application Windows portable x64 + bundle web statique.
+
+Les **trois coches de Mentions & Sécurité** sont désormais dessinées par l'application : un `input` natif ignore `border-radius`, la boîte est donc rendue à la main — 18 px, coins arrondis, coche blanche sur fond brand, transition de 140 ms, avec les contrastes clair/sombre et l'anneau de focus déjà en place. L'apparence change, le comportement non : même case, même verrou des trois engagements avant export.
+
+Côté **langues**, 21 libellés statiques manquaient dans EN/ES/DE : « Options de fabrication », « Roulements à billes », « Info .STL : », « Notes de version », les aria-labels « Configuration du modèle », « Sécurité et export » et « Graphite », entre autres. Le badge « Tambour monobloc » / « Tambour TPU » était écrit en français sans passer par `t()` : il est maintenant traduit. Les dictionnaires restent strictement alignés (449 clés chacun). Au passage, un libellé de l'interface et un commentaire avaient perdu leurs accents au profit de `?` — corrigés.
+
+**Comment c'est vérifié :** **111 tests**, `release-check --web --i18n --strict` (121 littéraux `t()`, dictionnaires 1347 clés), fumée du bundle avec aperçu rendu, puis `--release` après packaging.
+
 ## v3.16.0 — 3 décembre 2026
 
 **Distribution :** application Windows portable x64 + bundle web statique.

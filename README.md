@@ -1,4 +1,4 @@
-# ErgoSculpt 3D v3.16.0
+# ErgoSculpt 3D v3.16.1
 
 **ErgoSculpt 3D** est un gÃ©nÃ©rateur paramÃ©trique 3D d'accessoires de **bien-Ãªtre, dÃ©tente musculaire et rÃ©cupÃ©ration sportive** imprimables en 3D (`.STL` et `.3MF`), livrÃ© sous forme d'exÃ©cutable Windows portable **100 % hors-ligne**.
 
@@ -39,7 +39,7 @@ Les rÃ©glages et matÃ©riaux affichÃ©s sont des recommandations indicatives
 
 ## Utilisation rapide (Windows Portable)
 
-1. Ouvrez le dossier `release/` et double-cliquez sur **`ErgoSculpt-3D-v3.16.0-Portable.exe`**.
+1. Ouvrez le dossier `release/` et double-cliquez sur **`ErgoSculpt-3D-v3.16.1-Portable.exe`**.
 2. Aucune installation ni connexion Internet n'est nÃ©cessaire.
 3. Vos prÃ©fÃ©rences d'interface et de configuration sont enregistrÃ©es automatiquement dans `settings/settings.json` (les 3 cases de sÃ©curitÃ© restent toujours Ã  confirmer avant tÃ©lÃ©chargement).
 
@@ -59,7 +59,7 @@ site. DÃ©ploiement et recette : [`deploy/truenas/README.md`](./deploy/truenas/
 
 ```text
 release/
-â”œâ”€â”€ ErgoSculpt-3D-v3.16.0-Portable.exe   # Application portable Windows (x64)
+â”œâ”€â”€ ErgoSculpt-3D-v3.16.1-Portable.exe   # Application portable Windows (x64)
 â”œâ”€â”€ SHA256SUMS.txt                      # Empreinte SHA-256 de l'exÃ©cutable
 â”œâ”€â”€ ErgoSculpt-3D.ico                   # IcÃ´ne Windows dÃ©diÃ©e
 â”œâ”€â”€ README.md                           # Ce guide rapide
@@ -78,7 +78,7 @@ release/
 **VÃ©rifier l'intÃ©gritÃ© du tÃ©lÃ©chargement** (PowerShell, depuis `release/`) :
 
 ```powershell
-Get-FileHash .\ErgoSculpt-3D-v3.16.0-Portable.exe -Algorithm SHA256
+Get-FileHash .\ErgoSculpt-3D-v3.16.1-Portable.exe -Algorithm SHA256
 Get-Content .\SHA256SUMS.txt
 ```
 
@@ -120,7 +120,7 @@ node scripts/generate-codemap.cjs                # RÃ©gÃ©nÃ¨re codemap.md
 
 ## Documentation
 
-- [CHANGELOG.md](./CHANGELOG.md) - historique complet (`v1.0.0` â†’ `v3.16.0`).
+- [CHANGELOG.md](./CHANGELOG.md) - historique complet (`v1.0.0` â†’ `v3.16.1`).
 - [RELEASE_NOTES.md](./RELEASE_NOTES.md) â€” toutes les notes de version, de la plus rÃ©cente Ã  la 1.8.1, dans un **fichier unique** (versions antÃ©rieures : voir le CHANGELOG) : Ã  la racine du dÃ©pÃ´t et du dossier portable.
 - `docs/roadmap.md` - feuille de route produit (livrÃ©e dans `documentation/` ; source du dossier portable).
 - `docs/backlog.md` - backlog priorisÃ© : P0 Ã  P3, Ã©tat prÃªt/bloquÃ©, effort et ordre recommandÃ©.

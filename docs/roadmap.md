@@ -1,6 +1,6 @@
 # Roadmap Produit & Cadre Réglementaire — ErgoSculpt 3D
 
-Ce document suit les évolutions d'**ErgoSculpt 3D** jusqu'à la version **v3.16.0**, dans le respect du positionnement bien-être et des précautions de fabrication.
+Ce document suit les évolutions d'**ErgoSculpt 3D** jusqu'à la version **v3.16.1**, dans le respect du positionnement bien-être et des précautions de fabrication.
 
 > File d'attente opérationnelle, priorités et conditions de démarrage :
 > [`docs/backlog.md`](./backlog.md).
@@ -505,3 +505,10 @@ fragment (titre et phrase), ce qui conserve gras, couleurs et `<code>`.
 - [x] **Contrats DOM** : `val-intensity` / `val-scale` (absents du HTML) retirés de `STEP_CONFIG` ; `syncStepSliderUI()` tolère un `valId` manquant.
 - [x] **Présentation** : `print.lead` nuance la promesse de supports et précise que les réglages de tranchage sont rappelés, pas appliqués.
 - [x] **Vérifications** : **111 tests**, `release-check --web --i18n --strict` vert, fumée du bundle avec aperçu rendu ; empreintes des 10 variantes inchangées.
+
+### 12.1 Suites de la 3.16.0 (v3.16.1)
+
+- [x] **Coches des engagements** : `#safety-section input[type="checkbox"]` est dessiné par l'app (`appearance: none`, 18 px, rayon 5 px, coche blanche en `::after`, transition 140 ms) ; un input natif ignore `border-radius`. Les états clair/sombre et l'anneau `:focus-visible` restent ceux de la 3.16.0.
+- [x] **Traductions** : 21 libellés statiques ajoutés dans EN/ES/DE (`Notes de version`, `Options de fabrication`, `Roulements à billes`, `Info .STL :`, aria-labels `Configuration du modèle` / `Sécurité et export` / `Graphite`, fragments de la ligne « Passe les points d'appui en … »). Le badge `Tambour monobloc` / `Tambour TPU` (`syncLegsContactUI`) passe désormais par `t()`.
+- [x] **Dictionnaires** : 449 clés par langue, jeux identiques EN = ES = DE ; `release-check --i18n --strict` à 121 littéraux.
+- [x] **Encodage** : `Objets séparés — à organiser dans le slicer` (`app/index.html`) et un commentaire de `collectRoleTriangles()` avaient perdu leurs accents au profit de `?`.

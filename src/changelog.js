@@ -4,6 +4,26 @@ export const APP_VERSION = pkg.version;
 
 export const CHANGELOG = [
   {
+    version: '3.16.1',
+    date: '3 décembre 2026',
+    title: 'Coches arrondies et libellés traduits',
+    sections: [
+      {
+        heading: 'Modifié',
+        items: [
+          '**Coches des engagements** : les trois cases de Mentions & Sécurité sont dessinées par l\'application (un `input` natif ignore `border-radius`) — boîte de 18 px à coins arrondis, coche blanche sur fond brand, transition de 140 ms, contrastes clair/sombre et anneau `:focus-visible` conservés.',
+        ],
+      },
+      {
+        heading: 'Corrigé',
+        items: [
+          '**Traductions complétées** : 21 libellés statiques manquaient dans EN/ES/DE (« Options de fabrication », « Roulements à billes », « Info .STL : », « Notes de version », les aria-labels « Configuration du modèle », « Sécurité et export », « Graphite »…). Le badge « Tambour monobloc » / « Tambour TPU » ne passait pas par `t()` ; il est désormais traduit. Les trois dictionnaires restent alignés à 449 clés.',
+          '**Encodage** : un libellé de `app/index.html` (« Objets séparés — à organiser dans le slicer ») et un commentaire de `app.js` avaient perdu leurs accents au profit de `?`.',
+        ],
+      },
+    ],
+  },
+  {
     version: '3.16.0',
     date: '3 décembre 2026',
     title: 'Interface : sélection annoncée, focus et préférences retrouvées',

@@ -1936,7 +1936,7 @@ import { buildSeparatedZipArchive } from './export/zip-pipeline.js';
       row.classList.toggle('hidden', !available);
       const rigid = state.legsContact === 'rigid';
       const badge = document.getElementById('legs-contact-badge');
-      if (badge) badge.textContent = rigid ? 'Tambour monobloc' : 'Tambour TPU';
+      if (badge) badge.textContent = rigid ? t('Tambour monobloc') : t('Tambour TPU');
       const activeCls = 'px-3 py-2 rounded-lg text-xs font-bold transition-all bg-white dark:bg-slate-900 text-slate-900 dark:text-white shadow-xs cursor-pointer';
       const inactiveCls = 'px-3 py-2 rounded-lg text-xs font-bold transition-all text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white cursor-pointer';
       const tpuBtn = document.getElementById('btn-legs-contact-tpu');
@@ -2512,8 +2512,8 @@ import { buildSeparatedZipArchive } from './export/zip-pipeline.js';
     }
 
     /**
-     * Triangles d'un r?le, pour un STL simple. Pas de rangement : un STL simple n'a
-     * de sens que pour une seule pi?ce. Plusieurs pi?ces => ZIP des STL ou 3MF.
+     * Triangles d'un rôle, pour un STL simple. Pas de rangement : un STL simple n'a
+     * de sens que pour une seule pièce. Plusieurs pièces => ZIP des STL ou 3MF.
      */
     function collectRoleTriangles(roleFilter = 'all', mmScale = 18) {
       const units = collectExportUnits(roleFilter, mmScale);

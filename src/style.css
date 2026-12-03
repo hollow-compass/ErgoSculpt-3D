@@ -679,6 +679,50 @@ html:not(.dark) .studio-confirm-stack [class*="bg-slate-900"] .text-brand-400 {
   color: var(--studio-ink);
 }
 
+/* Coches des trois engagements : boîte arrondie dessinée par l'application
+   (un input natif ignore border-radius), coche blanche sur brand-600. */
+#safety-section input[type="checkbox"] {
+  appearance: none;
+  -webkit-appearance: none;
+  display: inline-grid;
+  place-content: center;
+  width: 16px;
+  height: 16px;
+  border: 1.5px solid var(--studio-border);
+  border-radius: 5px;
+  background-color: var(--studio-surface);
+  transition: background-color 140ms ease, border-color 140ms ease;
+}
+
+#safety-section input[type="checkbox"]::after {
+  content: "";
+  width: 8px;
+  height: 4px;
+  border-left: 2px solid #fff;
+  border-bottom: 2px solid #fff;
+  transform: rotate(-45deg) translate(0.5px, -1px);
+  opacity: 0;
+  transition: opacity 120ms ease;
+}
+
+#safety-section input[type="checkbox"]:hover {
+  border-color: var(--color-brand-500);
+}
+
+#safety-section input[type="checkbox"]:checked {
+  background-color: var(--color-brand-600);
+  border-color: var(--color-brand-600);
+}
+
+#safety-section input[type="checkbox"]:checked::after {
+  opacity: 1;
+}
+
+.dark #safety-section input[type="checkbox"]:checked {
+  background-color: var(--color-brand-500);
+  border-color: var(--color-brand-500);
+}
+
 #safety-section > p {
   color: var(--color-safety-ink);
   font-size: 11.5px;
