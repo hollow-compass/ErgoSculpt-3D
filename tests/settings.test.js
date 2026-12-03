@@ -59,3 +59,28 @@ test('sanitizeSettings recale les valeurs hors pas et les zones inconnues', () =
 test('sanitizeSettings(null) renvoie les réglages par défaut', () => {
   assert.deepEqual(sanitizeSettings(null), getDefaultSettings());
 });
+
+test('les réglages de langue, d’unités et de vue font l’aller-retour', () => {
+  const settings = sanitizeSettings({
+    locale: 'de',
+    unitSystem: 'imperial',
+    dimensionsVisible: false,
+    explodedView: true,
+  });
+  assert.equal(settings.locale, 'de');
+  assert.equal(settings.unitSystem, 'imperial');
+  assert.equal(settings.dimensionsVisible, false);
+  assert.equal(settings.explodedView, true);
+
+  const invalid = sanitizeSettings({
+    locale: 'zz',
+    unitSystem: 'miles',
+    dimensionsVisible: 'non',
+    explodedView: 'oui',
+  });
+  const defaults = getDefaultSettings();
+  assert.equal(invalid.locale, defaults.locale);
+  assert.equal(invalid.unitSystem, defaults.unitSystem);
+  assert.equal(invalid.dimensionsVisible, defaults.dimensionsVisible);
+  assert.equal(invalid.explodedView, defaults.explodedView);
+});

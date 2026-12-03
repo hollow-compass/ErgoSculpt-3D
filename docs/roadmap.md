@@ -1,6 +1,6 @@
 # Roadmap Produit & Cadre Réglementaire — ErgoSculpt 3D
 
-Ce document suit les évolutions d'**ErgoSculpt 3D** jusqu'à la version **v3.14.0**, dans le respect du positionnement bien-être et des précautions de fabrication.
+Ce document suit les évolutions d'**ErgoSculpt 3D** jusqu'à la version **v3.16.0**, dans le respect du positionnement bien-être et des précautions de fabrication.
 
 > File d'attente opérationnelle, priorités et conditions de démarrage :
 > [`docs/backlog.md`](./backlog.md).
@@ -489,3 +489,19 @@ fragment (titre et phrase), ce qui conserve gras, couleurs et `<code>`.
 - [x] Retrait complet : module `src/geometry/molds.js` et ses tests, bouton d'export « Moule de rangement .STL » et archive ZIP dédiée, bouton « Moule » de la barre d'affichage (`toggleMoldPreview`, groupe `mold-preview`, cache par variante), 17 entrées de traduction, maquettes `docs/mockup-etui-*`.
 - [x] Le transport est abandonné avec le moule : aucune poche ni étui n'est livré.
 - [x] Exports d'outils (`.STL`, `.ZIP`, `.3MF`) et géométrie des 10 variantes inchangés ; **97 tests**.
+
+---
+
+## 12. Interface : accessibilité et préférences (v3.16.0)
+
+- [x] **Sélections annoncées** : `aria-pressed` sur les boutons de zone (générés dans `syncUI()`) et de mode ; onglets Studio / À propos en `tablist` / `tab` / `tabpanel`, `aria-selected` et `tabindex` mobile synchronisés par `switchTab()`.
+- [x] **Focus clavier** : anneau `:focus-visible` unique (tokens `--color-brand-700` / `--color-brand-300`), rentré (`outline-offset: -3px`) dans les colonnes défilantes et le viewport, où un anneau extérieur serait coupé.
+- [x] **Cibles tactiles** : zones à 40 px de haut ; pastilles de filament 30 × 40 px (`::before` à `-8px -3px`) — l'extension horizontale vaut la moitié du gap de 6 px, sinon la cible d'une pastille recouvre la voisine.
+- [x] **Fenêtre basse** : sous `max-height: 820px` et à partir de 1120 px, la page reprend le défilement (`body`, `#view-studio`, colonnes) au lieu d'empiler deux zones défilantes ; la cinquième zone est centrée sur la dernière ligne.
+- [x] **Langue** : `changeLocale()` ne recharge que si `isLocalePersisted()` relit la préférence ; sinon `retranslateTree()` réapplique le français source puis la langue choisie. `src/landing/main.js` entoure ses accès `localStorage` de `try/catch` et applique le choix même sans persistance.
+- [x] **Aperçu WebGL refusé** : `disableViewportControls()` désactive autorotation, recentrage, cotes, agrandissement et vue éclatée avec un titre explicite ; les gestionnaires sortent tôt.
+- [x] **Persistance** : `locale`, `unitSystem`, `dimensionsVisible`, `explodedView` entrent dans `settings/settings.json` (`electron/settings.cjs`) et sont réhydratés au démarrage ; la vue éclatée passe par `setExplodedView(..., { rebuild: false })` pour rester bornée par `canExplode` sans double reconstruction.
+- [x] **Retour d'export** : `#activity-status` est une région live permanente (`.activity-status:empty` réduit à 1 px) ; les quatre exports sont `async`, attendent une double `requestAnimationFrame` pour laisser peindre le bandeau et sont verrouillés par `exportInFlight`.
+- [x] **Contrats DOM** : `val-intensity` / `val-scale` (absents du HTML) retirés de `STEP_CONFIG` ; `syncStepSliderUI()` tolère un `valId` manquant.
+- [x] **Présentation** : `print.lead` nuance la promesse de supports et précise que les réglages de tranchage sont rappelés, pas appliqués.
+- [x] **Vérifications** : **111 tests**, `release-check --web --i18n --strict` vert, fumée du bundle avec aperçu rendu ; empreintes des 10 variantes inchangées.

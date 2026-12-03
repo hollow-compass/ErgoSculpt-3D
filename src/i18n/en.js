@@ -452,6 +452,8 @@ export default {
   "Licence : partage et modification autorisés, y compris commercialement, attribution requise. Voir {file}.": "License: sharing and modification allowed, including commercially, with attribution. See {file}.",
   "Texte juridique": "Legal text",
   "Aperçu 3D indisponible": "3D preview unavailable",
+  "Aperçu 3D indisponible : ces contrôles nécessitent le rendu WebGL.": "3D preview unavailable: these controls require WebGL rendering.",
+  "Export en cours…": "Export in progress…",
   "Le contexte graphique WebGL n’a pas pu être créé sur cet appareil. Le modèle se règle et s’exporte normalement ; seul l’aperçu est masqué.": "The WebGL graphics context could not be created on this device. The model can still be adjusted and exported; only the preview is hidden.",
   "L’aperçu n’a pas pu démarrer sur cet appareil. Le modèle se règle et s’exporte normalement ; seul l’aperçu est masqué.": "The preview could not start on this device. The model can still be adjusted and exported; only the preview is hidden.",
   "L’aperçu n’a pas pu démarrer ; les détails sont dans la console. Le modèle se règle et s’exporte normalement.": "The preview could not start; details are in the console. The model can still be adjusted and exported.",  "{n} objets séparés — à organiser dans le slicer": "{n} separate objects — arrange them in the slicer",

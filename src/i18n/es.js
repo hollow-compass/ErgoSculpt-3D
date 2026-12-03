@@ -409,6 +409,8 @@ export default {
   "Licence : partage et modification autorisés, y compris commercialement, attribution requise. Voir {file}.": "Licencia: se permite compartir y modificar, incluso con uso comercial, con atribución. Ver {file}.",
   "Texte juridique": "Texto legal",
   "Aperçu 3D indisponible": "Vista previa 3D no disponible",
+  "Aperçu 3D indisponible : ces contrôles nécessitent le rendu WebGL.": "Vista previa 3D no disponible: estos controles requieren el renderizado WebGL.",
+  "Export en cours…": "Exportación en curso…",
   "Le contexte graphique WebGL n’a pas pu être créé sur cet appareil. Le modèle se règle et s’exporte normalement ; seul l’aperçu est masqué.": "No se ha podido crear el contexto gráfico WebGL en este dispositivo. El modelo se ajusta y se exporta con normalidad; solo se oculta la vista previa.",
   "L’aperçu n’a pas pu démarrer sur cet appareil. Le modèle se règle et s’exporte normalement ; seul l’aperçu est masqué.": "La vista previa no se ha podido iniciar en este dispositivo. El modelo se ajusta y se exporta con normalidad; solo se oculta la vista previa.",
   "L’aperçu n’a pas pu démarrer ; les détails sont dans la console. Le modèle se règle et s’exporte normalement.": "La vista previa no se ha podido iniciar; los detalles están en la consola. El modelo se ajusta y se exporta con normalidad.",  "{n} objets séparés — à organiser dans le slicer": "{n} objetos separados — organízalos en el slicer",

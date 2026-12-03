@@ -4,6 +4,24 @@ Toutes les évolutions notables d'**ErgoSculpt 3D** sont documentées dans ce fi
 
 ---
 
+## [3.16.0] — 2026-12-03 — Interface : sélection annoncée, focus et préférences retrouvées
+
+### Ajouté
+- **Retour d'export** : un bandeau `#activity-status` (région live) s'affiche pendant la génération d'un `.STL`, `.ZIP` ou `.3MF`, et le viewport porte `aria-busy` pendant une reconstruction. Un second clic pendant un export ne lance pas un téléchargement en double.
+- **Préférences retrouvées** : langue, unités, affichage des cotes et vue éclatée sont écrits dans `settings/settings.json` et restaurés au lancement ; la vue éclatée est recalée quand la variante ne la permet pas.
+
+### Modifié
+- **Focus clavier** : anneau `:focus-visible` cohérent en clair et en sombre, rentré dans les panneaux défilants pour ne pas être coupé.
+- **Sélections annoncées** : `aria-pressed` sur les zones et les modes ; onglets Studio / À propos en `tablist` / `tab` / `tabpanel` avec `aria-selected` et un `tabindex` mobile.
+- **Cibles tactiles** : zones et pastilles de filament portent une cible de 40 px de haut (30 px de large pour les pastilles, sinon elles se recouvrent).
+- **Fenêtre basse** : sous 820 px de haut, la page reprend le défilement au lieu d'empiler deux zones défilantes ; la cinquième zone est centrée.
+
+### Corrigé
+- **Langue** : plus de retour silencieux à la langue du navigateur quand `localStorage` refuse l'écriture ; le choix s'applique dans la session et le rechargement n'a lieu que si la préférence est relue. La page de présentation applique la langue malgré un stockage indisponible.
+- **Aperçu WebGL refusé** : rotation auto, recentrage, cotes, agrandissement et vue éclatée sont désactivés avec un titre explicite au lieu de rester actifs sans effet.
+- **Contrats DOM** : `val-intensity` / `val-scale`, jamais présents dans le HTML, sont retirés de `STEP_CONFIG`.
+- **Présentation** : la promesse « sans support sur la plupart des variantes » est nuancée ; les réglages de tranchage sont rappelés, pas appliqués automatiquement.
+
 ## [3.15.0] — 2026-12-03 — Statut de validation et fiche d’usage
 
 ### Ajouté

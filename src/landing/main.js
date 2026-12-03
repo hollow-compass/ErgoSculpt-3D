@@ -78,7 +78,7 @@ const LANGS = {
     'zones.legs.desc': 'Pistol-grip roller, free drum.',
     'print.title': 'Made for a home printer',
     'print.lead':
-      'Models fit a common build plate, need no supports on most variants, and the settings are repeated in the export.',
+      'Models fit a common build plate; some variants may need supports, and slicing settings are recalled in the export rather than applied automatically.',
     'print.pla.label': 'Rigid body',
     'print.tpu.label': 'Soft contact',
     'print.walls.label': 'Perimeters',
@@ -163,7 +163,7 @@ const LANGS = {
     'zones.legs.desc': 'Rodillo con empuñadura de pistola, tambor libre.',
     'print.title': 'Pensado para una impresora doméstica',
     'print.lead':
-      'Los modelos caben en una cama habitual, casi no necesitan soportes y los ajustes se repiten en la exportación.',
+      'Los modelos caben en una cama habitual; algunas variantes pueden necesitar soportes, y los ajustes de laminado se recuerdan en la exportación, pero no se aplican automáticamente.',
     'print.pla.label': 'Cuerpo rígido',
     'print.tpu.label': 'Contacto blando',
     'print.walls.label': 'Perímetros',
@@ -248,7 +248,7 @@ const LANGS = {
     'zones.legs.desc': 'Rolle mit Pistolengriff, freie Trommel.',
     'print.title': 'Für einen Heimdrucker gemacht',
     'print.lead':
-      'Die Modelle passen auf ein übliches Druckbett, brauchen meist keine Stützen, und die Einstellungen stehen im Export.',
+      'Die Modelle passen auf ein übliches Druckbett; manche Varianten brauchen Stützstrukturen, und die Slicer-Einstellungen werden im Export aufgeführt, aber nicht automatisch angewendet.',
     'print.pla.label': 'Steifer Körper',
     'print.tpu.label': 'Weicher Kontakt',
     'print.walls.label': 'Wände',
@@ -275,8 +275,12 @@ const LANGS = {
 const STORAGE_KEY = 'ergosculpt.locale';
 
 function detectLanguage() {
-  const stored = localStorage.getItem(STORAGE_KEY);
-  if (stored && Object.hasOwn(LANGS, stored)) return stored;
+  try {
+    const stored = localStorage.getItem(STORAGE_KEY);
+    if (stored && Object.hasOwn(LANGS, stored)) return stored;
+  } catch {
+    // Storage may be unavailable; continue with the browser language.
+  }
   const fromBrowser = (navigator.language || 'fr').slice(0, 2).toLowerCase();
   return Object.hasOwn(LANGS, fromBrowser) ? fromBrowser : 'fr';
 }
@@ -322,7 +326,11 @@ const select = document.getElementById('lang');
 if (select) {
   select.addEventListener('change', () => {
     const lang = Object.hasOwn(LANGS, select.value) ? select.value : 'fr';
-    localStorage.setItem(STORAGE_KEY, lang);
+    try {
+      localStorage.setItem(STORAGE_KEY, lang);
+    } catch {
+      // Apply the selected language even when the preference cannot be saved.
+    }
     applyLanguage(lang);
   });
 }

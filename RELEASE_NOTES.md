@@ -7,6 +7,20 @@ antérieures à la version 1.8.1 n'ont pas de notes séparées : voir le
 Ce fichier est mis à jour à chaque version : la nouvelle section est ajoutée en tête,
 juste après ce préambule.
 
+## v3.16.0 — 3 décembre 2026
+
+**Distribution :** application Windows portable x64 + bundle web statique.
+
+L'interface **dit désormais son état**. Les sélections de zone et de mode exposent `aria-pressed`, les onglets Studio / À propos forment un vrai `tablist` (`tab`, `tabpanel`, `aria-selected`, `tabindex` mobile), et un anneau `:focus-visible` cohérent, rentré dans les panneaux défilants, remplace l'absence de repère clavier. Les zones et les pastilles de filament gagnent une cible de 40 px de haut sans grossir leur apparence ; la cinquième zone est centrée, et sous 820 px de haut la page reprend le défilement au lieu d'empiler deux zones défilantes.
+
+Les **préférences survivent au lancement** : langue, unités, affichage des cotes et vue éclatée entrent dans le schéma `settings/settings.json` — la vue éclatée reste recalée quand la variante ne la permet pas. Pendant un export, un bandeau `#activity-status` annonce le travail en cours et le viewport porte `aria-busy` pendant une reconstruction.
+
+Deux défauts silencieux sont corrigés. **Changer de langue** ne ramène plus à la langue du navigateur quand `localStorage` refuse l'écriture : le choix s'applique dans la session et le rechargement n'a lieu que si la préférence est relue ; la page de présentation applique elle aussi la langue malgré un stockage indisponible. Et quand **WebGL est refusé**, les contrôles propres à l'aperçu (rotation auto, recentrage, cotes, agrandir, éclaté) sont désactivés avec un titre explicite au lieu de rester actifs sans effet.
+
+Enfin, les promesses de la présentation sont alignées sur le produit : les modèles tiennent sur un plateau courant, certaines variantes peuvent demander des supports, et les réglages de tranchage sont rappelés dans l'export — pas appliqués automatiquement.
+
+**Comment c'est vérifié :** **111 tests** (dont l'aller-retour des nouveaux réglages dans `electron/settings.cjs`), `release-check --web --i18n --strict` vert, fumée du bundle avec aperçu rendu.
+
 ## v3.15.0 — 3 décembre 2026
 
 **Distribution :** application Windows portable x64 + bundle web statique.

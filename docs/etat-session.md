@@ -1,7 +1,7 @@
 # État de session et reprise — ErgoSculpt 3D
 
-**Dernière mise à jour :** 3 décembre 2026 — **version 3.15.0** livrée : documentation en
-lockstep, exe construite dans `release/`, commit de release et tag `v3.15.0` posés.
+**Dernière mise à jour :** 3 décembre 2026 — **version 3.16.0** livrée : documentation en
+lockstep, exe construite dans `release/`, commit de release et tag `v3.16.0` posés.
 
 Ce fichier est le point de reprise : il résume l'état livré, les décisions prises et ce
 qui reste ouvert. Pour le détail historique, voir [`roadmap.md`](./roadmap.md) ; pour la
@@ -14,21 +14,60 @@ incidents et le retour arrière, [`runbook.md`](./runbook.md).
 
 | Élément | Valeur |
 | --- | --- |
-| Version | **3.15.0** (lockstep : package.json, lock, changelog.js, CHANGELOG, app/index.html, README, notes) |
+| Version | **3.16.0** (lockstep : package.json, lock, changelog.js, CHANGELOG, app/index.html, README, notes) |
 | Licence du code | **MIT** (`LICENSE`, titulaire « Hollow Compass ») — consignée dans les notes en 3.10.1 |
 | Licence des modèles | **CC BY 4.0** (`LICENSE-MODELS.md`, 4 langues) — attribution obligatoire, usage commercial autorisé |
-| Exe | `release/ErgoSculpt-3D-v3.15.0-Portable.exe` — **construite** le 3 décembre 2026, 109,9 Mo |
-| SHA-256 | `f78f56fffdaeba8c683e7a966d56d4b01bc244c3e7e2b4653e21efcbd355cf29` (`release/SHA256SUMS.txt`, revérifié sur l'exe) |
-| Tag | `v3.15.0` **posé** sur le commit de release — 50 tags, toutes les versions ≥ `2.6.0` couvertes |
-| Tests | `node --test` — **110/110** |
-| Contrôles | `release-check` vert (tests + fumée du bundle) ; `--release` vert (exe, `release/documentation/`) ; `--web --i18n --strict` vert — **29/29** après packaging |
+| Exe | `release/ErgoSculpt-3D-v3.16.0-Portable.exe` — **construite** le 3 décembre 2026, 109,9 Mo |
+| SHA-256 | `aa26ba8a7e44f4cbc53e43fe819dafd1783de3c51da191eb643dc850e777483d` (`release/SHA256SUMS.txt`, revérifié sur l'exe) |
+| Tag | `v3.16.0` **posé** sur le commit de release — 51 tags, toutes les versions ≥ `2.6.0` couvertes |
+| Tests | `node --test` — **111/111** |
+| Contrôles | `release-check` vert (tests + fumée du bundle, **26/26**) ; `--web --i18n --strict` vert ; `--release` vert (exe, `release/documentation/`) — **29/29** après packaging |
 | Audit | rapport généré à la demande par `node scripts/audit-final.cjs` (écrit `docs/audit-final-<version>.md`, non versionné) |
-| Bundle web | `dist/` 1,25 Mo, 17 fichiers : `/` présentation, `/app/` application ; CSP stricte validée |
-| Dépôt | local, **aucun remote**, branche `main` — arbre propre ; commit de release et tag `v3.15.0` |
+| Bundle web | `dist/` 1,26 Mo, 17 fichiers : `/` présentation, `/app/` application ; CSP stricte validée |
+| Dépôt | local, **aucun remote**, branche `main` — arbre propre ; commit de release et tag `v3.16.0` |
 
 ---
 
 ## 2. Ce qui a été fait récemment
+
+### v3.16.0 — Interface : sélection annoncée, focus et préférences retrouvées
+- **Sélections annoncées** : `aria-pressed` sur les boutons de zone (générés dans
+  `syncUI()`) et sur les modes ; onglets Studio / À propos en `tablist` / `tab` /
+  `tabpanel` avec `aria-selected`, `aria-controls` et `tabindex` mobile, tenus à jour par
+  `switchTab()`.
+- **Focus clavier** : un anneau `:focus-visible` unique (tokens `--color-brand-700` /
+  `--color-brand-300`), rentré dans les colonnes défilantes et le viewport où un anneau
+  extérieur serait coupé.
+- **Cibles tactiles** : zones à 40 px de haut ; pastilles de filament 30 × 40 px
+  (`::before` à `-8px -3px`). L'extension horizontale vaut la moitié du gap : au-delà, la
+  cible d'une pastille recouvre la voisine et le clic change de couleur.
+- **Fenêtre basse** : sous `max-height: 820px` et à partir de 1120 px, la page reprend le
+  défilement au lieu d'empiler deux zones défilantes ; la cinquième zone est centrée.
+- **Langue** : `changeLocale()` ne recharge que si `isLocalePersisted()` relit la
+  préférence ; sinon `retranslateTree()` ramène le français source puis applique la langue
+  choisie. `src/landing/main.js` entoure ses accès `localStorage` de `try/catch` et
+  applique le choix même sans persistance.
+- **Aperçu WebGL refusé** : `disableViewportControls()` désactive autorotation, recentrage,
+  cotes, agrandissement et vue éclatée avec un titre explicite ; les gestionnaires sortent
+  tôt au lieu de modifier un état sans effet.
+- **Persistance** : `locale`, `unitSystem`, `dimensionsVisible` et `explodedView` entrent
+  dans `settings/settings.json` (`electron/settings.cjs`) et sont réhydratés au démarrage ;
+  la vue éclatée passe par `setExplodedView(..., { rebuild: false })` pour rester bornée par
+  `canExplode` sans double reconstruction.
+- **Retour d'export** : `#activity-status` est une région live permanente
+  (`.activity-status:empty` la réduit à 1 px pour rester dans l'arbre d'accessibilité). Les
+  quatre exports `.STL`/`.ZIP`/`.3MF` sont `async`, attendent une double
+  `requestAnimationFrame` pour laisser peindre le bandeau et sont verrouillés par
+  `exportInFlight`.
+- **Contrats DOM** : `val-intensity` / `val-scale`, jamais présents dans le HTML, sont
+  retirés de `STEP_CONFIG` ; `syncStepSliderUI()` tolère un `valId` manquant.
+- **Présentation** : `print.lead` nuance la promesse de supports et précise que les réglages
+  de tranchage sont rappelés, pas appliqués automatiquement.
+- **Filet de tests** : **111 tests** (+1) — l'aller-retour des nouveaux réglages dans
+  `electron/settings.cjs` et leur repli sur les défauts.
+- **Vérifications** : **111/111**, `release-check --web --i18n --strict` **26/26** (fumée
+  avec aperçu rendu), packaging puis `--release` **29/29** ; empreintes des 10 variantes
+  inchangées.
 
 ### v3.15.0 — Statut de validation et fiche d'usage
 - **Statut d'impression par variante** : `PRINT_VALIDATION` dans `src/data/zones.js` est la

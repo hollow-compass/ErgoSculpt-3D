@@ -4,6 +4,8 @@ const pkg = require('../package.json');
 
 const VALID_ZONES = new Set(['neck', 'shoulders', 'lumbar', 'foot', 'legs']);
 const VALID_SLICERS = new Set(['bambu', 'orca', 'prusa', 'cura', 'creality', 'generic']);
+const VALID_LOCALES = new Set(['fr', 'en', 'es', 'de']);
+const VALID_UNIT_SYSTEMS = new Set(['metric', 'imperial']);
 const INTENSITY_STEPS = [15, 55, 95];
 const SCALE_STEPS = [80, 100, 120];
 const CLEARANCE_STEPS = [0.15, 0.25, 0.40];
@@ -27,6 +29,8 @@ function getDefaultSettings() {
   return {
     version: pkg.version || '1.3.1',
     theme: 'light',
+    locale: 'fr',
+    unitSystem: 'metric',
     zoneId: 'neck',
     mode: 'self',
     legsContact: 'rigid',
@@ -39,6 +43,8 @@ function getDefaultSettings() {
     // La découpe n'est plus une clé de fichier : elle est forcée côté renderer.
     threadClearance: 0.25,
     padPockets: false,
+    dimensionsVisible: true,
+    explodedView: false,
     color: '#517c6a',
     wireframe: false,
     autoRotate: true,
@@ -52,6 +58,8 @@ function sanitizeSettings(raw) {
   return {
     version: pkg.version || defaults.version,
     theme: raw.theme === 'dark' ? 'dark' : 'light',
+    locale: typeof raw.locale === 'string' && VALID_LOCALES.has(raw.locale) ? raw.locale : defaults.locale,
+    unitSystem: typeof raw.unitSystem === 'string' && VALID_UNIT_SYSTEMS.has(raw.unitSystem) ? raw.unitSystem : defaults.unitSystem,
     zoneId: typeof raw.zoneId === 'string' && VALID_ZONES.has(raw.zoneId) ? raw.zoneId : defaults.zoneId,
     mode: raw.mode === 'partner' ? 'partner' : 'self',
     legsContact: raw.legsContact === 'tpu' ? 'tpu' : defaults.legsContact,
@@ -61,6 +69,8 @@ function sanitizeSettings(raw) {
     assemblyMode: raw.assemblyMode === 'screw' ? 'screw' : 'monobloc',
     threadClearance: snapStep(CLEARANCE_STEPS, raw.threadClearance, defaults.threadClearance),
     padPockets: raw.padPockets === true ? true : defaults.padPockets,
+    dimensionsVisible: typeof raw.dimensionsVisible === 'boolean' ? raw.dimensionsVisible : defaults.dimensionsVisible,
+    explodedView: typeof raw.explodedView === 'boolean' ? raw.explodedView : defaults.explodedView,
     color: typeof raw.color === 'string' && /^#[0-9a-fA-F]{6}$/.test(raw.color) ? raw.color : defaults.color,
     wireframe: Boolean(raw.wireframe),
     autoRotate: raw.autoRotate === undefined ? defaults.autoRotate : Boolean(raw.autoRotate),

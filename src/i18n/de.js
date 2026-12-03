@@ -409,6 +409,8 @@ export default {
   "Licence : partage et modification autorisés, y compris commercialement, attribution requise. Voir {file}.": "Lizenz: Teilen und Bearbeiten erlaubt, auch kommerziell, mit Namensnennung. Siehe {file}.",
   "Texte juridique": "Lizenztext",
   "Aperçu 3D indisponible": "3D-Vorschau nicht verfügbar",
+  "Aperçu 3D indisponible : ces contrôles nécessitent le rendu WebGL.": "3D-Vorschau nicht verfügbar: Diese Bedienelemente benötigen die WebGL-Darstellung.",
+  "Export en cours…": "Export läuft…",
   "Le contexte graphique WebGL n’a pas pu être créé sur cet appareil. Le modèle se règle et s’exporte normalement ; seul l’aperçu est masqué.": "Der WebGL-Grafikkontext konnte auf diesem Gerät nicht erstellt werden. Das Modell lässt sich weiterhin einstellen und exportieren; nur die Vorschau ist ausgeblendet.",
   "L’aperçu n’a pas pu démarrer sur cet appareil. Le modèle se règle et s’exporte normalement ; seul l’aperçu est masqué.": "Die Vorschau konnte auf diesem Gerät nicht gestartet werden. Das Modell lässt sich weiterhin einstellen und exportieren; nur die Vorschau ist ausgeblendet.",
   "L’aperçu n’a pas pu démarrer ; les détails sont dans la console. Le modèle se règle et s’exporte normalement.": "Die Vorschau konnte nicht gestartet werden; Einzelheiten stehen in der Konsole. Das Modell lässt sich weiterhin einstellen und exportieren.",  "{n} objets séparés — à organiser dans le slicer": "{n} separate Objekte — im Slicer anordnen",

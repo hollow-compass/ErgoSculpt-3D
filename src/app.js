@@ -23,7 +23,7 @@ import {
   Vector3,
   WebGLRenderer,
 } from 'three';
-import { initLocale, translateTree, watchTranslations, collectTranslatableStrings, findMissingTranslations, getLocale, isSupportedLocale, LOCALES, setLocale, t, fmtNum } from './i18n/index.js';
+import { initLocale, translateTree, retranslateTree, watchTranslations, collectTranslatableStrings, findMissingTranslations, getLocale, isSupportedLocale, isLocalePersisted, LOCALES, setLocale, t, fmtNum } from './i18n/index.js';
 import { initUnitSystem, setUnitSystem, getUnitSystem, isSupportedUnitSystem, fmtLength, fmtPlateDims, displayFieldValue, parseLengthToMm, unitStep, unitLabel } from './i18n/units.js';
 import { slug } from './i18n/slug.js';
 
@@ -64,7 +64,6 @@ import { buildSeparatedZipArchive } from './export/zip-pipeline.js';
         values: [15, 55, 95],
         displayLabels: ['Large & Doux', 'Équilibré', 'Ciblé & Ferme'],
         sliderId: 'slider-intensity',
-        valId: 'val-intensity',
         labelsId: 'labels-intensity',
         activeClass: 'py-1.5 font-semibold text-brand-700 dark:text-brand-300',
         inactiveClass: 'py-1.5 text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200'
@@ -74,7 +73,6 @@ import { buildSeparatedZipArchive } from './export/zip-pipeline.js';
         values: [80, 100, 120],
         displayLabels: ['Compact (S)', 'Standard (M)', 'Large (L)'],
         sliderId: 'slider-scale',
-        valId: 'val-scale',
         labelsId: 'labels-scale',
         activeClass: 'py-1.5 font-semibold text-brand-700 dark:text-brand-300',
         inactiveClass: 'py-1.5 text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200'
@@ -161,6 +159,8 @@ import { buildSeparatedZipArchive } from './export/zip-pipeline.js';
         assemblyMode: state.assemblyMode,
         threadClearance: state.threadClearance,
         padPockets: state.padPockets,
+        dimensionsVisible,
+        explodedView: state.explodedView,
         color: state.color,
         wireframe: state.wireframe,
         autoRotate: state.autoRotate,
@@ -215,6 +215,12 @@ import { buildSeparatedZipArchive } from './export/zip-pipeline.js';
       }
       if (typeof raw.padPockets === 'boolean') {
         state.padPockets = raw.padPockets;
+      }
+      if (typeof raw.dimensionsVisible === 'boolean') {
+        dimensionsVisible = raw.dimensionsVisible;
+      }
+      if (typeof raw.explodedView === 'boolean') {
+        state.explodedView = raw.explodedView;
       }
       enforceAssemblyMode();
       if (typeof raw.color === 'string' && /^#[0-9a-fA-F]{6}$/.test(raw.color)) {
@@ -446,18 +452,27 @@ import { buildSeparatedZipArchive } from './export/zip-pipeline.js';
     }
 
     /**
-     * Changement de langue manuel : on persiste le choix (localStorage + réglages) puis
-     * on recharge. Le DOM courant est déjà dans l'ancienne langue et le texte français
-     * sert de clé : recharger repart d'une page propre, sans mélange de langues.
+     * Changement de langue manuel : on persiste le choix, puis on recharge seulement
+     * s'il survivra au rechargement (sonde de lecture de `localStorage`). Si le stockage
+     * refuse l'écriture, la langue est appliquée dans la session courante (le DOM est
+     * retraduit depuis le français source) : aucun retour silencieux à l'ancienne langue.
      */
     function changeLocale(locale) {
       const next = isSupportedLocale(locale) ? locale : 'fr';
+      const previous = getLocale();
       setLocale(next, { persist: true });
       state.locale = next;
       try { flushSaveSettings(); } catch { /* pas encore chargé : localStorage suffit */ }
-      if (typeof location !== 'undefined' && typeof location.reload === 'function') {
-        location.reload();
+      if (isLocalePersisted(next)) {
+        if (typeof location !== 'undefined' && typeof location.reload === 'function') {
+          location.reload();
+        }
+        return;
       }
+      retranslateTree(document.body, previous);
+      syncUI();
+      updateLocaleSelector();
+      translateTree(document.body);
     }
 
     /**
@@ -992,9 +1007,36 @@ import { buildSeparatedZipArchive } from './export/zip-pipeline.js';
     /**
      * WebGL refusé : l'aperçu est remplacé par un message, la scène logique et les
      * matériaux sont créés quand même pour que le réglage et l'export continuent.
+     * Les contrôles purement liés à l'aperçu sont désactivés (pas seulement masqués)
+     * pour que leur état ne dérive pas.
      */
+    const VIEWPORT_CONTROL_SELECTOR = [
+      '#btn-autorotate',
+      '[data-action="resetCamera"]',
+      '#btn-expand-3d',
+      '#btn-dimensions',
+      '#exploded-toggle-group button'
+    ].join(',');
+
+    function disableViewportControls() {
+      if (typeof document === 'undefined') return;
+      for (const el of document.querySelectorAll(VIEWPORT_CONTROL_SELECTOR)) {
+        el.disabled = true;
+        el.setAttribute('aria-disabled', 'true');
+        el.classList.add('disabled:opacity-50', 'disabled:cursor-not-allowed');
+        el.title = t('Aperçu 3D indisponible : ces contrôles nécessitent le rendu WebGL.');
+      }
+    }
+
     function showViewportFallback() {
       viewportUnavailable = true;
+      // Une vue éclatée n'a plus de sens sans aperçu : on retombe sur la pose assemblée.
+      if (state.explodedView) {
+        state.explodedView = false;
+        syncAssemblyUI();
+        scheduleSaveSettings();
+      }
+      disableViewportControls();
       const fallback = document.getElementById('viewport-fallback');
       if (fallback) {
         fallback.classList.remove('hidden');
@@ -1108,14 +1150,19 @@ import { buildSeparatedZipArchive } from './export/zip-pipeline.js';
       renderer.setSize(width, height, false);
     }
 
-    function toggleDimensions() {
-      dimensionsVisible = !dimensionsVisible;
+    function syncDimensionsButton() {
       const button = document.getElementById('btn-dimensions');
-      if (button) {
-        button.textContent = dimensionsVisible ? 'Cotes ✓' : 'Cotes';
-        button.setAttribute('aria-pressed', String(dimensionsVisible));
-      }
+      if (!button) return;
+      button.textContent = dimensionsVisible ? 'Cotes ✓' : 'Cotes';
+      button.setAttribute('aria-pressed', String(dimensionsVisible));
+    }
+
+    function toggleDimensions() {
+      if (viewportUnavailable) return;
+      dimensionsVisible = !dimensionsVisible;
+      syncDimensionsButton();
       updateDimensionsOverlay();
+      scheduleSaveSettings();
     }
 
     function updateDimensionsOverlay() {
@@ -1173,6 +1220,7 @@ import { buildSeparatedZipArchive } from './export/zip-pipeline.js';
     }
 
     function toggleViewportExpand(forceState) {
+      if (viewportUnavailable) return;
       const next = typeof forceState === 'boolean' ? forceState : !isViewportExpanded;
       isViewportExpanded = next;
 
@@ -1325,6 +1373,8 @@ import { buildSeparatedZipArchive } from './export/zip-pipeline.js';
 
     function rebuild3DModel() {
       if (!toolGroup) return;
+      const viewportContainer = typeof document !== 'undefined' ? document.getElementById('viewport-container') : null;
+      if (viewportContainer) viewportContainer.setAttribute('aria-busy', 'true');
       enforceAssemblyMode();
       clearToolGroup();
 
@@ -1510,6 +1560,7 @@ import { buildSeparatedZipArchive } from './export/zip-pipeline.js';
         syncAssemblyUI();
         scheduleExportRecapUpdate();
       }
+      if (viewportContainer) viewportContainer.removeAttribute('aria-busy');
     }
 
     /**
@@ -1682,7 +1733,7 @@ import { buildSeparatedZipArchive } from './export/zip-pipeline.js';
       const slider = document.getElementById(cfg.sliderId);
       if (slider) slider.value = String(idx);
 
-      const valEl = document.getElementById(cfg.valId);
+      const valEl = cfg.valId ? document.getElementById(cfg.valId) : null;
       if (valEl) valEl.textContent = cfg.displayLabels[idx];
 
       const labelsEl = document.getElementById(cfg.labelsId);
@@ -1750,7 +1801,7 @@ import { buildSeparatedZipArchive } from './export/zip-pipeline.js';
         zoneGrid.innerHTML = ZONES.map((z) => {
           const active = z.id === state.zoneId;
           return `
-            <button type="button" data-action="selectZone" data-value="${z.id}" class="flex items-center gap-2.5 p-2.5 rounded-xl border text-left transition-all cursor-pointer ${
+            <button type="button" data-action="selectZone" data-value="${z.id}" aria-pressed="${active}" class="flex items-center gap-2.5 p-2.5 rounded-xl border text-left transition-all cursor-pointer ${
               active
                 ? 'bg-brand-50 dark:bg-brand-900/50 border-brand-500 text-brand-900 dark:text-brand-100 shadow-xs'
                 : 'bg-white dark:bg-slate-800/80 border-slate-200/80 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:border-slate-300 dark:hover:border-slate-600 hover:bg-slate-50 dark:hover:bg-slate-800'
@@ -1793,11 +1844,15 @@ import { buildSeparatedZipArchive } from './export/zip-pipeline.js';
       if (state.mode === 'self') {
         btnSelf.className = 'flex flex-col items-center justify-center text-center p-3 rounded-lg transition-all bg-white dark:bg-slate-900 text-slate-900 dark:text-white shadow-xs border border-brand-500/40 cursor-pointer';
         btnPartner.className = 'flex flex-col items-center justify-center text-center p-3 rounded-lg transition-all text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white cursor-pointer';
+        btnSelf.setAttribute('aria-pressed', 'true');
+        btnPartner.setAttribute('aria-pressed', 'false');
         pillCanvas.textContent = 'Mode Auto-Massage';
         pillCanvas.className = 'px-2.5 py-1 rounded-lg bg-brand-600/90 backdrop-blur-xs text-[11px] font-semibold text-white shadow-xs';
       } else {
         btnPartner.className = 'flex flex-col items-center justify-center text-center p-3 rounded-lg transition-all bg-white dark:bg-slate-900 text-slate-900 dark:text-white shadow-xs border border-clay-500/40 cursor-pointer';
         btnSelf.className = 'flex flex-col items-center justify-center text-center p-3 rounded-lg transition-all text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white cursor-pointer';
+        btnPartner.setAttribute('aria-pressed', 'true');
+        btnSelf.setAttribute('aria-pressed', 'false');
         pillCanvas.textContent = 'Mode Par un proche';
         pillCanvas.className = 'px-2.5 py-1 rounded-lg bg-clay-500/90 backdrop-blur-xs text-[11px] font-semibold text-white shadow-xs';
       }
@@ -1959,13 +2014,22 @@ import { buildSeparatedZipArchive } from './export/zip-pipeline.js';
       scheduleSaveSettings();
     }
 
-    function setExplodedView(exploded) {
+    /**
+     * Vue assemblée / éclatée. Le paramètre `rebuild` sert à l'hydratation : l'état
+     * est recalé (avec le même verrou `canExplode`) avant la construction initiale,
+     * sans déclencher une seconde reconstruction pendant le démarrage.
+     */
+    function setExplodedView(exploded, { rebuild = true } = {}) {
+      if (viewportUnavailable) return;
       const kit = state.zoneId === 'legs' && state.mode === 'self';
       const canExplode = kit || state.assemblyMode === 'screw' || (state.splitMode === 'split' && getEffectiveSplitKind() !== 'none');
       state.explodedView = canExplode ? Boolean(exploded) : false;
       syncAssemblyUI();
-      rebuild3DModel();
-      if (state.explodedView) fitCameraToScene(false);
+      if (rebuild) {
+        rebuild3DModel();
+        if (state.explodedView) fitCameraToScene(false);
+      }
+      scheduleSaveSettings();
     }
 
     function syncAssemblyUI() {
@@ -2127,6 +2191,7 @@ import { buildSeparatedZipArchive } from './export/zip-pipeline.js';
     }
 
     function toggleAutoRotate() {
+      if (viewportUnavailable) return;
       state.autoRotate = !state.autoRotate;
       syncAutoRotateUI();
       scheduleSaveSettings();
@@ -2168,6 +2233,7 @@ import { buildSeparatedZipArchive } from './export/zip-pipeline.js';
     }
 
     function resetCamera() {
+      if (viewportUnavailable) return;
       fitCameraToScene(true);
     }
 
@@ -2178,8 +2244,19 @@ import { buildSeparatedZipArchive } from './export/zip-pipeline.js';
       const tabConcept = document.getElementById('tab-concept');
       const activeTabCls = 'px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all bg-white dark:bg-slate-900 text-slate-900 dark:text-white shadow-xs';
       const inactiveTabCls = 'px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white';
+      const isStudio = tab === 'studio';
 
-      if (tab === 'studio') {
+      // Contrat `role="tablist"` : l'onglet actif seul est sélectionné et tabbable.
+      if (tabStudio) {
+        tabStudio.setAttribute('aria-selected', isStudio ? 'true' : 'false');
+        tabStudio.setAttribute('tabindex', isStudio ? '0' : '-1');
+      }
+      if (tabConcept) {
+        tabConcept.setAttribute('aria-selected', isStudio ? 'false' : 'true');
+        tabConcept.setAttribute('tabindex', isStudio ? '-1' : '0');
+      }
+
+      if (isStudio) {
         viewStudio.classList.remove('hidden');
         viewConcept.classList.add('hidden');
         tabStudio.className = activeTabCls;
@@ -2221,6 +2298,35 @@ import { buildSeparatedZipArchive } from './export/zip-pipeline.js';
         toast.classList.add('translate-y-2', 'opacity-0');
         setTimeout(() => toast.remove(), 300);
       }, 4500);
+    }
+
+    /**
+     * Bandeau d'activité (`#activity-status`) : annoncé par les lecteurs d'écran pendant
+     * un export. Le style masque la région quand elle est vide (`.activity-status:empty`)
+     * tout en la gardant dans l'arbre d'accessibilité : on n'écrit que `textContent`.
+     * Absent du DOM (autre build) → aucune erreur, aucune trace.
+     */
+    function setActivityStatus(text) {
+      if (typeof document === 'undefined') return;
+      const el = document.getElementById('activity-status');
+      if (!el) return;
+      el.textContent = text == null ? '' : text;
+    }
+
+    /** Une seule génération d'export à la fois : un second clic pendant le rendu ne
+     * doit pas déclencher un téléchargement en double. */
+    let exportInFlight = false;
+
+    /**
+     * Cède la main au navigateur jusqu'au prochain repaint : sans cette pause, le
+     * bandeau d'export et le travail synchrone partagent la même tâche et le statut
+     * n'est jamais peint avant d'être effacé. Repli neutre hors navigateur (Node).
+     */
+    function nextPaint() {
+      if (typeof requestAnimationFrame !== 'function') return Promise.resolve();
+      return new Promise((resolve) => {
+        requestAnimationFrame(() => requestAnimationFrame(resolve));
+      });
     }
 
     /**
@@ -2504,33 +2610,41 @@ import { buildSeparatedZipArchive } from './export/zip-pipeline.js';
       }
     }
 
-    function export3MF(slicer) {
-      if (!toolGroup) return;
-      const data = build3MFArchiveData(slicer);
-      if (!data) return;
-      const blob = buildZipArchive(data.zipEntries);
-      const url = URL.createObjectURL(blob);
-      const link = document.createElement('a');
-      link.href = url;
-      link.download = data.fileName;
-      document.body.appendChild(link);
-      link.click();
-      document.body.removeChild(link);
-      // Libération différée : Safari abandonne un téléchargement dont l'URL blob
-      // est révoquée dans le même tick que le clic (fichiers .3MF / .ZIP volumineux).
-      setTimeout(() => URL.revokeObjectURL(url), 4000);
+    async function export3MF(slicer) {
+      if (!toolGroup || exportInFlight) return;
+      exportInFlight = true;
+      setActivityStatus(t('Export en cours…'));
+      try {
+        await nextPaint();
+        const data = build3MFArchiveData(slicer);
+        if (!data) return;
+        const blob = buildZipArchive(data.zipEntries);
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement('a');
+        link.href = url;
+        link.download = data.fileName;
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        // Libération différée : Safari abandonne un téléchargement dont l'URL blob
+        // est révoquée dans le même tick que le clic (fichiers .3MF / .ZIP volumineux).
+        setTimeout(() => URL.revokeObjectURL(url), 4000);
 
-      const multiNote = data.partMeta.length > 1
-        ? t('{n} objets indépendants, à organiser dans le slicer', { n: data.partMeta.length })
-        : t('{p} parois, {infill}', { p: data.perimeters, infill: t(data.profile.infill) });
-      showToast(
-        t('Export .3MF ({slicer}) prêt !', { slicer: t(slicer.name) }),
-        t('Fichier « {file} » généré ({details}, matériau : {material}).', {
-          file: data.fileName,
-          details: multiNote,
-          material: data.activeMat,
-        })
-      );
+        const multiNote = data.partMeta.length > 1
+          ? t('{n} objets indépendants, à organiser dans le slicer', { n: data.partMeta.length })
+          : t('{p} parois, {infill}', { p: data.perimeters, infill: t(data.profile.infill) });
+        showToast(
+          t('Export .3MF ({slicer}) prêt !', { slicer: t(slicer.name) }),
+          t('Fichier « {file} » généré ({details}, matériau : {material}).', {
+            file: data.fileName,
+            details: multiNote,
+            material: data.activeMat,
+          })
+        );
+      } finally {
+        setActivityStatus(null);
+        exportInFlight = false;
+      }
     }
 
     function buildStlExport(solidName, triangles) {
@@ -2673,110 +2787,133 @@ import { buildSeparatedZipArchive } from './export/zip-pipeline.js';
       });
     }
 
-    function exportSeparatedStlZip() {
-      if (!toolGroup) return;
-      const data = buildSeparatedStlZipData();
-      if (!data) return;
-      if (!data.unitCount) return;
-      const blob = buildZipArchive(data.zipEntries, 'application/zip');
-      const url = URL.createObjectURL(blob);
-      const link = document.createElement('a');
-      link.href = url;
-      link.download = data.fileName;
-      document.body.appendChild(link);
-      link.click();
-      document.body.removeChild(link);
-      // Libération différée : Safari abandonne un téléchargement dont l'URL blob
-      // est révoquée dans le même tick que le clic (fichiers .3MF / .ZIP volumineux).
-      setTimeout(() => URL.revokeObjectURL(url), 4000);
+    async function exportSeparatedStlZip() {
+      if (!toolGroup || exportInFlight) return;
+      exportInFlight = true;
+      setActivityStatus(t('Export en cours…'));
+      try {
+        await nextPaint();
+        const data = buildSeparatedStlZipData();
+        if (!data) return;
+        if (!data.unitCount) return;
+        const blob = buildZipArchive(data.zipEntries, 'application/zip');
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement('a');
+        link.href = url;
+        link.download = data.fileName;
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        // Libération différée : Safari abandonne un téléchargement dont l'URL blob
+        // est révoquée dans le même tick que le clic (fichiers .3MF / .ZIP volumineux).
+        setTimeout(() => URL.revokeObjectURL(url), 4000);
 
-      showToast(
-        t('{n} fichiers .STL séparés prêts !', { n: data.unitCount }),
-        t('Archive « {file} » téléchargée : chaque pièce est indépendante à Z = 0 mm, à organiser dans votre slicer.', {
-          file: data.fileName,
-        })
-      );
-    }
-
-    function exportSingleUnitSTL(unitIndex) {
-      if (!toolGroup) return;
-      const units = collectExportUnits('all');
-      const unit = units[unitIndex];
-      if (!unit) return;
-      if (!validateExportUnits([unit])) return;
-      const solidName = `ErgoSculpt_3D_${getZoneSlug()}${unit.nameSuffix}`;
-      const stlContent = buildStlExport(solidName, unit.triangles);
-      const blob = new Blob([stlContent], { type: 'model/stl' });
-      const url = URL.createObjectURL(blob);
-      const link = document.createElement('a');
-      const fileName = `${solidName}.stl`;
-      link.href = url;
-      link.download = fileName;
-      document.body.appendChild(link);
-      link.click();
-      document.body.removeChild(link);
-      // Libération différée : Safari abandonne un téléchargement dont l'URL blob
-      // est révoquée dans le même tick que le clic (fichiers .3MF / .ZIP volumineux).
-      setTimeout(() => URL.revokeObjectURL(url), 4000);
-
-      const matTip = unit.materialRole === 'tpu'
-        ? t('Pièce souple TPU 95A/85A posée à plat sur Z = 0 mm (3 parois, 15–20 % Gyroïde).')
-        : t('Pièce rigide ({material}) exportée à plat sur Z = 0 mm — à organiser dans le slicer.', {
-          material: getGeneratedPieceMaterials()[0],
-        });
-      showToast(t('Fichier {file} téléchargé', { file: fileName }), matTip);
-    }
-
-    function exportSTL(roleFilter = 'all') {
-      if (!toolGroup) return;
-
-      const zone = ZONES.find((z) => z.id === state.zoneId) || ZONES[0];
-      const profile = zone[state.mode];
-      const perimeters = profile.perimeters || 4;
-      const activeMat = getGeneratedPieceMaterials().join(' + ');
-      const splitKind = (toolGroup.userData && toolGroup.userData.splitKind) || 'none';
-      const isSplitActive = splitKind !== 'none';
-      const zoneSlug = getZoneSlug();
-
-      const splitSuffix = (isSplitActive && roleFilter !== 'pad') ? `_${fileSlug('2 moitiés')}` : '';
-      const suffix = roleFilter === 'body'
-        ? `${splitSuffix}_${fileSlug('Corps rigide')}`
-        : roleFilter === 'pad'
-          ? `_${fileSlug('Appuis TPU')}`
-          : splitSuffix;
-      const solidName = `ErgoSculpt_3D_${zoneSlug}${suffix}`;
-      const { triangles, multiple } = collectRoleTriangles(roleFilter);
-      if (multiple) {
         showToast(
-          t('Plusieurs pièces'),
-          t('Utilisez le ZIP des .STL séparés ou le .3MF : le slicer organise les objets.')
+          t('{n} fichiers .STL séparés prêts !', { n: data.unitCount }),
+          t('Archive « {file} » téléchargée : chaque pièce est indépendante à Z = 0 mm, à organiser dans votre slicer.', {
+            file: data.fileName,
+          })
         );
-        return;
+      } finally {
+        setActivityStatus(null);
+        exportInFlight = false;
       }
-      if (triangles.length === 0) return;
-      if (!validateExportUnits([{ label: profile.title, triangles }])) return;
+    }
 
-      const blob = new Blob([buildStlExport(solidName, triangles)], { type: 'model/stl' });
-      const url = URL.createObjectURL(blob);
-      const link = document.createElement('a');
-      const fileName = `${solidName}.stl`;
-      link.href = url;
-      link.download = fileName;
-      document.body.appendChild(link);
-      link.click();
-      document.body.removeChild(link);
-      // Libération différée : Safari abandonne un téléchargement dont l'URL blob
-      // est révoquée dans le même tick que le clic (fichiers .3MF / .ZIP volumineux).
-      setTimeout(() => URL.revokeObjectURL(url), 4000);
+    async function exportSingleUnitSTL(unitIndex) {
+      if (!toolGroup || exportInFlight) return;
+      exportInFlight = true;
+      setActivityStatus(t('Export en cours…'));
+      try {
+        await nextPaint();
+        const units = collectExportUnits('all');
+        const unit = units[unitIndex];
+        if (!unit) return;
+        if (!validateExportUnits([unit])) return;
+        const solidName = `ErgoSculpt_3D_${getZoneSlug()}${unit.nameSuffix}`;
+        const stlContent = buildStlExport(solidName, unit.triangles);
+        const blob = new Blob([stlContent], { type: 'model/stl' });
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement('a');
+        const fileName = `${solidName}.stl`;
+        link.href = url;
+        link.download = fileName;
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        // Libération différée : Safari abandonne un téléchargement dont l'URL blob
+        // est révoquée dans le même tick que le clic (fichiers .3MF / .ZIP volumineux).
+        setTimeout(() => URL.revokeObjectURL(url), 4000);
 
-      showToast(
-        t('Fichier {file} téléchargé', { file: fileName }),
-        t('Pensez à régler votre slicer : {p} périmètres, remplissage {infill}, couches 0,20 mm ({material}).', {
-          p: perimeters,
-          infill: t(profile.infill),
-          material: activeMat,
-        })
-      );
+        const matTip = unit.materialRole === 'tpu'
+          ? t('Pièce souple TPU 95A/85A posée à plat sur Z = 0 mm (3 parois, 15–20 % Gyroïde).')
+          : t('Pièce rigide ({material}) exportée à plat sur Z = 0 mm — à organiser dans le slicer.', {
+            material: getGeneratedPieceMaterials()[0],
+          });
+        showToast(t('Fichier {file} téléchargé', { file: fileName }), matTip);
+      } finally {
+        setActivityStatus(null);
+        exportInFlight = false;
+      }
+    }
+
+    async function exportSTL(roleFilter = 'all') {
+      if (!toolGroup || exportInFlight) return;
+      exportInFlight = true;
+      setActivityStatus(t('Export en cours…'));
+      try {
+        await nextPaint();
+        const zone = ZONES.find((z) => z.id === state.zoneId) || ZONES[0];
+        const profile = zone[state.mode];
+        const perimeters = profile.perimeters || 4;
+        const activeMat = getGeneratedPieceMaterials().join(' + ');
+        const splitKind = (toolGroup.userData && toolGroup.userData.splitKind) || 'none';
+        const isSplitActive = splitKind !== 'none';
+        const zoneSlug = getZoneSlug();
+
+        const splitSuffix = (isSplitActive && roleFilter !== 'pad') ? `_${fileSlug('2 moitiés')}` : '';
+        const suffix = roleFilter === 'body'
+          ? `${splitSuffix}_${fileSlug('Corps rigide')}`
+          : roleFilter === 'pad'
+            ? `_${fileSlug('Appuis TPU')}`
+            : splitSuffix;
+        const solidName = `ErgoSculpt_3D_${zoneSlug}${suffix}`;
+        const { triangles, multiple } = collectRoleTriangles(roleFilter);
+        if (multiple) {
+          showToast(
+            t('Plusieurs pièces'),
+            t('Utilisez le ZIP des .STL séparés ou le .3MF : le slicer organise les objets.')
+          );
+          return;
+        }
+        if (triangles.length === 0) return;
+        if (!validateExportUnits([{ label: profile.title, triangles }])) return;
+
+        const blob = new Blob([buildStlExport(solidName, triangles)], { type: 'model/stl' });
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement('a');
+        const fileName = `${solidName}.stl`;
+        link.href = url;
+        link.download = fileName;
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        // Libération différée : Safari abandonne un téléchargement dont l'URL blob
+        // est révoquée dans le même tick que le clic (fichiers .3MF / .ZIP volumineux).
+        setTimeout(() => URL.revokeObjectURL(url), 4000);
+
+        showToast(
+          t('Fichier {file} téléchargé', { file: fileName }),
+          t('Pensez à régler votre slicer : {p} périmètres, remplissage {infill}, couches 0,20 mm ({material}).', {
+            p: perimeters,
+            infill: t(profile.infill),
+            material: activeMat,
+          })
+        );
+      } finally {
+        setActivityStatus(null);
+        exportInFlight = false;
+      }
     }
 
     /**
@@ -2910,6 +3047,10 @@ import { buildSeparatedZipArchive } from './export/zip-pipeline.js';
         syncAutoRotateUI();
         syncUI();
         settingsLoaded = true;
+        // Restaure l'état des cotes et recale la vue éclatée avec le même verrou que
+        // le setter (zone/mode/assemblage), avant l'unique reconstruction du démarrage.
+        syncDimensionsButton();
+        setExplodedView(state.explodedView, { rebuild: false });
         // Première passe de traduction sur le DOM statique (sans effet en français).
         translateTree(document.body);
         // three est une dépendance statique (bundlée) : seul un refus de contexte WebGL

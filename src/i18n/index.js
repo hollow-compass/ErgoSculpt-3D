@@ -68,6 +68,16 @@ export function setLocale(locale, { persist = true } = {}) {
 }
 
 /**
+ * Sonde de persistance : confirme que la langue est réellement relisible dans
+ * `localStorage`. Sert à ne pas recharger la page quand l'écriture a été refusée
+ * (elle reviendrait à l'ancienne langue au démarrage suivant).
+ */
+export function isLocalePersisted(locale) {
+  if (typeof localStorage === 'undefined') return false;
+  try { return localStorage.getItem(LOCALE_STORAGE_KEY) === locale; } catch { return false; }
+}
+
+/**
  * Détermine la langue au démarrage : réglage sauvegardé, puis préférence passée
  * (réglages), puis `navigator.languages`, repli français. La locale n'est jamais lue
  * depuis l'URL de la page.
@@ -181,6 +191,66 @@ export function translateTree(root) {
     }
   }
   return changed;
+}
+
+/**
+ * Repasse le DOM par le français source, puis dans la langue active.
+ *
+ * `translateTree` ne traduit qu'un texte français ; changer de langue sans recharger
+ * laisserait l'ancienne traduction en place. On inverse d'abord le dictionnaire de
+ * départ (valeur traduite → clé française), puis on applique la nouvelle langue.
+ */
+export function retranslateTree(root, fromLocale = activeLocale) {
+  if (typeof document === 'undefined' || !root) return 0;
+  const source = LOCALES[fromLocale] && LOCALES[fromLocale].dict;
+  if (!source) return translateTree(root);
+  const inverse = new Map();
+  for (const [key, value] of Object.entries(source)) {
+    const normalized = normalizeKey(value);
+    if (normalized && normalized !== normalizeKey(key) && !inverse.has(normalized)) {
+      inverse.set(normalized, key);
+    }
+  }
+  if (!inverse.size) return translateTree(root);
+
+  if (typeof root.querySelectorAll === 'function') {
+    for (const el of root.querySelectorAll('[data-t]')) {
+      const key = inverse.get(normalizeKey(el.textContent));
+      if (key) el.textContent = key;
+    }
+  }
+
+  if (typeof document.createTreeWalker === 'function') {
+    const walker = document.createTreeWalker(root, 4 /* NodeFilter.SHOW_TEXT */, {
+      acceptNode(node) {
+        const parent = node.parentElement;
+        if (!parent || SKIP_TAGS.has(parent.tagName) || isIgnored(parent)) return 2;
+        return inverse.has(normalizeKey(node.nodeValue)) ? 1 : 2;
+      },
+    });
+    const nodes = [];
+    while (walker.nextNode()) nodes.push(walker.currentNode);
+    for (const node of nodes) {
+      const raw = node.nodeValue || '';
+      const lead = raw.match(/^\s*/)[0];
+      const trail = raw.match(/\s*$/)[0];
+      node.nodeValue = `${lead}${inverse.get(normalizeKey(raw))}${trail}`;
+    }
+  }
+
+  if (typeof root.querySelectorAll === 'function') {
+    const selector = TRANSLATED_ATTRS.map((a) => `[${a}]`).join(',');
+    for (const el of root.querySelectorAll(selector)) {
+      if (isIgnored(el)) continue;
+      for (const attr of TRANSLATED_ATTRS) {
+        if (!el.hasAttribute(attr)) continue;
+        const key = inverse.get(normalizeKey(el.getAttribute(attr)));
+        if (key) el.setAttribute(attr, key);
+      }
+    }
+  }
+
+  return translateTree(root);
 }
 
 /**
