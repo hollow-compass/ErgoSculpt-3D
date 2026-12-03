@@ -4,6 +4,15 @@ Toutes les évolutions notables d'**ErgoSculpt 3D** sont documentées dans ce fi
 
 ---
 
+## [3.16.3] — 2026-12-03 — Filet de tests : pipelines, dispatch et parité
+
+### Ajouté
+- **17 tests** couvrent désormais les assembleurs `.3MF` / `.ZIP` (nom, découpe, licence, refus d’un maillage ouvert, propagation des erreurs), le dispatcher `data-action` (résolution, typage des arguments, blocage des exports sans les trois engagements), la **parité exacte** des dictionnaires EN/ES/DE (mêmes clés, valeurs non vides, mêmes jetons de substitution) et l’alignement `CHANGELOG.md` ↔ `src/changelog.js` (versions, ordre, dates).
+- `UI_ACTIONS`, `runUiAction`, `coerceUiArg` et `isSafetyValid` sont exportés **pour les tests** : aucun comportement de l’application ne change.
+
+### Vérifications
+- **128 tests**, `release-check --web --i18n --strict`, fumée du bundle avec aperçu rendu, puis `--release` après packaging.
+
 ## [3.16.2] — 2026-12-03 — Contraste des textes en mode jour et nuit
 
 ### Corrigé

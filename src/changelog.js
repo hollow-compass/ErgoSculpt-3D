@@ -4,6 +4,26 @@ export const APP_VERSION = pkg.version;
 
 export const CHANGELOG = [
   {
+    version: '3.16.3',
+    date: '3 décembre 2026',
+    title: 'Filet de tests : pipelines, dispatch et parité',
+    sections: [
+      {
+        heading: 'Ajouté',
+        items: [
+          '**17 tests** couvrent désormais les assembleurs `.3MF` / `.ZIP` (nom, découpe, licence, refus d’un maillage ouvert, propagation des erreurs), le dispatcher `data-action` (résolution, typage des arguments, blocage des exports sans les trois engagements), la **parité exacte** des dictionnaires EN/ES/DE (mêmes clés, valeurs non vides, mêmes jetons de substitution) et l’alignement `CHANGELOG.md` ↔ `src/changelog.js` (versions, ordre, dates).',
+          '`UI_ACTIONS`, `runUiAction`, `coerceUiArg` et `isSafetyValid` sont exportés **pour les tests** : aucun comportement de l’application ne change.',
+        ],
+      },
+      {
+        heading: 'Vérifications',
+        items: [
+          '**128 tests**, `release-check --web --i18n --strict`, fumée du bundle avec aperçu rendu, puis `--release` après packaging.',
+        ],
+      },
+    ],
+  },
+  {
     version: '3.16.2',
     date: '3 décembre 2026',
     title: 'Contraste des textes en mode jour et nuit',

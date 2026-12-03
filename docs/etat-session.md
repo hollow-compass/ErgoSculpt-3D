@@ -1,7 +1,7 @@
 # État de session et reprise — ErgoSculpt 3D
 
-**Dernière mise à jour :** 3 décembre 2026 — **version 3.16.2** livrée : documentation en
-lockstep, exe construite dans `release/`, commit de release et tag `v3.16.2` posés.
+**Dernière mise à jour :** 3 décembre 2026 — **version 3.16.3** livrée : documentation en
+lockstep, exe construite dans `release/`, commit de release et tag `v3.16.3` posés.
 
 Ce fichier est le point de reprise : il résume l'état livré, les décisions prises et ce
 qui reste ouvert. Pour le détail historique, voir [`roadmap.md`](./roadmap.md) ; pour la
@@ -14,21 +14,34 @@ incidents et le retour arrière, [`runbook.md`](./runbook.md).
 
 | Élément | Valeur |
 | --- | --- |
-| Version | **3.16.2** (lockstep : package.json, lock, changelog.js, CHANGELOG, app/index.html, README, notes) |
+| Version | **3.16.3** (lockstep : package.json, lock, changelog.js, CHANGELOG, app/index.html, README, notes) |
 | Licence du code | **MIT** (`LICENSE`, titulaire « Hollow Compass ») — consignée dans les notes en 3.10.1 |
 | Licence des modèles | **CC BY 4.0** (`LICENSE-MODELS.md`, 4 langues) — attribution obligatoire, usage commercial autorisé |
-| Exe | `release/ErgoSculpt-3D-v3.16.2-Portable.exe` — **construite** le 3 décembre 2026, 109,9 Mo |
-| SHA-256 | `77d89dbc2d2814b2af817f06789077c3bdf65b4479be29a80453d48ac13e7ef8` (`release/SHA256SUMS.txt`, revérifié sur l'exe) |
-| Tag | `v3.16.2` **posé** sur le commit de release — 53 tags, toutes les versions ≥ `2.6.0` couvertes |
-| Tests | `node --test` — **111/111** |
-| Contrôles | `release-check` vert (tests + fumée du bundle, **25/25** avant packaging) ; `--web --i18n --strict` vert ; `--release` vert (exe, `release/documentation/`) — **28/28** après packaging (29/29 avec les tests) |
+| Exe | `release/ErgoSculpt-3D-v3.16.3-Portable.exe` — **construite** le 3 décembre 2026, 109,9 Mo |
+| SHA-256 | `b25fcf098608f14fb13bf217409d4c3ce28d3d3d86b465d306de719857b81f35` (`release/SHA256SUMS.txt`, revérifié sur l'exe) |
+| Tag | `v3.16.3` **posé** sur le commit de release — 54 tags, toutes les versions ≥ `2.6.0` couvertes |
+| Tests | `node --test` — **128/128** |
+| Contrôles | `release-check` vert (tests + fumée du bundle, **26/26** avant packaging) ; `--web --i18n --strict` vert ; `--release` vert (exe, `release/documentation/`) — **29/29** après packaging |
 | Audit | rapport généré à la demande par `node scripts/audit-final.cjs` (écrit `docs/audit-final-<version>.md`, non versionné) |
 | Bundle web | `dist/` 1,26 Mo, 17 fichiers : `/` présentation, `/app/` application ; CSP stricte validée |
-| Dépôt | local, **aucun remote**, branche `main` — arbre propre ; commit de release et tag `v3.16.2` |
+| Dépôt | local, **aucun remote**, branche `main` — arbre propre ; commit de release et tag `v3.16.3` |
 
 ---
 
 ## 2. Ce qui a été fait récemment
+
+### v3.16.3 — Filet de tests : pipelines, dispatch et parité
+- **Aucun changement de comportement** : seuls des tests et la surface d'export de
+  `src/app.js` changent (`UI_ACTIONS`, `runUiAction`, `coerceUiArg`, `isSafetyValid`
+  exportés en lecture seule pour les tests).
+- **17 tests ajoutés** (111 → **128**) : `tests/pipeline.test.js` (assembleurs `.3MF` /
+  `.ZIP`, licence, refus d'un maillage ouvert, propagation des erreurs),
+  `tests/app-dispatch.test.js` (résolution des actions, typage des arguments, blocage sans
+  les trois engagements), `tests/i18n-parity.test.js` (mêmes clés, valeurs non vides,
+  mêmes jetons de substitution) et `tests/changelog.test.js` (versions, ordre, dates
+  alignés entre `CHANGELOG.md` et `src/changelog.js`).
+- **Vérifications** : **128/128**, `release-check --web --i18n --strict` **26/26**,
+  `--release` **29/29** après packaging, fumée du bundle avec aperçu rendu.
 
 ### v3.16.2 — Contraste des textes en mode jour et nuit
 - **Méthode** : couleurs calculées lues sur le bundle réel (`dist/app/`) dans les deux

@@ -7,6 +7,18 @@ antérieures à la version 1.8.1 n'ont pas de notes séparées : voir le
 Ce fichier est mis à jour à chaque version : la nouvelle section est ajoutée en tête,
 juste après ce préambule.
 
+## v3.16.3 — 3 décembre 2026
+
+**Distribution :** application Windows portable x64 + bundle web statique.
+
+Aucun changement de comportement : cette version consolide le **filet de tests** avant la suite du produit.
+
+Dix-sept tests rejoignent la suite. Ils couvrent les assembleurs `.3MF` et `.ZIP` (nom de fichier, découpe, licence embarquée, refus d'un maillage ouvert, propagation des erreurs), le dispatcher `data-action` (chaque action connue résout vers une fonction, les arguments `data-value` sont typés, et l'export reste bloqué sans les trois engagements), la parité exacte des dictionnaires EN/ES/DE (mêmes clés, valeurs non vides, mêmes jetons de substitution) et l'alignement `CHANGELOG.md` ↔ `src/changelog.js` (versions, ordre, dates).
+
+Pour rendre ces contrôles possibles sans navigateur, `UI_ACTIONS`, `runUiAction`, `coerceUiArg` et `isSafetyValid` sont désormais exportés par `src/app.js` — en lecture seule, sans effet sur l'application.
+
+**Comment c'est vérifié :** **128 tests**, `release-check --web --i18n --strict`, fumée du bundle avec aperçu rendu, puis `--release` après packaging.
+
 ## v3.16.2 — 3 décembre 2026
 
 **Distribution :** application Windows portable x64 + bundle web statique.
