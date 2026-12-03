@@ -3190,4 +3190,7 @@ if (typeof window !== 'undefined') {
 }
 
 // Geometry generators exported for the Node regression tests (tests/export.test.js).
-export { createSculptedTube, createRigidThreadedBossGeometry, getThreadSpecs, createAlignmentDowelMesh, createSculptedRevolutionGeometry, appendSocketRings, flatKeyProfileFn, TRANSVERSE_KEY_FLAT_FRAC, KEY_AZIMUTH_HALF_A, KEY_AZIMUTH_HALF_B, findBlockedDowelsInPieces, rayHitsSolid, buildVariantScene, buildExportUnits, build3mfArchiveForTest, buildSeparatedZipForTest };
+// `UI_ACTIONS`, `runUiAction`, `coerceUiArg` et `isSafetyValid` sont exposés en lecture
+// seule pour le test du dispatcher `data-action` (tests/app-dispatch.test.js) : ajouter
+// un nom à cette liste ne change pas le comportement de l'application.
+export { UI_ACTIONS, runUiAction, coerceUiArg, isSafetyValid, createSculptedTube, createRigidThreadedBossGeometry, getThreadSpecs, createAlignmentDowelMesh, createSculptedRevolutionGeometry, appendSocketRings, flatKeyProfileFn, TRANSVERSE_KEY_FLAT_FRAC, KEY_AZIMUTH_HALF_A, KEY_AZIMUTH_HALF_B, findBlockedDowelsInPieces, rayHitsSolid, buildVariantScene, buildExportUnits, build3mfArchiveForTest, buildSeparatedZipForTest };
