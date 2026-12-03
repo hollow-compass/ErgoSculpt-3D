@@ -7,6 +7,18 @@ antérieures à la version 1.8.1 n'ont pas de notes séparées : voir le
 Ce fichier est mis à jour à chaque version : la nouvelle section est ajoutée en tête,
 juste après ce préambule.
 
+## v3.17.1 — 3 décembre 2026
+
+**Distribution :** application Windows portable x64 + bundle web statique.
+
+Décision, pas modification : la poignée du cadre *Jambes / auto-massage* reste **fixe et verticale**. La piste d'une poignée articulée à trois positions (B34) est écartée.
+
+Les maquettes 3D comparées ont tranché. Une articulation au pied de la poignée ajoute quatre zones de rupture là où la pièce est déjà la plus sollicitée : les joues de 6 mm travaillent en travers des couches, l'alésage du pivot s'ovalise, une denture de 0,9 mm fluage sous le couple de la main, et le pivot ajoute 30 mm de bras de levier au raccord. Le cintre monobloc, imprimé à l'angle choisi, supprimait ces risques mais obligeait à réimprimer le cadre pour changer d'angle.
+
+Rien ne change dans l'application : ni modèle, ni réglage, ni pièce. La décision est consignée au backlog (B34 barrée) et dans [`docs/etat-session.md`](./docs/etat-session.md).
+
+**Comment c'est vérifié :** **128 tests**, `release-check --web --i18n --strict`, fumée du bundle avec aperçu rendu, puis `--release` après packaging.
+
 ## v3.17.0 — 3 décembre 2026
 
 **Distribution :** application Windows portable x64 + bundle web statique.

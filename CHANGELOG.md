@@ -4,6 +4,16 @@ Toutes les évolutions notables d'**ErgoSculpt 3D** sont documentées dans ce fi
 
 ---
 
+## [3.17.1] — 2026-12-03 — Poignée fixe et verticale : B34 écartée
+
+### Décidé
+- **Poignée articulée à trois positions (B34) écartée.** Les maquettes 3D comparées montrent qu'une articulation ajoute des zones de rupture au raccord le plus sollicité de la pièce : joues de 6 mm chargées en travers des couches, alésage de pivot qui s'ovalise, denture de 0,9 mm qui fluage sous le couple, et 30 mm de bras de levier en plus.
+- Le cintre monobloc (0/15/30° comme paramètre d'impression) supprimait ces risques, mais imposait de réimprimer le cadre pour changer d'angle.
+- **La poignée reste fixe et verticale**, telle que livrée : aucun modèle, réglage ni pièce ne change.
+
+### Vérifications
+- **128 tests**, `release-check --web --i18n --strict`, fumée du bundle avec aperçu rendu, puis `--release` après packaging.
+
 ## [3.17.0] — 2026-12-03 — Dix variantes retravaillées : appuis, prises et cotes
 
 ### Modifié

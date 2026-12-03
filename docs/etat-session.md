@@ -1,8 +1,8 @@
 # État de session et reprise — ErgoSculpt 3D
 
-**Dernière mise à jour :** 3 décembre 2026 — **version 3.17.0** livrée : dix variantes
-retravaillées, documentation en lockstep, exe construite dans `release/`, commit de release
-et tag `v3.17.0` posés.
+**Dernière mise à jour :** 3 décembre 2026 — **version 3.17.1** livrée : décision B34 consignée
+(poignée fixe et verticale), documentation en lockstep, exe construite dans `release/`, commit de
+release et tag `v3.17.1` posés.
 
 Ce fichier est le point de reprise : il résume l'état livré, les décisions prises et ce
 qui reste ouvert. Pour le détail historique, voir [`roadmap.md`](./roadmap.md) ; pour la
@@ -15,21 +15,31 @@ incidents et le retour arrière, [`runbook.md`](./runbook.md).
 
 | Élément | Valeur |
 | --- | --- |
-| Version | **3.17.0** (lockstep : package.json, lock, changelog.js, CHANGELOG, app/index.html, README, notes) |
+| Version | **3.17.1** (lockstep : package.json, lock, changelog.js, CHANGELOG, app/index.html, README, notes) |
 | Licence du code | **MIT** (`LICENSE`, titulaire « Hollow Compass ») — consignée dans les notes en 3.10.1 |
 | Licence des modèles | **CC BY 4.0** (`LICENSE-MODELS.md`, 4 langues) — attribution obligatoire, usage commercial autorisé |
-| Exe | `release/ErgoSculpt-3D-v3.17.0-Portable.exe` — **construite** le 3 décembre 2026, 110,0 Mo |
-| SHA-256 | `751a7b040a848c05725ce632953bd4ae7eaffb6f197c5ea66c7fdac038de8c18` (`release/SHA256SUMS.txt`) |
-| Tag | `v3.17.0` **posé** sur le commit de release — 55 tags, toutes les versions ≥ `2.6.0` couvertes |
+| Exe | `release/ErgoSculpt-3D-v3.17.1-Portable.exe` — **construite** le 3 décembre 2026, 110,0 Mo |
+| SHA-256 | `9258c88f1d1421b3b994916330da8a70fd2f065b1b4bf36fdb43b6110e651f9c` (`release/SHA256SUMS.txt`) |
+| Tag | `v3.17.1` **posé** sur le commit de release — 56 tags, toutes les versions ≥ `2.6.0` couvertes |
 | Tests | `node --test` — **128/128** |
-| Contrôles | `release-check --web --i18n --strict` vert (**26/26** avant packaging) ; `--release` vert (exe, `release/documentation/`) — **29/29** après packaging |
+| Contrôles | `release-check --web --i18n --strict` vert (**25/25** + `dist/` périmé avant build) ; `--release` vert (exe, `release/documentation/`) — **29/29** après packaging |
 | Audit | rapport généré à la demande par `node scripts/audit-final.cjs` (écrit `docs/audit-final-<version>.md`, non versionné) |
 | Bundle web | `dist/` 1,27 Mo, 17 fichiers : `/` présentation, `/app/` application ; CSP stricte validée |
-| Dépôt | local, **aucun remote**, branche `main` — arbre propre ; commit de release et tag `v3.17.0` |
+| Dépôt | local, **aucun remote**, branche `main` — arbre propre ; commit de release et tag `v3.17.1` |
 
 ---
 
 ## 2. Ce qui a été fait récemment
+
+### v3.17.1 — Poignée fixe et verticale (B34 écartée)
+- **Décision** : la poignée du cadre *Jambes / auto-massage* reste **fixe et verticale**. Une
+  articulation ajoute des zones de rupture au raccord le plus sollicité (joues en travers des
+  couches, alésage de pivot qui s'ovalise, denture qui fluage) et 30 mm de levier. Le cintre
+  monobloc supprimait ces risques mais obligeait à réimprimer le cadre.
+- **Portée** : aucun modèle, réglage ni pièce ne change ; seuls le changelog, les notes, le
+  backlog et ce fichier bougent. La maquette 3D comparée a été retirée.
+- **Vérifications** : **128 tests**, `release-check --web --i18n --strict`, packaging,
+  `--release` **29/29**, fumée du bundle avec aperçu rendu (157 × 58 × 104 mm).
 
 ### v3.17.0 — Dix variantes retravaillées
 - **Géométrie** : issue des planches de proposition. Nuque / auto : cuvette de 4 → 10 mm,
