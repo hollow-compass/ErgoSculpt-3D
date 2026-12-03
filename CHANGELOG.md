@@ -4,6 +4,12 @@ Toutes les évolutions notables d'**ErgoSculpt 3D** sont documentées dans ce fi
 
 ---
 
+## [3.16.2] — 2026-12-03 — Contraste des textes en mode jour et nuit
+
+### Corrigé
+- **Thème jour, fiche `.STL` séparée** : la carte `#bimaterial-specs-box` reste sombre dans les deux thèmes, mais le remap global des classes `text-brand-*` repeignait son libellé en graphite sur fond graphite (**1,49:1**). Une exception limitée aux surfaces volontairement sombres (`#bimaterial-specs-box`, `.export-action-dock`) restaure **8,15:1**.
+- **Thème nuit, jeu de filetage** : `#val-clearance` et « Taraudage femelle » en `clay-400` sur la carte sombre tombaient à **4,03:1**. Un pas `--color-clay-300` (#f0a189) est ajouté et utilisé en `dark:` ; les deux textes passent à **5,75:1**, et le libellé d'étape « Standard (0,25) » suit (9,64:1).
+
 ## [3.16.1] — 2026-12-03 — Coches arrondies et libellés traduits
 
 ### Modifié

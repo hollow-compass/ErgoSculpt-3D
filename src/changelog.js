@@ -4,6 +4,20 @@ export const APP_VERSION = pkg.version;
 
 export const CHANGELOG = [
   {
+    version: '3.16.2',
+    date: '3 décembre 2026',
+    title: 'Contraste des textes en mode jour et nuit',
+    sections: [
+      {
+        heading: 'Corrigé',
+        items: [
+          '**Thème jour, fiche `.STL` séparée** : la carte `#bimaterial-specs-box` reste sombre dans les deux thèmes, mais le remap global des classes `text-brand-*` repeignait son libellé en graphite sur fond graphite (**1,49:1**). Une exception limitée aux surfaces volontairement sombres (`#bimaterial-specs-box`, `.export-action-dock`) restaure **8,15:1**.',
+          '**Thème nuit, jeu de filetage** : `#val-clearance` et « Taraudage femelle » en `clay-400` sur la carte sombre tombaient à **4,03:1**. Un pas `--color-clay-300` (#f0a189) est ajouté et utilisé en `dark:` ; les deux textes passent à **5,75:1**, et le libellé d\'étape « Standard (0,25) » suit (9,64:1).',
+        ],
+      },
+    ],
+  },
+  {
     version: '3.16.1',
     date: '3 décembre 2026',
     title: 'Coches arrondies et libellés traduits',

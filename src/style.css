@@ -264,6 +264,13 @@ html:not(.dark) :is([class^="text-brand-"], [class*=" text-brand-"], [class^="da
   color: #46515b;
 }
 
+/* Surfaces volontairement sombres dans les deux thèmes (fiche .STL séparée,
+   dock d'export) : leurs libellés `text-brand-*` restent clairs au thème jour,
+   sinon le remap ci-dessus les repeint en graphite sur fond graphite. */
+html:not(.dark) :is(#bimaterial-specs-box, .export-action-dock) :is([class^="text-brand-"], [class*=" text-brand-"]) {
+  color: #c7d8ce;
+}
+
 /* Remplissages qui portent du texte clair : ils restent sombres dans les deux thèmes. */
 html:not(.dark) :is([class^="bg-brand-600"], [class*=" bg-brand-600"]) {
   background-color: #4d5862;

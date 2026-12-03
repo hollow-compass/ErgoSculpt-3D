@@ -1,7 +1,7 @@
 # État de session et reprise — ErgoSculpt 3D
 
-**Dernière mise à jour :** 3 décembre 2026 — **version 3.16.1** livrée : documentation en
-lockstep, exe construite dans `release/`, commit de release et tag `v3.16.1` posés.
+**Dernière mise à jour :** 3 décembre 2026 — **version 3.16.2** livrée : documentation en
+lockstep, exe construite dans `release/`, commit de release et tag `v3.16.2` posés.
 
 Ce fichier est le point de reprise : il résume l'état livré, les décisions prises et ce
 qui reste ouvert. Pour le détail historique, voir [`roadmap.md`](./roadmap.md) ; pour la
@@ -14,21 +14,40 @@ incidents et le retour arrière, [`runbook.md`](./runbook.md).
 
 | Élément | Valeur |
 | --- | --- |
-| Version | **3.16.1** (lockstep : package.json, lock, changelog.js, CHANGELOG, app/index.html, README, notes) |
+| Version | **3.16.2** (lockstep : package.json, lock, changelog.js, CHANGELOG, app/index.html, README, notes) |
 | Licence du code | **MIT** (`LICENSE`, titulaire « Hollow Compass ») — consignée dans les notes en 3.10.1 |
 | Licence des modèles | **CC BY 4.0** (`LICENSE-MODELS.md`, 4 langues) — attribution obligatoire, usage commercial autorisé |
-| Exe | `release/ErgoSculpt-3D-v3.16.1-Portable.exe` — **construite** le 3 décembre 2026, 109,9 Mo |
-| SHA-256 | `43f6a1983d76503c744941928cf74ed356e8c4c6821b7f8558a7388166c52c6c` (`release/SHA256SUMS.txt`, revérifié sur l'exe) |
-| Tag | `v3.16.1` **posé** sur le commit de release — 52 tags, toutes les versions ≥ `2.6.0` couvertes |
+| Exe | `release/ErgoSculpt-3D-v3.16.2-Portable.exe` — **construite** le 3 décembre 2026, 109,9 Mo |
+| SHA-256 | `77d89dbc2d2814b2af817f06789077c3bdf65b4479be29a80453d48ac13e7ef8` (`release/SHA256SUMS.txt`, revérifié sur l'exe) |
+| Tag | `v3.16.2` **posé** sur le commit de release — 53 tags, toutes les versions ≥ `2.6.0` couvertes |
 | Tests | `node --test` — **111/111** |
 | Contrôles | `release-check` vert (tests + fumée du bundle, **25/25** avant packaging) ; `--web --i18n --strict` vert ; `--release` vert (exe, `release/documentation/`) — **28/28** après packaging (29/29 avec les tests) |
 | Audit | rapport généré à la demande par `node scripts/audit-final.cjs` (écrit `docs/audit-final-<version>.md`, non versionné) |
 | Bundle web | `dist/` 1,26 Mo, 17 fichiers : `/` présentation, `/app/` application ; CSP stricte validée |
-| Dépôt | local, **aucun remote**, branche `main` — arbre propre ; commit de release et tag `v3.16.1` |
+| Dépôt | local, **aucun remote**, branche `main` — arbre propre ; commit de release et tag `v3.16.2` |
 
 ---
 
 ## 2. Ce qui a été fait récemment
+
+### v3.16.2 — Contraste des textes en mode jour et nuit
+- **Méthode** : couleurs calculées lues sur le bundle réel (`dist/app/`) dans les deux
+  thèmes après stabilisation, compositage des fonds translucides et conversion des `oklch()`
+  via `canvas` (les utilitaires Tailwind v4 ne sont pas lisibles par un simple parse `rgb`).
+  Seuils WCAG AA : 4,5:1, 3:1 pour le grand texte.
+- **Thème jour** : `#bimaterial-specs-box summary > span` (`text-brand-200`) tombait à
+  **1,49:1** — le remap `html:not(.dark) :is([class*="text-brand-"]…)` de `src/style.css`
+  s'appliquait aussi aux cartes volontairement sombres. Exception limitée à
+  `#bimaterial-specs-box` et `.export-action-dock` → **8,15:1**.
+- **Thème nuit** : `#val-clearance` et « Taraudage femelle » (`dark:text-clay-400`) sur la
+  carte du jeu de filetage = **4,03:1**. Token `--color-clay-300: #f0a189` ajouté et utilisé
+  en `dark:` → **5,75:1** ; « Standard (0,25) » suit à **9,64:1**. Les deux textes clay du
+  thème jour restent à 4,50:1 (seuil exact).
+- **Revue** : un agent design a vérifié le périmètre de l'exception (aucun texte brand
+  sombre légitime dans les deux surfaces), la place de `clay-300` dans la rampe terre cuite
+  et l'absence de conflit avec les coches `brand-600/500` — verdict « ship ».
+- **Vérifications** : **111/111**, `release-check --web --i18n --strict` **25/25** (fumée
+  avec aperçu rendu), packaging puis `--release` **28/28** (29/29 avec les tests).
 
 ### v3.16.1 — Coches arrondies et libellés traduits
 - **Coches des engagements** : `#safety-section input[type="checkbox"]` est dessiné par

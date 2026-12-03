@@ -7,6 +7,18 @@ antérieures à la version 1.8.1 n'ont pas de notes séparées : voir le
 Ce fichier est mis à jour à chaque version : la nouvelle section est ajoutée en tête,
 juste après ce préambule.
 
+## v3.16.2 — 3 décembre 2026
+
+**Distribution :** application Windows portable x64 + bundle web statique.
+
+Deux **contrastes insuffisants** sont corrigés après mesure sur le bundle réel, dans les deux thèmes.
+
+En **mode jour**, la fiche `.STL` séparée (`#bimaterial-specs-box`) reste volontairement sombre — mais le remap global des classes `text-brand-*` y repeignait le libellé en graphite sur fond graphite : **1,49:1**. Une exception limitée aux surfaces sombres dans les deux thèmes (`#bimaterial-specs-box`, `.export-action-dock`) rétablit **8,15:1** sans toucher aux cartes claires.
+
+En **mode nuit**, `#val-clearance` et « Taraudage femelle » en `clay-400` tombaient à **4,03:1** sur la carte du jeu de filetage. Un pas `clay-300` (#f0a189) rejoint l'échelle terre cuite et ces textes passent à **5,75:1** ; le libellé d'étape « Standard (0,25) » suit à 9,64:1.
+
+**Comment c'est vérifié :** **111 tests**, `release-check --web --i18n --strict` (fumée avec aperçu rendu), contrastes recalculés sur le bundle dans les deux thèmes (paires mesurées ci-dessus) et audit Lighthouse `color-contrast` sans échec, puis `--release` après packaging.
+
 ## v3.16.1 — 3 décembre 2026
 
 **Distribution :** application Windows portable x64 + bundle web statique.

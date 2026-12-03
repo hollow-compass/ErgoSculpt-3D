@@ -1,6 +1,6 @@
 # Roadmap Produit & Cadre Réglementaire — ErgoSculpt 3D
 
-Ce document suit les évolutions d'**ErgoSculpt 3D** jusqu'à la version **v3.16.1**, dans le respect du positionnement bien-être et des précautions de fabrication.
+Ce document suit les évolutions d'**ErgoSculpt 3D** jusqu'à la version **v3.16.2**, dans le respect du positionnement bien-être et des précautions de fabrication.
 
 > File d'attente opérationnelle, priorités et conditions de démarrage :
 > [`docs/backlog.md`](./backlog.md).
@@ -512,3 +512,10 @@ fragment (titre et phrase), ce qui conserve gras, couleurs et `<code>`.
 - [x] **Traductions** : 21 libellés statiques ajoutés dans EN/ES/DE (`Notes de version`, `Options de fabrication`, `Roulements à billes`, `Info .STL :`, aria-labels `Configuration du modèle` / `Sécurité et export` / `Graphite`, fragments de la ligne « Passe les points d'appui en … »). Le badge `Tambour monobloc` / `Tambour TPU` (`syncLegsContactUI`) passe désormais par `t()`.
 - [x] **Dictionnaires** : 449 clés par langue, jeux identiques EN = ES = DE ; `release-check --i18n --strict` à 121 littéraux.
 - [x] **Encodage** : `Objets séparés — à organiser dans le slicer` (`app/index.html`) et un commentaire de `collectRoleTriangles()` avaient perdu leurs accents au profit de `?`.
+
+### 12.2 Contraste des textes (v3.16.2)
+
+- [x] **Méthode** : mesure des couleurs calculées sur le bundle réel (`dist/app/`), dans les deux thèmes, après stabilisation ; compositage des fonds translucides et des `oklch()` via `canvas`. Seuils WCAG AA (4,5:1, 3:1 pour le grand texte).
+- [x] **Thème jour** : `#bimaterial-specs-box summary > span` (`text-brand-200`) tombait à **1,49:1** — le remap `html:not(.dark) :is([class*="text-brand-"]…)` (`src/style.css:263`) s'appliquait aussi aux cartes sombres dans les deux thèmes. Exception ajoutée pour `#bimaterial-specs-box` et `.export-action-dock` → **8,15:1**.
+- [x] **Thème nuit** : `#val-clearance` et « Taraudage femelle » (`dark:text-clay-400`) sur la carte du jeu de filetage = **4,03:1**. Nouveau token `--color-clay-300: #f0a189` (`src/theme.css`) utilisé en `dark:` → **5,75:1** ; « Standard (0,25) » suit à **9,64:1**.
+- [x] **Recontrôlé** : studio et page À propos, deux thèmes, `details` ouverts et modales rendues ; Lighthouse `color-contrast` sans échec sur la vue Studio.

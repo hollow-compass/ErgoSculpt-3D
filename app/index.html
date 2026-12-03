@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="description" content="Accessoires de bien-être et détente musculaire imprimables en 3D : 5 zones, 2 modes, exports .STL / .3MF prêts pour votre slicer." />
-  <title>ErgoSculpt 3D v3.16.1 - Générateur d'Accessoires de Bien-être & Massage 3D</title>
+  <title>ErgoSculpt 3D v3.16.2 - Générateur d'Accessoires de Bien-être & Massage 3D</title>
   <link rel="icon" type="image/png" href="../icon.png" />
   <script type="module" src="/src/bootstrap.js"></script>
 </head>
@@ -566,12 +566,12 @@
               <!-- Screwed TPU Options (shown only when assemblyMode === 'screw') -->
               <div id="screw-options-panel" class="hidden space-y-2.5 p-3 rounded-xl bg-clay-400/10 dark:bg-clay-500/15 border border-clay-400/30 dark:border-clay-500/30">
                 <p class="text-[11px] text-slate-700 dark:text-slate-200 leading-snug">
-                  <strong class="text-slate-900 dark:text-white">Vis mâle en plastique dur</strong> sur le corps &bull; <strong class="text-clay-600 dark:text-clay-400">Taraudage femelle</strong> dans l'embout souple TPU (pas 2,4 mm à 45°, sans supports).
+                  <strong class="text-slate-900 dark:text-white">Vis mâle en plastique dur</strong> sur le corps &bull; <strong class="text-clay-600 dark:text-clay-300">Taraudage femelle</strong> dans l'embout souple TPU (pas 2,4 mm à 45°, sans supports).
                 </p>
                 <div>
                   <div class="flex justify-between text-[11px] font-medium mb-1">
                     <span class="text-slate-700 dark:text-slate-300">Jeu de filetage (tolérance imprimante)</span>
-                    <span id="val-clearance" class="font-bold font-mono text-clay-600 dark:text-clay-400">0,25 mm</span>
+                    <span id="val-clearance" class="font-bold font-mono text-clay-600 dark:text-clay-300">0,25 mm</span>
                   </div>
                   <div class="step-slider-wrap">
                     <div class="step-slider-track"></div>
@@ -584,7 +584,7 @@
                   </div>
                   <div id="labels-clearance" class="grid grid-cols-3 text-[10px] mt-1">
                     <button type="button" data-step-idx="0" data-action="setStepParam" data-value="clearance" data-value2="0" class="text-left text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200 transition-colors cursor-pointer">Serré (0,15)</button>
-                    <button type="button" data-step-idx="1" data-action="setStepParam" data-value="clearance" data-value2="1" class="text-center font-semibold text-clay-600 dark:text-clay-400 transition-colors cursor-pointer">Standard (0,25)</button>
+                    <button type="button" data-step-idx="1" data-action="setStepParam" data-value="clearance" data-value2="1" class="text-center font-semibold text-clay-600 dark:text-clay-300 transition-colors cursor-pointer">Standard (0,25)</button>
                     <button type="button" data-step-idx="2" data-action="setStepParam" data-value="clearance" data-value2="2" class="text-right text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200 transition-colors cursor-pointer">Large (0,40)</button>
                   </div>
                 </div>
