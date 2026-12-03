@@ -1,7 +1,7 @@
 {
   "title": "Code map — ErgoSculpt 3D",
   "subtitle": "> Générateur paramétrique d'accessoires de bien-être / détente musculaire imprimables en 3D (.STL/.3MF) — app Electron portable, 100 % hors-ligne. 5 zones × 2 modes, 10 variantes de géométrie.",
-  "exclude": ["release/**", "build/**", "public/**"],
+  "exclude": ["release/**", "build/**", "public/**", "docs/audit-final-*.md"],
   "entryPoints": ["electron/main.cjs", "src/bootstrap.js", "src/app.js"],
   "domScan": [
     "src/app.js",
