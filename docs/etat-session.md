@@ -1,8 +1,8 @@
 # État de session et reprise — ErgoSculpt 3D
 
-**Dernière mise à jour :** 3 décembre 2026 — **version 3.17.1** livrée : décision B34 consignée
-(poignée fixe et verticale), documentation en lockstep, exe construite dans `release/`, commit de
-release et tag `v3.17.1` posés.
+**Dernière mise à jour :** 3 décembre 2026 — **version 3.17.2** livrée : capuchon d'axe séparé
+dans la vue éclatée des jambes, documentation en lockstep, exe construite dans `release/`, commit
+de release et tag `v3.17.2` posés.
 
 Ce fichier est le point de reprise : il résume l'état livré, les décisions prises et ce
 qui reste ouvert. Pour le détail historique, voir [`roadmap.md`](./roadmap.md) ; pour la
@@ -15,21 +15,29 @@ incidents et le retour arrière, [`runbook.md`](./runbook.md).
 
 | Élément | Valeur |
 | --- | --- |
-| Version | **3.17.1** (lockstep : package.json, lock, changelog.js, CHANGELOG, app/index.html, README, notes) |
+| Version | **3.17.2** (lockstep : package.json, lock, changelog.js, CHANGELOG, app/index.html, README, notes) |
 | Licence du code | **MIT** (`LICENSE`, titulaire « Hollow Compass ») — consignée dans les notes en 3.10.1 |
 | Licence des modèles | **CC BY 4.0** (`LICENSE-MODELS.md`, 4 langues) — attribution obligatoire, usage commercial autorisé |
-| Exe | `release/ErgoSculpt-3D-v3.17.1-Portable.exe` — **construite** le 3 décembre 2026, 110,0 Mo |
-| SHA-256 | `9258c88f1d1421b3b994916330da8a70fd2f065b1b4bf36fdb43b6110e651f9c` (`release/SHA256SUMS.txt`) |
-| Tag | `v3.17.1` **posé** sur le commit de release — 56 tags, toutes les versions ≥ `2.6.0` couvertes |
-| Tests | `node --test` — **128/128** |
+| Exe | `release/ErgoSculpt-3D-v3.17.2-Portable.exe` — **construite** le 3 décembre 2026, 110,0 Mo |
+| SHA-256 | `66118b9fa046365890eda85677c7d0260408ccd06dab474592f94d814156739a` (`release/SHA256SUMS.txt`) |
+| Tag | `v3.17.2` **posé** sur le commit de release — 57 tags, toutes les versions ≥ `2.6.0` couvertes |
+| Tests | `node --test` — **131/131** (dont 3 sur l'écart axe / capuchon en vue éclatée) |
 | Contrôles | `release-check --web --i18n --strict` vert (**25/25** + `dist/` périmé avant build) ; `--release` vert (exe, `release/documentation/`) — **29/29** après packaging |
 | Audit | rapport généré à la demande par `node scripts/audit-final.cjs` (écrit `docs/audit-final-<version>.md`, non versionné) |
 | Bundle web | `dist/` 1,27 Mo, 17 fichiers : `/` présentation, `/app/` application ; CSP stricte validée |
-| Dépôt | local, **aucun remote**, branche `main` — arbre propre ; commit de release et tag `v3.17.1` |
+| Dépôt | local, **aucun remote**, branche `main` — arbre propre ; commit de release et tag `v3.17.2` |
 
 ---
 
 ## 2. Ce qui a été fait récemment
+
+### v3.17.2 — Vue éclatée : capuchon d'axe séparé
+- **Corrigé** : l'axe glissait de 81 mm et le capuchon de 86,4 mm dans le même sens ; le
+  capuchon restait sur le filetage. Il s'écarte maintenant de 103,5 mm — **14,6 mm au-delà** de
+  l'extrémité de l'axe. Les trois combinaisons (TPU, rigide, roulements) sont couvertes.
+- **Recette** : 3 tests dans `tests/legs-exploded.test.js` (écart ≥ 9 mm) ; **131/131**.
+- **Vérifications** : `release-check --web --i18n --strict` **25/25**, packaging,
+  `--release` **29/29**, fumée du bundle avec aperçu rendu (157 × 58 × 104 mm).
 
 ### v3.17.1 — Poignée fixe et verticale (B34 écartée)
 - **Décision** : la poignée du cadre *Jambes / auto-massage* reste **fixe et verticale**. Une

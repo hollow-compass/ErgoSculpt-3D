@@ -4,6 +4,26 @@ export const APP_VERSION = pkg.version;
 
 export const CHANGELOG = [
   {
+    version: '3.17.2',
+    date: '3 décembre 2026',
+    title: 'Vue éclatée des jambes : le capuchon d’axe se détache',
+    sections: [
+      {
+        heading: 'Corrigé',
+        items: [
+          '**Vue éclatée, Jambes / auto-massage** : l’axe glissait de 81 mm vers +Z et son capuchon de 86,4 mm dans le même sens. Le capuchon restait posé sur le filetage : les deux pièces paraissaient n’en faire qu’une. Le capuchon s’écarte maintenant de 103,5 mm, soit **14,6 mm au-delà** du bout de l’axe.',
+          '**Recette** : `tests/legs-exploded.test.js` vérifie, dans les trois combinaisons (TPU, rigide, roulements), que le capuchon se trouve au moins 9 mm après l’extrémité de l’axe une fois la vue éclatée active.',
+        ],
+      },
+      {
+        heading: 'Vérifications',
+        items: [
+          '**131 tests**, `release-check --web --i18n --strict`, fumée du bundle avec aperçu rendu, puis `--release` après packaging.',
+        ],
+      },
+    ],
+  },
+  {
     version: '3.17.1',
     date: '3 décembre 2026',
     title: 'Poignée fixe et verticale : B34 écartée',

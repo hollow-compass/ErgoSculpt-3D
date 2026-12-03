@@ -1518,7 +1518,9 @@ function addLegAxleCap(ctx, stud) {
   mesh.userData.detachedRigid = true;
   mesh.userData.unitLabel = "Capuchon d'axe";
   mesh.userData.unitSuffix = 'Capuchon';
-  mesh.userData.explodeOffset = new Vector3(0, 0, 4.8);
+  // L'axe glisse de 4,5 unité vers +Z (81 mm) : son filetage finit à 9,09. Le capuchon
+  // doit aller au-delà, sinon il reste collé au bout de la tige dans la vue éclatée.
+  mesh.userData.explodeOffset = new Vector3(0, 0, 5.75);
   return mesh;
 }
 

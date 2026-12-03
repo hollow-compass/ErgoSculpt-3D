@@ -7,6 +7,18 @@ antérieures à la version 1.8.1 n'ont pas de notes séparées : voir le
 Ce fichier est mis à jour à chaque version : la nouvelle section est ajoutée en tête,
 juste après ce préambule.
 
+## v3.17.2 — 3 décembre 2026
+
+**Distribution :** application Windows portable x64 + bundle web statique.
+
+Correction de la vue éclatée du rouleau *Jambes / auto-massage* : le capuchon d'axe restait collé au bout de la tige.
+
+L'axe glissait de 81 mm vers l'extérieur et le capuchon de 86,4 mm dans le même sens — 5 mm de plus, alors que le filetage de l'axe dépasse de plus que ça une fois l'axe décalé. Les deux pièces se retrouvaient donc bout à bout, comme une seule. Le capuchon s'écarte désormais de 103,5 mm, soit 14,6 mm après l'extrémité de l'axe ; la vue éclatée montre bien la tige sortie, puis le capuchon détaché au-delà.
+
+Trois tests rejoignent la suite : ils vérifient l'écart dans les trois combinaisons (TPU, rigide, roulements) et échoueraient si l'on rapprochait à nouveau les deux décalages.
+
+**Comment c'est vérifié :** **131 tests**, `release-check --web --i18n --strict`, fumée du bundle avec aperçu rendu, puis `--release` après packaging.
+
 ## v3.17.1 — 3 décembre 2026
 
 **Distribution :** application Windows portable x64 + bundle web statique.
