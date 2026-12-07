@@ -9,7 +9,9 @@
  *   2. quand WebGL est disponible sur la machine, l'aperçu est réellement rendu
  *      (`#viewport-fallback` masqué, canvas dans `#viewport-container`) ;
  *   3. sinon, l'échec vient bien du contexte WebGL et non d'un défaut applicatif
- *      (`window.__ergosculptPreviewError`, posé par `src/app.js`).
+ *      (`window.__ergosculptPreviewError`, posé par `src/app.js`) ;
+ *   4. quelques actions réelles (thème, zone, mode, modales) ne lèvent rien et
+ *      changent effectivement l'interface — un bouton mort ne se voit pas au chargement.
  *
  * Lancement direct (le binaire Electron est fourni par `node_modules/electron`) :
  *   node scripts/smoke-bundle.cjs --print-binary   # chemin du binaire, pour release-check
@@ -135,6 +137,93 @@ app.whenReady().then(async () => {
     finish('FAIL', { reason: 'exception JavaScript au chargement', errors: crashes.slice(0, 3) });
     return;
   }
+
+  // Les actions UI ne sont jamais exercées au chargement : un gestionnaire absent
+  // (régression 3.5.7) ou une constante déplacée ne se voit qu'au clic. On rejoue
+  // ici un parcours court et sans téléchargement, puis on vérifie que l'écran a bougé.
+  const actionMarker = messages.length;
+  let actions;
+  try {
+    actions = await win.webContents.executeJavaScript(`(async () => {
+      const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+      const click = (selector) => {
+        const el = document.querySelector(selector);
+        if (!el) throw new Error('élément absent : ' + selector);
+        el.click();
+      };
+      const modalOpen = (id) => {
+        const el = document.getElementById(id);
+        return Boolean(el && !el.classList.contains('hidden'));
+      };
+      const read = () => {
+        const partner = document.getElementById('mode-partner');
+        return {
+          title: (document.getElementById('model-title') || {}).textContent || null,
+          partnerPressed: partner ? partner.getAttribute('aria-pressed') : null,
+          themeDark: document.documentElement.classList.contains('dark'),
+          changelogOpen: modalOpen('changelog-modal'),
+          licenseOpen: modalOpen('license-modal'),
+        };
+      };
+
+      const initial = read();
+      click('#btn-theme-toggle');
+      await wait(150);
+      click('#zone-grid [data-value="shoulders"]');
+      await wait(700);
+      click('#mode-partner');
+      await wait(700);
+      const afterZone = read();
+
+      click('#btn-version-badge');
+      await wait(300);
+      const changelogOpen = read().changelogOpen;
+      document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
+      await wait(300);
+
+      click('#btn-license-badge');
+      await wait(300);
+      const licenseOpen = read().licenseOpen;
+      document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
+      await wait(300);
+
+      return { initial, afterZone, changelogOpen, licenseOpen };
+    })()`, true);
+  } catch (error) {
+    finish('FAIL', { reason: 'actions UI impossibles', error: String(error && error.message ? error.message : error) });
+    return;
+  }
+
+  if (!actions || !actions.initial || !actions.afterZone) {
+    finish('FAIL', { reason: 'les actions UI n’ont pas renvoyé d’état', actions: actions || null });
+    return;
+  }
+
+  const actionCrashes = messages
+    .slice(actionMarker)
+    .filter((m) => /ReferenceError|TypeError|is not defined|is not a function|Cannot read/.test(m.message))
+    .map((m) => m.message.slice(0, 200));
+  if (actionCrashes.length) {
+    finish('FAIL', { reason: 'exception JavaScript pendant les actions UI', errors: actionCrashes.slice(0, 3) });
+    return;
+  }
+  if (!actions.afterZone.title || actions.afterZone.title === actions.initial.title) {
+    finish('FAIL', { reason: 'le changement de zone ne met pas à jour le titre', actions });
+    return;
+  }
+  if (actions.afterZone.partnerPressed !== 'true') {
+    finish('FAIL', { reason: 'le mode « par un proche » ne s’active pas', actions });
+    return;
+  }
+  if (actions.afterZone.themeDark === actions.initial.themeDark) {
+    finish('FAIL', { reason: 'le thème ne bascule pas', actions });
+    return;
+  }
+  if (!actions.changelogOpen || !actions.licenseOpen) {
+    finish('FAIL', { reason: 'les modales changelog/licence ne s’ouvrent pas', actions });
+    return;
+  }
+
   if (!probe.webglAvailable) {
     finish('SKIP', { reason: 'WebGL indisponible sur cette machine : repli attendu', fallbackHidden: probe.fallbackHidden });
     return;

@@ -34,6 +34,13 @@ incidents et le retour arrière, [`runbook.md`](./runbook.md).
 
 ## 2. Ce qui a été fait récemment
 
+### 7 décembre 2026 — outillage : CI, linter, fumée des actions
+- **CI** : `.github/workflows/ci.yml` rejoue sous Node 26.13.1 le linter, `node --test`, le build Vite et `release-check --web --i18n --strict --no-smoke` ; le binaire Electron n'est pas téléchargé (smoke local seulement).
+- **Linter** : `eslint.config.js` (config plate) limite le contrôle à `no-undef` et `no-unused-vars`. Huit imports morts de `src/app.js` et quatre variables inutilisées (dont `w0` dans `tube.js`) sont retirés ; `src/geometry/variants.js` désactive `no-unused-vars` car chaque builder déstructure le même `ctx`.
+- **Fumée** : `scripts/smoke-bundle.cjs` clique le thème, change de zone et de mode, ouvre puis ferme les modales changelog et licence ; il échoue si le titre ne suit pas, si le thème ne bascule pas ou si une exception apparaît. Les actions sont jouées même sans WebGL.
+- **Vérifications** : `node --test` **131/131**, `eslint .` **0 problème**, `release-check --web --i18n --strict` **26/26** (fumée avec actions), build Vite vert.
+- **Version** : inchangée (**3.17.2**) ; aucune géométrie, aucun export, aucun réglage modifié.
+
 ### 7 décembre 2026 — relecture complète d'exactitude
 - **Carte** : `codemap.md` fraîche (`--check` vert) et moteur local identique à `..\.codemap\`. Deux surcharges curées corrigées dans `codemap.config.json` : **131** ids DOM (et non 129) et invariant Git décrivant le remote `origin` (le « dépôt local, sans remote » était périmé).
 - **Docs** : compteurs réalignés sur l'état réel — `runbook.md` 97 → **131** tests ; `etat-session.md` bundle 1,19 → **1,27 Mo**, i18n présentation 78 → **76** clés, parité changelog 49 → **77** versions ; `backlog.md` B12/B31 datés et `app.js` à **3 196** lignes ; `roadmap.md` **36** actions `data-action`, dernier audit **3.17.2** et note sur les cases historiques.

@@ -314,7 +314,7 @@ export function createThreadedCapGeometry(opts) {
       const a = u * (Math.PI / 2);
       const y = skirtH + domeH * Math.cos(a);
       const baseR = effOuterR * Math.sin(a);
-      rings.push(makeRing(y, (v) => {
+      rings.push(makeRing(y, () => {
         return Math.max(0.02, baseR);
       }));
     }

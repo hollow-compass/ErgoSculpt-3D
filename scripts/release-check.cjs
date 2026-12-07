@@ -382,7 +382,7 @@ if (wantWeb) {
     const jsAssets = fs.readdirSync(rel('dist/assets')).filter((n) => n.endsWith('.js'));
     const bundleSource = jsAssets.map((n) => ({ n, s: fs.readFileSync(rel(`dist/assets/${n}`), 'utf8') }));
 
-    const dynamicCode = bundleSource.filter(({ n, s }) => /\beval\(|new Function\(/.test(s)).map(({ n }) => n);
+    const dynamicCode = bundleSource.filter(({ s }) => /\beval\(|new Function\(/.test(s)).map(({ n }) => n);
     if (dynamicCode.length) fail('Code dynamique', `eval / new Function dans ${dynamicCode.join(', ')}`);
     else pass('Code dynamique', 'aucun eval / new Function');
 

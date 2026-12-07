@@ -133,6 +133,7 @@ le code et l'exécutable portable. Le build Vite a **deux entrées** : `index.ht
 | Commande | Rôle |
 | --- | --- |
 | `node --test` | tests unitaires (131) : export et sa validation, auto-intersection, recette des 10 variantes, archives `.3MF`/`.ZIP` réelles, fiche d'usage, câblage UI, persistance desktop, parité i18n, alignement du changelog, i18n et langues, unités, slug, nuque, empreintes, licence |
+| `node node_modules/eslint/bin/eslint.js .` | linter minimal (`no-undef` / `no-unused-vars`) ; rejoué par la CI GitHub Actions avec les tests, le build et `release-check --no-smoke` |
 | `node scripts/release-check.cjs` | syntaxe, versions, codemap, tests, parité `CHANGELOG.md` ↔ `src/changelog.js` (CSP et bundle web avec `--web`) |
 | `node scripts/release-check.cjs --release` | exe, documentation, notes |
 | `node scripts/release-check.cjs --i18n --strict` | chaque littéral `t()` présent dans les 3 dictionnaires + parité des dictionnaires de la présentation (`src/landing/main.js` ↔ `index.html`) |

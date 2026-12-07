@@ -424,7 +424,6 @@ test('goupille transverse : la clé anti-rotation en D garde le jeu radial et bl
 });
 
 test('logement transverse : boss plat de la clé vertical et fond conique auto-supportant', () => {
-  const mmUnit = 18;
   const socketR = 0.44;
   const socketDepth = 0.46;
   const flatFrac = TRANSVERSE_KEY_FLAT_FRAC;

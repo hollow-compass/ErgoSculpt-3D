@@ -7,6 +7,7 @@ récupération sportive, imprimables en 3D (`.STL` / `.3MF`).** L'application es
 exécutable Windows portable **100 % hors-ligne** et en bundle web statique.
 
 [![Version](https://img.shields.io/github/v/release/hollow-compass/ErgoSculpt-3D?label=version)](https://github.com/hollow-compass/ErgoSculpt-3D/releases/latest)
+[![CI](https://github.com/hollow-compass/ErgoSculpt-3D/actions/workflows/ci.yml/badge.svg)](https://github.com/hollow-compass/ErgoSculpt-3D/actions/workflows/ci.yml)
 ![Licence du code : MIT](https://img.shields.io/badge/code-MIT-blue)
 ![Modèles : CC BY 4.0](https://img.shields.io/badge/models-CC%20BY%204.0-lightgrey)
 ![Windows x64](https://img.shields.io/badge/platform-Windows%20x64-0078D6)
@@ -173,6 +174,7 @@ montée majeure décale les empreintes figées de `tests/variant-smoke.test.js` 
 node node_modules/vite/bin/vite.js              # Serveur de développement Vite
 node node_modules/vite/bin/vite.js build        # Build de production hors-ligne (dist/)
 node --test                                      # Tests unitaires (131)
+node node_modules/eslint/bin/eslint.js .         # Linter minimal (no-undef / no-unused-vars)
 node node_modules/electron-builder/out/cli/cli.js --win portable  # exe portable
 node scripts/clean-release.cjs                   # Prépare release/ (docs, SHA-256, settings/)
 node scripts/release-check.cjs --web --i18n --strict  # Contrôles avant/après build
@@ -180,6 +182,9 @@ node scripts/release-check.cjs --deps            # Veille dépendances (versions
 node scripts/audit-final.cjs                     # Rapport d'audit (docs/audit-final-<version>.md)
 node scripts/generate-codemap.cjs                # Régénère codemap.md
 ```
+
+La CI GitHub Actions (`.github/workflows/ci.yml`) rejoue le linter, `node --test`, le build
+et `release-check --web --i18n --strict --no-smoke` sous Node 26.13.1.
 
 Structure du dépôt :
 

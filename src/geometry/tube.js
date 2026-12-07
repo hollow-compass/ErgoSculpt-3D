@@ -210,7 +210,7 @@ export function createSculptedTube(points, opts = {}) {
       // No socket on this section: plain joint face.
       return { s: -wL + (wL + wR) * a, u: 0 };
     }
-    const { s0, rc, R, d, w0 } = socket;
+    const { s0, rc, R, d } = socket;
     const mw = rc / R;                          // width morph: 0 = socket absent, 1 = full width
     // The bore keeps its full depth over most of the hole (so the dowel seats on a
     // flat floor) and only tapers in a narrow lead-in band at the rim.

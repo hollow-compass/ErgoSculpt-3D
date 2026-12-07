@@ -1,0 +1,44 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '26.13.1'
+          cache: npm
+
+      - name: Installer les dépendances
+        # Pas de smoke Electron en CI : inutile de télécharger son binaire ni de
+        # lancer les scripts d'installation des outils de packaging Windows.
+        run: npm ci --ignore-scripts
+
+      - name: Linter (no-undef / no-unused-vars)
+        run: npm run lint
+
+      - name: Tests
+        run: node --test
+
+      - name: Construire le bundle
+        run: node node_modules/vite/bin/vite.js build
+
+      - name: Générer la carte de code
+        run: node scripts/generate-codemap.cjs
+
+      - name: Contrôles de release (hors Electron)
+        run: node scripts/release-check.cjs --web --i18n --strict --no-smoke --no-tests

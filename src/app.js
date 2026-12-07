@@ -1,8 +1,6 @@
 import {
   ACESFilmicToneMapping,
   Box3,
-  BufferAttribute,
-  BufferGeometry,
   CatmullRomCurve3,
   Color,
   DirectionalLight,
@@ -24,7 +22,7 @@ import {
   WebGLRenderer,
 } from 'three';
 import { initLocale, translateTree, retranslateTree, watchTranslations, collectTranslatableStrings, findMissingTranslations, getLocale, isSupportedLocale, isLocalePersisted, LOCALES, setLocale, t, fmtNum } from './i18n/index.js';
-import { initUnitSystem, setUnitSystem, getUnitSystem, isSupportedUnitSystem, fmtLength, fmtPlateDims, displayFieldValue, parseLengthToMm, unitStep, unitLabel } from './i18n/units.js';
+import { initUnitSystem, setUnitSystem, getUnitSystem, isSupportedUnitSystem, fmtLength, fmtPlateDims } from './i18n/units.js';
 import { slug } from './i18n/slug.js';
 
 /** Nom de fichier exporté : libellé localisé puis translittéré en ASCII. */
@@ -41,7 +39,7 @@ import { createSculptedTube } from './geometry/tube.js';
 import { flatKeyProfileFn, createAlignmentDowelMesh, appendSocketRings, rayHitsSolid, findBlockedDowelsInPieces } from './geometry/dowels.js';
 import { DOWEL_DIAMETER_MM, DOWEL_BORE_DEPTH_MM, DOWEL_CLEARANCE_MM, TRANSVERSE_KEY_FLAT_FRAC, KEY_AZIMUTH_HALF_A, KEY_AZIMUTH_HALF_B } from './geometry/dowel-specs.js';
 import { setGeometryMaterial } from './geometry/material.js';
-import { collectExportUnits as collectNamedUnits, addTriTo, makeBounds } from './export/units.js';
+import { collectExportUnits as collectNamedUnits } from './export/units.js';
 import { findInvalidUnits } from './export/validation.js';
 import { build3mfArchive } from './export/pipeline.js';
 import { buildSeparatedZipArchive } from './export/zip-pipeline.js';
