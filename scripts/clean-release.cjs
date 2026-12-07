@@ -18,6 +18,7 @@ const keepEntries = new Set([
   'CHANGELOG.md',
   'LICENSE',
   'LICENSE-MODELS.md',
+  'NOTICE.md',
   'THIRD_PARTY.md',
   'OFL.txt',
   'documentation',
@@ -37,7 +38,7 @@ if (fs.existsSync(iconSrc)) {
 }
 
 // 3. Copy root documents into release/
-for (const fileName of ['README.md', 'CHANGELOG.md', 'RELEASE_NOTES.md', 'LICENSE', 'LICENSE-MODELS.md', 'THIRD_PARTY.md']) {
+for (const fileName of ['README.md', 'CHANGELOG.md', 'RELEASE_NOTES.md', 'LICENSE', 'LICENSE-MODELS.md', 'NOTICE.md', 'THIRD_PARTY.md']) {
   const src = path.join(rootDir, fileName);
   const dst = path.join(releaseDir, fileName);
   if (fs.existsSync(src)) {

@@ -67,6 +67,7 @@ release/
 ├── RELEASE_NOTES.md                    # Notes de version (section la plus récente en tête)
 ├── LICENSE                             # Licence du code (MIT)
 ├── LICENSE-MODELS.md                   # Licence des modèles (CC BY 4.0)
+├── NOTICE.md                           # Périmètre de la licence (ce qui n'est pas couvert)
 ├── THIRD_PARTY.md                      # Bibliothèques et ressources tierces
 ├── OFL.txt                             # Licence SIL OFL 1.1 de la police Inter
 ├── deploy/                             # Guides d'hébergement du bundle web (TrueNAS)
