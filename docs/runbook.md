@@ -13,7 +13,7 @@ livraison à la main, on reconstruit depuis une source identifiée.
 `npm` est bloqué par la politique PowerShell de la machine : appeler `node` directement.
 
 ```bash
-node --test                                    # suite de tests (97)
+node --test                                    # suite de tests (131)
 node scripts/release-check.cjs                 # contrôles avant build (docs, scripts, dist, tests)
 node node_modules/vite/bin/vite.js build       # bundle web dans dist/
 node scripts/generate-codemap.cjs              # régénère codemap.md (jamais commité)

@@ -4,6 +4,11 @@ Ce document suit les évolutions d'**ErgoSculpt 3D** jusqu'à la version **v3.17
 
 > File d'attente opérationnelle, priorités et conditions de démarrage :
 > [`docs/backlog.md`](./backlog.md).
+>
+> Les cases des phases closes sont conservées telles qu'elles étaient à leur date :
+> l'état courant est décrit par [`docs/etat-session.md`](./etat-session.md) et
+> [`docs/backlog.md`](./backlog.md), les décisions plus récentes pouvant clore un
+> élément laissé ouvert plus haut.
 
 ---
 
@@ -141,7 +146,7 @@ Aucune méthode fiable ni cadre de confidentialité : abandonné, conservé ici 
 - [ ] Backlog : Liberapay / Stripe (mise en page prévue pour plusieurs liens).
 
 ### 5.3 Durcissement sécurité
-- [x] v2.6.0 — **CSP stricte** injectée au build (`script-src 'self'`, `connect-src 'self'`, `object-src 'none'`) : les 71 gestionnaires inline remplacés par un dispatcher `data-action` (32 actions à l'époque, 37 aujourd'hui), condition d'une politique sans `'unsafe-inline'`.
+- [x] v2.6.0 — **CSP stricte** injectée au build (`script-src 'self'`, `connect-src 'self'`, `object-src 'none'`) : les 71 gestionnaires inline remplacés par un dispatcher `data-action` (32 actions à l'époque, 36 aujourd'hui), condition d'une politique sans `'unsafe-inline'`.
 - [x] v2.6.0 — **Electron verrouillé** : sandbox globale, permissions refusées par défaut, `webview` désactivée, contenu mixte interdit, liens sortants limités à `https:`, aucune requête réseau hors `file:`/`blob:`/`data:`.
 - [x] v2.6.0 — contrôle `release-check --web` (CSP, zéro `on*=`, chemins relatifs, aucun `eval`, aucune URL externe).
 - [ ] En-têtes HTTP : HSTS, CSP côté serveur, `nosniff`, `no-referrer`, `Permissions-Policy`, `frame-ancestors 'none'`.
@@ -230,7 +235,7 @@ Aucune méthode fiable ni cadre de confidentialité : abandonné, conservé ici 
 - [x] Runbook d'incident et procédure de rollback écrits ([`runbook.md`](./runbook.md)).
 
 ### 7.6 Livrable
-- [x] `scripts/audit-final.cjs` → `docs/audit-final-<version>.md` : dernier rapport **v3.8.3**, 0 erreur, 0 avertissement.
+- [x] `scripts/audit-final.cjs` → `docs/audit-final-<version>.md` : rapport **v3.8.3** sans erreur à cette version ; dernier rapport **v3.17.2**, 0 erreur, 1 avertissement (taille du bundle).
 
 ---
 

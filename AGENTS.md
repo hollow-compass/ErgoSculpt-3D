@@ -6,7 +6,7 @@
 
 ## Git
 
-- **Remote** `origin` → `git@github.com:hollow-compass/ErgoSculpt-3D.git` (public). Branch `main` tracks `origin/main`; version tags `v*` are pushed, and the current version is published as a GitHub Release carrying the portable `.exe` (`release/` stays git-ignored). Identity lives in the repo's **local** config (`git config user.name` / `user.email`), not globally.
+- **Remote** `origin` → `git@github.com:hollow-compass/ErgoSculpt-3D.git` (public). Branch `main` tracks `origin/main`; version tags `v*` are pushed, and the current version is published as a GitHub Release carrying the portable `.exe` (`release/` stays git-ignored). Identity is set in the repo's **local** config (`git config user.name` / `user.email`); the machine also carries a global identity with the same values.
 - `git` is MinGit (per-user install, e.g. `%LOCALAPPDATA%\Programs\MinGit\cmd`): missing from PATH in already-open shells, available in new ones.
 - Never committed (`.gitignore`): `node_modules/`, `dist/`, `release/`, `build/`, `coverage/`, `*.tsbuildinfo`, `codemap.md`.
 - `codemap.md` is **generated**: after any change run `node scripts/generate-codemap.cjs --check` (exit 1 = stale), regenerate — do not commit the map.

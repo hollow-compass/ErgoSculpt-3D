@@ -34,6 +34,13 @@ incidents et le retour arrière, [`runbook.md`](./runbook.md).
 
 ## 2. Ce qui a été fait récemment
 
+### 7 décembre 2026 — relecture complète d'exactitude
+- **Carte** : `codemap.md` fraîche (`--check` vert) et moteur local identique à `..\.codemap\`. Deux surcharges curées corrigées dans `codemap.config.json` : **131** ids DOM (et non 129) et invariant Git décrivant le remote `origin` (le « dépôt local, sans remote » était périmé).
+- **Docs** : compteurs réalignés sur l'état réel — `runbook.md` 97 → **131** tests ; `etat-session.md` bundle 1,19 → **1,27 Mo**, i18n présentation 78 → **76** clés, parité changelog 49 → **77** versions ; `backlog.md` B12/B31 datés et `app.js` à **3 196** lignes ; `roadmap.md` **36** actions `data-action`, dernier audit **3.17.2** et note sur les cases historiques.
+- **Identité Git** : `AGENTS.md` ne prétend plus l'absence d'identité globale (locale et globale existent, mêmes valeurs).
+- **Sans changement** : version 3.17.2, aucune dépendance montée (patches seulement), structure inchangée.
+- **Vérifications** : `node --test` **131/131**, `release-check` vert, `--check` de la carte vert.
+
 ### 7 décembre 2026 — dépôt distant, release GitHub, `NOTICE.md` livré
 - **Doc corrigée** : le dépôt n'était plus « local, aucun remote » depuis l'ajout de `origin`
   (`git@github.com:hollow-compass/ErgoSculpt-3D.git`). `AGENTS.md` et ce fichier décrivent
@@ -59,7 +66,7 @@ incidents et le retour arrière, [`runbook.md`](./runbook.md).
   mention Apache-2.0), périmètre de licence repris dans `NOTICE.md`, version de licence
   clarifiée dans `LICENSE-MODELS.md`.
 - **Docs** : roadmap complétée jusqu'à la 3.17.2, architecture et `AGENTS.md` alignés sur
-  131 tests et la taille réelle de `src/app.js`.
+  131 tests.
 - **Diffusion** : `WINDOWS_URL` pointe vers `https://github.com/hollow-compass/ErgoSculpt-3D/releases/latest`
   (B29 clos) ; le bouton « Télécharger pour Windows » est actif dans le bundle reconstruit.
   Le site est publié sur `https://hollowcompass.dev/projets/ergosculpt-3d/` et la homepage
@@ -658,7 +665,7 @@ incidents et le retour arrière, [`runbook.md`](./runbook.md).
 - ~~Bascule MIT hors notes de version~~ : consignée en **3.10.1** dans `CHANGELOG.md`,
   `src/changelog.js` et `RELEASE_NOTES.md`, et dans le tableau §1 de ce fichier.
 - ~~Migration `three` 0.128 → r18x~~ : faite (0.187) et livrée en 3.4.0.
-- Budget bundle : tree-shaking puis polices réduites (polices 118 Ko) ; total **1,19 Mo** avec la page de présentation, cible 800 Ko abandonnée.
+- Budget bundle : tree-shaking puis polices réduites (polices 118 Ko) ; total **1,27 Mo** avec la page de présentation, cible 800 Ko abandonnée.
 - Lighthouse : accessibilité / bonnes pratiques / SEO à 1,0. Performance mesurée le
   29/11 (Lighthouse 12.8, Edge headless, mobile simulé, serveur local) : présentation
   **99**, application **64** (LCP 3,7 s, CLS 0,33, TBT 0, 398 Ko) ; à revérifier en
@@ -669,8 +676,8 @@ incidents et le retour arrière, [`runbook.md`](./runbook.md).
 - Runbook incident/rollback : rédigé ([`runbook.md`](./runbook.md)).
 - Parité des traductions de la présentation (B30) et du changelog applicatif
   `CHANGELOG.md` ↔ `src/changelog.js` (B31) : **figées dans `release-check`** —
-  `i18n présentation` (78 clés × EN/ES/DE) et `Changelog applicatif ↔ CHANGELOG`
-  (49 versions).
+  `i18n présentation` (76 clés × EN/ES/DE) et `Changelog applicatif ↔ CHANGELOG`
+  (77 versions).
 - **Découpage de `src/app.js`** (B32, clos en 3.5.6) : le moteur est sorti
   (`src/geometry/*`, `src/export/*`, `src/data`, `src/i18n`, `src/license`), aucune
   géométrie de pièce n'est construite à la main dans `app.js`, et le bundle est déjà

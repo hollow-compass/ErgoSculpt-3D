@@ -11,7 +11,7 @@ confinés à la racine du dépôt (`glob`, `grep`) ne l'atteignent pas.
 | Fichier | Rôle |
 |---|---|
 | `..\.codemap\README.md` | mode d'emploi du moteur (lire en premier) |
-| `..\.codemap\codemap-engine.cjs` | moteur source (~900 lignes, Node sans dépendance) |
+| `..\.codemap\codemap-engine.cjs` | moteur source (983 lignes, Node sans dépendance) |
 | `..\.codemap\sync.cjs` | recopie le moteur dans `scripts/generate-codemap.cjs` |
 | `..\.codemap\pointers.cjs` | crée les fichiers d'entrée agents (CLAUDE.md, GEMINI.md, …) |
 
