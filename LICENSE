@@ -19,12 +19,3 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
----
-
-## Périmètre (français)
-
-Le texte MIT ci-dessus couvre le **code source** de ErgoSculpt 3D. Il ne couvre pas les
-ressources tierces (bibliothèques, polices, textures, données), qui restent sous leurs
-licences d'origine, ni le nom, le logo ou les marques de ErgoSculpt 3D.
-
-Les modèles générés – fichiers `.STL` / `.3MF` exportés et objets imprimés à partir d'eux – restent sous **CC BY 4.0** ; voir [`LICENSE-MODELS.md`](./LICENSE-MODELS.md).

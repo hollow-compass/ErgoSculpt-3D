@@ -89,7 +89,7 @@ Les deux empreintes doivent être identiques.
 ## Licence
 
 - **Modèles générés** (`.STL`, `.3MF` exportés et objets imprimés) : [CC BY 4.0](./LICENSE-MODELS.md) — partage et modification autorisés, **y compris commercialement**, **attribution** obligatoire, signalement des modifications. La **vente** des fichiers et des impressions est ouverte à tous, y compris à l'auteur.
-- **Code de l'application** : licence **MIT** — usage, modification et redistribution autorisés, y compris commercialement, avec conservation de la mention de copyright et du texte de la licence — voir [LICENSE](./LICENSE).
+- **Code de l'application** : licence **MIT** — usage, modification et redistribution autorisés, y compris commercialement, avec conservation de la mention de copyright et du texte de la licence — voir [LICENSE](./LICENSE). Le périmètre exact, ce que la licence ne couvre pas, est décrit dans [NOTICE.md](./NOTICE.md).
 - Aucun droit n'est concédé sur le nom, le logo ou les marques ErgoSculpt 3D.
 - **Ressources tierces** (three.js, Electron, Vite, Tailwind CSS, police Inter) : voir [THIRD_PARTY.md](./THIRD_PARTY.md). La police Inter est livrée avec son texte OFL 1.1 dans [public/fonts/OFL.txt](./public/fonts/OFL.txt).
 
