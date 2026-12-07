@@ -28,7 +28,7 @@ incidents et le retour arrière, [`runbook.md`](./runbook.md).
 | Bundle web | `dist/` 1,27 Mo, 17 fichiers : `/` présentation, `/app/` application ; CSP stricte validée |
 | Dépôt | `origin` → `git@github.com:hollow-compass/ErgoSculpt-3D.git` (public), branche `main` à jour — arbre propre ; 57 tags poussés, toutes les versions ≥ `2.6.0` couvertes |
 | Release GitHub | [`v3.17.2`](https://github.com/hollow-compass/ErgoSculpt-3D/releases/tag/v3.17.2) publiée le 7 décembre 2026, marquée *latest*, 11 assets — exe (110,0 Mo, empreinte SHA-256 confirmée par GitHub), `SHA256SUMS.txt`, `README.md`, `app-preview.png`, `CHANGELOG.md`, `RELEASE_NOTES.md`, `LICENSE`, `NOTICE.md`, `LICENSE-MODELS.md`, `THIRD_PARTY.md`, `OFL.txt` |
-| About GitHub | description produit + homepage `https://github.com/hollow-compass/ErgoSculpt-3D/releases/latest` (en attendant le site public) |
+| About GitHub | description produit + homepage `https://hollowcompass.dev/projets/ergosculpt-3d/` (site public publié ; le dépôt pointe vers la page projet) |
 
 ---
 
