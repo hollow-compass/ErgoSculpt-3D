@@ -1,16 +1,16 @@
 # ErgoSculpt 3D
 
-![Aperçu d'ErgoSculpt 3D en thème clair : berceau sous-occipital autonome en 3D, cotes et panneau d'export](./app-preview.png)
-
-**Générateur paramétrique 3D d'accessoires de bien-être, de détente musculaire et de
-récupération sportive, imprimables en 3D (`.STL` / `.3MF`).** L'application est livrée en
-exécutable Windows portable **100 % hors-ligne** et en bundle web statique.
-
 [![Version](https://img.shields.io/github/v/release/hollow-compass/ErgoSculpt-3D?label=version)](https://github.com/hollow-compass/ErgoSculpt-3D/releases/latest)
 [![CI](https://github.com/hollow-compass/ErgoSculpt-3D/actions/workflows/ci.yml/badge.svg)](https://github.com/hollow-compass/ErgoSculpt-3D/actions/workflows/ci.yml)
 ![Licence du code : MIT](https://img.shields.io/badge/code-MIT-blue)
 ![Modèles : CC BY 4.0](https://img.shields.io/badge/models-CC%20BY%204.0-lightgrey)
 ![Windows x64](https://img.shields.io/badge/platform-Windows%20x64-0078D6)
+
+![Aperçu d'ErgoSculpt 3D en thème clair : berceau sous-occipital autonome en 3D, cotes et panneau d'export](./app-preview.png)
+
+**Générateur paramétrique 3D d'accessoires de bien-être, de détente musculaire et de
+récupération sportive, imprimables en 3D (`.STL` / `.3MF`).** L'application est livrée en
+exécutable Windows portable **100 % hors-ligne** et en bundle web statique.
 
 **Version actuelle : 3.17.2**
 
