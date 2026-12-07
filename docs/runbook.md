@@ -46,6 +46,16 @@ node scripts/release-check.cjs --release --web --i18n --no-tests
 6. `node scripts/audit-final.cjs` — signale tout tag manquant.
 7. Vérifier `release/SHA256SUMS.txt` et la taille de
    `release/ErgoSculpt-3D-v<version>-Portable.exe`.
+8. `git push origin main --tags` — dépôt distant `hollow-compass/ErgoSculpt-3D` ; les tags
+   poussés alimentent la page Releases.
+9. **Release GitHub** sur le tag (canal de distribution de l'exe, `release/` restant ignoré
+   par Git) : titre `v<version>`, corps = section correspondante de `RELEASE_NOTES.md` suivie
+   de la ligne d'empreinte, assets = `ErgoSculpt-3D-v<version>-Portable.exe`,
+   `SHA256SUMS.txt`, `LICENSE`, `NOTICE.md`, `LICENSE-MODELS.md`, `THIRD_PARTY.md`, `OFL.txt`.
+   Sans `gh` installé : `POST /repos/hollow-compass/ErgoSculpt-3D/releases`, puis
+   `POST https://uploads.github.com/repos/hollow-compass/ErgoSculpt-3D/releases/<id>/assets?name=<fichier>`
+   avec un jeton *fine-grained* **Contents: Read and write**. L'empreinte SHA-256 renvoyée par
+   GitHub doit être celle de `release/SHA256SUMS.txt`.
 
 Un `release-check` rouge **arrête** la publication : le message nomme le contrôle fautif.
 

@@ -17,7 +17,7 @@ Ce fichier est la file d'attente opérationnelle. La feuille de route
 | B27 | **Retester la nuque en 3.5.3** (embouts TPU, surface lisse) | valider que la gêne disparaît et que le confort est acceptable | ⛔ | **bloqué : aucun filament TPU en stock** ; il faut une bobine ou un échantillon (50–100 g) pour imprimer les embouts | S |
 | B3 | **Recette LAN TrueNAS** (`tank/AppData/ErgoSculpt3D`) | valide l'hébergement web réel | 🔜 | `deploy/truenas/` + recette automatisée `scripts/check-lan.cjs` (19 contrôles, présentation + application) ; déploiement et exécution sur le NAS à faire | S |
 | B28 | **Page de présentation publique** (`/` + app sous `/app/`) | expliquer l'objet avant d'ouvrir l'outil ; URL crédible | ✅ | livrée en 3.5.0 ; **deux versions présentées** en 3.5.1 (navigateur / Windows portable, Linux annoncé) | M |
-| B29 | **Héberger l'exécutable** (Windows maintenant, Linux ensuite) | active le bouton « Télécharger » de la présentation | ⛔ | décision d'hébergement (volume TrueNAS exposé ou service de fichiers) ; l'URL se règle dans `WINDOWS_URL` (`src/landing/main.js`) | M |
+| B29 | **Héberger l'exécutable** (Windows maintenant, Linux ensuite) | active le bouton « Télécharger » de la présentation | 🔜 | **release GitHub `v3.17.2` publiée** (exe + `SHA256SUMS.txt` + licences) ; reste à renseigner `WINDOWS_URL` (`src/landing/main.js`) avec `https://github.com/hollow-compass/ErgoSculpt-3D/releases/download/v<version>/ErgoSculpt-3D-v<version>-Portable.exe`, puis rebuild du bundle | M |
 | B4 | ~~**Contact pour autorisations commerciales**~~ | obsolète : les modèles sont sous CC BY 4.0, l'usage commercial est autorisé pour tous, sans autorisation préalable | ✅ | — | S |
 | B5 | **URL PayPal** (`DONATION_URL`) | active le bouton de don, masqué aujourd'hui | ⛔ | lien PayPal fourni | S |
 
@@ -74,6 +74,6 @@ pixels sociaux, tag manager. Ces éléments ne sont pas « en attente » : ils s
 
 1. **B27** (retest nuque TPU/lisse) — **bloqué faute de filament TPU** ; dès qu'un échantillon est disponible, quelques sessions de 1–2 min, arrêt au moindre vertige. Si la gêne persiste, arrêter ce modèle.
 2. **B3** (recette LAN sur le NAS) → **B6/B7/B8** (domaine, mentions légales, mesure d'audience) avant toute URL publique.
-3. **B29** (héberger l'exe) dès que l'hébergement est choisi ; renseigner `WINDOWS_URL`, puis build Linux.
+3. **B29** — l'exe est publié (release GitHub `v3.17.2`) : renseigner `WINDOWS_URL` sur l'asset de la version courante, rebuild du bundle, puis build Linux.
 4. **B10** (Firefox bureau / Safari) quand les machines sont disponibles.
 5. **B16/B17** (body map, assistant) si l'usage grand public devient l'objectif.

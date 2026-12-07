@@ -22,14 +22,30 @@ incidents et le retour arrière, [`runbook.md`](./runbook.md).
 | SHA-256 | `66118b9fa046365890eda85677c7d0260408ccd06dab474592f94d814156739a` (`release/SHA256SUMS.txt`) |
 | Tag | `v3.17.2` **posé** sur le commit de release — 57 tags, toutes les versions ≥ `2.6.0` couvertes |
 | Tests | `node --test` — **131/131** (dont 3 sur l'écart axe / capuchon en vue éclatée) |
-| Contrôles | `release-check --web --i18n --strict` vert (**25/25** + `dist/` périmé avant build) ; `--release` vert (exe, `release/documentation/`) — **29/29** après packaging |
+| Contrôles | `release-check --web --i18n --strict` vert (**25/25**) ; `--release` vert (exe, `release/documentation/`, `NOTICE.md`) — **28/28** après packaging |
 | Audit | rapport généré à la demande par `node scripts/audit-final.cjs` (écrit `docs/audit-final-<version>.md`, non versionné) |
 | Bundle web | `dist/` 1,27 Mo, 17 fichiers : `/` présentation, `/app/` application ; CSP stricte validée |
 | Dépôt | `origin` → `git@github.com:hollow-compass/ErgoSculpt-3D.git` (public), branche `main` à jour — arbre propre ; 57 tags poussés, toutes les versions ≥ `2.6.0` couvertes |
+| Release GitHub | [`v3.17.2`](https://github.com/hollow-compass/ErgoSculpt-3D/releases/tag/v3.17.2) publiée le 7 décembre 2026, marquée *latest* — exe (110,0 Mo, empreinte SHA-256 confirmée par GitHub), `SHA256SUMS.txt`, `LICENSE`, `NOTICE.md`, `LICENSE-MODELS.md`, `THIRD_PARTY.md`, `OFL.txt` |
 
 ---
 
 ## 2. Ce qui a été fait récemment
+
+### 7 décembre 2026 — dépôt distant, release GitHub, `NOTICE.md` livré
+- **Doc corrigée** : le dépôt n'était plus « local, aucun remote » depuis l'ajout de `origin`
+  (`git@github.com:hollow-compass/ErgoSculpt-3D.git`). `AGENTS.md` et ce fichier décrivent
+  désormais le remote, les 57 tags poussés et la release GitHub comme canal de distribution.
+- **Régression de test corrigée** : `5d291ac` avait déplacé le périmètre de licence dans
+  `NOTICE.md`, mais `tests/license.test.js` exigeait encore « ErgoSculpt 3D » dans `LICENSE`
+  (1 échec). Le test vérifie maintenant MIT + titulaire dans `LICENSE` et le périmètre dans
+  `NOTICE.md` ; **131/131**.
+- **Livraison complétée** : `scripts/clean-release.cjs` ne copiait pas `NOTICE.md` — le dossier
+  portable livrait un `README.md` et une `LICENSE` renvoyant vers un fichier absent. Il est
+  maintenant copié et contrôlé par `release-check --release` (**28/28**).
+- **Release** `v3.17.2` publiée sur le tag existant, 7 assets ; procédure consignée dans
+  `docs/runbook.md` §2 (étapes 8–9) pour les versions suivantes.
+- **Reste** : B29 — renseigner `WINDOWS_URL` avec l'URL de l'asset, puis rebuild du bundle.
 
 ### v3.17.2 — Vue éclatée : capuchon d'axe séparé
 - **Corrigé** : l'axe glissait de 81 mm et le capuchon de 86,4 mm dans le même sens ; le
