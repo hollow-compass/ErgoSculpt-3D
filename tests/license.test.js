@@ -92,5 +92,8 @@ test('licence des modèles : câblage UI, exports et documentation', () => {
   assert.match(app, /stlHeader\(/, '.STL : en-tête d’attribution');
 
   assert.match(read('LICENSE-MODELS.md'), /CC BY 4\.0/);
-  assert.match(read('LICENSE'), /ErgoSculpt 3D/);
+  assert.match(read('LICENSE'), /MIT License/);
+  assert.match(read('LICENSE'), /Copyright \(c\) 2026 Hollow Compass/, 'titulaire du code');
+  assert.match(read('NOTICE.md'), /ErgoSculpt 3D/, 'périmètre nommé dans NOTICE.md');
+  assert.match(read('NOTICE.md'), /CC BY 4\.0/, 'renvoi vers la licence des modèles');
 });
