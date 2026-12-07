@@ -13,6 +13,8 @@ exécutable Windows portable **100 % hors-ligne** et en bundle web statique.
 
 **Version actuelle : 3.17.2**
 
+**Site du projet :** [hollowcompass.dev/projets/ergosculpt-3d](https://hollowcompass.dev/projets/ergosculpt-3d/)
+
 > **Usage bien-être non médical :** les objets générés ne sont pas des dispositifs
 > médicaux. Ils ne remplacent pas un avis ou un soin dispensé par un professionnel de
 > santé qualifié.
@@ -138,7 +140,6 @@ release/
 ├── NOTICE.md                           # Périmètre de la licence
 ├── THIRD_PARTY.md                      # Bibliothèques et ressources tierces
 ├── OFL.txt                             # Licence SIL OFL 1.1 de la police Inter
-├── deploy/                             # Guides d'hébergement du bundle web (TrueNAS)
 ├── documentation/                      # Roadmap, backlog, architecture et rapports d'audit
 └── settings/
     └── settings.json                   # Préférences utilisateur sauvegardées localement
@@ -154,11 +155,12 @@ Le bundle statique (`dist/`) sert deux pages :
 ```
 
 L'exécutable Windows ouvre directement `/app/` : la présentation ne s'affiche que sur le
-site. Le bundle n'a pas encore d'URL publique ; le déploiement et la recette sont décrits
-dans [`deploy/truenas/README.md`](./deploy/truenas/README.md).
+site. La page de présentation est publiée sur
+[hollowcompass.dev](https://hollowcompass.dev/projets/ergosculpt-3d/) ; le bundle `dist/`
+reste constructible avec Vite, mais ce dépôt ne contient pas de déploiement web actif.
 
 Le bouton de don de l'application reste masqué tant qu'aucune URL de don n'est configurée.
-Ces deux points de diffusion sont suivis dans le [`backlog`](./docs/backlog.md).
+Ce point est suivi dans le [`backlog`](./docs/backlog.md).
 
 ## Développement & compilation
 
@@ -186,9 +188,8 @@ app/            interface de l'application (HTML, modales, identifiants du DOM)
 src/            code partagé : géométrie, exports, i18n, page de présentation
 electron/       fenêtre, navigation verrouillée, persistance settings
 tests/          suite de tests node --test
-scripts/        build, vérifications, codemap, audit, recette LAN
+scripts/        build, vérifications, codemap, audit
 docs/           architecture, roadmap, backlog, runbook, état de session
-deploy/         recette d'hébergement TrueNAS
 ```
 
 ## Documentation
@@ -204,8 +205,8 @@ deploy/         recette d'hébergement TrueNAS
   d'export, invariants, ajout d'une zone.
 - [Licence des modèles](./LICENSE-MODELS.md) — CC BY 4.0 en quatre langues, avec la forme
   d'attribution.
-- [Hébergement TrueNAS](./deploy/truenas/README.md) — héberger le bundle web sur TrueNAS
-  SCALE (Docker, nginx, réseau local), avec la procédure de mise à jour.
+- [Site du projet](https://hollowcompass.dev/projets/ergosculpt-3d/) — page de présentation
+  publiée sur hollowcompass.dev, avec le lien vers ce dépôt.
 
 `codemap.md` est un index de navigation généré localement par
 `node scripts/generate-codemap.cjs` : il n'est pas versionné et n'est pas livré avec

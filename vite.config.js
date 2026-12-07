@@ -10,9 +10,9 @@ import { defineConfig } from 'vite';
  * `blob:` reste nécessaire aux téléchargements générés dans le navigateur.
  *
  * `frame-ancestors` est volontairement absent : ignoré dans une balise <meta>
- * (et signalé en console). Il est posé par les en-têtes serveur
- * (`deploy/truenas/nginx.conf`). La balise meta sert aussi l'application Electron (`file://`),
- * où aucun en-tête HTTP n'existe.
+ * (et signalé en console). Il est posé par les en-têtes de l'hébergeur du site.
+ * La balise meta sert aussi l'application Electron (`file://`), où aucun en-tête
+ * HTTP n'existe.
  */
 const CONTENT_SECURITY_POLICY = [
   "default-src 'self'",

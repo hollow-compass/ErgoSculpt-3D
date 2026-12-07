@@ -84,14 +84,6 @@ if (fs.existsSync(projectDocsDir)) {
   }
 }
 
-// 4bis. Les guides de déploiement restent à leur chemin : le README livré y renvoie.
-const deploySrc = path.join(rootDir, 'deploy');
-const deployDst = path.join(releaseDir, 'deploy');
-if (fs.existsSync(deploySrc)) {
-  fs.rmSync(deployDst, { recursive: true, force: true });
-  fs.cpSync(deploySrc, deployDst, { recursive: true });
-}
-
 // 5. Ensure release/settings/settings.json exists (without overwriting existing user settings)
 const settingsDir = path.join(releaseDir, 'settings');
 const settingsFile = path.join(settingsDir, 'settings.json');

@@ -1,6 +1,6 @@
 # Backlog priorisé — ErgoSculpt 3D
 
-**État :** v3.17.2 — 3 décembre 2026
+**État :** v3.17.2 — 7 décembre 2026
 
 Ce fichier est la file d'attente opérationnelle. La feuille de route
 ([`roadmap.md`](./roadmap.md)) raconte l'histoire et les décisions ; ici, seuls les
@@ -15,8 +15,8 @@ Ce fichier est la file d'attente opérationnelle. La feuille de route
 |---|---|---|---|---|---|
 | B1 | **Test d'impression du pont de 12,6 mm** (berceau + empreintes) | valide ou invalide la géométrie livrée | ✅ | test du 28/11 : emplacements conformes ; appui rigide mal toléré → TPU obligatoire (v3.2.0) | S |
 | B27 | **Retester la nuque en 3.5.3** (embouts TPU, surface lisse) | valider que la gêne disparaît et que le confort est acceptable | ⛔ | **bloqué : aucun filament TPU en stock** ; il faut une bobine ou un échantillon (50–100 g) pour imprimer les embouts | S |
-| B3 | **Recette LAN TrueNAS** (`tank/AppData/ErgoSculpt3D`) | valide l'hébergement web réel | 🔜 | `deploy/truenas/` + recette automatisée `scripts/check-lan.cjs` (19 contrôles, présentation + application) ; déploiement et exécution sur le NAS à faire | S |
-| B28 | **Page de présentation publique** (`/` + app sous `/app/`) | expliquer l'objet avant d'ouvrir l'outil ; URL crédible | ✅ | livrée en 3.5.0 ; **deux versions présentées** en 3.5.1 (navigateur / Windows portable, Linux annoncé) | M |
+| B3 | **Recette LAN TrueNAS** (`tank/AppData/ErgoSculpt3D`) | valide l'hébergement web réel | ✅ | **obsolète** : TrueNAS abandonné, la page est hébergée sur `hollowcompass.dev` ; `scripts/check-lan.cjs` reste utilisable pour un test HTTP local | S |
+| B28 | **Page de présentation publique** (`/` + app sous `/app/`) | expliquer l'objet avant d'ouvrir l'outil ; URL crédible | ✅ | publiée sur `https://hollowcompass.dev/projets/ergosculpt-3d/` ; la page projet renvoie au dépôt GitHub | M |
 | B29 | **Héberger l'exécutable** (Windows maintenant, Linux ensuite) | active le bouton « Télécharger » de la présentation | ✅ | **release GitHub `v3.17.2` publiée** (exe + `SHA256SUMS.txt` + licences) ; `WINDOWS_URL` (`src/landing/main.js`) pointe vers `https://github.com/hollow-compass/ErgoSculpt-3D/releases/latest` (lien stable), bouton actif dans le bundle reconstruit ; reste le build Linux | M |
 | B4 | ~~**Contact pour autorisations commerciales**~~ | obsolète : les modèles sont sous CC BY 4.0, l'usage commercial est autorisé pour tous, sans autorisation préalable | ✅ | — | S |
 | B5 | **URL PayPal** (`DONATION_URL`) | active le bouton de don, masqué aujourd'hui | ⛔ | lien PayPal fourni | S |
@@ -25,10 +25,10 @@ Ce fichier est la file d'attente opérationnelle. La feuille de route
 
 | ID | Élément | Pourquoi | État | Prêt quand / bloqué par | Effort |
 |---|---|---|---|---|---|
-| B6 | **Domaine + TLS + HSTS + 301** | condition d'une URL publique crédible | ⛔ | hébergeur, domaine | M |
-| B7 | **Mentions légales + confidentialité** | obligation légale, éditeur particulier | ⛔ | nom/contact éditeur, hébergeur | M |
-| B8 | **Mesure d'audience + bandeau RGPD** | pages vues sans traceur tiers | ⛔ | choix Umami/Matomo/Plausible (ou « aucune ») | M |
-| B9 | **`security.txt` + en-têtes serveur** | contact sécurité, politique restrictive | ⛔ | domaine + contact | S |
+| B6 | **Domaine + TLS + HSTS + 301** | condition d'une URL publique crédible | 🔜 | `hollowcompass.dev` : TLS, 301 HTTP→HTTPS et www→apex vérifiés ; **HSTS reste à poser côté hébergeur** | M |
+| B7 | **Mentions légales + confidentialité** | obligation légale, éditeur particulier | ✅ | page [`/mentions-legales`](https://hollowcompass.dev/mentions-legales) publiée ; contact `contact@hollowcompass.dev` | M |
+| B8 | **Mesure d'audience + bandeau RGPD** | pages vues sans traceur tiers | ✅ | décision : **aucune mesure d'audience**, aucun traqueur (déclaré sur le site) | M |
+| B9 | **`security.txt` + en-têtes serveur** | contact sécurité, politique restrictive | 🔜 | `/.well-known/security.txt` répond **404** ; en-têtes partiels (`nosniff`, `Referrer-Policy`, `X-Frame-Options`), CSP/HSTS à compléter côté hébergeur | S |
 | B10 | **Recette Firefox bureau / Safari** | deux moteurs non couverts aujourd'hui | 🔜 | poste Firefox ; Mac/iPad pour Safari | S |
 
 ## P1 — Dette technique
@@ -73,7 +73,7 @@ pixels sociaux, tag manager. Ces éléments ne sont pas « en attente » : ils s
 ## Ordre recommandé
 
 1. **B27** (retest nuque TPU/lisse) — **bloqué faute de filament TPU** ; dès qu'un échantillon est disponible, quelques sessions de 1–2 min, arrêt au moindre vertige. Si la gêne persiste, arrêter ce modèle.
-2. **B3** (recette LAN sur le NAS) → **B6/B7/B8** (domaine, mentions légales, mesure d'audience) avant toute URL publique.
+2. **Hébergement** — page publiée sur `hollowcompass.dev` (B28/B7/B8 faits) ; restent **HSTS** et **`security.txt`** côté hébergeur (B6/B9, hors dépôt). TrueNAS est abandonné.
 3. **B29** — clos : l'exe est publié (release GitHub `v3.17.2`) et `WINDOWS_URL` pointe vers `releases/latest` ; reste le build Linux.
 4. **B10** (Firefox bureau / Safari) quand les machines sont disponibles.
 5. **B16/B17** (body map, assistant) si l'usage grand public devient l'objectif.

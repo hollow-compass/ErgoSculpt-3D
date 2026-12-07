@@ -34,11 +34,11 @@ src/i18n/index.js     t(), translateTree(), watchTranslations(), fmtNum(),
 src/i18n/{en,es,de}.js dictionnaires — la clé EST le texte français exact
 src/i18n/{units,slug}.js unités d'affichage (mm/in) et slug ASCII des fichiers
 electron/main.cjs     fenêtre, navigation verrouillée, permissions, sauvegarde settings
-scripts/*.cjs         icône, codemap, release, nettoyage, audit, recette LAN
-deploy/truenas/       compose nginx + conf + procédure pour l'hébergement local
+scripts/*.cjs         icône, codemap, release, nettoyage, audit
 ```
 
-Le build Vite a **deux entrées** : `index.html` (présentation, chunk `main-*`) et
+La page de présentation est hébergée hors dépôt sur `hollowcompass.dev` ; GitHub publie
+le code et l'exécutable portable. Le build Vite a **deux entrées** : `index.html` (présentation, chunk `main-*`) et
 `app/index.html` (application, chunk `app-*` partageant `three-*`). L'exe Electron charge
 `dist/app/index.html` ; rien du bundle ne dépend de la racine.
 

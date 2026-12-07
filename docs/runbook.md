@@ -74,10 +74,9 @@ Get-Content release\SHA256SUMS.txt
 L'empreinte du fichier doit correspondre à la ligne du `.exe`. À la racine de `release/` :
 `ErgoSculpt-3D-v<version>-Portable.exe`, `SHA256SUMS.txt`, `ErgoSculpt-3D.ico`, `CHANGELOG.md`,
 `RELEASE_NOTES.md`, `LICENSE`, `LICENSE-MODELS.md`, `NOTICE.md`, `THIRD_PARTY.md`, `OFL.txt`,
-`README.md`, `deploy/`, `documentation/`,
-`settings/`. `release/documentation/` ne contient que `docs/*` (changelog, notes de version et
-licences restent **à la racine**, sans second exemplaire). Un écart = livraison non conforme,
-on reconstruit.
+`README.md`, `app-preview.png`, `documentation/`, `settings/`. `release/documentation/` ne
+contient que `docs/*` (changelog, notes de version et licences restent **à la racine**, sans
+second exemplaire). Un écart = livraison non conforme, on reconstruit.
 
 ---
 
@@ -93,11 +92,10 @@ on reconstruit.
 
 ### Site web
 
-1. Revenir au commit du tag précédent sur la copie servie par nginx.
-2. `node node_modules/vite/bin/vite.js build` puis recopier `dist/` dans le volume
-   `/mnt/tank/AppData/ErgoSculpt3D/www` (voir `deploy/truenas/`).
-3. Vider le cache navigateur n'est pas nécessaire (noms de bundle hachés) ; vérifier que
-   `index.html` référence bien les nouveaux hachages.
+Le site n'est plus servi par ce dépôt : la page est hébergée sur `hollowcompass.dev` et
+TrueNAS est abandonné. Pour une vérification locale du bundle, `node node_modules/vite/bin/vite.js
+build` puis servir `dist/` avec un serveur statique ; les noms de bundle étant hachés, un
+rechargement suffit à vérifier les nouveaux assets.
 
 **Ne jamais** éditer un fichier de `dist/` ou de `release/` à la main : ces dossiers sont
 générés et écrasés au build suivant.
@@ -118,7 +116,7 @@ générés et écrasés au build suivant.
 | Exe trop volumineux / nom inattendu | `clean-release` non exécuté après packaging | relancer `clean-release.cjs` puis `release-check --release` |
 | Page blanche côté web | CSP ou chemin d'asset | `release-check --web` (CSP stricte, chemins relatifs) ; inspecter la console |
 | « Aperçu 3D indisponible » | contexte WebGL refusé (pilote, GPU absent, VM, headless) | l'aperçu est masqué, le modèle reste réglable et exportable ; `initThree()` est sous `try/catch`, lire la console |
-| Port 8088 injoignable (LAN) | conteneur nginx arrêté | `deploy/truenas/` : relancer le compose, vérifier le volume monté |
+| Page du site indisponible | hébergeur `hollowcompass.dev` | vérifier le certificat et les DNS ; TrueNAS n'est plus utilisé |
 | Modèle exporté refusé | `validateExportUnits` / `validateTriangleMesh` | mesh ouvert, non-manifold ou dégénéré : identifier la zone/mode et le réglage fautif ; la recette `tests/variant-smoke.test.js` couvre les 12 combinaisons |
 
 ---

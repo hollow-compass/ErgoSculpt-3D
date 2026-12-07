@@ -1,5 +1,8 @@
 # Hébergement du bundle web sur TrueNAS SCALE
 
+> **Archivé (7 décembre 2026).** Le site est hébergé sur `hollowcompass.dev` ;
+> l'hébergement TrueNAS est abandonné. Ce dossier n'est plus copié dans `release/`.
+
 Test à petite échelle, sur le réseau local. Le bundle est **100 % statique** : aucun
 serveur applicatif, aucune base, aucune requête sortante.
 
@@ -30,7 +33,7 @@ Arborescence attendue :
 ```text
 /mnt/tank/AppData/ErgoSculpt3D/
 ├── www/            ← contenu de dist/
-└── nginx.conf      ← deploy/truenas/nginx.conf
+└── nginx.conf      ← docs/archive/truenas/nginx.conf
 ```
 
 Copie depuis Windows (SSH activé sur TrueNAS) :

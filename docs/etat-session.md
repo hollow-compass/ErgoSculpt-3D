@@ -62,7 +62,9 @@ incidents et le retour arrière, [`runbook.md`](./runbook.md).
   131 tests et la taille réelle de `src/app.js`.
 - **Diffusion** : `WINDOWS_URL` pointe vers `https://github.com/hollow-compass/ErgoSculpt-3D/releases/latest`
   (B29 clos) ; le bouton « Télécharger pour Windows » est actif dans le bundle reconstruit.
-- **GitHub** : About du dépôt renseigné (description + homepage Releases) et release
+  Le site est publié sur `https://hollowcompass.dev/projets/ergosculpt-3d/` et la homepage
+  GitHub pointe sur cette page ; TrueNAS est abandonné.
+- **GitHub** : About du dépôt renseigné (description + homepage page projet) et release
   `v3.17.2` complétée avec `README.md`, `app-preview.png`, `CHANGELOG.md` et
   `RELEASE_NOTES.md` (11 assets).
 - **Vérifications** : `node --test` **131/131**, `release-check --web --i18n --strict`
@@ -582,10 +584,10 @@ incidents et le retour arrière, [`runbook.md`](./runbook.md).
   `tests/texture-removed.test.js`.
 
 ### Documentation et hébergement
-- **`deploy/truenas/`** : compose nginx + `nginx.conf` + procédure, chemins
-  `/mnt/tank/AppData/ErgoSculpt3D`, port `8088`, réseau local sans TLS.
+- **`docs/archive/truenas/`** (archivé) : compose nginx + `nginx.conf` + procédure,
+  chemins `/mnt/tank/AppData/ErgoSculpt3D`, port `8088`, réseau local sans TLS.
 - **`docs/backlog.md`** : P0 → P3, états prêt/bloqué, efforts, ordre recommandé.
-- **`docs/runbook.md`** : publication, vérification de livraison, rollback exe/site,
+- **`docs/runbook.md`** : publication, vérification de livraison, rollback exe,
   incidents typiques.
 - `roadmap.md` remis à jour (v3.2.0, phase 7 recadrée, section 9 licence/dépôt/hébergement).
 
@@ -602,8 +604,7 @@ incidents et le retour arrière, [`runbook.md`](./runbook.md).
   réglages d'impression, sécurité, licence.
 - **`/app/`** : l'application, inchangée ; l'exe Electron charge `dist/app/index.html`.
 - Deux entrées Vite ; `release-check --web` et `check-lan` (19 contrôles) couvrent les deux
-  pages ; `clean-release` copie `deploy/` pour que les guides de déploiement restent lisibles
-  depuis `release/`.
+  pages ; `clean-release` ne copie plus `deploy/` (archive TrueNAS depuis la 3.17.2).
 - Téléchargement Windows de la présentation **masqué** tant que l'exe n'est pas hébergé.
 
 ### Dette technique — three 0.187 (livré en 3.4.0)
@@ -633,7 +634,7 @@ incidents et le retour arrière, [`runbook.md`](./runbook.md).
 | Langues UI | FR source, EN/ES/DE ; historique et docs restent en français. |
 | Exports | Toujours en **millimètres** ; `in` = affichage seulement. |
 | Modales | `role="dialog"`, focus piégé, `Échap` rend le focus ; jamais d'`alert()`/`confirm()`. |
-| Hébergement | Test local **HTTP** TrueNAS, pas d'exposition Internet tant que TLS/domaine/RGPD ne sont pas faits. |
+| Hébergement | Site portfolio **hollowcompass.dev** (hors dépôt) ; GitHub = code + release. TrueNAS abandonné, `docs/archive/truenas/` conservé comme archive. |
 | Structure du site | **`/` = présentation**, **`/app/` = application** ; l'exe ouvre directement l'application. |
 | Bundle | CSP stricte, zéro `on*=`, zéro requête réseau hors licence/don (liens statiques). |
 | Moule de rangement | **Retiré en 3.14.0** : le moule ne pouvait être ni refermé ni porté — la rainure de liaison, parallèle au plan de joint, n'empêchait que le glissement latéral, et le refermer aurait demandé une rainure verticale, une clé et un arceau-poignée par variante. |
@@ -646,11 +647,11 @@ incidents et le retour arrière, [`runbook.md`](./runbook.md).
 - **Recette jambes 3.7.1** : le **kit monobloc rigide a été imprimé le 3 décembre 2026** — c'est ce que déclare le statut `legs/self`. Restent à essayer : **contact TPU**, **roulements 6901** (mise en place et jeu axial) et **jambes / par un proche** ; vérifier à chaque essai le jeu du tambour sur l'axe Ø 12 et l'absence de contact avec les bras du cadre, puis mettre `PRINT_VALIDATION` à jour dans `src/data/zones.js`.
 - **Retest nuque 3.5.3** (TPU + surface lisse) : **bloqué**, aucun filament TPU en stock ; prévoir un échantillon avant toute session de 1–2 min.
 - **Recette manuelle** : [`docs/archive/recette-manuelle-3.5.4.md`](./archive/recette-manuelle-3.5.4.md) — navigateur vérifié le 29/11 (12 variantes, verrou nuque, pose plateau 220 mm, exports vissés) ; restent le repli WebGL en navigateur de bureau, l'impression, le slicer, le LAN et Lighthouse hébergé.
-- **Recette LAN TrueNAS** : déployer, vérifier console, exports, licence, langues, en-têtes.
+- **Hébergement** : page publiée sur `hollowcompass.dev` ; restent HSTS et `security.txt` côté hébergeur (hors dépôt).
 - **URL PayPal** → `DONATION_URL` dans `src/app.js` active le bouton de don.
 
 ### P1 — publication
-- Domaine + TLS + HSTS + 301 ; `security.txt` ; mentions légales ; RGPD/analytics.
+- Hébergeur : HSTS + `security.txt` (TLS, 301, mentions légales et absence de traqueur déjà vérifiés sur `hollowcompass.dev`).
 - Firefox bureau et Safari (non testables ici : WebGL headless / Windows).
 
 ### Dette technique
@@ -750,7 +751,7 @@ node scripts/audit-final.cjs
 | `src/export/*` | validation, STL, 3MF (objets à l'origine), ZIP |
 | `src/i18n/{en,es,de}.js` | dictionnaires (clé = texte français exact) |
 | `tests/license.test.js`, `tests/neck.test.js`, `tests/texture-removed.test.js` | garde-fous licence, nuque et texture |
-| `deploy/truenas/` | hébergement local TrueNAS SCALE |
+| `docs/archive/truenas/` | archive de l'hébergement TrueNAS abandonné |
 | `docs/backlog.md`, `docs/roadmap.md`, `docs/architecture.md` | pilotage, historique, invariants |
 
 ---

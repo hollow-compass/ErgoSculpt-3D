@@ -129,7 +129,7 @@ Aucune méthode fiable ni cadre de confidentialité : abandonné, conservé ici 
 - [x] v2.7.0 — **détection de cible unique** (`data-runtime`), textes de persistance adaptés (« réglages dans ce navigateur ») et pastille « Version web » masquable et mémorisée.
 - [x] v2.7.0 — **libération différée des URL `blob:`** (4 s) : Safari n'abandonne plus les archives de plus de 3 Mo.
 - [x] v2.7.0 — recette **en sous-dossier** (`/app/`) : style, modèle, changement de zone, export `.STL`, 0 violation CSP.
-- [x] v3.1.1 — procédure d'hébergement **local TrueNAS SCALE** (`deploy/truenas/` : nginx, cache, en-têtes, mise à jour) pour un test LAN sans TLS.
+- [x] v3.1.1 — procédure d'hébergement **local TrueNAS SCALE** (aujourd'hui `docs/archive/truenas/` : nginx, cache, en-têtes, mise à jour) pour un test LAN sans TLS.
 - [ ] Recette Chrome / Firefox / Safari sur le domaine définitif (dépend de l'hébergement).
 - [x] **Prérequis avant toute PWA** : n'embarquer que le sous-ensemble de police **latin** (v2.7.1 : `dist/` 1,95 Mo → 0,98 Mo, ~118 Ko de polices téléchargées au lieu de 1,1 Mo).
 - [ ] **PWA (backlog, sous condition)** : manifest + service worker *cache-first* du shell + toast de mise à jour. À déclencher seulement si les visites mobiles/tablette deviennent significatives ou si l'installation est demandée — sinon la version web suffit. À faire après C.2 (en-têtes) pour ne pas mêler cache et certificats dans les tests.
@@ -308,7 +308,7 @@ fragment (titre et phrase), ce qui conserve gras, couleurs et `<code>`.
 - [x] `release-check`, `audit-final`, `clean-release`, README et plans alignés sur cette convention.
 
 ### 9.4 Hébergement (test local)
-- [x] Configuration **TrueNAS SCALE** dans `deploy/truenas/` : compose nginx, en-têtes, cache, procédure de mise à jour.
+- [x] Configuration **TrueNAS SCALE** dans `deploy/truenas/` (aujourd'hui `docs/archive/truenas/`) : compose nginx, en-têtes, cache, procédure de mise à jour.
 - [ ] Déploiement effectif sur `tank/AppData/ErgoSculpt3D` + recette LAN (console, exports, licence, langues, en-têtes).
 - [ ] TLS, domaine, HSTS, mentions légales et RGPD : dépendent de l'hébergeur, du domaine et de l'éditeur.
 - [x] Impression réelle du pont de 12,6 mm des empreintes de patins (phase 8.1) — test du 28/11 concluant, voir §8.1 et backlog B1.
@@ -341,7 +341,7 @@ fragment (titre et phrase), ce qui conserve gras, couleurs et `<code>`.
 ### 10.4 Page de présentation et application sous `/app/` (v3.5.0)
 - [x] `/` : présentation statique en FR/EN/ES/DE (promesse, 3 étapes, 6 zones, réglages d'impression, sécurité, licence), choix de langue mémorisé.
 - [x] `/app/` : l'application, inchangée ; l'exe Electron charge `dist/app/index.html`.
-- [x] Build Vite à deux entrées ; `release-check --web` et `check-lan` (**19 contrôles**) couvrent les deux pages ; `clean-release` copie aussi `deploy/`.
+- [x] Build Vite à deux entrées ; `release-check --web` et `check-lan` (**19 contrôles**) couvrent les deux pages ; `clean-release` copiait aussi `deploy/` (retiré en 3.17.2).
 - [x] Téléchargement Windows masqué tant que l'exe n'est pas hébergé (B29).
 
 ### 10.5 Langue du navigateur et deux versions en vitrine (v3.5.1)
@@ -475,7 +475,7 @@ fragment (titre et phrase), ce qui conserve gras, couleurs et `<code>`.
 - [x] Licence du code consignée dans les notes (MIT).
 
 ### 10.31 Reste ouvert
-- [ ] Recette LAN réelle sur TrueNAS (B3) ; domaine, TLS, mentions légales et RGPD (B6–B9).
+- [x] Hébergement : site publié sur `hollowcompass.dev` ; TrueNAS abandonné. Restent HSTS et `security.txt` côté hébergeur (B6/B9).
 - [x] Hébergement de l'exécutable (B29) : release GitHub publiée et `WINDOWS_URL` renseigné sur `releases/latest`. Reste le build Linux.
 - [ ] Firefox bureau et Safari (B10).
 - [x] Lighthouse performance mesuré le 29/11 (Lighthouse 12.8, Edge headless, mobile simulé) : présentation **99**, application **64** (LCP 3,7 s, CLS 0,33) — à revérifier après mise en ligne.
@@ -548,3 +548,18 @@ fragment (titre et phrase), ce qui conserve gras, couleurs et `<code>`.
 
 - [x] **Capuchon d'axe séparé** : l'axe glissait de 81 mm et le capuchon de 86,4 mm dans le même sens, ce qui les faisait paraître bout à bout. Le capuchon s'écarte maintenant de 103,5 mm, soit **14,6 mm au-delà** de l'extrémité de l'axe.
 - [x] **Recette** : `tests/legs-exploded.test.js` vérifie l'écart dans les trois combinaisons (TPU, rigide, roulements) ; **131 tests**.
+
+---
+
+## 14. Hébergement : hollowcompass.dev, TrueNAS abandonné (7 décembre 2026)
+
+- [x] **Site portfolio publié** : `https://hollowcompass.dev/` et page projet
+  `https://hollowcompass.dev/projets/ergosculpt-3d/` ; la page renvoie au dépôt GitHub.
+- [x] **GitHub = code + release** : dépôt public, release `v3.17.2` (11 assets), homepage
+  GitHub pointée sur la page projet.
+- [x] **TrueNAS abandonné** : `docs/archive/truenas/` conservé comme archive et plus copié
+  dans `release/` ; `scripts/check-lan.cjs` reste un outil de test HTTP local.
+- [x] **Vérifié le 7/12** : TLS, 301 HTTP→HTTPS, `www` → apex, `/mentions-legales`, aucun
+  traqueur déclaré.
+- [ ] **Côté hébergeur** : HSTS et `/.well-known/security.txt` (404 aujourd'hui), en-têtes
+  CSP complets.

@@ -1,8 +1,8 @@
 #!/usr/bin/env node
 /**
- * Recette automatisée du bundle servi en LAN (TrueNAS / nginx).
+ * Recette automatisée d'un bundle statique servi en HTTP (local ou distant).
  *
- *   node scripts/check-lan.cjs http://<ip-nas>:8088
+ *   node scripts/check-lan.cjs http://<hote>:<port>
  *
  * Vérifie ce qu'un simple coup d'œil ne prouve pas : en-têtes de sécurité, cache,
  * gzip, 404 réels, intégrité des assets référencés par index.html. Lecture seule,
