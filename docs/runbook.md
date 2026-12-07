@@ -51,7 +51,10 @@ node scripts/release-check.cjs --release --web --i18n --no-tests
 9. **Release GitHub** sur le tag (canal de distribution de l'exe, `release/` restant ignoré
    par Git) : titre `v<version>`, corps = section correspondante de `RELEASE_NOTES.md` suivie
    de la ligne d'empreinte, assets = `ErgoSculpt-3D-v<version>-Portable.exe`,
-   `SHA256SUMS.txt`, `LICENSE`, `NOTICE.md`, `LICENSE-MODELS.md`, `THIRD_PARTY.md`, `OFL.txt`.
+   `SHA256SUMS.txt`, `README.md`, `app-preview.png`, `CHANGELOG.md`, `RELEASE_NOTES.md`,
+   `LICENSE`, `NOTICE.md`, `LICENSE-MODELS.md`, `THIRD_PARTY.md`, `OFL.txt`.
+   Avec `gh` authentifié : `gh release upload v<version> README.md app-preview.png
+   CHANGELOG.md RELEASE_NOTES.md --clobber` complète une release existante.
    Sans `gh` installé : `POST /repos/hollow-compass/ErgoSculpt-3D/releases`, puis
    `POST https://uploads.github.com/repos/hollow-compass/ErgoSculpt-3D/releases/<id>/assets?name=<fichier>`
    avec un jeton *fine-grained* **Contents: Read and write**. L'empreinte SHA-256 renvoyée par
