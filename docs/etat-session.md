@@ -546,7 +546,7 @@ incidents et le retour arrière, [`runbook.md`](./runbook.md).
 
 ### Documentation et hébergement
 - **`deploy/truenas/`** : compose nginx + `nginx.conf` + procédure, chemins
-  `/mnt/Pool1/AppData/ErgoSculpt3D`, port `8088`, réseau local sans TLS.
+  `/mnt/tank/AppData/ErgoSculpt3D`, port `8088`, réseau local sans TLS.
 - **`docs/backlog.md`** : P0 → P3, états prêt/bloqué, efforts, ordre recommandé.
 - **`docs/runbook.md`** : publication, vérification de livraison, rollback exe/site,
   incidents typiques.

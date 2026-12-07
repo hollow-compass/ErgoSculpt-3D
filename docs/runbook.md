@@ -82,7 +82,7 @@ on reconstruit.
 
 1. Revenir au commit du tag précédent sur la copie servie par nginx.
 2. `node node_modules/vite/bin/vite.js build` puis recopier `dist/` dans le volume
-   `/mnt/Pool1/AppData/ErgoSculpt3D/www` (voir `deploy/truenas/`).
+   `/mnt/tank/AppData/ErgoSculpt3D/www` (voir `deploy/truenas/`).
 3. Vider le cache navigateur n'est pas nécessaire (noms de bundle hachés) ; vérifier que
    `index.html` référence bien les nouveaux hachages.
 

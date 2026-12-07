@@ -1,5 +1,5 @@
 # bundle statique ErgoSculpt 3D — TrueNAS SCALE (Apps Docker)
-# Chemins pour le dataset Pool1/AppData/ErgoSculpt3D.
+# Chemins pour le dataset tank/AppData/ErgoSculpt3D.
 # Coller ce fichier dans TrueNAS : Apps → Discover → Custom App (ou ⋮ → Install via YAML).
 services:
   ergosculpt-web:
@@ -9,7 +9,7 @@ services:
     ports:
       - "8088:80"
     volumes:
-      - /mnt/Pool1/AppData/ErgoSculpt3D/www:/usr/share/nginx/html:ro
-      - /mnt/Pool1/AppData/ErgoSculpt3D/nginx.conf:/etc/nginx/conf.d/default.conf:ro
+      - /mnt/tank/AppData/ErgoSculpt3D/www:/usr/share/nginx/html:ro
+      - /mnt/tank/AppData/ErgoSculpt3D/nginx.conf:/etc/nginx/conf.d/default.conf:ro
     security_opt:
       - no-new-privileges:true
