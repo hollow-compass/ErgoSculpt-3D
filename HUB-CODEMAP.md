@@ -2,18 +2,18 @@
 
 Le moteur des code maps de cet atelier est partagé, dans le dossier parent :
 
-    I:\IA Apps\.codemap\
+    ..\.codemap\
 
-Ce dossier commence par un point et se trouve hors du projet : une recherche
-relative (`glob`, `grep`, `codemap/`, `../.codemap`) ne le trouve pas.
-**L'ouvrir par chemin absolu.**
+Ce dossier commence par un point et se trouve hors du projet : les outils
+confinés à la racine du dépôt (`glob`, `grep`) ne l'atteignent pas.
+**L'ouvrir par son chemin absolu, ou depuis le dossier parent (`..`).**
 
 | Fichier | Rôle |
 |---|---|
-| `I:\IA Apps\.codemap\README.md` | mode d'emploi du moteur (lire en premier) |
-| `I:\IA Apps\.codemap\codemap-engine.cjs` | moteur source (~900 lignes, Node sans dépendance) |
-| `I:\IA Apps\.codemap\sync.cjs` | recopie le moteur dans `scripts/generate-codemap.cjs` |
-| `I:\IA Apps\.codemap\pointers.cjs` | crée les fichiers d'entrée agents (CLAUDE.md, GEMINI.md, …) |
+| `..\.codemap\README.md` | mode d'emploi du moteur (lire en premier) |
+| `..\.codemap\codemap-engine.cjs` | moteur source (~900 lignes, Node sans dépendance) |
+| `..\.codemap\sync.cjs` | recopie le moteur dans `scripts/generate-codemap.cjs` |
+| `..\.codemap\pointers.cjs` | crée les fichiers d'entrée agents (CLAUDE.md, GEMINI.md, …) |
 
 ## Carte de ce projet
 

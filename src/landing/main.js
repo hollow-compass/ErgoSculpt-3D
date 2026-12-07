@@ -8,7 +8,7 @@ import '../landing.css';
  */
 
 const UI_URL = './app/';
-const WINDOWS_URL = ''; // renseigner quand l'exe sera hébergé
+const WINDOWS_URL = 'https://github.com/hollow-compass/ErgoSculpt-3D/releases/latest';
 const DONATION_URL = ''; // même convention que DONATION_URL dans l'application
 
 const LANGS = {
@@ -44,7 +44,7 @@ const LANGS = {
     'versions.download.p2': 'Settings stored next to the executable',
     'versions.download.p3': '.STL / .3MF files generated on your machine',
     'versions.download.cta': 'Download for Windows',
-    'versions.download.soon': 'Download available soon. Linux version planned next.',
+    'versions.download.soon': 'Download from the project\'s Releases page. Linux version planned next.',
     'hero.point.free': 'Free, no ads',
     'hero.point.offline': 'Works offline',
     'hero.point.export': '.STL and .3MF ready to print',
@@ -129,7 +129,7 @@ const LANGS = {
     'versions.download.p2': 'Ajustes guardados junto al ejecutable',
     'versions.download.p3': 'Archivos .STL / .3MF generados en tu equipo',
     'versions.download.cta': 'Descargar para Windows',
-    'versions.download.soon': 'Descarga disponible pronto. Versión Linux prevista después.',
+    'versions.download.soon': 'Descarga disponible en la página de Releases del proyecto. Versión Linux prevista después.',
     'hero.point.free': 'Gratis y sin publicidad',
     'hero.point.offline': 'Funciona sin conexión',
     'hero.point.export': '.STL y .3MF listos para imprimir',
@@ -214,7 +214,7 @@ const LANGS = {
     'versions.download.p2': 'Einstellungen liegen neben der Anwendung',
     'versions.download.p3': '.STL- / .3MF-Dateien entstehen auf deinem Rechner',
     'versions.download.cta': 'Für Windows herunterladen',
-    'versions.download.soon': 'Download bald verfügbar. Linux-Version folgt.',
+    'versions.download.soon': 'Download auf der Releases-Seite des Projekts. Linux-Version folgt.',
     'hero.point.free': 'Kostenlos, keine Werbung',
     'hero.point.offline': 'Läuft offline',
     'hero.point.export': '.STL und .3MF druckfertig',

@@ -51,7 +51,9 @@ try {
   versions.changelogJs = firstMatch(read('src/changelog.js'), /version:\s*'([\d.]+)'/);
   versions.changelogMd = firstMatch(read('CHANGELOG.md'), /^## \[(\d+\.\d+\.\d+)\]/m);
   versions.indexHtml = firstMatch(read('app/index.html'), /<title>ErgoSculpt 3D v([\d.]+)/);
-  versions.readme = firstMatch(read('README.md'), /^# ErgoSculpt 3D v([\d.]+)/m);
+  versions.readme =
+    firstMatch(read('README.md'), /\*\*Version actuelle\s*:\s*v?([\d.]+)\*\*/i) ||
+    firstMatch(read('README.md'), /^# ErgoSculpt 3D v([\d.]+)/m);
 } catch (err) {
   fail('Versions', `lecture impossible : ${err.message}`);
 }

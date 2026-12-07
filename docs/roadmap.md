@@ -1,6 +1,6 @@
 # Roadmap Produit & Cadre Réglementaire — ErgoSculpt 3D
 
-Ce document suit les évolutions d'**ErgoSculpt 3D** jusqu'à la version **v3.16.2**, dans le respect du positionnement bien-être et des précautions de fabrication.
+Ce document suit les évolutions d'**ErgoSculpt 3D** jusqu'à la version **v3.17.2**, dans le respect du positionnement bien-être et des précautions de fabrication.
 
 > File d'attente opérationnelle, priorités et conditions de démarrage :
 > [`docs/backlog.md`](./backlog.md).
@@ -318,7 +318,7 @@ fragment (titre et phrase), ce qui conserve gras, couleurs et `<code>`.
 ## 10. Matière, dépendances et publication web (v3.2.0 → v3.5.9) ✅
 
 > Détail par version : [`CHANGELOG.md`](../CHANGELOG.md) et [`RELEASE_NOTES.md`](../RELEASE_NOTES.md).
-> Points ouverts correspondants : [`backlog.md`](./backlog.md) (B3, B10, B27, B29).
+> Points ouverts correspondants : [`backlog.md`](./backlog.md) (B3, B10, B27).
 
 ### 10.1 Nuque : contact souple obligatoire (v3.2.0)
 - [x] Test d'impression du 28/11 : les 4 logements de patins et le pont de 12,6 mm sont conformes.
@@ -476,7 +476,7 @@ fragment (titre et phrase), ce qui conserve gras, couleurs et `<code>`.
 
 ### 10.31 Reste ouvert
 - [ ] Recette LAN réelle sur TrueNAS (B3) ; domaine, TLS, mentions légales et RGPD (B6–B9).
-- [ ] Hébergement de l'exécutable (B29), puis build Linux.
+- [x] Hébergement de l'exécutable (B29) : release GitHub publiée et `WINDOWS_URL` renseigné sur `releases/latest`. Reste le build Linux.
 - [ ] Firefox bureau et Safari (B10).
 - [x] Lighthouse performance mesuré le 29/11 (Lighthouse 12.8, Edge headless, mobile simulé) : présentation **99**, application **64** (LCP 3,7 s, CLS 0,33) — à revérifier après mise en ligne.
 
@@ -519,3 +519,32 @@ fragment (titre et phrase), ce qui conserve gras, couleurs et `<code>`.
 - [x] **Thème jour** : `#bimaterial-specs-box summary > span` (`text-brand-200`) tombait à **1,49:1** — le remap `html:not(.dark) :is([class*="text-brand-"]…)` (`src/style.css:263`) s'appliquait aussi aux cartes sombres dans les deux thèmes. Exception ajoutée pour `#bimaterial-specs-box` et `.export-action-dock` → **8,15:1**.
 - [x] **Thème nuit** : `#val-clearance` et « Taraudage femelle » (`dark:text-clay-400`) sur la carte du jeu de filetage = **4,03:1**. Nouveau token `--color-clay-300: #f0a189` (`src/theme.css`) utilisé en `dark:` → **5,75:1** ; « Standard (0,25) » suit à **9,64:1**.
 - [x] **Recontrôlé** : studio et page À propos, deux thèmes, `details` ouverts et modales rendues ; Lighthouse `color-contrast` sans échec sur la vue Studio.
+
+---
+
+## 13. Variantes 3.17.x : appuis, prises et vue éclatée
+
+### 13.1 Dix variantes retravaillées (v3.17.0)
+
+- [x] **Nuque / auto-massage** : cuvette occipitale portée de 4 à 10 mm de creux, piliers rehaussés de 12 mm avec anneau de rehausse sous l'embout TPU. Le monobloc reste interdit.
+- [x] **Nuque / par un proche** : manche allongé de 27 mm, embouts agrandis d'environ 9 %, butée de profondeur à 25 mm de la pointe.
+- [x] **Épaules / auto-massage** : crochet allongé, ouverture interne de 58 à 79 mm.
+- [x] **Épaules / par un proche** : dôme palmaire agrandi (sommet +7 mm), collerette élargie et bord de calotte relevé.
+- [x] **Lombaires / auto-massage** : lobes élargis (rayon +8 %), collerettes à six méplats.
+- [x] **Lombaires / par un proche** : lame allongée de 16 mm, bord droit épaissi de 3 mm.
+- [x] **Plante / auto-massage** : collerettes portées de Ø 71 à Ø 84 mm, secteur à picots de 1 mm sur l'arche.
+- [x] **Plante / par un proche** : talon agrandi (Ø 35 → 40 mm), manche allongé de 12 mm, collerette de garde.
+- [x] **Jambes / auto-massage** : tambour barillet de Ø 44 à 70 mm selon l'intensité, 12 cannelures ; sous-titres corrigés.
+- [x] **Jambes / par un proche** : têtes différenciées, une large et une étroite.
+- [x] **Recette** : les 12 empreintes de `tests/variant-smoke.test.js` sont recalées sur la nouvelle géométrie. Aucun changement d'interface, d'export ni de licence ; **128 tests** à la livraison.
+
+### 13.2 Poignée fixe et verticale (v3.17.1)
+
+- [x] **Poignée articulée à trois positions (B34) écartée** : une articulation ajoute des zones de rupture au raccord le plus sollicité (joues de 6 mm chargées en travers des couches, alésage de pivot qui s'ovalise, denture de 0,9 mm qui fluage sous le couple) et 30 mm de bras de levier.
+- [x] **Cintre monobloc** (0/15/30° comme paramètre d'impression) étudié puis écarté : il supprimait ces risques, mais imposait de réimprimer le cadre pour changer d'angle.
+- [x] **La poignée reste fixe et verticale** : aucun modèle, réglage ni pièce ne change ; **128 tests**.
+
+### 13.3 Vue éclatée des jambes (v3.17.2)
+
+- [x] **Capuchon d'axe séparé** : l'axe glissait de 81 mm et le capuchon de 86,4 mm dans le même sens, ce qui les faisait paraître bout à bout. Le capuchon s'écarte maintenant de 103,5 mm, soit **14,6 mm au-delà** de l'extrémité de l'axe.
+- [x] **Recette** : `tests/legs-exploded.test.js` vérifie l'écart dans les trois combinaisons (TPU, rigide, roulements) ; **131 tests**.

@@ -10,11 +10,10 @@ les modèles exportés sont couverts par [LICENSE-MODELS.md](./LICENSE-MODELS.md
 | --- | --- | --- | --- | --- |
 | three.js | 0.187 | MIT | three.js authors | https://threejs.org |
 | Electron | 45.5 | MIT | Electron contributors, GitHub Inc. | https://www.electronjs.org |
-| Vite (runtime) | 8.4 | MIT | Yuxi (Evan) You et contributeurs Vite | https://vite.dev |
 | Tailwind CSS (CSS compilé) | 4.3 | MIT | Tailwind Labs, Inc. | https://tailwindcss.com |
 
-Outils de construction non redistribués : PostCSS (MIT), `@tailwindcss/postcss` (MIT),
-`electron-builder` (MIT).
+Outils de construction non redistribués : Vite (MIT), PostCSS (MIT),
+`@tailwindcss/postcss` (MIT), `electron-builder` (MIT).
 
 ## Police
 
@@ -28,16 +27,29 @@ dossier `resources/` de l'application et à la racine du dossier `release/`.
 
 ## Ressources graphiques et sonores
 
-Aucune texture, image, police, musique ou modèle 3D tiers en dehors de la police Inter
-et des icônes générées par les scripts du projet.
+Aucune texture, image, police, musique ou modèle 3D tiers en dehors de la police Inter,
+des icônes générées par les scripts du projet et de la capture d'écran `app-preview.png`.
 
 ## Textes de licence
 
 ### MIT
 
-```
-Copyright (c) <année> <titulaire indiqué ci-dessus>
+Notices des composants MIT embarqués dans l'application ou utilisés au build :
 
+| Composant | Notice |
+| --- | --- |
+| three.js | Copyright © 2010-2026 three.js authors |
+| Electron | Copyright (c) Electron contributors ; Copyright (c) 2013-2020 GitHub Inc. |
+| Vite (build) | Copyright (c) 2019-present, VoidZero Inc. and Vite contributors |
+| Tailwind CSS (CSS compilé) | Copyright (c) Tailwind Labs, Inc. |
+| PostCSS (build) | Copyright 2013 Andrey Sitnik <andrey@sitnik.es> |
+| `@tailwindcss/postcss` (build) | Copyright (c) Tailwind Labs, Inc. |
+| electron-builder (build) | Copyright (c) 2015 Loopline Systems |
+
+Le texte de permission commun est reproduit ci-dessous ; chaque notice ci-dessus doit
+être conservée avec lui.
+
+```text
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal
 in the Software without restriction, including without limitation the rights
@@ -57,5 +69,8 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ```
 
-Les textes complets des autres licences (Apache-2.0, SIL OFL 1.1) sont fournis avec les
-paquets npm correspondants et, pour l'OFL, dans `public/fonts/OFL.txt`.
+### SIL Open Font License 1.1
+
+La police Inter est livrée avec son texte complet dans
+[`public/fonts/OFL.txt`](./public/fonts/OFL.txt). Ce texte accompagne aussi la police dans
+les ressources de l'application et à la racine du dossier `release/`.

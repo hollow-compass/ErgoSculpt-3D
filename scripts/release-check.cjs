@@ -91,7 +91,12 @@ const version = JSON.parse(read('package.json')).version;
 const changelogApp = (read('src/changelog.js').match(/version:\s*'([^']+)'/) || [])[1];
 const changelogMd = (read('CHANGELOG.md').match(/^##\s*\[([^\]]+)\]/m) || [])[1];
 const htmlTitle = (read('app/index.html').match(/ErgoSculpt 3D v([0-9]+\.[0-9]+\.[0-9]+)/) || [])[1];
-const readmeTitle = (read('README.md').match(/^#\s*ErgoSculpt 3D v([0-9]+\.[0-9]+\.[0-9]+)/m) || [])[1];
+const readmeSource = read('README.md');
+const readmeTitle = (
+  readmeSource.match(/\*\*Version actuelle\s*:\s*v?([0-9]+\.[0-9]+\.[0-9]+)\*\*/i) ||
+  readmeSource.match(/^#\s*ErgoSculpt 3D v([0-9]+\.[0-9]+\.[0-9]+)/m) ||
+  []
+)[1];
 const notesFile = 'RELEASE_NOTES.md';
 
 const lockstep = [
@@ -387,14 +392,15 @@ if (wantWeb) {
     const NAMESPACE_OK = /^https?:\/\/(www\.w3\.org|schemas\.(microsoft|openxmlformats|xmlsoap)\.(com|org))\//;
     const DONATION_LINK_OK = /^https:\/\/(www\.)?(paypal\.com|paypal\.me|liberapay\.com|buy\.stripe\.com)\//;
     const LICENSE_LINK_OK = /^https:\/\/creativecommons\.org\/(licenses|licences)\//;
+    const RELEASE_LINK_OK = /^https:\/\/github\.com\/hollow-compass\/ErgoSculpt-3D\/releases\//;
     const external = new Set();
     for (const { s } of bundleSource) {
       for (const m of s.matchAll(/https?:\/\/[^\s"'`)<]+/g)) {
-        if (!NAMESPACE_OK.test(m[0]) && !DONATION_LINK_OK.test(m[0]) && !LICENSE_LINK_OK.test(m[0])) external.add(m[0]);
+        if (!NAMESPACE_OK.test(m[0]) && !DONATION_LINK_OK.test(m[0]) && !LICENSE_LINK_OK.test(m[0]) && !RELEASE_LINK_OK.test(m[0])) external.add(m[0]);
       }
     }
     if (external.size) fail('Dépendances externes', [...external].slice(0, 4).join(', '));
-    else pass('Aucune URL externe', 'espaces de noms XML, liens de don et licence Creative Commons uniquement');
+    else pass('Aucune URL externe', 'espaces de noms XML, liens de don, release du projet et licence Creative Commons uniquement');
 
     // Fichiers de serveur facultatifs (lot C.2) : vérifiés seulement s'ils existent.
     if (exists('public/_headers')) {

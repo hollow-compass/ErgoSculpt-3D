@@ -1,8 +1,9 @@
 # État de session et reprise — ErgoSculpt 3D
 
-**Dernière mise à jour :** 3 décembre 2026 — **version 3.17.2** livrée : capuchon d'axe séparé
-dans la vue éclatée des jambes, documentation en lockstep, exe construite dans `release/`, commit
-de release et tag `v3.17.2` posés.
+**Dernière mise à jour :** 7 décembre 2026 — **version 3.17.2** livrée et publiée : capuchon
+d'axe séparé dans la vue éclatée des jambes, documentation en lockstep, exe construite dans
+`release/`, commit de release, tag `v3.17.2` et release GitHub posés. Passe de présentation
+GitHub (README, textes légaux, captures, liens de diffusion) appliquée.
 
 Ce fichier est le point de reprise : il résume l'état livré, les décisions prises et ce
 qui reste ouvert. Pour le détail historique, voir [`roadmap.md`](./roadmap.md) ; pour la
@@ -45,7 +46,22 @@ incidents et le retour arrière, [`runbook.md`](./runbook.md).
   maintenant copié et contrôlé par `release-check --release` (**28/28**).
 - **Release** `v3.17.2` publiée sur le tag existant, 7 assets ; procédure consignée dans
   `docs/runbook.md` §2 (étapes 8–9) pour les versions suivantes.
-- **Reste** : B29 — renseigner `WINDOWS_URL` avec l'URL de l'asset, puis rebuild du bundle.
+- **Reste** : build Linux ; B29 est clos (voir ci-dessous).
+
+### 7 décembre 2026 — passe de présentation GitHub
+- **README** : H1 sans numéro de version, capture d'écran `app-preview.png`, badges
+  version/licences/plateforme, liens directs vers la release et `SHA256SUMS.txt`,
+  section « Ce que l'outil ne fait pas », liens de documentation cliquables et section
+  contribution. Le compteur de tests est aligné sur **131**.
+- **Textes légaux** : notices MIT réelles dans `THIRD_PARTY.md` (plus de placeholders ni de
+  mention Apache-2.0), périmètre de licence repris dans `NOTICE.md`, version de licence
+  clarifiée dans `LICENSE-MODELS.md`.
+- **Docs** : roadmap complétée jusqu'à la 3.17.2, architecture et `AGENTS.md` alignés sur
+  131 tests et la taille réelle de `src/app.js`.
+- **Diffusion** : `WINDOWS_URL` pointe vers `https://github.com/hollow-compass/ErgoSculpt-3D/releases/latest`
+  (B29 clos) ; le bouton « Télécharger pour Windows » est actif dans le bundle reconstruit.
+- **Vérifications** : `node --test` **131/131**, `release-check --web --i18n --strict` vert,
+  codemap régénéré.
 
 ### v3.17.2 — Vue éclatée : capuchon d'axe séparé
 - **Corrigé** : l'axe glissait de 81 mm et le capuchon de 86,4 mm dans le même sens ; le

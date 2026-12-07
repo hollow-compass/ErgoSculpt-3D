@@ -44,7 +44,7 @@
     "scripts/generate-icon.cjs": "Génération `build/icon.png`, `public/icon.png`, `build/icon.ico`.",
     "scripts/clean-release.cjs": "Finalisation du dossier `release/` (copie docs, préserve `settings/`).",
     "scripts/release-check.cjs": "Contrôle avant / après recompilation : version en lockstep, syntaxe des scripts, `codemap.md`, fichiers temporaires, `dist/`, tests, `release/`.",
-    "scripts/generate-codemap.cjs": "Générateur de cette carte (copie du moteur partagé `I:\\IA Apps\\.codemap`)."
+    "scripts/generate-codemap.cjs": "Générateur de cette carte (copie du moteur partagé, dossier `..\\.codemap` du parent)."
   },
   "jumpTable": [
     { "task": "Aiguillage des 10 variantes zone × mode", "file": "src/app.js", "token": "const variant = VARIANTS[" },

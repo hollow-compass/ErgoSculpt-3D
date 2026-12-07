@@ -2,7 +2,7 @@
 /**
  * Recette automatisée du bundle servi en LAN (TrueNAS / nginx).
  *
- *   node scripts/check-lan.cjs http://192.168.1.10:8088
+ *   node scripts/check-lan.cjs http://<ip-nas>:8088
  *
  * Vérifie ce qu'un simple coup d'œil ne prouve pas : en-têtes de sécurité, cache,
  * gzip, 404 réels, intégrité des assets référencés par index.html. Lecture seule,

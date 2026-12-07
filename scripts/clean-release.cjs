@@ -38,7 +38,7 @@ if (fs.existsSync(iconSrc)) {
 }
 
 // 3. Copy root documents into release/
-for (const fileName of ['README.md', 'CHANGELOG.md', 'RELEASE_NOTES.md', 'LICENSE', 'LICENSE-MODELS.md', 'NOTICE.md', 'THIRD_PARTY.md']) {
+for (const fileName of ['README.md', 'app-preview.png', 'CHANGELOG.md', 'RELEASE_NOTES.md', 'LICENSE', 'LICENSE-MODELS.md', 'NOTICE.md', 'THIRD_PARTY.md']) {
   const src = path.join(rootDir, fileName);
   const dst = path.join(releaseDir, fileName);
   if (fs.existsSync(src)) {
@@ -62,7 +62,9 @@ for (const docName of ['README.md', 'THIRD_PARTY.md']) {
     .split('](./public/fonts/OFL.txt)')
     .join('](./OFL.txt)')
     .split('[public/fonts/OFL.txt]')
-    .join('[OFL.txt]');
+    .join('[OFL.txt]')
+    .split('](./docs/')
+    .join('](./documentation/');
   fs.writeFileSync(docPath, rewritten);
 }
 
