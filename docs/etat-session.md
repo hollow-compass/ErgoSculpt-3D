@@ -25,7 +25,7 @@ incidents et le retour arrière, [`runbook.md`](./runbook.md).
 | Contrôles | `release-check --web --i18n --strict` vert (**25/25** + `dist/` périmé avant build) ; `--release` vert (exe, `release/documentation/`) — **29/29** après packaging |
 | Audit | rapport généré à la demande par `node scripts/audit-final.cjs` (écrit `docs/audit-final-<version>.md`, non versionné) |
 | Bundle web | `dist/` 1,27 Mo, 17 fichiers : `/` présentation, `/app/` application ; CSP stricte validée |
-| Dépôt | local, **aucun remote**, branche `main` — arbre propre ; commit de release et tag `v3.17.2` |
+| Dépôt | `origin` → `git@github.com:hollow-compass/ErgoSculpt-3D.git` (public), branche `main` à jour — arbre propre ; 57 tags poussés, toutes les versions ≥ `2.6.0` couvertes |
 
 ---
 

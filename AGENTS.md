@@ -6,7 +6,7 @@
 
 ## Git
 
-- **Local** repo, branch `main`, **no remote**. Identity lives in the repo's **local** config (`git config user.name` / `user.email`), not globally.
+- **Remote** `origin` → `git@github.com:hollow-compass/ErgoSculpt-3D.git` (public). Branch `main` tracks `origin/main`; version tags `v*` are pushed, and a GitHub Release per version carries the portable `.exe` (`release/` stays git-ignored). Identity lives in the repo's **local** config (`git config user.name` / `user.email`), not globally.
 - `git` is MinGit (`%LOCALAPPDATA%\Programs\MinGit\cmd`): missing from PATH in already-open shells, available in new ones.
 - Never committed (`.gitignore`): `node_modules/`, `dist/`, `release/`, `build/`, `coverage/`, `*.tsbuildinfo`, `codemap.md`.
 - `codemap.md` is **generated**: after any change run `node scripts/generate-codemap.cjs --check` (exit 1 = stale), regenerate — do not commit the map.
