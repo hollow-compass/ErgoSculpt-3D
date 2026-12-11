@@ -10,7 +10,7 @@
 
 **Générateur paramétrique 3D d'accessoires de bien-être, de détente musculaire et de
 récupération sportive, imprimables en 3D (`.STL` / `.3MF`).** L'application est livrée en
-exécutable Windows portable **100 % hors-ligne** et en bundle web statique.
+exécutable Windows portable **100 % hors-ligne**.
 
 **Version actuelle : 3.19.1**
 
