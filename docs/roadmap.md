@@ -142,8 +142,8 @@ Aucune méthode fiable ni cadre de confidentialité : abandonné, conservé ici 
 ### 5.2 Bouton « Dons »
 - [x] v2.8.0 — **trois points d’entrée** (icône ♥ dans l’en-tête, carte « Soutenir le projet », modal) vers **un seul lien statique `https://`** : aucun SDK, aucun cookie, aucun script tiers ; masqués tant qu’aucune URL n’est configurée (`DONATION_URL`).
 - [x] v2.8.0 — modal de cadrage : don libre **sans contrepartie**, aucun reçu fiscal (éditeur particulier), paiement hors application, aucune donnée collectée.
-- [ ] Fournir l'**URL PayPal** (`DONATION_URL`) → activation immédiate, sans nouvelle version.
-- [ ] Backlog : Liberapay / Stripe (mise en page prévue pour plusieurs liens).
+- [ ] Fournir l'**URL Stripe** (`DONATION_URL`) → activation immédiate, sans nouvelle version ; le libellé « Soutenir via PayPal » et le texte de la modal suivent dans la même livraison.
+- [ ] Backlog : Liberapay en second canal (B22) ; Stripe devient le canal principal (B5).
 
 ### 5.3 Durcissement sécurité
 - [x] v2.6.0 — **CSP stricte** injectée au build (`script-src 'self'`, `connect-src 'self'`, `object-src 'none'`) : les 71 gestionnaires inline remplacés par un dispatcher `data-action` (32 actions à l'époque, 36 aujourd'hui), condition d'une politique sans `'unsafe-inline'`.
@@ -480,9 +480,9 @@ fragment (titre et phrase), ce qui conserve gras, couleurs et `<code>`.
 - [x] Licence du code consignée dans les notes (MIT).
 
 ### 10.31 Reste ouvert
-- [x] Hébergement : site publié sur `hollowcompass.dev` ; TrueNAS abandonné. Restent HSTS et `security.txt` côté hébergeur (B6/B9).
+- [x] Hébergement : site publié sur `hollowcompass.dev` ; TrueNAS abandonné. HSTS et `security.txt` ne sont plus suivis (retirés du backlog le 11 décembre 2026).
 - [x] Hébergement de l'exécutable (B29) : release GitHub publiée et `WINDOWS_URL` renseigné sur `releases/latest`. Reste le build Linux.
-- [ ] Firefox bureau et Safari (B10).
+- ~~[ ] Firefox bureau et Safari (B10)~~ — retiré du backlog le 11 décembre 2026.
 - [x] Lighthouse performance mesuré le 29/11 (Lighthouse 12.8, Edge headless, mobile simulé) : présentation **99**, application **64** (LCP 3,7 s, CLS 0,33) — à revérifier après mise en ligne.
 
 ---

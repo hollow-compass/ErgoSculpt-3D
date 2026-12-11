@@ -687,8 +687,8 @@ incidents et le retour arrière, [`runbook.md`](./runbook.md).
 - **Recette jambes 3.7.1** : le **kit monobloc rigide a été imprimé le 3 décembre 2026** — c'est ce que déclare le statut `legs/self`. Restent à essayer : **contact TPU**, **roulements 6901** (mise en place et jeu axial) et **jambes / par un proche** ; vérifier à chaque essai le jeu du tambour sur l'axe Ø 12 et l'absence de contact avec les bras du cadre, puis mettre `PRINT_VALIDATION` à jour dans `src/data/zones.js`.
 - **Retest nuque 3.5.3** (TPU + surface lisse) : **bloqué**, aucun filament TPU en stock ; prévoir un échantillon avant toute session de 1–2 min.
 - **Recette manuelle** : [`docs/archive/recette-manuelle-3.5.4.md`](./archive/recette-manuelle-3.5.4.md) — navigateur vérifié le 29/11 (12 variantes, verrou nuque, pose plateau 220 mm, exports vissés) ; restent le repli WebGL en navigateur de bureau, l'impression, le slicer, le LAN et Lighthouse hébergé.
-- **Hébergement** : page publiée sur `hollowcompass.dev` ; restent HSTS et `security.txt` côté hébergeur (hors dépôt).
-- **URL PayPal** → `DONATION_URL` dans `src/app.js` active le bouton de don.
+- **Hébergement** : page publiée sur `hollowcompass.dev` ; HSTS et `security.txt` ne sont plus suivis (retirés du backlog le 11/12).
+- **URL Stripe** → `DONATION_URL` dans `src/app.js` active le bouton de don ; le libellé « Soutenir via PayPal » et le texte de la modal passent sur Stripe dans la même livraison.
 
 ### P1 — publication
 - Hébergeur : HSTS + `security.txt` (TLS, 301, mentions légales et absence de traqueur déjà vérifiés sur `hollowcompass.dev`).
