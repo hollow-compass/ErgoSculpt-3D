@@ -390,7 +390,7 @@ if (wantWeb) {
     // chargés comme ressource) sont autorisés : toute autre URL serait une dépendance
     // réseau (contraire au « 100 % hors-ligne » et à connect-src 'self').
     const NAMESPACE_OK = /^https?:\/\/(www\.w3\.org|schemas\.(microsoft|openxmlformats|xmlsoap)\.(com|org))\//;
-    const DONATION_LINK_OK = /^https:\/\/(www\.)?(paypal\.com|paypal\.me|liberapay\.com|buy\.stripe\.com)\//;
+    const DONATION_LINK_OK = /^https:\/\/(www\.)?(ko-fi\.com|paypal\.com|paypal\.me|liberapay\.com|buy\.stripe\.com)\//;
     const LICENSE_LINK_OK = /^https:\/\/creativecommons\.org\/(licenses|licences)\//;
     const RELEASE_LINK_OK = /^https:\/\/github\.com\/hollow-compass\/ErgoSculpt-3D\/releases\//;
     const external = new Set();

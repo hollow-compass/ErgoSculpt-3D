@@ -19,7 +19,7 @@ export default {
   "Soutenir": "Support",
   "Soutenir le projet": "Support the project",
   "Soutenir le projet (don libre, sans contrepartie)": "Support the project (free donation, no reward)",
-  "Soutenir via PayPal": "Support via PayPal",
+  "Soutenir via Ko-fi": "Support via Ko-fi",
   "Masquer": "Hide",
   "Masquer l'indication version web": "Hide the web version notice",
   "Version web · réglages locaux": "Web version · local settings",

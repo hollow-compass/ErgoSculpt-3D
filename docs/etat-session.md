@@ -1,9 +1,8 @@
 # État de session et reprise — ErgoSculpt 3D
 
-**Dernière mise à jour :** 11 décembre 2026 — **version 3.19.0 livrée et publiée** : nouveau
-modèle *Bas du dos / par un proche* (rouleau Peanut à cadre bi-poignée, kit 4 pièces) et son
-choix de contact TPU / rigide. Exe portable construite, tag `v3.19.0` posé, release GitHub
-publiée ; `v3.18.0` (le modèle, sans l'option) est tagué pour la couverture des versions.
+**Dernière mise à jour :** 11 décembre 2026 — **version 3.19.1** prête (non publiée) :
+bouton de don actif (Ko-fi), B5 clos, B6/B9/B10 retirés du backlog. La 3.19.0 (rouleau
+lombaire partenaire, contact TPU/rigide) est la dernière version publiée.
 
 Ce fichier est le point de reprise : il résume l'état livré, les décisions prises et ce
 qui reste ouvert. Pour le détail historique, voir [`roadmap.md`](./roadmap.md) ; pour la
@@ -16,7 +15,7 @@ incidents et le retour arrière, [`runbook.md`](./runbook.md).
 
 | Élément | Valeur |
 | --- | --- |
-| Version | **3.19.0** (lockstep : package.json, lock, changelog.js, CHANGELOG, app/index.html, README, notes) — publiée |
+| Version | **3.19.1** (lockstep : package.json, lock, changelog.js, CHANGELOG, app/index.html, README, notes) — non publiée |
 | Licence du code | **MIT** (`LICENSE`, titulaire « Hollow Compass ») — consignée dans les notes en 3.10.1 |
 | Licence des modèles | **CC BY 4.0** (`LICENSE-MODELS.md`, 4 langues) — attribution obligatoire, usage commercial autorisé |
 | Exe | `release/ErgoSculpt-3D-v3.19.0-Portable.exe` — **construite** le 11 décembre 2026, 110,0 Mo |
@@ -688,7 +687,7 @@ incidents et le retour arrière, [`runbook.md`](./runbook.md).
 - **Retest nuque 3.5.3** (TPU + surface lisse) : **bloqué**, aucun filament TPU en stock ; prévoir un échantillon avant toute session de 1–2 min.
 - **Recette manuelle** : [`docs/archive/recette-manuelle-3.5.4.md`](./archive/recette-manuelle-3.5.4.md) — navigateur vérifié le 29/11 (12 variantes, verrou nuque, pose plateau 220 mm, exports vissés) ; restent le repli WebGL en navigateur de bureau, l'impression, le slicer, le LAN et Lighthouse hébergé.
 - **Hébergement** : page publiée sur `hollowcompass.dev` ; HSTS et `security.txt` ne sont plus suivis (retirés du backlog le 11/12).
-- **URL Stripe** → `DONATION_URL` dans `src/app.js` active le bouton de don ; le libellé « Soutenir via PayPal » et le texte de la modal passent sur Stripe dans la même livraison.
+- **URL de don** → `DONATION_URL` dans `src/app.js` active le bouton de don ; le libellé « Soutenir via Ko-fi » et le texte de la modal suivent dans la même livraison. Lien fourni : `https://ko-fi.com/hollowcompassdev` (11/12).
 
 ### P1 — publication
 - Hébergeur : HSTS + `security.txt` (TLS, 301, mentions légales et absence de traqueur déjà vérifiés sur `hollowcompass.dev`).

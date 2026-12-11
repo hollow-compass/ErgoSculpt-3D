@@ -7,6 +7,12 @@ antérieures à la version 1.8.1 n'ont pas de notes séparées : voir le
 Ce fichier est mis à jour à chaque version : la nouvelle section est ajoutée en tête,
 juste après ce préambule.
 
+## v3.19.1 — 11 décembre 2026
+
+**Distribution :** application Windows portable x64 + bundle web statique.
+
+Le bouton **Soutenir le projet** est actif : le don se fait sur Ko-fi (`https://ko-fi.com/hollowcompassdev`), hors application, sans SDK, sans cookie et sans collecte de données. Le libellé de la modal et son texte suivent.
+
 ## v3.19.0 — 11 décembre 2026
 
 **Distribution :** application Windows portable x64 + bundle web statique.

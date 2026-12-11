@@ -20,7 +20,7 @@ Ce fichier est la file d'attente opérationnelle. La feuille de route
 | B28 | **Page de présentation publique** (`/` + app sous `/app/`) | expliquer l'objet avant d'ouvrir l'outil ; URL crédible | ✅ | publiée sur `https://hollowcompass.dev/projets/ergosculpt-3d/` ; la page projet renvoie au dépôt GitHub | M |
 | B29 | **Héberger l'exécutable** (Windows maintenant, Linux ensuite) | active le bouton « Télécharger » de la présentation | ✅ | **release GitHub `v3.17.2` publiée** (exe + `SHA256SUMS.txt` + licences) ; `WINDOWS_URL` (`src/landing/main.js`) pointe vers `https://github.com/hollow-compass/ErgoSculpt-3D/releases/latest` (lien stable), bouton actif dans le bundle reconstruit ; reste le build Linux | M |
 | B4 | ~~**Contact pour autorisations commerciales**~~ | obsolète : les modèles sont sous CC BY 4.0, l'usage commercial est autorisé pour tous, sans autorisation préalable | ✅ | — | S |
-| B5 | **URL Stripe** (`DONATION_URL`) | active le bouton de don, masqué aujourd'hui | ⛔ | lien Stripe fourni (Payment Link) ; la même livraison passe le libellé « Soutenir via PayPal » et le texte de la modal sur Stripe | S |
+| B5 | **URL de don** (`DONATION_URL`) | active le bouton de don, masqué jusqu'ici | ✅ | `https://ko-fi.com/hollowcompassdev` : bouton d'en-tête, carte « Soutenir le projet » et modal actifs, libellé « Soutenir via Ko-fi » ; `release-check --web` autorise `ko-fi.com` | S |
 
 ## P1 — Mise en ligne publique
 
@@ -55,7 +55,7 @@ Ce fichier est la file d'attente opérationnelle. La feuille de route
 | B19 | **Lestage sable + cavité chaud/froid** | stabilité au sol, récupération | 💤 | demande utilisateur | L |
 | B34 | ~~**Poignée articulée à 3 positions** (jambes / auto)~~ | écartée : une articulation ajoute des zones de rupture (joues chargées en travers des couches, alésage servant d'axe de flexion, denture qui fluage) et 30 mm de levier, pour un réglage de morphologie fait une fois ; le cintre monobloc restait possible mais imposait de réimprimer le cadre | ✅ | décision du 3 décembre 2026 : poignée **fixe et verticale** conservée | S |
 | B21 | **PWA** (manifest + service worker) | installation mobile, hors-ligne | 💤 | trafic mobile significatif | M |
-| B22 | **Liberapay** | second canal de don | ⛔ | B5 (Stripe) livré, puis compte Liberapay | S |
+| B22 | **Liberapay** | second canal de don | ⛔ | B5 (Ko-fi) livré, puis compte Liberapay | S |
 
 ## P3 — Long terme
 
@@ -74,6 +74,6 @@ pixels sociaux, tag manager. Ces éléments ne sont pas « en attente » : ils s
 
 1. **B37** (recette d'usage du rouleau lombaire partenaire) — immédiat : le kit est imprimé. Pression, écart des poignées 166 mm, jeux tambour/axe après quelques séances.
 2. **B27** (retest nuque TPU/lisse) — **bloqué faute de filament TPU** ; dès qu'un échantillon est disponible, quelques sessions de 1–2 min, arrêt au moindre vertige. Si la gêne persiste, arrêter ce modèle.
-3. **B5** (don Stripe) — dès que le lien est fourni : active le bouton et aligne le libellé de l'interface sur Stripe.
+3. **B5** (don Ko-fi) — livré : `https://ko-fi.com/hollowcompassdev`, bouton, carte et modal actifs ; reste à publier la version qui l'inclut.
 4. **B16/B17** (body map, assistant) si l'usage grand public devient l'objectif.
 5. Le **build Linux** reste ouvert (pas d'identifiant dédié) ; HSTS, `security.txt` et la recette Firefox/Safari ne sont plus suivis au backlog.

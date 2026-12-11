@@ -142,8 +142,8 @@ Aucune méthode fiable ni cadre de confidentialité : abandonné, conservé ici 
 ### 5.2 Bouton « Dons »
 - [x] v2.8.0 — **trois points d’entrée** (icône ♥ dans l’en-tête, carte « Soutenir le projet », modal) vers **un seul lien statique `https://`** : aucun SDK, aucun cookie, aucun script tiers ; masqués tant qu’aucune URL n’est configurée (`DONATION_URL`).
 - [x] v2.8.0 — modal de cadrage : don libre **sans contrepartie**, aucun reçu fiscal (éditeur particulier), paiement hors application, aucune donnée collectée.
-- [ ] Fournir l'**URL Stripe** (`DONATION_URL`) → activation immédiate, sans nouvelle version ; le libellé « Soutenir via PayPal » et le texte de la modal suivent dans la même livraison.
-- [ ] Backlog : Liberapay en second canal (B22) ; Stripe devient le canal principal (B5).
+- [x] Fourni : **URL de don** `https://ko-fi.com/hollowcompassdev` (`DONATION_URL`) → bouton d'en-tête, carte et modal actifs, libellé « Soutenir via Ko-fi ».
+- [x] Backlog : Liberapay en second canal (B22) ; Ko-fi est le canal principal (B5).
 
 ### 5.3 Durcissement sécurité
 - [x] v2.6.0 — **CSP stricte** injectée au build (`script-src 'self'`, `connect-src 'self'`, `object-src 'none'`) : les 71 gestionnaires inline remplacés par un dispatcher `data-action` (32 actions à l'époque, 36 aujourd'hui), condition d'une politique sans `'unsafe-inline'`.

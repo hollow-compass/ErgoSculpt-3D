@@ -333,13 +333,13 @@ import { buildSeparatedZipArchive } from './export/zip-pipeline.js';
      * ============================================================================
      * SOUTIEN DU PROJET (lien statique, aucun SDK, aucun cookie)
      * ============================================================================
-     * Renseigner ici l'URL PayPal hébergée (ou `paypal.me/<compte>`) pour afficher le
-     * bouton d'en-tête, la carte « Soutenir le projet » et la modal associée.
+     * Renseigner ici l'URL de don (Ko-fi, Stripe Payment Link ou PayPal) pour afficher
+     * le bouton d'en-tête, la carte « Soutenir le projet » et la modal associée.
      * Laissée vide : aucune interface de don n'apparaît (aucun bouton mort).
      * Seules les URL `https://` sont acceptées — la valeur est une constante du bundle,
      * jamais lue depuis l'URL de la page (aucune injection possible).
      */
-    const DONATION_URL = '';
+    const DONATION_URL = 'https://ko-fi.com/hollowcompassdev';
 
     function initDonation() {
       if (typeof document === 'undefined') return;

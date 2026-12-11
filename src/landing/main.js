@@ -9,7 +9,7 @@ import '../landing.css';
 
 const UI_URL = './app/';
 const WINDOWS_URL = 'https://github.com/hollow-compass/ErgoSculpt-3D/releases/latest';
-const DONATION_URL = ''; // même convention que DONATION_URL dans l'application
+const DONATION_URL = 'https://ko-fi.com/hollowcompassdev'; // même convention que DONATION_URL dans l'application
 
 const LANGS = {
   fr: {},

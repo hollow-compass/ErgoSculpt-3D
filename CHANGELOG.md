@@ -4,6 +4,18 @@ Toutes les évolutions notables d'**ErgoSculpt 3D** sont documentées dans ce fi
 
 ---
 
+## [3.19.1] — 2026-12-11 — Bouton de don activé (Ko-fi)
+
+### Nouveau
+- **Soutenir le projet** : le bouton d'en-tête, la carte « Soutenir le projet » et la modal sont désormais visibles, reliés à **https://ko-fi.com/hollowcompassdev**. Le paiement se fait chez Ko-fi, hors application : aucun SDK, aucun cookie, aucune donnée collectée ici.
+- Le libellé de la modal passe à « Soutenir via Ko-fi » et le texte à « Le paiement se fait sur Ko-fi » ; `release-check --web` autorise explicitement les liens `ko-fi.com` (comme PayPal, Liberapay et Stripe) sans les compter comme dépendances réseau.
+
+### Décidé
+- Backlog : **B5 clos** (URL de don fournie) ; **B6** (HSTS), **B9** (`security.txt`) et **B10** (recette Firefox/Safari) **retirés** du suivi.
+
+### Vérifications
+- **134 tests**, `release-check --web --i18n --strict`, fumée du bundle avec aperçu rendu, puis `--release` après packaging.
+
 ## [3.19.0] — 2026-12-11 — Rouleau lombaire partenaire : contact TPU ou rigide
 
 ### Nouveau
