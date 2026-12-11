@@ -58,7 +58,7 @@ incidents et le retour arrière, [`runbook.md`](./runbook.md).
   SHA-256 `1216fa08…78b16e`), tag `v3.19.0` poussé, release GitHub *latest* avec 11 assets ;
   `v3.18.0` tagué pour la couverture des versions (même modèle, sans l'option de contact).
 - **Reste ouvert** : retour d'usage en binôme (pression, écart des poignées) pour passer la
-  pastille à `validated`, et essai de l'option TPU (backlog B34).
+  pastille à `validated`, et essai de l'option TPU (backlog B37).
 
 ### 7 décembre 2026 — outillage : CI, linter, fumée des actions
 - **CI** : `.github/workflows/ci.yml` rejoue sous Node 26.13.1 le linter, `node --test`, le build Vite et `release-check --web --i18n --strict --no-smoke` ; le binaire Electron n'est pas téléchargé (smoke local seulement).
