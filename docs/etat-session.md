@@ -1,8 +1,9 @@
 # État de session et reprise — ErgoSculpt 3D
 
-**Dernière mise à jour :** 11 décembre 2026 — **version 3.19.1** prête (non publiée) :
-bouton de don actif (Ko-fi), B5 clos, B6/B9/B10 retirés du backlog. La 3.19.0 (rouleau
-lombaire partenaire, contact TPU/rigide) est la dernière version publiée.
+**Dernière mise à jour :** 11 décembre 2026 — **version 3.19.1 livrée et publiée** : bouton de
+don actif (Ko-fi), traçabilité du backlog (B5 clos, B6/B9/B10 retirés). La 3.19.0 reste la
+version qui a livré le rouleau lombaire partenaire et son contact TPU/rigide ; exe, tag et
+release GitHub posés pour les deux.
 
 Ce fichier est le point de reprise : il résume l'état livré, les décisions prises et ce
 qui reste ouvert. Pour le détail historique, voir [`roadmap.md`](./roadmap.md) ; pour la
@@ -15,18 +16,18 @@ incidents et le retour arrière, [`runbook.md`](./runbook.md).
 
 | Élément | Valeur |
 | --- | --- |
-| Version | **3.19.1** (lockstep : package.json, lock, changelog.js, CHANGELOG, app/index.html, README, notes) — non publiée |
+| Version | **3.19.1** (lockstep : package.json, lock, changelog.js, CHANGELOG, app/index.html, README, notes) — publiée |
 | Licence du code | **MIT** (`LICENSE`, titulaire « Hollow Compass ») — consignée dans les notes en 3.10.1 |
 | Licence des modèles | **CC BY 4.0** (`LICENSE-MODELS.md`, 4 langues) — attribution obligatoire, usage commercial autorisé |
-| Exe | `release/ErgoSculpt-3D-v3.19.0-Portable.exe` — **construite** le 11 décembre 2026, 110,0 Mo |
-| SHA-256 | `1216fa084dde83ba2e4f53543bc846de3d7394a9691482b1a572f5cc7978b16e` (`release/SHA256SUMS.txt`) |
-| Tag | `v3.19.0` **posé** sur le commit de release — 59 tags, toutes les versions ≥ `2.6.0` couvertes |
+| Exe | `release/ErgoSculpt-3D-v3.19.1-Portable.exe` — **construite** le 11 décembre 2026, 110,0 Mo |
+| SHA-256 | `42173af1524bd025201cc16f8bf70a5c8feda927f324c49083bb8a8f8d837c41` (`release/SHA256SUMS.txt`) |
+| Tag | `v3.19.1` **posé** sur le commit de release — toutes les versions ≥ `2.6.0` couvertes (`v3.18.0` et `v3.19.0` inclus) |
 | Tests | `node --test` - **134/134** (dont 3 sur l'écart axe / capuchon en vue éclatée et 2 sur la géométrie du kit lombaire) |
 | Contrôles | `release-check --web --i18n --strict` vert (**26/26**) ; `--release` vert (**27/27** : exe, `release/documentation/`, liens du README livré) ; `audit-final` **11 conforme(s), 1 avertissement** (taille du chunk `three`, informatif) |
 | Audit | rapport généré à la demande par `node scripts/audit-final.cjs` (écrit `docs/audit-final-<version>.md`, non versionné) |
 | Bundle web | `dist/` 1,28 Mo, 17 fichiers : `/` présentation, `/app/` application ; CSP stricte validée |
 | Dépôt | `origin` → `git@github.com:hollow-compass/ErgoSculpt-3D.git` (public), branche `main` à jour — arbre propre ; 59 tags poussés, toutes les versions ≥ `2.6.0` couvertes |
-| Release GitHub | [`v3.19.0`](https://github.com/hollow-compass/ErgoSculpt-3D/releases/tag/v3.19.0) publiée le 11 décembre 2026, marquée *latest*, 11 assets — exe (110,0 Mo, empreinte SHA-256 publiée), `SHA256SUMS.txt`, `README.md`, `app-preview.png`, `CHANGELOG.md`, `RELEASE_NOTES.md`, `LICENSE`, `NOTICE.md`, `LICENSE-MODELS.md`, `THIRD_PARTY.md`, `OFL.txt` |
+| Release GitHub | [`v3.19.1`](https://github.com/hollow-compass/ErgoSculpt-3D/releases/tag/v3.19.1) publiée le 11 décembre 2026, marquée *latest*, 11 assets (exe 110,0 Mo + `SHA256SUMS.txt`, README, app-preview, CHANGELOG, RELEASE_NOTES, licences) ; [`v3.19.0`](https://github.com/hollow-compass/ErgoSculpt-3D/releases/tag/v3.19.0) publiée le même jour |
 | About GitHub | description produit + homepage `https://hollowcompass.dev/projets/ergosculpt-3d/` (site public publié ; le dépôt pointe vers la page projet) |
 
 ---
@@ -54,8 +55,11 @@ incidents et le retour arrière, [`runbook.md`](./runbook.md).
 - **Vérifications** : `node --test` **134/134**, `eslint .` 0 problème, `release-check --web
   --i18n --strict` vert, build Vite reconstruit.
 - **Publication** : exe `ErgoSculpt-3D-v3.19.0-Portable.exe` (110,0 Mo,
-  SHA-256 `1216fa08…78b16e`), tag `v3.19.0` poussé, release GitHub *latest* avec 11 assets ;
+  SHA-256 `1216fa08…78b16e`), tag `v3.19.0` poussé, release GitHub avec 11 assets ;
   `v3.18.0` tagué pour la couverture des versions (même modèle, sans l'option de contact).
+- **3.19.1** : bouton de don actif sur Ko-fi (`https://ko-fi.com/hollowcompassdev`),
+  exe `ErgoSculpt-3D-v3.19.1-Portable.exe` (110,0 Mo, SHA-256 `42173af1…d837c41`),
+  tag `v3.19.1`, release GitHub *latest* avec 11 assets.
 - **Reste ouvert** : retour d'usage en binôme (pression, écart des poignées) pour passer la
   pastille à `validated`, et essai de l'option TPU (backlog B37).
 
