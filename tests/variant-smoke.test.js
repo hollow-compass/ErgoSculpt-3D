@@ -32,7 +32,7 @@ const EXPECTED = {
   'shoulders/self': 'f3d009dd933e0de2',
   'shoulders/partner': '9e9be7ac9b56dc91',
   'lumbar/self': 'f5384a90d6b4264c',
-  'lumbar/partner': '5dae2b87d1cb0535',
+  'lumbar/partner': 'd2feaaf9162acbe6',
   'foot/self': '68275b9f0c675d60',
   'foot/partner': '2327da58a97fe1e2',
   'legs/self/tpu': '767f8026464dd639',

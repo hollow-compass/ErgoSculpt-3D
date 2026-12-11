@@ -693,175 +693,235 @@ export function lumbarSelf(ctx) {
 
 }
 
-/** Variante lumbar / partner. */
+/* Cotes du kit lombaire partenaire (unités d'application, 1 u = 18 mm). */
+const PARTNER_KIT = {
+  halfLen: 3.90,      // tambour 140,4 mm
+  endFlat: 0.98,      // embout plat Ø 35,3 mm (face d'impression)
+  endBevel: 0.36,     // chanfrein 45°
+  waist: 0.78,        // gorge rachidienne Ø 28,1 mm
+  bore: 0.353,        // alésage Ø 12,7 mm (jeu 0,35 mm sur l'axe Ø 12)
+  pivotX: -5.80,      // traverse et poignées
+  eyeZ: 4.60,         // paliers à ±82,8 mm
+  eyeHalf: 0.475,     // demi-épaisseur d'un palier
+  armEnd: -0.40,      // le bras s'arrête 1 mm avant l'alésage
+  crossHalf: 5.00,    // traverse prolongée sous les poignées
+  headSeat: 10.45     // assise du filetage mesurée depuis la face externe de la tête
+};
+
+/** Rayon du profil Peanut en fonction de l'abscisse axiale (0 au centre). */
+function partnerDrumRadius(y, peakRadius) {
+  const { halfLen, endFlat, endBevel, waist } = PARTNER_KIT;
+  const shoulder = endFlat + endBevel;
+  const body = halfLen - endBevel;
+  const ay = Math.abs(y);
+  if (ay > halfLen) return 0;
+  if (ay > body) {
+    const t = (halfLen - ay) / endBevel;
+    return endFlat + (shoulder - endFlat) * t;
+  }
+  const d = ay / body;
+  const peakPos = 0.56;
+  const base = d <= peakPos
+    ? waist + (peakRadius - waist) * 0.5 * (1 - Math.cos((d / peakPos) * Math.PI))
+    : shoulder + (peakRadius - shoulder) * 0.5 * (1 + Math.cos(((d - peakPos) / (1 - peakPos)) * Math.PI));
+  // Collet : léger renflement de part et d'autre de la gorge, comme la version autonome.
+  return base + Math.exp(-Math.pow((ay - 0.56) / 0.14, 2)) * 0.11;
+}
+
+/**
+ * Tambour creux : paroi extérieure sculptée + alésage traversant, refermés par
+ * `buildClosedTorusMeshGeometry` (aucun doublon de couture, maillage fermé).
+ * Cannelures 12 et facettes sont celles du modèle autonome : même contact.
+ */
+function buildPartnerDrumGeometry(peakRadius) {
+  const segments = 96;
+  const { halfLen, bore, endBevel } = PARTNER_KIT;
+  const body = halfLen - endBevel;
+  const makeRing = (y, rFn) => {
+    const ring = [];
+    for (let j = 0; j < segments; j++) {
+      const phi = (j / segments) * Math.PI * 2;
+      const r = Math.max(0.02, rFn(phi));
+      ring.push(new Vector3(r * Math.cos(phi), y, -r * Math.sin(phi)));
+    }
+    return ring;
+  };
+  const outerAt = (y, phi) => {
+    const fluteFade = Math.sin(Math.min(1, Math.abs(y) / body) * Math.PI);
+    const flute = Math.cos(phi * 14) * 0.024 * fluteFade;
+    const facets = Math.cos(phi * 6) * 0.05 * Math.exp(-Math.pow((Math.abs(y) - 0.56) / 0.16, 2));
+    return Math.max(bore + 0.05, partnerDrumRadius(y, peakRadius) + flute + facets);
+  };
+
+  const rings = [makeRing(-halfLen, () => bore)];
+  const steps = 180;
+  for (let i = 0; i <= steps; i++) {
+    const y = -halfLen + (2 * halfLen) * (i / steps);
+    rings.push(makeRing(y, (phi) => outerAt(y, phi)));
+  }
+  rings.push(makeRing(halfLen, () => bore));
+  return buildClosedTorusMeshGeometry(rings, segments);
+}
+
+/** Cadre : traverse, deux bras, deux paliers percés, deux poignées (1 pièce imprimée à plat). */
+function addPartnerFrame({ addMesh, addPart, materials }) {
+  const { pivotX, eyeZ, eyeHalf, armEnd, crossHalf } = PARTNER_KIT;
+
+  const cross = createSculptedTube(
+    [new Vector3(pivotX, 0, -crossHalf), new Vector3(pivotX, 0, crossHalf)],
+    { radiusFn: () => 0.55, tubularSegments: 28, radialSegments: 32, chamfer: 0.03, flatBedY: -0.45 }
+  );
+  cross.userData.partGroup = 'main';
+  addMesh(cross);
+
+  for (const side of [-1, 1]) {
+    const arm = createSculptedTube(
+      [
+        new Vector3(pivotX, 0, side * eyeZ),
+        new Vector3(-2.0, 0, side * eyeZ),
+        new Vector3(armEnd, 0, side * eyeZ)
+      ],
+      {
+        radiusFn: () => 0.55,
+        // Bossage d'extrémité : le bras s'épaissit et s'affine en largeur pour se
+        // raccorder exactement au tourillon (0,95 de large, sommet à 0,60).
+        topHeightFn: (t) => {
+          const f = Math.min(1, Math.max(0, (t - 0.62) / 0.38));
+          return 0.55 + 0.05 * f * f * (3 - 2 * f);
+        },
+        widthLeftFn: (t) => {
+          const f = Math.min(1, Math.max(0, (t - 0.62) / 0.38));
+          return 0.55 - 0.075 * f * f * (3 - 2 * f);
+        },
+        widthRightFn: (t) => {
+          const f = Math.min(1, Math.max(0, (t - 0.62) / 0.38));
+          return 0.55 - 0.075 * f * f * (3 - 2 * f);
+        },
+        tubularSegments: 40,
+        radialSegments: 32,
+        chamfer: 0.03,
+        flatBedY: -0.45,
+        flatEndCap: true
+      }
+    );
+    arm.userData.partGroup = 'main';
+    addMesh(arm);
+
+    const eye = addPart(buildLegEyeGeometry({ halfThick: eyeHalf, boreR: 0.344 }), {
+      partGroup: 'main',
+      material: materials.rigid
+    });
+    eye.position.set(0, 0, side * eyeZ);
+
+    const grip = addPart(buildLegGripGeometry(), { partGroup: 'main', material: materials.rigid });
+    grip.position.set(pivotX, 0, side * eyeZ);
+  }
+}
+
+/** Axe : tête Ø 16, tige Ø 12, filetage mâle — même famille que le kit jambes. */
+function buildPartnerAxleGeometry(stud) {
+  const { headSeat } = PARTNER_KIT;
+  const rHead = 0.444;
+  const rShaft = 0.333;
+  const y0 = 0;
+  const rings = [
+    // Tête à fond plat dès la première couche : aucune collerette en surplomb.
+    { y: y0, rFn: () => rHead },
+    { y: y0 + 0.30, rFn: () => rHead },
+    { y: y0 + 0.33, rFn: () => 0.36 },
+    { y: y0 + 0.35, rFn: () => rShaft }
+  ];
+  const shaftSteps = 96;
+  for (let i = 1; i <= shaftSteps; i++) {
+    rings.push({ y: 0.35 + (headSeat - 0.35) * (i / shaftSteps), rFn: () => rShaft });
+  }
+  const rMid = stud.studMajor - stud.threadAmp;
+  const rMinor = Math.max(0.1, stud.studMajor - 2 * stud.threadAmp);
+  rings.push({ y: headSeat, rFn: () => 0.28 });
+  rings.push({ y: headSeat + 0.006, rFn: () => rMinor });
+  const ty0 = headSeat + 0.02;
+  const ty1 = headSeat + Math.max(0.15, stud.studLength - 0.03);
+  const threadSteps = 40;
+  for (let i = 0; i <= threadSteps; i++) {
+    const u = i / threadSteps;
+    const y = ty0 + u * (ty1 - ty0);
+    const env = threadEnvelope(u);
+    rings.push({
+      y,
+      rFn: (phi) => rMid + stud.threadAmp * env * threadWave(y / stud.threadPitch - phi / (Math.PI * 2))
+    });
+  }
+  const yEnd = headSeat + stud.studLength;
+  rings.push({ y: yEnd, rFn: () => Math.max(0.04, rMinor * 0.72) });
+  rings.push({ y: yEnd + 0.02, rFn: () => Math.max(0.02, rMinor * 0.32) });
+  return createSculptedRevolutionGeometry(y0, rings, yEnd + 0.02, 48);
+}
+
+/**
+ * Variante lumbar / partner — rouleau Peanut à cadre bi-poignée.
+ *
+ * Même empreinte de contact que la version autonome (gorge rachidienne + deux lobes),
+ * mais rendue roulante et bi-manuelle : le tambour tourne libre sur un axe traversant
+ * tenu par deux paliers. Kit 4 pièces, 100 % PETG, imprimé sans support ni collage.
+ */
 export function lumbarPartner(ctx) {
   const {
     pose,
     materials,
     addPart,
     addMesh,
-    addPlanarPart,
-    createScrewedTpuCapMesh,
     getThreadSpecs,
     quaternions: q,
     intensityNorm,
-    scaleFactor,
-    tipRadius,
-    isScrewed,
-    splitKind,
-    isSplitLong,
-    isSplitTrans,
-    explodedView: explodedViewOption,
-    padPockets: padPocketsOption,
-    scalePercent: scaleOption,
-    threadClearance: threadClearanceOption
+    scaleFactor
   } = ctx;
 
-  // 6. LAME DE MASSAGE AILÉE BI-MANUELLE — lame dorsale plate en 2 moitiés 360° + points d'appui galbés (monobloc) ou embouts TPU vissés
-  pose.printQuaternion = q.qFlatBack.clone();
-  const padRadius = 0.84 + (1 - intensityNorm) * 0.26;
-  const stud = getThreadSpecs(padRadius * 0.84, scaleFactor);
-  const flatZ = isScrewed ? -Math.min(0.40, stud.studCore - 0.01) : -0.46;
+  // Le cadre est déjà dans son orientation d'impression : bras à plat, poignées debout.
+  pose.printQuaternion = q.qIdentity.clone();
+  pose.mainUnitLabel = 'Cadre bi-poignée';
+  pose.mainUnitSuffix = 'Cadre';
 
-  const bladePts = [
-    new Vector3(-4.90, 0.92, 0),
-    new Vector3(-2.70, -0.52, 0),
-    new Vector3(0, -1.08, 0),
-    new Vector3(2.70, -0.52, 0),
-    new Vector3(4.90, 0.92, 0)
-  ];
-  const bladeCurve = new CatmullRomCurve3(bladePts, false, 'centripetal', 0.5);
-  // Paramètre de la lame correspondant à une abscisse donnée.
-  const tAtX = (xTarget) => {
-    let bestT = 0.5;
-    let bestD = Infinity;
-    for (let i = 0; i <= 240; i++) {
-      const t = i / 240;
-      const d = Math.abs(bladeCurve.getPointAt(t).x - xTarget);
-      if (d < bestD) { bestD = d; bestT = t; }
-    }
-    return bestT;
-  };
-  // Points d'appui galbés : le monobloc doit retrouver les 2 points arrondis vers
-  // le bas de la version à embouts TPU vissés. La lame est élargie côté extérieur
-  // (-S) aux 2 emplacements des pastilles (x = ±1,72) : le renflement suit la
-  // courbe de la lame (flancs verticaux, sans porte-à-faux) et reste imprimable à plat.
-  const PAD_X = [-1.72, 1.72];
-  const lobeTs = PAD_X.map(tAtX);
-  const LOBE_HALF_T = 0.115;
-  // Longueur du galbe vers le bas : on reprend exactement le calcul de hauteur de
-  // l'embout TPU (createThreadedCapGeometry) pour que la pointe du monobloc
-  // affleure celle de la pastille vissée — les 2 versions se ressemblent.
-  const capEffHeight = (() => {
-    const minOuterR = stud.studMajor + stud.clearance + 0.19;
-    const effOuterR = Math.max(padRadius, minOuterR);
-    const boreDepth = stud.studLength + stud.clearance * 1.4 + 0.05;
-    const rInnerMid = stud.studMajor - stud.threadAmp + stud.clearance;
-    const ceilingConeH = rInnerMid * 1.02;
-    const capHeight = Math.max(stud.studLength + 0.46, 0.94);
-    return Math.max(capHeight, boreDepth + ceilingConeH + Math.max(0.22, effOuterR * 0.24));
-  })();
-  const lobeAmount = isScrewed ? 0 : capEffHeight;
-  const lobeBump = (t) => {
-    let env = 0;
-    for (const t0 of lobeTs) {
-      const d = Math.abs(t - t0) / LOBE_HALF_T;
-      // Profil « galbe » : la pointe reste arrondie et le flanc se resserre
-      // progressivement vers la lame (même silhouette que la pastille TPU).
-      if (d < 1) env = Math.max(env, Math.pow(1 - d * d, 0.55));
-    }
-    return env;
-  };
-  const bladeRadiusFn = (t) => {
-    const centerFactor = Math.sin(t * Math.PI);
-    const handleGrip = (t < 0.22 || t > 0.78) ? 0.14 : 0;
-    return (0.90 + handleGrip) - centerFactor * (0.18 + intensityNorm * 0.18);
-  };
-  addPlanarPart(
-    bladePts,
-    {
-      radiusFn: bladeRadiusFn,
-      widthLeftFn: isScrewed ? null : (t) => bladeRadiusFn(t) + lobeAmount * lobeBump(t),
-      widthRightFn: isScrewed ? null : (t) => bladeRadiusFn(t) + 0.18,
-      topHeightFn: (t) => 0.70 - 0.10 * Math.sin(t * Math.PI),
-      collars: [
-        { t: 0.20, width: 0.035, height: 0.09 },
-        { t: 0.80, width: 0.035, height: 0.09 }
-      ],
-      dorsalRib: 0.13,
-      dorsalRibRange: [0.06, 0.94],
-      flatZMin: flatZ,
-      chamfer: 0.15,
-      tubularSegments: 96,
-      radialSegments: 52
-    },
-    { tPositions: [0.16, 0.5, 0.84] }
-  );
+  const { eyeZ, eyeHalf } = PARTNER_KIT;
+  const peakRadius = 1.80 + intensityNorm * 0.44;
+  const stud = getThreadSpecs(0.28, scaleFactor);
 
-  addPlanarPart(
-    [
-      new Vector3(-3.85, 1.05, 0),
-      new Vector3(-1.85, 1.38, 0),
-      new Vector3(0, 1.48, 0),
-      new Vector3(1.85, 1.38, 0),
-      new Vector3(3.85, 1.05, 0)
-    ],
-    {
-      radiusFn: (t) => {
-        const fingerIndent = -Math.sin(t * Math.PI * 2) * Math.sin(t * Math.PI * 2) * 0.06;
-        return 0.60 + 0.14 * Math.sin(t * Math.PI) + fingerIndent;
-      },
-      topHeightFn: (t) => 0.56 + 0.10 * Math.sin(t * Math.PI),
-      dorsalRib: 0.10,
-      dorsalRibRange: [0.12, 0.88],
-      flatZMin: flatZ,
-      chamfer: 0.14,
-      tubularSegments: 64,
-      radialSegments: 48
-    },
-    null
-  );
+  addPartnerFrame({ addMesh, addPart, materials });
 
-  if (isScrewed) {
-    // Les pastilles TPU doivent reposer SUR la face inférieure de la lame (et non
-    // y être noyées) : on calcule l'ancrage sur la surface réelle de la lame.
-    const bladeLowerY = (xTarget) => {
-      const bestT = tAtX(xTarget);
-      const hT = Math.max(0.10, 0.70 - 0.10 * Math.sin(bestT * Math.PI));
-      return bladeCurve.getPointAt(bestT).y - hT;
-    };
-    [-1.72, 1.72].forEach((xPos) => {
-      const anchorY = bladeLowerY(xPos);
-      const bossHalves = isSplitLong ? ['top', 'bottom'] : [null];
-      bossHalves.forEach((half) => {
-        const bossGeo = createRigidThreadedBossGeometry({
-          baseRadius: Math.min(0.68, padRadius * 0.76),
-          baseEmbed: 0.48,
-          studMajor: stud.studMajor,
-          studLength: stud.studLength,
-          threadPitch: stud.threadPitch,
-          threadAmp: stud.threadAmp,
-          radialSegments: 48,
-          flatZMin: half ? null : flatZ,
-          splitHalf: half
-        });
-        const bossMesh = addPart(bossGeo, {
-          partGroup: half === 'top' ? 'halfA' : half === 'bottom' ? 'halfB' : 'main',
-          material: materials.rigid
-        });
-        bossMesh.quaternion.setFromAxisAngle(new Vector3(0, 0, 1), Math.PI);
-        bossMesh.position.set(xPos, anchorY, 0);
-      });
+  const drum = addPart(buildPartnerDrumGeometry(peakRadius), { material: materials.rigid });
+  // Anneaux construits autour de Y (pose d'impression) : on couche l'axe en Z pour
+  // l'assemblage, sans tourner la géométrie exportée (Y -> Z, comme le kit jambes).
+  drum.quaternion.setFromAxisAngle(new Vector3(1, 0, 0), Math.PI / 2);
+  drum.userData.detachedRigid = true;
+  drum.userData.unitLabel = 'Tambour rigide';
+  drum.userData.unitSuffix = 'Tambour';
+  drum.userData.explodeOffset = new Vector3(3.6, 0, 0);
 
-      const padMesh = createScrewedTpuCapMesh(
-        { point: new Vector3(xPos, anchorY, 0), axis: new Vector3(0, -1, 0), radius: padRadius },
-        stud,
-        { outerRadius: padRadius, capHeight: Math.max(stud.studLength + 0.46, 0.94)}
-      );
-      addMesh(padMesh);
-    });
-  }
+  const axle = addPart(buildPartnerAxleGeometry(stud), { material: materials.rigid });
+  // Tête en appui sur la face externe du palier, tige vers +Z : Y local -> Z.
+  axle.position.set(0, 0, -(eyeZ + eyeHalf + 0.30));
+  axle.quaternion.setFromAxisAngle(new Vector3(1, 0, 0), Math.PI / 2);
+  axle.userData.detachedRigid = true;
+  axle.userData.unitLabel = 'Axe';
+  axle.userData.unitSuffix = 'Axe';
+  axle.userData.explodeOffset = new Vector3(0, 0, 5.5);
 
+  const cap = addPart(createThreadedCapGeometry({
+    outerRadius: 0.444,
+    capHeight: 0.60,
+    studMajor: stud.studMajor,
+    studLength: stud.studLength,
+    threadPitch: stud.threadPitch,
+    threadAmp: stud.threadAmp,
+    clearance: stud.clearance,
+    radialSegments: 48,
+    knurlGrip: true
+  }), { material: materials.rigid });
+  cap.position.set(0, 0, eyeZ + eyeHalf);
+  cap.quaternion.setFromAxisAngle(new Vector3(1, 0, 0), Math.PI / 2);
+  cap.userData.detachedRigid = true;
+  cap.userData.unitLabel = 'Capuchon d’axe';
+  cap.userData.unitSuffix = 'Capuchon';
+  cap.userData.explodeOffset = new Vector3(0, 0, 6.5);
 }
 
 /** Variante foot / self. */

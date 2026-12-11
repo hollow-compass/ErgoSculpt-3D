@@ -1,6 +1,6 @@
 # Backlog priorisé — ErgoSculpt 3D
 
-**État :** v3.17.2 — 7 décembre 2026
+**État :** v3.18.0 — 11 décembre 2026
 
 Ce fichier est la file d'attente opérationnelle. La feuille de route
 ([`roadmap.md`](./roadmap.md)) raconte l'histoire et les décisions ; ici, seuls les
@@ -15,6 +15,7 @@ Ce fichier est la file d'attente opérationnelle. La feuille de route
 |---|---|---|---|---|---|
 | B1 | **Test d'impression du pont de 12,6 mm** (berceau + empreintes) | valide ou invalide la géométrie livrée | ✅ | test du 28/11 : emplacements conformes ; appui rigide mal toléré → TPU obligatoire (v3.2.0) | S |
 | B27 | **Retester la nuque en 3.5.3** (embouts TPU, surface lisse) | valider que la gêne disparaît et que le confort est acceptable | ⛔ | **bloqué : aucun filament TPU en stock** ; il faut une bobine ou un échantillon (50–100 g) pour imprimer les embouts | S |
+| B34 | **Recette d'usage du rouleau lombaire partenaire** (pression, écart des poignées 166 mm, jeux tambour/axe sur la durée) | fait passer la pastille de `partial` à `validated`, ou corrige les cotes | 🔜 | kit **imprimé en rigide** le 11/12 ; reste le retour d'usage en binôme | S |
 | B3 | **Recette LAN TrueNAS** (`tank/AppData/ErgoSculpt3D`) | valide l'hébergement web réel | ✅ | **obsolète** : TrueNAS abandonné, la page est hébergée sur `hollowcompass.dev` ; `scripts/check-lan.cjs` reste utilisable pour un test HTTP local | S |
 | B28 | **Page de présentation publique** (`/` + app sous `/app/`) | expliquer l'objet avant d'ouvrir l'outil ; URL crédible | ✅ | publiée sur `https://hollowcompass.dev/projets/ergosculpt-3d/` ; la page projet renvoie au dépôt GitHub | M |
 | B29 | **Héberger l'exécutable** (Windows maintenant, Linux ensuite) | active le bouton « Télécharger » de la présentation | ✅ | **release GitHub `v3.17.2` publiée** (exe + `SHA256SUMS.txt` + licences) ; `WINDOWS_URL` (`src/landing/main.js`) pointe vers `https://github.com/hollow-compass/ErgoSculpt-3D/releases/latest` (lien stable), bouton actif dans le bundle reconstruit ; reste le build Linux | M |

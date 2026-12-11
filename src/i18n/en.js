@@ -192,10 +192,10 @@ export default {
   "Cylindrique roulant • Cannelures & embouts plats 45°": "Rolling cylinder • Flutes & 45° flat ends",
   "Placez l’outil entre le bas de votre dos et un mur, colonne bien centrée dans la gorge de dégagement, puis fléchissez légèrement les jambes en douceur.": "Place the tool between your lower back and a wall, spine centred in the relief groove, then gently bend your knees.",
   "Aucun support requis (orienté debout sur face plate 45°)": "No supports required (stands on its 45° flat face)",
-  "Lame de Massage Ailée Bi-Manuelle": "Two-handed Winged Massage Blade",
-  "Double poignée sculptée • Nervure dorsale & face plate": "Sculpted double handle • Dorsal rib & flat face",
-  "Avec une huile de massage, tenez les deux extrémités et faites glisser l’arête courbe de bas en haut sur les muscles lombaires (jamais sur la colonne).": "With massage oil, hold both ends and glide the curved edge upwards over the lumbar muscles (never on the spine).",
-  "Aucun support requis (orientée à plat sur face dorsale)": "No supports required (lies flat on its dorsal face)",
+  "Rouleau Peanut à Cadre Bi-Poignée": "Peanut Roller with Two-Hand Frame",
+  "Tambour libre Ø 72,7 • Gorge rachidienne Ø 28,1 • 4 pièces, 0 support": "Free drum Ø 72.7 • Spinal groove Ø 28.1 • 4 parts, no supports",
+  "La personne est allongée sur le ventre. Posez le tambour en travers du bas du dos : la gorge au-dessus de la colonne, les deux lobes sur les muscles. Tenez les deux poignées et faites rouler lentement de bas en haut, sans appuyer sur les os. 1 à 2 minutes, pression légère ; arrêtez en cas de douleur ou de fourmillement.": "The person lies face down. Place the drum across the lower back: the groove over the spine, both lobes on the muscles. Hold both handles and roll slowly from bottom to top, without pressing on the bones. 1 to 2 minutes, light pressure; stop if there is pain or tingling.",
+  "Kit 4 pièces : cadre à plat, tambour debout, axe debout, capuchon à plat — aucun support": "4-part kit: frame flat, drum upright, axle upright, cap flat — no supports",
 
   // Voûte plantaire
   "Rouleau Plantaire Concave Stabilisé": "Stabilised Concave Foot Roller",
@@ -471,6 +471,7 @@ export default {
   "Tenez la poignée, posez le tambour monobloc sur la cuisse ou le mollet et faites-le rouler lentement. Le contact est plus ferme : commencez par le cran « Large & Doux », lubrifiez sec l'axe si le tambour tourne mal. Évitez les genoux et les os.": "Hold the handle, place the rigid drum on your thigh or calf and roll it slowly. Contact is firmer: start with the “Broad & soft” setting, and lubricate the axle dry if the drum turns poorly. Avoid knees and bones.",
   "Tenez la poignée, posez le tambour TPU sur la cuisse ou le mollet et faites-le rouler lentement. L'autre main stabilise la jambe. Évitez les genoux et les os ; pression légère et progressive.": "Hold the handle, place the TPU drum on your thigh or calf and roll it slowly. Your other hand stabilises the leg. Avoid knees and bones; light, progressive pressure.",
   "Testé à l’impression en monobloc rigide ; TPU, roulements 6901 et mode « par un proche » restent à valider.": "Print-tested as a rigid monobloc; TPU, 6901 bearings and “by someone else” mode remain to be validated.",
+  "Kit 4 pièces imprimé en matériau rigide à l’échelle 100 % ; le confort en binôme et les jeux sur la durée restent à valider.": "4-part kit printed in rigid material at 100 %; comfort when used by two people and the play over time remain to be validated.",
   "Impression non testée : à valider.": "Not print-tested: to be validated.",
   "Fiche d’usage": "Usage sheet",
   "Statut d’impression : {status}": "Print status: {status}",

@@ -7,6 +7,12 @@ antérieures à la version 1.8.1 n'ont pas de notes séparées : voir le
 Ce fichier est mis à jour à chaque version : la nouvelle section est ajoutée en tête,
 juste après ce préambule.
 
+## v3.18.0 — 11 décembre 2026
+
+**Distribution :** application Windows portable x64 + bundle web statique.
+
+Nouveau modèle pour le bas du dos en mode « par un proche » : un **rouleau Peanut à cadre bi-poignée**, kit de 4 pièces en PETG imprimé sans support. Le contact est celui de la version autonome — gorge rachidienne Ø 28,1 mm, lobes Ø 72,7 mm — mais le tambour tourne libre sur un axe tenu à deux mains. Imprimé en matériau rigide à l'échelle 100 % ; le confort en binôme reste à valider.
+
 ## v3.17.2 — 3 décembre 2026
 
 **Distribution :** application Windows portable x64 + bundle web statique.

@@ -12,7 +12,7 @@
 récupération sportive, imprimables en 3D (`.STL` / `.3MF`).** L'application est livrée en
 exécutable Windows portable **100 % hors-ligne** et en bundle web statique.
 
-**Version actuelle : 3.17.2**
+**Version actuelle : 3.18.0**
 
 **Site du projet :** [hollowcompass.dev/projets/ergosculpt-3d](https://hollowcompass.dev/projets/ergosculpt-3d/)
 
@@ -24,10 +24,10 @@ exécutable Windows portable **100 % hors-ligne** et en bundle web statique.
 
 ## Télécharger
 
-- **Windows portable** — [ErgoSculpt-3D-v3.17.2-Portable.exe](https://github.com/hollow-compass/ErgoSculpt-3D/releases/download/v3.17.2/ErgoSculpt-3D-v3.17.2-Portable.exe)
+- **Windows portable** — [ErgoSculpt-3D-v3.18.0-Portable.exe](https://github.com/hollow-compass/ErgoSculpt-3D/releases/download/v3.18.0/ErgoSculpt-3D-v3.18.0-Portable.exe)
   · Windows 10/11 x64 · environ 110 Mo · aucune installation · fonctionne hors-ligne.
 - **Empreinte SHA-256** : le fichier `SHA256SUMS.txt` est joint à la
-  [release](https://github.com/hollow-compass/ErgoSculpt-3D/releases/tag/v3.17.2) ;
+  [release](https://github.com/hollow-compass/ErgoSculpt-3D/releases/tag/v3.18.0) ;
   la procédure de vérification est ci-dessous.
 - **Exécutable non signé** : Windows SmartScreen peut demander une confirmation.
   Vérifiez l'empreinte avant de lancer le fichier.
@@ -116,7 +116,7 @@ envisagés. Les fichiers `.3MF` ne configurent pas automatiquement le slicer.
 PowerShell, depuis le dossier qui contient le fichier :
 
 ```powershell
-Get-FileHash .\ErgoSculpt-3D-v3.17.2-Portable.exe -Algorithm SHA256
+Get-FileHash .\ErgoSculpt-3D-v3.18.0-Portable.exe -Algorithm SHA256
 Get-Content .\SHA256SUMS.txt
 ```
 
@@ -129,7 +129,7 @@ locale. La release GitHub, elle, contient l'exécutable, les licences et `SHA256
 
 ```text
 release/
-├── ErgoSculpt-3D-v3.17.2-Portable.exe   # Application portable Windows (x64)
+├── ErgoSculpt-3D-v3.18.0-Portable.exe   # Application portable Windows (x64)
 ├── SHA256SUMS.txt                      # Empreinte SHA-256 de l'exécutable
 ├── ErgoSculpt-3D.ico                   # Icône Windows dédiée
 ├── app-preview.png                     # Capture utilisée par ce README
@@ -199,7 +199,7 @@ docs/           architecture, roadmap, backlog, runbook, état de session
 
 ## Documentation
 
-- [CHANGELOG.md](./CHANGELOG.md) — historique complet (`v1.0.0` → `v3.17.2`).
+- [CHANGELOG.md](./CHANGELOG.md) — historique complet (`v1.0.0` → `v3.18.0`).
 - [RELEASE_NOTES.md](./RELEASE_NOTES.md) — notes de version, de la plus récente à la
   1.8.1, dans un fichier unique.
 - [Roadmap produit](./docs/roadmap.md) — historique produit et cadre réglementaire.

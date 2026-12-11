@@ -27,7 +27,7 @@ import { slug } from './i18n/slug.js';
 
 /** Nom de fichier exporté : libellé localisé puis translittéré en ASCII. */
 const fileSlug = (frText) => slug(t(frText));
-import { ZONES, isScrewOnlyModel, getPrintValidation } from './data/zones.js';
+import { ZONES, isScrewOnlyModel, isKitModel, getPrintValidation } from './data/zones.js';
 import { buildBinaryStl } from './export/stl.js';
 import { buildZip } from './export/zip.js';
 import { build3mfObjectXml as build3mfMeshObjectXml, escapeXml as escapeXmlValue } from './export/three-mf.js';
@@ -1261,9 +1261,9 @@ import { buildSeparatedZipArchive } from './export/zip-pipeline.js';
 
 
     function getEffectiveSplitKind(zoneId = state.zoneId, mode = state.mode, assemblyMode = state.assemblyMode) {      if (zoneId === 'neck' && mode === 'self') return 'none';
-      // Jambes / auto-massage : le prototype est un kit multi-pièces (tambour libre,
-      // poignées/axe), pas un corps coupé en deux moitiés.
-      if (zoneId === 'legs' && mode === 'self') return 'none';
+      // Kits multi-pièces (cadre + tambour libre + axe) : aucune découpe en 2 moitiés,
+      // ni en longueur ni en travers. Un cylindre monté sur axe n'a rien à coller.
+      if (isKitModel(zoneId, mode)) return 'none';
       if (zoneId === 'lumbar' && mode === 'self') return assemblyMode === 'monobloc' ? 'transverse' : 'none';
       if (zoneId === 'foot' && mode === 'self') return assemblyMode === 'monobloc' ? 'transverse' : 'none';
       if (zoneId === 'shoulders' && mode === 'partner') return 'transverse';
@@ -2001,7 +2001,7 @@ import { buildSeparatedZipArchive } from './export/zip-pipeline.js';
     function setAssemblyMode(mode) {
       if (isScrewOnlyModel(state.zoneId, state.mode) && mode !== 'screw') return;
       state.assemblyMode = mode === 'screw' ? 'screw' : 'monobloc';
-      const kit = state.zoneId === 'legs' && state.mode === 'self';
+      const kit = isKitModel(state.zoneId, state.mode);
       const canExplode = kit || state.assemblyMode === 'screw' || (state.splitMode === 'split' && getEffectiveSplitKind() !== 'none');
       if (!canExplode) {
         state.explodedView = false;
@@ -2019,7 +2019,7 @@ import { buildSeparatedZipArchive } from './export/zip-pipeline.js';
      */
     function setExplodedView(exploded, { rebuild = true } = {}) {
       if (viewportUnavailable) return;
-      const kit = state.zoneId === 'legs' && state.mode === 'self';
+      const kit = isKitModel(state.zoneId, state.mode);
       const canExplode = kit || state.assemblyMode === 'screw' || (state.splitMode === 'split' && getEffectiveSplitKind() !== 'none');
       state.explodedView = canExplode ? Boolean(exploded) : false;
       syncAssemblyUI();
@@ -2033,7 +2033,7 @@ import { buildSeparatedZipArchive } from './export/zip-pipeline.js';
     function syncAssemblyUI() {
       const isScrewed = state.assemblyMode === 'screw';
       const screwOnly = isScrewOnlyModel(state.zoneId, state.mode);
-      const kit = state.zoneId === 'legs' && state.mode === 'self';
+      const kit = isKitModel(state.zoneId, state.mode);
       const isSplitRequested = state.splitMode === 'split';
       const splitKind = isSplitRequested ? getEffectiveSplitKind() : 'none';
       const isSplitActive = splitKind !== 'none';
@@ -2071,7 +2071,9 @@ import { buildSeparatedZipArchive } from './export/zip-pipeline.js';
       if (splitPanel) splitPanel.classList.toggle('hidden', !isSplitRequested);
       if (splitDesc && isSplitRequested) {
         if (kit) {
-          splitDesc.innerHTML = '<strong class="text-brand-800 dark:text-brand-200">Kit multi-pièces imprimé à plat :</strong> tambour TPU libre + poignées/axe + manchon. Chaque pièce se pose debout ou à plat, sans support ni collage.';
+          const zone = ZONES.find((z) => z.id === state.zoneId) || ZONES[0];
+          const kitDesc = (zone[state.mode] && zone[state.mode].kitSplitDesc) || 'tambour libre + axe.';
+          splitDesc.innerHTML = `<strong class="text-brand-800 dark:text-brand-200">Kit multi-pièces imprimé à plat :</strong> ${kitDesc}`;
           if (splitGlue) splitGlue.classList.add('hidden');
         } else if (splitKind === 'longitudinal') {
           const dowelCount = getLongitudinalDowelCount();
@@ -2498,7 +2500,9 @@ import { buildSeparatedZipArchive } from './export/zip-pipeline.js';
     function collectExportUnits(roleFilter = 'all', mmScale = 18) {
       return collectNamedUnits(toolGroup, {
         scalePercent: state.scale,
-        assemblyMode: state.assemblyMode,
+        // Un kit n'a pas de corps vissé : l'unité principale garde son nom de cadre
+        // même si le mode d'assemblage persisté est resté sur « vissé ».
+        assemblyMode: isKitModel(state.zoneId, state.mode) ? 'monobloc' : state.assemblyMode,
         mmScale,
         roleFilter,
         t,
@@ -2538,7 +2542,7 @@ import { buildSeparatedZipArchive } from './export/zip-pipeline.js';
         slicer,
         zone,
         profile,
-        isScrewed: state.assemblyMode === 'screw',
+        isScrewed: state.assemblyMode === 'screw' && !isKitModel(state.zoneId, state.mode),
         splitKind: (toolGroup && toolGroup.userData && toolGroup.userData.splitKind) || 'none',
         perimeters: profile.perimeters || 4,
         activeMat: getGeneratedPieceMaterials().join(' + '),
@@ -2758,7 +2762,7 @@ import { buildSeparatedZipArchive } from './export/zip-pipeline.js';
       return buildSeparatedZipArchive({
         zone,
         profile,
-        isScrewed: state.assemblyMode === 'screw',
+        isScrewed: state.assemblyMode === 'screw' && !isKitModel(state.zoneId, state.mode),
         splitKind: (toolGroup && toolGroup.userData && toolGroup.userData.splitKind) || 'none',
         zoneSlug,
         materials: getGeneratedPieceMaterials(),

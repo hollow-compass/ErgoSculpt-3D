@@ -2,6 +2,15 @@
 export const isScrewOnlyModel = (zoneId, mode) => zoneId === 'neck' && mode === 'self';
 
 /**
+ * Modèles livrés en **kit multi-pièces** (tambour libre + axe + cadre), assemblés
+ * sans collage : ni découpe 2 moitiés, ni mode vissé, ni légende bi-matière.
+ * Source unique : `getEffectiveSplitKind()`, l'interface d'assemblage et la
+ * normalisation des exports lisent tous cette fonction.
+ */
+export const isKitModel = (zoneId, mode) =>
+  (zoneId === 'legs' && mode === 'self') || (zoneId === 'lumbar' && mode === 'partner');
+
+/**
  * Statut de validation physique, **source unique** de la pastille de l'interface, de la
  * fiche incluse dans les exports et des métadonnées `.3MF`.
  *
@@ -15,6 +24,11 @@ export const PRINT_VALIDATION = {
     status: 'partial',
     scope: 'monobloc',
     note: 'Testé à l’impression en monobloc rigide ; TPU, roulements 6901 et mode « par un proche » restent à valider.',
+  },
+  'lumbar/partner': {
+    status: 'partial',
+    scope: 'kit',
+    note: 'Kit 4 pièces imprimé en matériau rigide à l’échelle 100 % ; le confort en binôme et les jeux sur la durée restent à valider.',
   },
 };
 
@@ -101,15 +115,16 @@ export const ZONES = [
           baseMinutes: 185
         },
         partner: {
-          title: 'Lame de Massage Ailée Bi-Manuelle',
-          subtitle: 'Double poignée sculptée • Nervure dorsale & face plate',
-          instructions: 'Avec une huile de massage, tenez les deux extrémités et faites glisser l’arête courbe de bas en haut sur les muscles lombaires (jamais sur la colonne).',
+          title: 'Rouleau Peanut à Cadre Bi-Poignée',
+          subtitle: 'Tambour libre Ø 72,7 • Gorge rachidienne Ø 28,1 • 4 pièces, 0 support',
+          instructions: 'La personne est allongée sur le ventre. Posez le tambour en travers du bas du dos : la gorge au-dessus de la colonne, les deux lobes sur les muscles. Tenez les deux poignées et faites rouler lentement de bas en haut, sans appuyer sur les os. 1 à 2 minutes, pression légère ; arrêtez en cas de douleur ou de fourmillement.',
           materials: ['PETG'],
-          infill: '30% Gyroïde',
+          infill: '35% Gyroïde',
           perimeters: 4,
-          supports: 'Aucun support requis (orientée à plat sur face dorsale)',
-          baseWeight: 78,
-          baseMinutes: 145
+          supports: 'Kit 4 pièces : cadre à plat, tambour debout, axe debout, capuchon à plat — aucun support',
+          kitSplitDesc: 'cadre bi-poignée + tambour Peanut libre + axe + capuchon. Chaque pièce se pose debout ou à plat, sans support ni collage.',
+          baseWeight: 240,
+          baseMinutes: 370
         }
       },
       {
@@ -157,6 +172,7 @@ export const ZONES = [
           infill: '35% Gyroïde',
           perimeters: 4,
           supports: 'Kit multi-pièces : cadre à plat (poignée debout), tambour/axe/capuchon debout, sans support',
+          kitSplitDesc: 'tambour TPU libre + poignées/axe + manchon. Chaque pièce se pose debout ou à plat, sans support ni collage.',
           baseWeight: 205,
           baseMinutes: 310
         },

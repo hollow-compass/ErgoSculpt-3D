@@ -4,6 +4,21 @@ Toutes les évolutions notables d'**ErgoSculpt 3D** sont documentées dans ce fi
 
 ---
 
+## [3.18.0] — 2026-12-11 — Bas du dos / par un proche : le rouleau Peanut à cadre bi-poignée
+
+### Nouveau
+- **Bas du dos / par un proche** : la lame ailée bi-manuelle cède la place à un **rouleau Peanut à cadre bi-poignée**. Même empreinte de contact que la version autonome — gorge rachidienne Ø 28,1 mm, lobes Ø 72,7 mm, cannelures et facettes — mais roulante et tenue à deux mains : le tambour tourne libre sur un axe traversant, entre deux paliers.
+- **Kit 4 pièces, 100 % PETG, 0 support** : cadre (132 × 199 × 108 mm), tambour (Ø 73,6 × 140,4 mm, alésage Ø 12,7 mm), axe (Ø 12 mm × 197 mm, tête Ø 16 mm) et capuchon moleté. L'assemblage ne demande ni colle ni outil : l'axe traverse les deux paliers, le capuchon se visse à la main.
+- **Statut d'impression** : le kit a été **imprimé en matériau rigide à l'échelle 100 %**. Le confort en binôme et les jeux sur la durée restent à valider — la pastille du modèle passe à « partiel », avec la note correspondante dans la fiche d'usage et les métadonnées `.3MF`.
+
+### Décidé
+- Un kit n'est plus une pièce coupée en deux : `getEffectiveSplitKind()` renvoie `none` pour les kits, et **`isKitModel()`** (`src/data/zones.js`) remplace les huit tests `legs && self` dispersés dans `src/app.js`. La mention de découpe du kit est portée par les données (`kitSplitDesc`), plus par une chaîne en dur.
+- La fiche d'usage, le `.ZIP` et le `.3MF` ne peuvent plus annoncer « corps dur + TPU vissé » sur un kit : `isScrewed` est neutralisé pour les kits dans les trois chemins d'export.
+- Le tambour reste **rigide** : pas d'option TPU ni de roulements 6901 sur ce modèle, comme validé à l'impression.
+
+### Vérifications
+- **131 tests** : empreinte `lumbar/partner` recalculée, maillages fermés (0 arête ouverte, 0 non-manifold, 0 dégénéré) et assemblage vissé rejoué sur la variante. `release-check --web --i18n --strict`, fumée du bundle avec aperçu rendu.
+
 ## [3.17.2] — 2026-12-03 — Vue éclatée des jambes : le capuchon d'axe se détache
 
 ### Corrigé

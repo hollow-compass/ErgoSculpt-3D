@@ -1,9 +1,9 @@
 # État de session et reprise — ErgoSculpt 3D
 
-**Dernière mise à jour :** 7 décembre 2026 — **version 3.17.2** livrée et publiée : capuchon
-d'axe séparé dans la vue éclatée des jambes, documentation en lockstep, exe construite dans
-`release/`, commit de release, tag `v3.17.2` et release GitHub posés. Passe de présentation
-GitHub (README, textes légaux, captures, liens de diffusion) appliquée.
+**Dernière mise à jour :** 11 décembre 2026 — **version 3.18.0** prête (non publiée) :
+nouveau modèle *Bas du dos / par un proche* (rouleau Peanut à cadre bi-poignée, kit 4 pièces),
+version montée en lockstep, empreinte de variante recalculée. Exe, tag `v3.18.0` et release
+GitHub restent à produire ; la dernière publication complète est la 3.17.2.
 
 Ce fichier est le point de reprise : il résume l'état livré, les décisions prises et ce
 qui reste ouvert. Pour le détail historique, voir [`roadmap.md`](./roadmap.md) ; pour la
@@ -16,12 +16,12 @@ incidents et le retour arrière, [`runbook.md`](./runbook.md).
 
 | Élément | Valeur |
 | --- | --- |
-| Version | **3.17.2** (lockstep : package.json, lock, changelog.js, CHANGELOG, app/index.html, README, notes) |
+| Version | **3.18.0** (lockstep : package.json, lock, changelog.js, CHANGELOG, app/index.html, README, notes) — non publiée |
 | Licence du code | **MIT** (`LICENSE`, titulaire « Hollow Compass ») — consignée dans les notes en 3.10.1 |
 | Licence des modèles | **CC BY 4.0** (`LICENSE-MODELS.md`, 4 langues) — attribution obligatoire, usage commercial autorisé |
-| Exe | `release/ErgoSculpt-3D-v3.17.2-Portable.exe` — **construite** le 3 décembre 2026, 110,0 Mo |
+| Exe | `release/ErgoSculpt-3D-v3.17.2-Portable.exe` — **dernière construite** (3 décembre 2026, 110,0 Mo) ; celle de 3.18.0 reste à produire |
 | SHA-256 | `66118b9fa046365890eda85677c7d0260408ccd06dab474592f94d814156739a` (`release/SHA256SUMS.txt`) |
-| Tag | `v3.17.2` **posé** sur le commit de release — 57 tags, toutes les versions ≥ `2.6.0` couvertes |
+| Tag | dernier posé `v3.17.2` — 57 tags, toutes les versions ≥ `2.6.0` couvertes ; `v3.18.0` à poser au commit de release |
 | Tests | `node --test` — **131/131** (dont 3 sur l'écart axe / capuchon en vue éclatée) |
 | Contrôles | `release-check --web --i18n --strict` vert (**26/26**) ; `--release` vert (exe, `release/documentation/`, liens du README livré) |
 | Audit | rapport généré à la demande par `node scripts/audit-final.cjs` (écrit `docs/audit-final-<version>.md`, non versionné) |
@@ -33,6 +33,24 @@ incidents et le retour arrière, [`runbook.md`](./runbook.md).
 ---
 
 ## 2. Ce qui a été fait récemment
+
+### 11 décembre 2026 — nouveau modèle : rouleau Peanut à cadre bi-poignée (3.18.0)
+- **Bas du dos / par un proche** : `lumbarPartner` (`src/geometry/variants.js`) n'est plus une lame
+  ailée coupée en deux, mais un **kit 4 pièces** — cadre bi-poignée, tambour Peanut libre, axe,
+  capuchon. Le tambour reprend l'empreinte de contact du modèle autonome (gorge Ø 28,1, lobes
+  Ø 72,7, cannelures) et tourne sur un axe traversant entre deux paliers.
+- **Données & UI** : nouveau profil (`src/data/zones.js`, PETG seul, sans support, 240 g / 370 min
+  estimés), `PRINT_VALIDATION['lumbar/partner']` en `partial` (kit imprimé en rigide, confort en
+  binôme à valider), `isKitModel()` en source unique et `kitSplitDesc` par modèle.
+- **Découpe & exports** : `getEffectiveSplitKind()` renvoie `none` pour les kits ; `isScrewed` est
+  neutralisé pour les kits dans les trois chemins d'export, plus de « corps dur + TPU vissé » sur
+  un kit.
+- **Recette** : empreinte `lumbar/partner` recalculée (`a793f6b8b7ee01c3`) ; les 4 unités
+  d'export sortent nommées Cadre / Tambour / Axe / Capuchon, avec la fiche d'usage à jour.
+- **Vérifications** : `node --test` **131/131**, `eslint .` 0 problème, `release-check --web
+  --i18n --strict` vert, build Vite reconstruit.
+- **Reste ouvert** : exe 3.18.0, tag `v3.18.0`, release GitHub ; retour d'usage en binôme
+  (pression, écart des poignées) pour passer la pastille à `validated`.
 
 ### 7 décembre 2026 — outillage : CI, linter, fumée des actions
 - **CI** : `.github/workflows/ci.yml` rejoue sous Node 26.13.1 le linter, `node --test`, le build Vite et `release-check --web --i18n --strict --no-smoke` ; le binaire Electron n'est pas téléchargé (smoke local seulement).
