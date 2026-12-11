@@ -62,6 +62,9 @@ incidents et le retour arrière, [`runbook.md`](./runbook.md).
   tag `v3.19.1`, release GitHub *latest* avec 11 assets.
 - **Reste ouvert** : retour d'usage en binôme (pression, écart des poignées) pour passer la
   pastille à `validated`, et essai de l'option TPU (backlog B37).
+- **Bundle web** : **non redéployé** (décision du 11/12) — l'exe portable est le canal de
+  diffusion ; le site `hollowcompass.dev` reste sur son bundle précédent et n'est plus suivi
+  comme livrable à chaque version.
 
 ### 7 décembre 2026 — outillage : CI, linter, fumée des actions
 - **CI** : `.github/workflows/ci.yml` rejoue sous Node 26.13.1 le linter, `node --test`, le build Vite et `release-check --web --i18n --strict --no-smoke` ; le binaire Electron n'est pas téléchargé (smoke local seulement).
