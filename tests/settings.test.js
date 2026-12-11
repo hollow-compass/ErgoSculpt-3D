@@ -9,6 +9,7 @@ test('les réglages par défaut portent les options jambes et les empreintes', (
   const defaults = getDefaultSettings();
   assert.equal(defaults.legsContact, 'rigid');
   assert.equal(defaults.legsBearings, false);
+  assert.equal(defaults.lumbarContact, 'rigid');
   assert.equal(defaults.padPockets, false);
 });
 
@@ -16,10 +17,12 @@ test('sanitizeSettings conserve legsContact, legsBearings et padPockets enregist
   const settings = sanitizeSettings({
     legsContact: 'tpu',
     legsBearings: true,
+    lumbarContact: 'tpu',
     padPockets: true,
   });
   assert.equal(settings.legsContact, 'tpu');
   assert.equal(settings.legsBearings, true);
+  assert.equal(settings.lumbarContact, 'tpu');
   assert.equal(settings.padPockets, true);
 });
 
@@ -27,10 +30,12 @@ test('sanitizeSettings retombe sur les défauts pour les valeurs invalides', () 
   const settings = sanitizeSettings({
     legsContact: 'nawak',
     legsBearings: 'oui',
+    lumbarContact: 'mou',
     padPockets: 'non',
   });
   assert.equal(settings.legsContact, 'rigid');
   assert.equal(settings.legsBearings, false);
+  assert.equal(settings.lumbarContact, 'rigid');
   assert.equal(settings.padPockets, false);
 });
 

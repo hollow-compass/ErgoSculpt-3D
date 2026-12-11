@@ -733,9 +733,9 @@ function partnerDrumRadius(y, peakRadius) {
  * `buildClosedTorusMeshGeometry` (aucun doublon de couture, maillage fermé).
  * Cannelures 12 et facettes sont celles du modèle autonome : même contact.
  */
-function buildPartnerDrumGeometry(peakRadius) {
+function buildPartnerDrumGeometry(peakRadius, bore) {
   const segments = 96;
-  const { halfLen, bore, endBevel } = PARTNER_KIT;
+  const { halfLen, endBevel } = PARTNER_KIT;
   const body = halfLen - endBevel;
   const makeRing = (y, rFn) => {
     const ring = [];
@@ -873,7 +873,8 @@ export function lumbarPartner(ctx) {
     getThreadSpecs,
     quaternions: q,
     intensityNorm,
-    scaleFactor
+    scaleFactor,
+    lumbarContact
   } = ctx;
 
   // Le cadre est déjà dans son orientation d'impression : bras à plat, poignées debout.
@@ -884,15 +885,25 @@ export function lumbarPartner(ctx) {
   const { eyeZ, eyeHalf } = PARTNER_KIT;
   const peakRadius = 1.80 + intensityNorm * 0.44;
   const stud = getThreadSpecs(0.28, scaleFactor);
+  const contact = lumbarContact === 'tpu' ? 'tpu' : 'rigid';
+  // Jeu radial : ~0,25 mm avec un tambour TPU, ~0,35 mm en rigide (le PETG ne se
+  // comprime pas sur l'axe) — mêmes valeurs que le kit jambes.
+  const drumBore = contact === 'tpu' ? 0.347 : PARTNER_KIT.bore;
 
   addPartnerFrame({ addMesh, addPart, materials });
 
-  const drum = addPart(buildPartnerDrumGeometry(peakRadius), { material: materials.rigid });
+  const drum = contact === 'tpu'
+    ? addPart(buildPartnerDrumGeometry(peakRadius, drumBore), { role: 'pad', material: materials.tpu })
+    : addPart(buildPartnerDrumGeometry(peakRadius, drumBore), { material: materials.rigid });
   // Anneaux construits autour de Y (pose d'impression) : on couche l'axe en Z pour
   // l'assemblage, sans tourner la géométrie exportée (Y -> Z, comme le kit jambes).
   drum.quaternion.setFromAxisAngle(new Vector3(1, 0, 0), Math.PI / 2);
-  drum.userData.detachedRigid = true;
-  drum.userData.unitLabel = 'Tambour rigide';
+  if (contact === 'tpu') {
+    drum.userData.unitLabel = 'Tambour TPU';
+  } else {
+    drum.userData.detachedRigid = true;
+    drum.userData.unitLabel = 'Tambour rigide';
+  }
   drum.userData.unitSuffix = 'Tambour';
   drum.userData.explodeOffset = new Vector3(3.6, 0, 0);
 

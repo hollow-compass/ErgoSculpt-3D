@@ -1,9 +1,9 @@
 # État de session et reprise — ErgoSculpt 3D
 
-**Dernière mise à jour :** 11 décembre 2026 — **version 3.18.0** prête (non publiée) :
-nouveau modèle *Bas du dos / par un proche* (rouleau Peanut à cadre bi-poignée, kit 4 pièces),
-version montée en lockstep, empreinte de variante recalculée. Exe, tag `v3.18.0` et release
-GitHub restent à produire ; la dernière publication complète est la 3.17.2.
+**Dernière mise à jour :** 11 décembre 2026 — **version 3.19.0** prête (non publiée) :
+nouveau modèle *Bas du dos / par un proche* (rouleau Peanut à cadre bi-poignée, kit 4 pièces)
+et son **choix de contact** TPU / rigide, empreintes de variante recalculées. Exe, tag
+`v3.19.0` et release GitHub restent à produire ; la dernière publication complète est la 3.17.2.
 
 Ce fichier est le point de reprise : il résume l'état livré, les décisions prises et ce
 qui reste ouvert. Pour le détail historique, voir [`roadmap.md`](./roadmap.md) ; pour la
@@ -16,13 +16,13 @@ incidents et le retour arrière, [`runbook.md`](./runbook.md).
 
 | Élément | Valeur |
 | --- | --- |
-| Version | **3.18.0** (lockstep : package.json, lock, changelog.js, CHANGELOG, app/index.html, README, notes) — non publiée |
+| Version | **3.19.0** (lockstep : package.json, lock, changelog.js, CHANGELOG, app/index.html, README, notes) — non publiée |
 | Licence du code | **MIT** (`LICENSE`, titulaire « Hollow Compass ») — consignée dans les notes en 3.10.1 |
 | Licence des modèles | **CC BY 4.0** (`LICENSE-MODELS.md`, 4 langues) — attribution obligatoire, usage commercial autorisé |
 | Exe | `release/ErgoSculpt-3D-v3.17.2-Portable.exe` — **dernière construite** (3 décembre 2026, 110,0 Mo) ; celle de 3.18.0 reste à produire |
 | SHA-256 | `66118b9fa046365890eda85677c7d0260408ccd06dab474592f94d814156739a` (`release/SHA256SUMS.txt`) |
-| Tag | dernier posé `v3.17.2` — 57 tags, toutes les versions ≥ `2.6.0` couvertes ; `v3.18.0` à poser au commit de release |
-| Tests | `node --test` — **131/131** (dont 3 sur l'écart axe / capuchon en vue éclatée) |
+| Tag | dernier posé `v3.17.2` — 57 tags, toutes les versions ≥ `2.6.0` couvertes ; `v3.19.0` à poser au commit de release |
+| Tests | `node --test` - **134/134** (dont 3 sur l'écart axe / capuchon en vue éclatée et 2 sur la géométrie du kit lombaire) |
 | Contrôles | `release-check --web --i18n --strict` vert (**26/26**) ; `--release` vert (exe, `release/documentation/`, liens du README livré) |
 | Audit | rapport généré à la demande par `node scripts/audit-final.cjs` (écrit `docs/audit-final-<version>.md`, non versionné) |
 | Bundle web | `dist/` 1,27 Mo, 17 fichiers : `/` présentation, `/app/` application ; CSP stricte validée |
@@ -34,7 +34,7 @@ incidents et le retour arrière, [`runbook.md`](./runbook.md).
 
 ## 2. Ce qui a été fait récemment
 
-### 11 décembre 2026 — nouveau modèle : rouleau Peanut à cadre bi-poignée (3.18.0)
+### 11 décembre 2026 — nouveau modèle : rouleau Peanut à cadre bi-poignée (3.18.0 → 3.19.0)
 - **Bas du dos / par un proche** : `lumbarPartner` (`src/geometry/variants.js`) n'est plus une lame
   ailée coupée en deux, mais un **kit 4 pièces** — cadre bi-poignée, tambour Peanut libre, axe,
   capuchon. Le tambour reprend l'empreinte de contact du modèle autonome (gorge Ø 28,1, lobes
@@ -42,15 +42,20 @@ incidents et le retour arrière, [`runbook.md`](./runbook.md).
 - **Données & UI** : nouveau profil (`src/data/zones.js`, PETG seul, sans support, 240 g / 370 min
   estimés), `PRINT_VALIDATION['lumbar/partner']` en `partial` (kit imprimé en rigide, confort en
   binôme à valider), `isKitModel()` en source unique et `kitSplitDesc` par modèle.
+- **Contact (3.19.0)** : points d'appui **TPU / rigide** dans « Options de fabrication »,
+  `state.lumbarContact` persisté, alésage 0,347 (TPU) ou 0,353 (rigide) ; même tambour, même axe,
+  toujours 4 unités — tambour étiqueté « Tambour TPU » ou « Tambour rigide ».
 - **Découpe & exports** : `getEffectiveSplitKind()` renvoie `none` pour les kits ; `isScrewed` est
   neutralisé pour les kits dans les trois chemins d'export, plus de « corps dur + TPU vissé » sur
   un kit.
-- **Recette** : empreinte `lumbar/partner` recalculée (`a793f6b8b7ee01c3`) ; les 4 unités
-  d'export sortent nommées Cadre / Tambour / Axe / Capuchon, avec la fiche d'usage à jour.
-- **Vérifications** : `node --test` **131/131**, `eslint .` 0 problème, `release-check --web
+- **Recette** : empreintes `lumbar/partner/rigid` (`d2feaaf9162acbe6`) et `lumbar/partner/tpu`
+  (`4ba7e8213a7d574c`) ; nouveau `tests/lumbar-kit.test.js` (axe du tambour, place entre les
+  paliers, jeu avec les bras) ; les 4 unités d'export sortent nommées Cadre / Tambour / Axe /
+  Capuchon, avec la fiche d'usage à jour.
+- **Vérifications** : `node --test` **134/134**, `eslint .` 0 problème, `release-check --web
   --i18n --strict` vert, build Vite reconstruit.
-- **Reste ouvert** : exe 3.18.0, tag `v3.18.0`, release GitHub ; retour d'usage en binôme
-  (pression, écart des poignées) pour passer la pastille à `validated`.
+- **Reste ouvert** : exe 3.19.0, tag `v3.19.0`, release GitHub ; retour d'usage en binôme
+  (pression, écart des poignées) pour passer la pastille à `validated`, et essai de l'option TPU.
 
 ### 7 décembre 2026 — outillage : CI, linter, fumée des actions
 - **CI** : `.github/workflows/ci.yml` rejoue sous Node 26.13.1 le linter, `node --test`, le build Vite et `release-check --web --i18n --strict --no-smoke` ; le binaire Electron n'est pas téléchargé (smoke local seulement).

@@ -28,7 +28,7 @@ export const PRINT_VALIDATION = {
   'lumbar/partner': {
     status: 'partial',
     scope: 'kit',
-    note: 'Kit 4 pièces imprimé en matériau rigide à l’échelle 100 % ; le confort en binôme et les jeux sur la durée restent à valider.',
+    note: 'Kit 4 pièces imprimé en matériau rigide à l’échelle 100 % ; l’option TPU et le confort en binôme restent à valider.',
   },
 };
 
@@ -118,7 +118,7 @@ export const ZONES = [
           title: 'Rouleau Peanut à Cadre Bi-Poignée',
           subtitle: 'Tambour libre Ø 72,7 • Gorge rachidienne Ø 28,1 • 4 pièces, 0 support',
           instructions: 'La personne est allongée sur le ventre. Posez le tambour en travers du bas du dos : la gorge au-dessus de la colonne, les deux lobes sur les muscles. Tenez les deux poignées et faites rouler lentement de bas en haut, sans appuyer sur les os. 1 à 2 minutes, pression légère ; arrêtez en cas de douleur ou de fourmillement.',
-          materials: ['PETG'],
+          materials: ['PETG', 'TPU 95A'],
           infill: '35% Gyroïde',
           perimeters: 4,
           supports: 'Kit 4 pièces : cadre à plat, tambour debout, axe debout, capuchon à plat — aucun support',

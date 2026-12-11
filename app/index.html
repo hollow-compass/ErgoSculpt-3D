@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="description" content="Accessoires de bien-être et détente musculaire imprimables en 3D : 5 zones, 2 modes, exports .STL / .3MF prêts pour votre slicer." />
-  <title>ErgoSculpt 3D v3.18.0 - Générateur d'Accessoires de Bien-être & Massage 3D</title>
+  <title>ErgoSculpt 3D v3.19.0 - Générateur d'Accessoires de Bien-être & Massage 3D</title>
   <link rel="icon" type="image/png" href="../icon.png" />
   <script type="module" src="/src/bootstrap.js"></script>
 </head>
@@ -536,6 +536,27 @@
                 </div>
                 <p id="legs-bearings-note" class="hidden text-[10px] text-slate-600 dark:text-slate-300 leading-snug">
                   Passe les points d'appui en <strong>Monobloc</strong> pour activer les roulements : le TPU flue sous la bague extérieure.
+                </p>
+              </div>
+            </div>
+
+            <!-- Lumbar partner: drum contact (kit rigide ou tambour TPU) -->
+            <div id="lumbar-options-row" class="hidden pt-3 border-t border-slate-100 dark:border-slate-800 space-y-2.5">
+              <div id="lumbar-contact-row" class="space-y-2">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="text-xs font-semibold text-slate-800 dark:text-slate-200">Points d'appui</span>
+                  <span id="lumbar-contact-badge" class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">Tambour monobloc</span>
+                </div>
+                <div id="lumbar-contact-buttons" class="grid grid-cols-2 gap-1.5 p-1 bg-slate-100 dark:bg-slate-800 rounded-xl border border-slate-200/70 dark:border-slate-700" role="group" aria-label="Matière du tambour du rouleau lombaire">
+                  <button id="btn-lumbar-contact-rigid" type="button" data-action="setLumbarContact" data-value="rigid" aria-pressed="true" class="px-3 py-2 rounded-lg text-xs font-bold transition-all bg-white dark:bg-slate-900 text-slate-900 dark:text-white shadow-xs cursor-pointer">
+                    Monobloc
+                  </button>
+                  <button id="btn-lumbar-contact-tpu" type="button" data-action="setLumbarContact" data-value="tpu" aria-pressed="false" class="px-3 py-2 rounded-lg text-xs font-bold transition-all text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white cursor-pointer">
+                    TPU
+                  </button>
+                </div>
+                <p class="text-[10px] text-slate-500 dark:text-slate-400 leading-snug">
+                  Même tambour, même axe ; seule la matière change (0,25 mm TPU / 0,35 mm monobloc). Le kit reste imprimé en 4 pièces.
                 </p>
               </div>
             </div>

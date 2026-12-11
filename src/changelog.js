@@ -4,6 +4,33 @@ export const APP_VERSION = pkg.version;
 
 export const CHANGELOG = [
   {
+    version: '3.19.0',
+    date: '11 décembre 2026',
+    title: 'Rouleau lombaire partenaire : contact TPU ou rigide',
+    sections: [
+      {
+        heading: 'Nouveau',
+        items: [
+          '**Bas du dos / par un proche** : les points d’appui se choisissent dans « Options de fabrication », comme pour *Jambes / auto-massage*. **Monobloc** garde le tambour PETG (alésage 0,35 mm de jeu) ; **TPU** imprime le même tambour en 95A (jeu 0,25 mm). Même forme, même axe, même nombre de pièces : seule la matière du tambour change.',
+          'Le choix est persisté dans `settings/settings.json` et suit l’export : **4 unités dans les deux cas**, tambour étiqueté « Tambour rigide » ou « Tambour TPU », fiche d’usage listant PETG seul ou PETG + TPU 95A.',
+        ],
+      },
+      {
+        heading: 'Décidé',
+        items: [
+          'La décision de la 3.18.0 (« tambour rigide seulement ») est révisée pour le contact : le tambour TPU est utile sur un dos sensible et il ne change ni la forme ni le nombre de pièces. Les **roulements 6901 restent hors périmètre** : la bague métal ne suit pas le gabarit anatomique.',
+          'La validation d’impression reste **partielle** : seul le kit rigide a été imprimé, l’option TPU n’a pas été essayée.',
+        ],
+      },
+      {
+        heading: 'Vérifications',
+        items: [
+          '**134 tests** : deux empreintes (`lumbar/partner/rigid`, `lumbar/partner/tpu`) et un nouveau `tests/lumbar-kit.test.js` qui vérifie l’axe du tambour, sa place entre les paliers et le jeu avec les bras — c’est la régression trouvée à l’écran en 3.18.0 (tambour monté debout). Réglages persistés couverts par `settings.test.js`.',
+        ],
+      },
+    ],
+  },
+  {
     version: '3.18.0',
     date: '11 décembre 2026',
     title: 'Bas du dos / par un proche : le rouleau Peanut à cadre bi-poignée',

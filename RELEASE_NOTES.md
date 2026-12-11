@@ -7,6 +7,12 @@ antérieures à la version 1.8.1 n'ont pas de notes séparées : voir le
 Ce fichier est mis à jour à chaque version : la nouvelle section est ajoutée en tête,
 juste après ce préambule.
 
+## v3.19.0 — 11 décembre 2026
+
+**Distribution :** application Windows portable x64 + bundle web statique.
+
+Le rouleau lombaire à cadre bi-poignée gagne un **choix de contact** : tambour PETG (monobloc) ou tambour TPU 95A. Même forme, même axe, toujours 4 pièces — le TPU adoucit le contact sur un dos sensible. Seul le kit rigide a été imprimé à ce jour.
+
 ## v3.18.0 — 11 décembre 2026
 
 **Distribution :** application Windows portable x64 + bundle web statique.

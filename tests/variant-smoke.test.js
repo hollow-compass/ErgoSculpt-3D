@@ -8,7 +8,8 @@ import { ZONES } from '../src/data/zones.js';
 
 /**
  * Recette des 10 combinaisons (5 zones × 2 modes) : Jambes / Auto-massage compte trois
- * réglages (TPU, rigide, rigide + roulements), ce qui fige 12 empreintes.
+ * réglages (TPU, rigide, rigide + roulements) et Lombaire / Par un proche deux contacts
+ * (rigide, TPU), ce qui fige 13 empreintes.
  *
  * `buildVariantScene()` rejoue le vrai `rebuild3DModel()` sans navigateur : chaque
  * combinaison doit produire des maillages fermés (aucune arête ouverte, aucune
@@ -32,7 +33,8 @@ const EXPECTED = {
   'shoulders/self': 'f3d009dd933e0de2',
   'shoulders/partner': '9e9be7ac9b56dc91',
   'lumbar/self': 'f5384a90d6b4264c',
-  'lumbar/partner': 'd2feaaf9162acbe6',
+  'lumbar/partner/rigid': 'd2feaaf9162acbe6',
+  'lumbar/partner/tpu': '4ba7e8213a7d574c',
   'foot/self': '68275b9f0c675d60',
   'foot/partner': '2327da58a97fe1e2',
   'legs/self/tpu': '767f8026464dd639',
@@ -96,19 +98,27 @@ function assertClosed(zoneId, mode, assemblyMode, meshes) {
   }
 }
 
+const KIT_CONTACT_FIELD = { 'lumbar/partner': 'lumbarContact' };
+
 for (const { zoneId, mode } of COMBOS) {
-  const isLegsSelf = zoneId === 'legs' && mode === 'self';
+  const id = `${zoneId}/${mode}`;
+  const isLegsSelf = id === 'legs/self';
+  const contactField = isLegsSelf ? 'legsContact' : KIT_CONTACT_FIELD[id];
   const variants = isLegsSelf
     ? [
         { legsContact: 'tpu' },
         { legsContact: 'rigid' },
         { legsContact: 'rigid', legsBearings: true }
       ]
-    : [{}];
+    : contactField
+      ? [{ [contactField]: 'rigid' }, { [contactField]: 'tpu' }]
+      : [{}];
   for (const extra of variants) {
     const key = isLegsSelf
-      ? `${zoneId}/${mode}/${extra.legsContact}${extra.legsBearings ? '/bearings' : ''}`
-      : `${zoneId}/${mode}`;
+      ? `${id}/${extra.legsContact}${extra.legsBearings ? '/bearings' : ''}`
+      : contactField
+        ? `${id}/${extra[contactField]}`
+        : id;
     test(`variante ${key} — maillages fermés et empreinte stable`, () => {
       const meshes = build({ zoneId, mode, assemblyMode: 'monobloc', ...extra });
       assertClosed(zoneId, mode, 'monobloc', meshes);

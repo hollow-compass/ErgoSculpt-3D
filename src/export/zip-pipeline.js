@@ -44,6 +44,15 @@
           layers: isScrewed || isSplitActive ? t('0,16–0,20 mm') : t('0,20 mm'),
         }),
         isScrewed ? t('- Appuis souples (TPU 95A/85A) : 3 parois, remplissage 15-20 % Gyroïde, couches 0,16-0,20 mm (jeu de filetage {clear} mm)', { clear: fmtNum(threadClearance, 2) }) : null,
+        // Kit à tambour souple : le TPU n'est pas vissé mais enfilé sur l'axe, avec
+        // son propre jeu d'alésage — la ligne « appuis vissés » ne conviendrait pas.
+        (!isScrewed && materials.includes('TPU 95A'))
+          ? t('- Tambour souple (TPU 95A) : {p} parois, remplissage {infill}, couches {layers} (jeu d’alésage 0,25 mm)', {
+            p: perimeters,
+            infill: t(profile.infill),
+            layers: t('0,20 mm'),
+          })
+          : null,
         isSplitActive
           ? t('- Assemblage par collage : ponçage très léger des faces planes puis cyanoacrylate gel ou époxy 2K avec la {kind}.', {
             kind: splitKind === 'transverse'

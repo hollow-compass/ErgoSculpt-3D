@@ -111,6 +111,7 @@ import { buildSeparatedZipArchive } from './export/zip-pipeline.js';
       mode: 'self', // 'self' | 'partner'
       legsContact: 'rigid', // 'tpu' | 'rigid' — matière du tambour des jambes
       legsBearings: false, // roulements 6901 dans le tambour rigide
+      lumbarContact: 'rigid', // 'tpu' | 'rigid' — matière du tambour lombaire partenaire
       locale: 'fr', // langue de l'interface (fr | en | es | de)
       unitSystem: 'metric', // unités d'affichage (metric | imperial)
       intensity: 55, // 15 | 55 | 95 (3 crans)
@@ -152,6 +153,7 @@ import { buildSeparatedZipArchive } from './export/zip-pipeline.js';
         mode: state.mode,
         legsContact: state.legsContact,
         legsBearings: state.legsBearings,
+        lumbarContact: state.lumbarContact,
         intensity: state.intensity,
         scale: state.scale,
         assemblyMode: state.assemblyMode,
@@ -189,6 +191,9 @@ import { buildSeparatedZipArchive } from './export/zip-pipeline.js';
       }
       if (typeof raw.legsBearings === 'boolean') {
         state.legsBearings = raw.legsBearings;
+      }
+      if (raw.lumbarContact === 'tpu' || raw.lumbarContact === 'rigid') {
+        state.lumbarContact = raw.lumbarContact;
       }
       if (state.legsContact !== 'rigid') {
         state.legsBearings = false;
@@ -1464,6 +1469,7 @@ import { buildSeparatedZipArchive } from './export/zip-pipeline.js';
         isSplitTrans,
         legsContact: state.legsContact,
         legsBearings: state.legsBearings,
+        lumbarContact: state.lumbarContact,
         explodedView: state.explodedView,
         padPockets: state.padPockets,
         scalePercent: state.scale,
@@ -1628,6 +1634,10 @@ import { buildSeparatedZipArchive } from './export/zip-pipeline.js';
       // Jambes / auto-massage : le tambour est le seul élément souple.
       if (state.zoneId === 'legs' && state.mode === 'self') {
         return state.legsContact === 'rigid' ? ['PETG'] : ['PETG', 'TPU 95A'];
+      }
+      // Lombaire / par un proche : même choix de contact sur le tambour du kit.
+      if (state.zoneId === 'lumbar' && state.mode === 'partner') {
+        return state.lumbarContact === 'rigid' ? ['PETG'] : ['PETG', 'TPU 95A'];
       }
 
       if (state.assemblyMode === 'screw') {
@@ -1884,6 +1894,7 @@ import { buildSeparatedZipArchive } from './export/zip-pipeline.js';
       syncPadPocketsUI();
       syncLegsContactUI();
       syncLegsBearingsUI();
+      syncLumbarContactUI();
       scheduleExportRecapUpdate();
     }
 
@@ -1954,6 +1965,46 @@ import { buildSeparatedZipArchive } from './export/zip-pipeline.js';
       if (!(state.zoneId === 'legs' && state.mode === 'self')) return;
       state.legsContact = contact;
       if (contact === 'tpu') state.legsBearings = false;
+      syncUI();
+      rebuild3DModel();
+      scheduleSaveSettings();
+    }
+
+    /**
+     * Contact du tambour du rouleau lombaire partenaire : TPU souple (jeu 0,25 mm)
+     * ou rigide PETG (jeu 0,35 mm). Même tambour, même axe, même cadre : seule la
+     * matière du tambour change, la forme et le nombre de pièces sont identiques.
+     */
+    function syncLumbarContactUI() {
+      const optionsRow = document.getElementById('lumbar-options-row');
+      if (optionsRow) {
+        optionsRow.classList.toggle('hidden', !(state.zoneId === 'lumbar' && state.mode === 'partner'));
+      }
+      const row = document.getElementById('lumbar-contact-row');
+      if (!row) return;
+      const available = state.zoneId === 'lumbar' && state.mode === 'partner';
+      row.classList.toggle('hidden', !available);
+      const rigid = state.lumbarContact === 'rigid';
+      const badge = document.getElementById('lumbar-contact-badge');
+      if (badge) badge.textContent = rigid ? t('Tambour monobloc') : t('Tambour TPU');
+      const activeCls = 'px-3 py-2 rounded-lg text-xs font-bold transition-all bg-white dark:bg-slate-900 text-slate-900 dark:text-white shadow-xs cursor-pointer';
+      const inactiveCls = 'px-3 py-2 rounded-lg text-xs font-bold transition-all text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white cursor-pointer';
+      const tpuBtn = document.getElementById('btn-lumbar-contact-tpu');
+      const rigidBtn = document.getElementById('btn-lumbar-contact-rigid');
+      if (tpuBtn) {
+        tpuBtn.className = rigid ? inactiveCls : activeCls;
+        tpuBtn.setAttribute('aria-pressed', rigid ? 'false' : 'true');
+      }
+      if (rigidBtn) {
+        rigidBtn.className = rigid ? activeCls : inactiveCls;
+        rigidBtn.setAttribute('aria-pressed', rigid ? 'true' : 'false');
+      }
+    }
+
+    function setLumbarContact(contact) {
+      if (contact !== 'tpu' && contact !== 'rigid') return;
+      if (!(state.zoneId === 'lumbar' && state.mode === 'partner')) return;
+      state.lumbarContact = contact;
       syncUI();
       rebuild3DModel();
       scheduleSaveSettings();
@@ -3119,6 +3170,7 @@ const UI_ACTIONS = {
   setFilamentColor,
   setLegsBearings,
   setLegsContact,
+  setLumbarContact,
   setStepParam,
   setUsageMode,
   setWireframe,
