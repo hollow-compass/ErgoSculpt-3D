@@ -4,7 +4,6 @@
  *
  * À lancer avant ET après chaque build :
  *   node scripts/release-check.cjs                 # docs + scripts + fichiers temporaires + tests
- *   node scripts/release-check.cjs --web           # + bundle web (CSP, zéro inline, chemins relatifs)
  *   node scripts/release-check.cjs --release       # + contrôle du dossier release/ (exe, documentation)
  *   node scripts/release-check.cjs --deps          # + veille dépendances (npm outdated + npm audit)
  *   node scripts/release-check.cjs --no-tests      # saute la suite node --test (2e passage)
@@ -20,7 +19,6 @@ const { spawnSync } = require('child_process');
 const root = path.join(__dirname, '..');
 const argv = new Set(process.argv.slice(2));
 const wantRelease = argv.has('--release');
-const wantWeb = argv.has('--web');
 const wantI18n = argv.has('--i18n');
 const skipTests = argv.has('--no-tests');
 const skipSmoke = argv.has('--no-smoke');
@@ -30,47 +28,6 @@ const wantDeps = argv.has('--deps');
 const rel = (p) => path.join(root, p);
 const read = (p) => fs.readFileSync(rel(p), 'utf8');
 const exists = (p) => fs.existsSync(rel(p));
-
-// Valeur d'un littéral objet (`const X = { … }`) sans exécuter le module : les
-// dictionnaires de la présentation sont déclarés dans un fichier qui importe du CSS
-// et touche au DOM, donc impossible à importer sous Node. Le littéral vient du
-// dépôt (aucune entrée externe) : l'évaluer ici reste sans risque.
-const readObjectLiteral = (source, marker) => {
-  const start = source.indexOf(marker);
-  if (start === -1) return null;
-  const open = source.indexOf('{', start + marker.length);
-  if (open === -1) return null;
-  let depth = 0;
-  let quote = null;
-  let lineComment = false;
-  let blockComment = false;
-  for (let i = open; i < source.length; i += 1) {
-    const ch = source[i];
-    const next = source[i + 1];
-    if (lineComment) { if (ch === '\n') lineComment = false; continue; }
-    if (blockComment) { if (ch === '*' && next === '/') { blockComment = false; i += 1; } continue; }
-    if (quote) {
-      if (ch === '\\') i += 1;
-      else if (ch === quote) quote = null;
-      continue;
-    }
-    if (ch === '/' && next === '/') { lineComment = true; i += 1; continue; }
-    if (ch === '/' && next === '*') { blockComment = true; i += 1; continue; }
-    if (ch === "'" || ch === '"' || ch === '`') { quote = ch; continue; }
-    if (ch === '{') depth += 1;
-    else if (ch === '}') {
-      depth -= 1;
-      if (depth === 0) {
-        try {
-          return new Function(`return (${source.slice(open, i + 1)});`)();
-        } catch {
-          return null;
-        }
-      }
-    }
-  }
-  return null;
-};
 
 // Liens relatifs markdown `](./cible)` d'un fichier, résolus dans un dossier de référence.
 const brokenLinks = (file, baseDir) =>
@@ -321,7 +278,6 @@ if (exists('dist/assets')) {
   // src/export/ modifié doit aussi rendre dist/ obsolète.
   const sourceFiles = [
     ...collectJs('src'),
-    'index.html',
     'app/index.html',
     'vite.config.js',
     'postcss.config.js',
@@ -339,45 +295,26 @@ if (exists('dist/assets')) {
   }
 }
 
-// --- 5bis. Bundle web (--web) ----------------------------------------------
-// Vérifie que `dist/` est servable tel quel par un hébergeur statique, avec une
-// CSP stricte : c'est la recette « version web » (phase 5, lot A/C.1).
-if (wantWeb) {
-  const pages = ['dist/index.html', 'dist/app/index.html'];
-  const missingPages = pages.filter((page) => !exists(page));
-  if (missingPages.length) {
-    fail('Bundle web', `${missingPages.join(', ')} absent(s) — lancer le build`);
+// --- 5bis. Bundle applicatif -----------------------------------------------
+// Le HTML est chargé par Electron depuis `file://` : la CSP, l'absence de
+// gestionnaires inline et de code dynamique restent les invariants du livrable.
+// (Le bundle web statique et son hébergement ont été retirés en 3.20.0.)
+{
+  const page = 'dist/app/index.html';
+  if (!exists(page)) {
+    warn('Bundle application', `${page} absent — lancer vite build`);
   } else {
-    const cspProblems = [];
-    const inlineProblems = [];
-    const absoluteProblems = [];
-    for (const page of pages) {
-      const html = read(page);
-      const metaMatch = html.match(/<meta http-equiv="Content-Security-Policy"[^>]*content="([^"]*)"/);
-      const csp = metaMatch ? metaMatch[1].replace(/&#39;/g, "'").replace(/&quot;/g, '"') : '';
-      if (!csp) {
-        cspProblems.push(`${page} : méta absente`);
-      } else if (!/script-src 'self'/.test(csp)) {
-        cspProblems.push(`${page} : script-src 'self' absent`);
-      } else if (/unsafe-inline|unsafe-eval/.test(csp)) {
-        cspProblems.push(`${page} : politique permissive (unsafe-*)`);
-      }
+    const html = read(page);
+    const metaMatch = html.match(/<meta http-equiv="Content-Security-Policy"[^>]*content="([^"]*)"/);
+    const csp = metaMatch ? metaMatch[1].replace(/&#39;/g, "'").replace(/&quot;/g, '"') : '';
+    if (!csp) fail('CSP', `${page} : méta absente`);
+    else if (!/script-src 'self'/.test(csp)) fail('CSP', `${page} : script-src 'self' absent`);
+    else if (/unsafe-inline|unsafe-eval/.test(csp)) fail('CSP', `${page} : politique permissive (unsafe-*)`);
+    else pass('CSP', "script-src 'self' + style-src 'self' — application");
 
-      const inlineHandlers = (html.match(/\son[a-z]+=/g) || []).length;
-      if (inlineHandlers) inlineProblems.push(`${page} : ${inlineHandlers} attribut(s)`);
-
-      const absolute = (html.match(/"\/assets\//g) || []).length;
-      if (absolute) absoluteProblems.push(`${page} : ${absolute} référence(s) absolue(s)`);
-    }
-
-    if (cspProblems.length) fail('CSP', cspProblems.join(' ; '));
-    else pass('CSP', "script-src 'self' + style-src 'self' — présentation et application");
-
-    if (inlineProblems.length) fail('Gestionnaires inline', `${inlineProblems.join(' ; ')} — dispatcher data-action attendu`);
+    const inlineHandlers = (html.match(/\son[a-z]+=/g) || []).length;
+    if (inlineHandlers) fail('Gestionnaires inline', `${page} : ${inlineHandlers} attribut(s) — dispatcher data-action attendu`);
     else pass('Gestionnaires inline', 'aucun — dispatcher data-action');
-
-    if (absoluteProblems.length) fail('Chemins du bundle', `${absoluteProblems.join(' ; ')} — cassé dans un sous-dossier`);
-    else pass('Chemins du bundle', 'relatifs (base: ./)');
 
     const jsAssets = fs.readdirSync(rel('dist/assets')).filter((n) => n.endsWith('.js'));
     const bundleSource = jsAssets.map((n) => ({ n, s: fs.readFileSync(rel(`dist/assets/${n}`), 'utf8') }));
@@ -386,35 +323,21 @@ if (wantWeb) {
     if (dynamicCode.length) fail('Code dynamique', `eval / new Function dans ${dynamicCode.join(', ')}`);
     else pass('Code dynamique', 'aucun eval / new Function');
 
-    // Seuls les espaces de noms XML et les liens de don (ouverture externe, jamais
-    // chargés comme ressource) sont autorisés : toute autre URL serait une dépendance
-    // réseau (contraire au « 100 % hors-ligne » et à connect-src 'self').
+    // Seuls les espaces de noms XML et les liens de don, de release et de licence
+    // sont admis : toute autre URL serait une dépendance réseau (contraire au
+    // « 100 % hors-ligne » et à connect-src 'self').
     const NAMESPACE_OK = /^https?:\/\/(www\.w3\.org|schemas\.(microsoft|openxmlformats|xmlsoap)\.(com|org))\//;
     const DONATION_LINK_OK = /^https:\/\/(www\.)?(ko-fi\.com|paypal\.com|paypal\.me|liberapay\.com|buy\.stripe\.com)\//;
     const LICENSE_LINK_OK = /^https:\/\/creativecommons\.org\/(licenses|licences)\//;
     const RELEASE_LINK_OK = /^https:\/\/github\.com\/hollow-compass\/ErgoSculpt-3D\/releases\//;
     const external = new Set();
     for (const { s } of bundleSource) {
-      for (const m of s.matchAll(/https?:\/\/[^\s"'`)<]+/g)) {
+      for (const m of s.matchAll(/https?:\/\/[^\s"'\`)<]+/g)) {
         if (!NAMESPACE_OK.test(m[0]) && !DONATION_LINK_OK.test(m[0]) && !LICENSE_LINK_OK.test(m[0]) && !RELEASE_LINK_OK.test(m[0])) external.add(m[0]);
       }
     }
     if (external.size) fail('Dépendances externes', [...external].slice(0, 4).join(', '));
     else pass('Aucune URL externe', 'espaces de noms XML, liens de don, release du projet et licence Creative Commons uniquement');
-
-    // Fichiers de serveur facultatifs (lot C.2) : vérifiés seulement s'ils existent.
-    if (exists('public/_headers')) {
-      const headers = read('public/_headers');
-      const missing = ['Strict-Transport-Security', 'Content-Security-Policy', 'X-Content-Type-Options', 'Referrer-Policy', 'Permissions-Policy']
-        .filter((h) => !headers.includes(h));
-      if (missing.length) fail('public/_headers', `en-tête(s) manquant(s) : ${missing.join(', ')}`);
-      else pass('public/_headers', 'en-têtes de sécurité présents');
-    }
-    if (exists('public/.well-known/security.txt')) {
-      const sec = read('public/.well-known/security.txt');
-      if (/^Contact:/m.test(sec)) pass('security.txt', 'Contact renseigné');
-      else fail('security.txt', 'champ Contact absent');
-    }
   }
 }
 
@@ -497,40 +420,8 @@ if (wantI18n) {
     if (checked === 3) pass('i18n strict', `${literals.size} littéraux t() présents dans les 3 dictionnaires`);
   }
 
-  // Présentation (`index.html` racine) : les dictionnaires embarqués dans
-  // `src/landing/main.js` doivent couvrir exactement les clés utilisées.
-  {
-    const landingSource = read('src/landing/main.js');
-    const langs = readObjectLiteral(landingSource, 'const LANGS =');
-    const html = read('index.html');
-    const used = new Set([...html.matchAll(/data-i18n="([^"]+)"/g)].map((m) => m[1]));
-    const special = ['title', 'meta'].filter((key) => new RegExp(`dict\\.${key}\\b`).test(landingSource));
-    const required = new Set([...used, ...special]);
-    const reference = new Set(Object.keys((langs && langs.en) || {}));
-
-    if (!reference.size) {
-      fail('i18n présentation', 'table LANGS (ou dictionnaire EN) illisible dans src/landing/main.js');
-    } else {
-      const missingKeys = [...required].filter((key) => !reference.has(key));
-      const unusedKeys = [...reference].filter((key) => !required.has(key));
-      const drifting = [];
-      for (const code of ['es', 'de']) {
-        const set = new Set(Object.keys(langs[code] || {}));
-        const missing = [...reference].filter((key) => !set.has(key));
-        const extra = [...set].filter((key) => !reference.has(key));
-        if (missing.length || extra.length) drifting.push(`${code} : ${missing.length} manquante(s), ${extra.length} en trop`);
-      }
-      if (missingKeys.length) {
-        fail('i18n présentation', `${missingKeys.length} clé(s) utilisée(s) dans index.html sans traduction : ${missingKeys.slice(0, 3).join(', ')}`);
-      } else if (unusedKeys.length) {
-        fail('i18n présentation', `${unusedKeys.length} clé(s) déclarée(s) mais inutilisée(s) dans index.html : ${unusedKeys.slice(0, 3).join(', ')}`);
-      } else if (drifting.length) {
-        fail('i18n présentation', `dictionnaires désalignés — ${drifting.join(' ; ')}`);
-      } else {
-        pass('i18n présentation', `${required.size} clé(s) sur EN/ES/DE, toutes utilisées dans index.html`);
-      }
-    }
-  }
+  // Présentation : retirée avec le bundle web en 3.20.0 — plus de dictionnaire
+  // embarqué à comparer aux clés de `index.html`.
 
   // `<html lang>` doit désigner une langue supportée.
   const langMatch = read('app/index.html').match(/<html[^>]*\slang="([^"]+)"/i);

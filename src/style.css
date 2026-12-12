@@ -328,26 +328,6 @@ header .brand-description {
   color: var(--studio-muted);
 }
 
-#web-pill {
-  background-color: #e8ebed;
-  border-color: #cbd1d5;
-  color: #46515b;
-}
-
-#web-pill > span:first-child {
-  background-color: #68737d;
-}
-
-.dark #web-pill {
-  background-color: #363e46;
-  border-color: #56616a;
-  color: #dce1e5;
-}
-
-.dark #web-pill > span:first-child {
-  background-color: #aab2b9;
-}
-
 header > div:nth-child(2) {
   background-color: var(--color-warning-surface);
   border-color: var(--color-warning-border);
@@ -1328,10 +1308,6 @@ html:not(.dark) .studio-confirm-stack #settings-storage-hint {
     display: none;
   }
 
-  .header-controls #web-pill {
-    order: 4;
-  }
-
   .header-controls nav {
     justify-content: stretch;
   }
@@ -2070,7 +2046,6 @@ header .notice {
 
 header #btn-version-badge,
 header #btn-license-badge,
-header #web-pill,
 header .notice-label {
   font-size: 12px;
   line-height: 1.4;

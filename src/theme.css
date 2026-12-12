@@ -1,7 +1,6 @@
 /*
- * Jetons de thème partagés par l'application (`src/style.css`) et la présentation
- * (`src/landing.css`). Tailwind 4 les expose comme variables et comme utilitaires
- * (`bg-brand-500`, `text-clay-600`, `font-sans`).
+ * Jetons de thème de l'application (`src/style.css`). Tailwind 4 les expose comme
+ * variables et comme utilitaires (`bg-brand-500`, `text-clay-600`, `font-sans`).
  */
 
 @custom-variant dark (&:is(.dark *));

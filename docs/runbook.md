@@ -1,6 +1,6 @@
 # Runbook — incident et rollback
 
-**Périmètre :** publication d'une version (web + `.exe` portable), vérification d'une
+**Périmètre :** publication d'une version (`.exe` portable), vérification d'une
 livraison, retour arrière. Les procédures s'appuient uniquement sur les scripts du dépôt.
 
 **Principe :** une release est **reproductible depuis un tag** ; on ne « répare » jamais une
@@ -15,7 +15,7 @@ livraison à la main, on reconstruit depuis une source identifiée.
 ```bash
 node --test                                    # suite de tests (131)
 node scripts/release-check.cjs                 # contrôles avant build (docs, scripts, dist, tests)
-node node_modules/vite/bin/vite.js build       # bundle web dans dist/
+node node_modules/vite/bin/vite.js build       # bundle application dans dist/
 node scripts/generate-codemap.cjs              # régénère codemap.md (jamais commité)
 node scripts/audit-final.cjs                   # rapport d'audit lecture seule
 ```
@@ -28,7 +28,7 @@ node scripts/release-check.cjs
 node node_modules/vite/bin/vite.js build
 node node_modules/electron-builder/out/cli/cli.js --win portable
 node scripts/clean-release.cjs
-node scripts/release-check.cjs --release --web --i18n --no-tests
+node scripts/release-check.cjs --release --i18n --no-tests
 ```
 
 ---
@@ -90,12 +90,13 @@ second exemplaire). Un écart = livraison non conforme, on reconstruit.
 4. Redistribuer le nouvel `.exe` et **régénérer** `SHA256SUMS.txt` (fait par
    `clean-release.cjs`).
 
-### Site web
+### Page de présentation
 
-Le site n'est plus servi par ce dépôt : la page est hébergée sur `hollowcompass.dev` et
-TrueNAS est abandonné. Pour une vérification locale du bundle, `node node_modules/vite/bin/vite.js
-build` puis servir `dist/` avec un serveur statique ; les noms de bundle étant hachés, un
-rechargement suffit à vérifier les nouveaux assets.
+Le retrait du bundle web est **définitif** (3.20.0) : le dépôt ne produit plus que
+l'application Electron et n'héberge plus le site public. Il n'y a donc plus de rollback web
+ici — l'ancien bundle reste en ligne sur `hollowcompass.dev`, hors de ce dépôt. Pour une
+vérification locale de l'application, `node node_modules/vite/bin/vite.js build` puis
+ouvrir `dist/app/index.html` : les noms de bundle étant hachés, relancer le build suffit.
 
 **Ne jamais** éditer un fichier de `dist/` ou de `release/` à la main : ces dossiers sont
 générés et écrasés au build suivant.
@@ -114,9 +115,9 @@ générés et écrasés au build suivant.
 | `node --test` rouge | régression géométrie / export / unités | lire le test nommé ; ne pas relancer le build avant correction |
 | Build Electron rouge | `dist/` absent ou `electron-builder` bloqué | rebuild `dist/`, vérifier `release/` non verrouillé (fermer l'exe) |
 | Exe trop volumineux / nom inattendu | `clean-release` non exécuté après packaging | relancer `clean-release.cjs` puis `release-check --release` |
-| Page blanche côté web | CSP ou chemin d'asset | `release-check --web` (CSP stricte, chemins relatifs) ; inspecter la console |
+| Page blanche dans l'application | CSP ou chemin d'asset | `release-check` (contrôle « Bundle application » : CSP, chemins relatifs) ; inspecter la console |
 | « Aperçu 3D indisponible » | contexte WebGL refusé (pilote, GPU absent, VM, headless) | l'aperçu est masqué, le modèle reste réglable et exportable ; `initThree()` est sous `try/catch`, lire la console |
-| Page du site indisponible | hébergeur `hollowcompass.dev` | vérifier le certificat et les DNS ; TrueNAS n'est plus utilisé |
+| Page du site indisponible | l'hébergeur `hollowcompass.dev` est hors dépôt | plus de recette ici : le bundle web a été retiré définitivement en 3.20.0 et le site n'est plus alimenté par ce dépôt |
 | Modèle exporté refusé | `validateExportUnits` / `validateTriangleMesh` | mesh ouvert, non-manifold ou dégénéré : identifier la zone/mode et le réglage fautif ; la recette `tests/variant-smoke.test.js` couvre les 12 combinaisons |
 
 ---

@@ -7,6 +7,12 @@ antérieures à la version 1.8.1 n'ont pas de notes séparées : voir le
 Ce fichier est mis à jour à chaque version : la nouvelle section est ajoutée en tête,
 juste après ce préambule.
 
+## v3.20.0 — 12 décembre 2026
+
+**Distribution :** application Windows portable x64.
+
+Le bundle web est retiré définitivement. Le dépôt ne produit plus que l'application Electron : la page de présentation, la seconde entrée du build Vite, la recette HTTP (`check-lan`), le mode `--web` de `release-check` et la pastille « Version web » disparaissent. Les gardes de sécurité du livrable — CSP présente, aucun attribut `on*=`, aucun `eval`, aucune URL externe — restent vérifiées par défaut sur `dist/app/index.html`. Un seul canal de distribution demeure : l'exécutable portable, publié ici.
+
 ## v3.19.2 — 12 décembre 2026
 
 **Distribution :** application Windows portable x64.

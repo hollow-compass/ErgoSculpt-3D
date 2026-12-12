@@ -1,8 +1,9 @@
 # État de session et reprise — ErgoSculpt 3D
 
-**Dernière mise à jour :** 12 décembre 2026 — **version 3.19.2 livrée et publiée** : traductions
-complétées en anglais, espagnol et allemand (20 libellés, 19 clés, typographie). La 3.19.1 a
-livré le bouton de don Ko-fi ; la 3.19.0 le rouleau lombaire partenaire et son contact TPU/rigide.
+**Dernière mise à jour :** 12 décembre 2026 — **version 3.20.0 publiée** : le bundle web est
+retiré définitivement (page de présentation, seconde entrée Vite, `check-lan`, mode `--web`).
+Le dépôt ne livre plus que l'application Electron. La 3.19.2 avait complété les traductions
+EN/ES/DE ; la 3.19.0 avait livré le rouleau lombaire partenaire et son contact TPU/rigide.
 
 Ce fichier est le point de reprise : il résume l'état livré, les décisions prises et ce
 qui reste ouvert. Pour le détail historique, voir [`roadmap.md`](./roadmap.md) ; pour la
@@ -15,16 +16,16 @@ incidents et le retour arrière, [`runbook.md`](./runbook.md).
 
 | Élément | Valeur |
 | --- | --- |
-| Version | **3.19.2** (lockstep : package.json, lock, changelog.js, CHANGELOG, app/index.html, README, notes) — publiée |
+| Version | **3.20.0** (lockstep : package.json, lock, changelog.js, CHANGELOG, app/index.html, README, notes) — **préparée, tag non posé** |
 | Licence du code | **MIT** (`LICENSE`, titulaire « Hollow Compass ») — consignée dans les notes en 3.10.1 |
 | Licence des modèles | **CC BY 4.0** (`LICENSE-MODELS.md`, 4 langues) — attribution obligatoire, usage commercial autorisé |
-| Exe | `release/ErgoSculpt-3D-v3.19.2-Portable.exe` — **construite** le 12 décembre 2026, 110,0 Mo |
-| SHA-256 | `8ddc009e045453b31d7c4dd50340ff4e419eb8f2b2d14ec309728590f00a791e` (`release/SHA256SUMS.txt`) |
-| Tag | `v3.19.2` **posé** (`56691cd`) et poussé — toutes les versions ≥ `2.6.0` couvertes |
+| Exe | `release/ErgoSculpt-3D-v3.20.0-Portable.exe` — **construite** le 12 décembre 2026, 110,0 Mo |
+| SHA-256 | `2f141d6b540666186e80e81e639982972d80cd28173ae52073513f90a8d123c3` (`release/SHA256SUMS.txt`) |
+| Tag | `v3.20.0` **non posé** — dernier tag publié `v3.19.2` |
 | Tests | `node --test` - **136/136** (dont 2 gardes i18n : clé déclarée deux fois, couverture de `src/data/zones.js`) |
-| Contrôles | `release-check --web --i18n --strict` vert ; `--release` vert (exe, `release/documentation/`, liens du README livré) ; `audit-final` **11 conformes, 1 avertissement** (taille du chunk `three`, informatif) |
+| Contrôles | `release-check --i18n --strict` vert (contrôle « Bundle application » inclus) ; `--release` vert (exe, `release/documentation/`, liens du README livré) ; `audit-final` attend le tag `v3.20.0` |
 | Audit | rapport généré à la demande par `node scripts/audit-final.cjs` (écrit `docs/audit-final-<version>.md`, non versionné) |
-| Bundle web | `dist/` 1,29 Mo, 17 fichiers : `/` présentation, `/app/` application ; CSP stricte validée |
+| Bundle | `dist/` application seule : `dist/app/index.html` + `app-*.js|css`, `three-*.js`, polices ; CSP vérifiée par le contrôle « Bundle application » |
 | Dépôt | `origin` → `git@github.com:hollow-compass/ErgoSculpt-3D.git` (public), branche `main` à jour — arbre propre ; 61 tags poussés, toutes les versions ≥ `2.6.0` couvertes |
 | Release GitHub | [`v3.19.2`](https://github.com/hollow-compass/ErgoSculpt-3D/releases/tag/v3.19.2) publiée le 12 décembre 2026, marquée *latest*, 11 assets (exe 110,0 Mo + `SHA256SUMS.txt`, README, app-preview, CHANGELOG, RELEASE_NOTES, licences) et empreinte vérifiée côté GitHub ; [`v3.19.1`](https://github.com/hollow-compass/ErgoSculpt-3D/releases/tag/v3.19.1) publiée la veille |
 | About GitHub | description produit + homepage `https://hollowcompass.dev/projets/ergosculpt-3d/` (site public publié ; le dépôt pointe vers la page projet) |
@@ -32,6 +33,26 @@ incidents et le retour arrière, [`runbook.md`](./runbook.md).
 ---
 
 ## 2. Ce qui a été fait récemment
+
+### 12 décembre 2026 — retrait définitif du bundle web (3.20.0)
+- **Décision** : le bundle web est supprimé pour de bon. Un seul canal de distribution reste,
+  l'exécutable portable ; le site `hollowcompass.dev` n'est plus produit ni alimenté par ce
+  dépôt (son bundle existant reste en ligne jusqu'à sa mise à jour, hors dépôt).
+- **Supprimé** : `index.html` (présentation), `src/landing/main.js`, `src/landing.css`,
+  `scripts/check-lan.cjs`, `public/robots.txt`, la seconde entrée du build Vite, le mode
+  `--web` de `release-check`, la pastille « Version web » et son bouton, la détection
+  `data-runtime`, quatre clés i18n.
+- **Remplacé** : les gardes utiles de `--web` deviennent le contrôle par défaut
+  **« Bundle application »** — CSP présente dans `dist/app/index.html`, aucun `on*=`, aucun
+  `eval`/`new Function`, aucune URL externe hors don, release et licence. La consigne de
+  stockage de la modale de réglages est désormais une clé traduite
+  (`settings/settings.json`, à côté de l'exécutable).
+- **Build** : `dist/` ne contient que l'application (`dist/app/index.html`, `app-*.js|css`,
+  `three-*.js`, polices) ; plus de chunk `main-*`.
+- **Docs** : `AGENTS.md`, `architecture`, `runbook`, `backlog` (B28 et B30 retirés, B39 ajouté)
+  réalignés ; `codemap.config.json` nettoyé des entrées de présentation.
+- **Vérifications** : **136 tests** (le test de clé de langue partagée devient un test de
+  stabilité), `eslint .`, `release-check --i18n --strict`, build Vite, fumée Electron.
 
 ### 12 décembre 2026 — traductions complétées (3.19.2)
 - **Défaut trouvé par sonde** : `dist/app/index.html` chargé dans Electron, langue forcée en
@@ -767,10 +788,10 @@ dans [`backlog.md`](./backlog.md).
 ```bash
 node --test
 node node_modules/vite/bin/vite.js build
-node scripts/release-check.cjs --web --i18n --strict
+node scripts/release-check.cjs --i18n --strict
 node node_modules/electron-builder/out/cli/cli.js --win portable
 node scripts/clean-release.cjs
-node scripts/release-check.cjs --release --web --i18n --strict
+node scripts/release-check.cjs --release --i18n --strict
 node scripts/audit-final.cjs
 ```
 
@@ -778,8 +799,8 @@ node scripts/audit-final.cjs
 1. Bump lockstep : `package.json`, `package-lock.json`, `src/changelog.js`,
    `CHANGELOG.md`, **section en tête de `RELEASE_NOTES.md`**, `<title>` de
    `app/index.html`, README.
-2. `vite build`, puis `release-check --web --i18n --strict`.
-3. Packaging, `clean-release`, puis `release-check --release --web --i18n --strict`.
+2. `vite build`, puis `release-check --i18n --strict`.
+3. Packaging, `clean-release`, puis `release-check --release --i18n --strict`.
 4. Commit de release + tag annoté.
 5. `audit-final` : il réécrit son rapport → régénérer `codemap.md`, commiter le rapport,
    relancer l'audit ; répéter jusqu'à stabilité (les compteurs s'auto-incluent).

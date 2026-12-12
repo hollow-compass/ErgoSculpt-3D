@@ -12,7 +12,7 @@
 récupération sportive, imprimables en 3D (`.STL` / `.3MF`).** L'application est livrée en
 exécutable Windows portable **100 % hors-ligne**.
 
-**Version actuelle : 3.19.2**
+**Version actuelle : 3.20.0**
 
 **Site du projet :** [hollowcompass.dev/projets/ergosculpt-3d](https://hollowcompass.dev/projets/ergosculpt-3d/)
 
@@ -24,10 +24,10 @@ exécutable Windows portable **100 % hors-ligne**.
 
 ## Télécharger
 
-- **Windows portable** — [ErgoSculpt-3D-v3.19.2-Portable.exe](https://github.com/hollow-compass/ErgoSculpt-3D/releases/download/v3.19.2/ErgoSculpt-3D-v3.19.2-Portable.exe)
+- **Windows portable** — [ErgoSculpt-3D-v3.20.0-Portable.exe](https://github.com/hollow-compass/ErgoSculpt-3D/releases/download/v3.20.0/ErgoSculpt-3D-v3.20.0-Portable.exe)
   · Windows 10/11 x64 · environ 110 Mo · aucune installation · fonctionne hors-ligne.
 - **Empreinte SHA-256** : le fichier `SHA256SUMS.txt` est joint à la
-  [release](https://github.com/hollow-compass/ErgoSculpt-3D/releases/tag/v3.19.2) ;
+  [release](https://github.com/hollow-compass/ErgoSculpt-3D/releases/tag/v3.20.0) ;
   la procédure de vérification est ci-dessous.
 - **Exécutable non signé** : Windows SmartScreen peut demander une confirmation.
   Vérifiez l'empreinte avant de lancer le fichier.
@@ -116,7 +116,7 @@ envisagés. Les fichiers `.3MF` ne configurent pas automatiquement le slicer.
 PowerShell, depuis le dossier qui contient le fichier :
 
 ```powershell
-Get-FileHash .\ErgoSculpt-3D-v3.19.2-Portable.exe -Algorithm SHA256
+Get-FileHash .\ErgoSculpt-3D-v3.20.0-Portable.exe -Algorithm SHA256
 Get-Content .\SHA256SUMS.txt
 ```
 
@@ -129,7 +129,7 @@ locale. La release GitHub, elle, contient l'exécutable, les licences et `SHA256
 
 ```text
 release/
-├── ErgoSculpt-3D-v3.19.2-Portable.exe   # Application portable Windows (x64)
+├── ErgoSculpt-3D-v3.20.0-Portable.exe   # Application portable Windows (x64)
 ├── SHA256SUMS.txt                      # Empreinte SHA-256 de l'exécutable
 ├── ErgoSculpt-3D.ico                   # Icône Windows dédiée
 ├── app-preview.png                     # Capture utilisée par ce README
@@ -146,19 +146,11 @@ release/
     └── settings.json                   # Préférences utilisateur sauvegardées localement
 ```
 
-## Version web
+## Application de bureau uniquement
 
-Le bundle statique (`dist/`) sert deux pages :
-
-```text
-/        → présentation (FR / EN / ES / DE)
-/app/    → application 3D
-```
-
-L'exécutable Windows ouvre directement `/app/` : la présentation ne s'affiche que sur le
-site. La page de présentation est publiée sur
-[hollowcompass.dev](https://hollowcompass.dev/projets/ergosculpt-3d/) ; le bundle `dist/`
-reste constructible avec Vite, mais ce dépôt ne contient pas de déploiement web actif.
+Le dépôt ne produit plus de bundle web : la page de présentation et la seconde entrée du build
+Vite ont été retirées en **3.20.0**. Le build génère uniquement `dist/app/index.html`, que
+l'exécutable Electron ouvre directement.
 
 Le bouton de don de l'application reste masqué tant qu'aucune URL de don n'est configurée.
 Ce point est suivi dans le [`backlog`](./docs/backlog.md).
@@ -177,20 +169,20 @@ node --test                                      # Tests unitaires (136)
 node node_modules/eslint/bin/eslint.js .         # Linter minimal (no-undef / no-unused-vars)
 node node_modules/electron-builder/out/cli/cli.js --win portable  # exe portable
 node scripts/clean-release.cjs                   # Prépare release/ (docs, SHA-256, settings/)
-node scripts/release-check.cjs --web --i18n --strict  # Contrôles avant/après build
+node scripts/release-check.cjs --i18n --strict  # Contrôles avant/après build
 node scripts/release-check.cjs --deps            # Veille dépendances (versions + CVE)
 node scripts/audit-final.cjs                     # Rapport d'audit (docs/audit-final-<version>.md)
 node scripts/generate-codemap.cjs                # Régénère codemap.md
 ```
 
 La CI GitHub Actions (`.github/workflows/ci.yml`) rejoue le linter, `node --test`, le build
-et `release-check --web --i18n --strict --no-smoke` sous Node 26.13.1.
+et `release-check --i18n --strict --no-smoke` sous Node 26.13.1.
 
 Structure du dépôt :
 
 ```text
 app/            interface de l'application (HTML, modales, identifiants du DOM)
-src/            code partagé : géométrie, exports, i18n, page de présentation
+src/            code partagé : géométrie, exports, i18n
 electron/       fenêtre, navigation verrouillée, persistance settings
 tests/          suite de tests node --test
 scripts/        build, vérifications, codemap, audit
@@ -199,7 +191,7 @@ docs/           architecture, roadmap, backlog, runbook, état de session
 
 ## Documentation
 
-- [CHANGELOG.md](./CHANGELOG.md) - historique complet (`v1.0.0` → `v3.19.2`).
+- [CHANGELOG.md](./CHANGELOG.md) - historique complet (`v1.0.0` → `v3.20.0`).
 - [RELEASE_NOTES.md](./RELEASE_NOTES.md) — notes de version, de la plus récente à la
   1.8.1, dans un fichier unique.
 - [Roadmap produit](./docs/roadmap.md) — historique produit et cadre réglementaire.

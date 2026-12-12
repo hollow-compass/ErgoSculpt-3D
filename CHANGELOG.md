@@ -4,6 +4,20 @@ Toutes les évolutions notables d'**ErgoSculpt 3D** sont documentées dans ce fi
 
 ---
 
+## [3.20.0] — 2026-12-12 — Retrait définitif du bundle web
+
+### Retiré
+- **Le bundle web disparaît** : page de présentation (`index.html`, `src/landing/main.js`, `src/landing.css`) et seconde entrée du build Vite. Le dépôt ne produit plus que l'application Electron, chargée depuis `dist/app/index.html`.
+- **Outillage web** : `scripts/check-lan.cjs` (recette HTTP du site), mode `--web` de `release-check` et `public/robots.txt`. Les gardes utiles passent dans le contrôle par défaut **« Bundle application »** : CSP présente dans le HTML livré, aucun attribut `on*=`, aucun `eval` / `new Function`, aucune URL externe hors liens de don, de release et de licence.
+- **Interface** : pastille « Version web · réglages locaux », son bouton de masquage, la détection `data-runtime` et les quatre clés i18n associées. La consigne de stockage devient une clé traduite (`settings/settings.json`, à côté de l'exécutable).
+
+### Décidé
+- **Un seul canal de distribution** : l'exécutable portable. Le site `hollowcompass.dev` n'est plus produit ni alimenté par ce dépôt ; son bundle existant reste en ligne jusqu'à sa mise à jour, hors dépôt.
+- Le build Vite a une entrée unique et `dist/` ne contient plus que l'application. Le mode `--web` n'est pas remplacé : un seul HTML est livré, les invariants de sécurité sont vérifiés par défaut.
+
+### Vérifications
+- **136 tests** (dont le test de partage de clé de langue de la présentation, remplacé par la stabilité de `ergosculpt.locale`), `eslint .`, `release-check --i18n --strict` avec le nouveau contrôle « Bundle application », build Vite, fumée Electron avec aperçu rendu, puis `--release` après packaging.
+
 ## [3.19.2] — 2026-12-12 — Traductions : couverture complète de l'interface
 
 ### Corrigé

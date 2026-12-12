@@ -1,6 +1,5 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
 
 import { initLocale, getLocale, LOCALE_STORAGE_KEY } from '../src/i18n/index.js';
 
@@ -59,8 +58,6 @@ test('langue : un enregistrement invalide n’empêche pas de suivre le navigate
   });
 });
 
-test('la présentation et l’application partagent la même clé de langue', () => {
-  const landing = readFileSync(new URL('../src/landing/main.js', import.meta.url), 'utf8');
-  assert.match(landing, /const STORAGE_KEY = 'ergosculpt\.locale'/);
+test('la clé de langue reste stable entre versions', () => {
   assert.equal(LOCALE_STORAGE_KEY, 'ergosculpt.locale');
 });

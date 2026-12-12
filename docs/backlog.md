@@ -1,6 +1,6 @@
 # Backlog priorisé — ErgoSculpt 3D
 
-**État :** v3.19.0 — 11 décembre 2026
+**État :** v3.20.0 — 12 décembre 2026
 
 Ce fichier est la file d'attente opérationnelle. La feuille de route
 ([`roadmap.md`](./roadmap.md)) raconte l'histoire et les décisions ; ici, seuls les
@@ -16,11 +16,11 @@ Ce fichier est la file d'attente opérationnelle. La feuille de route
 | B1 | **Test d'impression du pont de 12,6 mm** (berceau + empreintes) | valide ou invalide la géométrie livrée | ✅ | test du 28/11 : emplacements conformes ; appui rigide mal toléré → TPU obligatoire (v3.2.0) | S |
 | B27 | **Retester la nuque en 3.5.3** (embouts TPU, surface lisse) | valider que la gêne disparaît et que le confort est acceptable | ⛔ | **bloqué : aucun filament TPU en stock** ; il faut une bobine ou un échantillon (50–100 g) pour imprimer les embouts | S |
 | B37 | **Recette d'usage du rouleau lombaire partenaire** (pression, écart des poignées 166 mm, jeux tambour/axe sur la durée) | fait passer la pastille de `partial` à `validated`, ou corrige les cotes | 🔜 | kit **imprimé en rigide** le 11/12 ; reste le retour d'usage en binôme | S |
-| B3 | **Recette LAN TrueNAS** (`tank/AppData/ErgoSculpt3D`) | valide l'hébergement web réel | ✅ | **obsolète** : TrueNAS abandonné, la page est hébergée sur `hollowcompass.dev` ; `scripts/check-lan.cjs` reste utilisable pour un test HTTP local | S |
-| B28 | **Page de présentation publique** (`/` + app sous `/app/`) | expliquer l'objet avant d'ouvrir l'outil ; URL crédible | ✅ | publiée sur `https://hollowcompass.dev/projets/ergosculpt-3d/` ; la page projet renvoie au dépôt GitHub | M |
-| B29 | **Héberger l'exécutable** (Windows maintenant, Linux ensuite) | active le bouton « Télécharger » de la présentation | ✅ | **release GitHub `v3.17.2` publiée** (exe + `SHA256SUMS.txt` + licences) ; `WINDOWS_URL` (`src/landing/main.js`) pointe vers `https://github.com/hollow-compass/ErgoSculpt-3D/releases/latest` (lien stable), bouton actif dans le bundle reconstruit ; reste le build Linux | M |
+| B3 | **Recette LAN TrueNAS** (`tank/AppData/ErgoSculpt3D`) | valide l'hébergement web réel | ✅ | **obsolète** : TrueNAS abandonné ; `scripts/check-lan.cjs` supprimé avec le bundle web (3.20.0) | S |
+| B28 | **Page de présentation publique** (site statique + application en ligne) | expliquer l'objet avant d'ouvrir l'outil ; URL crédible | ❌ | retiré : bundle web supprimé définitivement (3.20.0) | M |
+| B29 | **Héberger l'exécutable** (Windows maintenant, Linux ensuite) | canal de téléchargement de l'application | ✅ | **release GitHub `v3.17.2` publiée** (exe + `SHA256SUMS.txt` + licences) ; le bouton « Télécharger » vivait sur la présentation, retirée en 3.20.0 : la release GitHub reste le canal (`https://github.com/hollow-compass/ErgoSculpt-3D/releases/latest`) ; reste le build Linux | M |
 | B4 | ~~**Contact pour autorisations commerciales**~~ | obsolète : les modèles sont sous CC BY 4.0, l'usage commercial est autorisé pour tous, sans autorisation préalable | ✅ | — | S |
-| B5 | **URL de don** (`DONATION_URL`) | active le bouton de don, masqué jusqu'ici | ✅ | `https://ko-fi.com/hollowcompassdev` : bouton d'en-tête, carte « Soutenir le projet » et modal actifs, libellé « Soutenir via Ko-fi » ; `release-check --web` autorise `ko-fi.com` | S |
+| B5 | **URL de don** (`DONATION_URL`) | active le bouton de don, masqué jusqu'ici | ✅ | `https://ko-fi.com/hollowcompassdev` : bouton d'en-tête, carte « Soutenir le projet » et modal actifs, libellé « Soutenir via Ko-fi » ; le contrôle « Bundle application » autorise `ko-fi.com` | S |
 
 ## P1 — Mise en ligne publique
 
@@ -38,13 +38,14 @@ Ce fichier est la file d'attente opérationnelle. La feuille de route
 | B13 | **Lighthouse performance** | mesurer la performance perçue des deux pages | ✅ | 29/11, Lighthouse 12.8 + Edge headless, mobile simulé, serveur local : présentation **99**, application **64** (LCP 3,7 s, CLS 0,33) ; à revérifier après mise en ligne | S |
 | B14 | **Runbook incident + rollback** | release reproductible sans improvisation | ✅ | rédigé : [`runbook.md`](./runbook.md) (release, vérification, rollback, incidents) | S |
 | B15 | **Veille dépendances trimestrielle** | `release-check --deps` (obsolescence + CVE) | ✅ | revue du 28/11 : aucun CVE de production ; patches appliqués (`autoprefixer` retiré avec Tailwind 4, `postcss` 8.5.34), majeures traitées (`tailwindcss` 4.3, `vite` 8.4) | S |
-| B30 | **Parité des traductions de la présentation** | `src/landing/main.js` porte 76 clés × EN/ES/DE sans contrôle automatique ; une clé oubliée laisse du français | ✅ | contrôle `i18n présentation` ajouté à `release-check --i18n` : clés utilisées dans `index.html` (dont `title` / `meta`), clés inutilisées, alignement EN/ES/DE ; clé manquante et dictionnaire désaligné vérifiés en négatif | S |
+| B30 | **Parité des traductions de la présentation** | `src/landing/main.js` portait 76 clés × EN/ES/DE sans contrôle automatique ; une clé oubliée laissait du français | ❌ | retiré : bundle web supprimé définitivement (3.20.0) | S |
 | B31 | **Parité `CHANGELOG.md` ↔ `src/changelog.js`** | `release-check` ne comparait que la dernière version ; les 49 entrées pouvaient diverger sans alerte | ✅ | contrôle `Changelog applicatif ↔ CHANGELOG` ajouté au passage par défaut (49 = 49 à l'ajout ; 77 à la 3.17.2) ; version manquante vérifiée en négatif | S |
 | B32 | **Découpage résiduel de `src/app.js`** | terminé : seul le téléchargement reste dans le fichier | ✅ | recette des 12 combinaisons, `addPart()`, filetage → `appendThreadedStudRings()`, profils → `src/geometry/profiles.js`, 12 variantes → `src/geometry/variants.js` (127 empreintes identiques), pose plateau alignée, collecte → `src/export/units.js` (24 digestes), contrôle → `src/export/validation.js`, assembleurs 3MF/ZIP → `src/export/pipeline.js` et `zip-pipeline.js` (6 + 4 archives identiques). `app.js` : 4 920 → 3 231 lignes à la 3.14.0, **3 196** à la 3.17.2 | L |
 | B33 | **Garde-fou de fumée sur les actions UI** | deux régressions du même type ont été livrées (3.5.7 sur un minuteur déplacé, 3.6.2 sur des constantes de plateau) : un identifiant libre passe `node --test` et la fumée de chargement | ✅ | `scripts/smoke-bundle.cjs` clique le thème, change de zone et de mode, ouvre puis ferme les modales changelog et licence ; échec si le titre ne suit pas, si le thème ne bascule pas ou si une exception survient | S |
-| B35 | **CI GitHub Actions** | aucun contrôle automatique à la publication ; le dépôt est public | ✅ | `.github/workflows/ci.yml` : Node 26.13.1, `npm ci`, lint, `node --test`, build, `release-check --web --i18n --strict --no-smoke` | S |
+| B35 | **CI GitHub Actions** | aucun contrôle automatique à la publication ; le dépôt est public | ✅ | `.github/workflows/ci.yml` : Node 26.13.1, `npm ci`, lint, `node --test`, build, `release-check --i18n --strict --no-smoke` | S |
 | B36 | **Linter minimal** | la régression 3.5.7 (`plateFitTimer` non déclaré) serait tombée à l'édition | ✅ | `eslint.config.js` : `no-undef` + `no-unused-vars` ; 8 imports morts et 4 variables inutilisées retirés, aucun changement de comportement | S |
 | B38 | **Couverture des traductions de l'application** | `translateTree` ne traduit qu'un texte exact : une chaîne composée par interpolation restait en français sans qu'aucun contrôle ne le voie | ✅ | sonde Electron EN/ES/DE sur les 10 combinaisons zone × mode : 20 libellés français trouvés, 19 clés ajoutées, chaînes passées par `t()` avec paramètres ; gardes dans `tests/i18n-parity.test.js` (clé dupliquée, couverture de `zones.js`) | M |
+| B39 | **Bundle web supprimé définitivement** | deux builds, deux chemins de publication et un site à maintenir pour un canal non utilisé | ✅ | `index.html` + `src/landing/*` + `scripts/check-lan.cjs` supprimés, `release-check --web` retiré, build Vite à une entrée, 3.20.0 | S |
 
 ## P2 — Produit
 

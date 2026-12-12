@@ -1,18 +1,17 @@
 import { defineConfig } from 'vite';
 
 /**
- * Politique de sécurité de production, injectée dans `dist/index.html`.
+ * Politique de sécurité de l'application, injectée dans `dist/app/index.html`.
  *
- * `script-src 'self'` est possible parce que le HTML ne contient plus aucun attribut
+ * `script-src 'self'` est possible parce que le HTML ne contient aucun attribut
  * `on*=` : tous les contrôles passent par le dispatcher `data-action` de `src/app.js`.
  * `style-src 'self'` tient parce qu'il n'y a aucun attribut `style=` ni `<style>` en
- * ligne (les styles dynamiques passent par `element.style`/classList, non concerné).
- * `blob:` reste nécessaire aux téléchargements générés dans le navigateur.
+ * ligne (les styles dynamiques passent par `element.style`/classList, non concernés).
+ * `blob:` reste nécessaire aux téléchargements générés depuis l'application.
  *
- * `frame-ancestors` est volontairement absent : ignoré dans une balise <meta>
- * (et signalé en console). Il est posé par les en-têtes de l'hébergeur du site.
- * La balise meta sert aussi l'application Electron (`file://`), où aucun en-tête
- * HTTP n'existe.
+ * La balise meta sert l'application Electron (`file://`), où aucun en-tête HTTP
+ * n'existe. `frame-ancestors` est volontairement absent : ignoré dans une balise
+ * <meta> et signalé en console.
  */
 const CONTENT_SECURITY_POLICY = [
   "default-src 'self'",
@@ -45,10 +44,9 @@ export default defineConfig({
   base: './',
   plugins: [cspPlugin],
   build: {
-    // Deux entrées : présentation à `/`, application à `/app/`.
+    // Une seule entrée : l'application, chargée par Electron depuis `dist/app/index.html`.
     rollupOptions: {
       input: {
-        main: 'index.html',
         app: 'app/index.html',
       },
       output: {

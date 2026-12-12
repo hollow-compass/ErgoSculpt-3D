@@ -43,4 +43,4 @@ jobs:
         run: node scripts/generate-codemap.cjs
 
       - name: Contrôles de release (hors Electron)
-        run: node scripts/release-check.cjs --web --i18n --strict --no-smoke --no-tests
+        run: node scripts/release-check.cjs --i18n --strict --no-smoke --no-tests

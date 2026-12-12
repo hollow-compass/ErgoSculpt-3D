@@ -4,6 +4,34 @@ export const APP_VERSION = pkg.version;
 
 export const CHANGELOG = [
   {
+    version: '3.20.0',
+    date: '12 décembre 2026',
+    title: 'Retrait définitif du bundle web',
+    sections: [
+      {
+        heading: 'Retiré',
+        items: [
+          '**Le bundle web disparaît** : page de présentation (`index.html`, `src/landing/main.js`, `src/landing.css`) et seconde entrée du build Vite. Le dépôt ne produit plus que l’application Electron, chargée depuis `dist/app/index.html`.',
+          '**Outillage web** : `scripts/check-lan.cjs`, mode `--web` de `release-check` et `public/robots.txt`. Les gardes utiles passent dans le contrôle par défaut « Bundle application » : CSP du HTML livré, aucun `on*=`, aucun `eval` / `new Function`, aucune URL externe hors don, release et licence.',
+          '**Interface** : pastille « Version web · réglages locaux », son bouton de masquage, la détection `data-runtime` et quatre clés i18n. La consigne de stockage devient une clé traduite.',
+        ],
+      },
+      {
+        heading: 'Décidé',
+        items: [
+          '**Un seul canal** : l’exécutable portable. Le site `hollowcompass.dev` n’est plus produit ni alimenté par ce dépôt ; son bundle existant reste en ligne jusqu’à sa mise à jour, hors dépôt.',
+          'Build Vite à entrée unique, `dist/` réduit à l’application, mode `--web` non remplacé : les invariants de sécurité sont vérifiés par défaut.',
+        ],
+      },
+      {
+        heading: 'Vérifications',
+        items: [
+          '**136 tests**, `eslint .`, `release-check --i18n --strict` (contrôle « Bundle application »), build Vite, fumée Electron avec aperçu rendu, puis `--release` après packaging.',
+        ],
+      },
+    ],
+  },
+  {
     version: '3.19.2',
     date: '12 décembre 2026',
     title: 'Traductions : couverture complète de l’interface',

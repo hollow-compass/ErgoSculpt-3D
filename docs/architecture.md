@@ -5,7 +5,7 @@ Vue d'ensemble en une page. Pour les ancres `fichier:ligne`, utiliser **`codemap
 
 ## Rôle
 
-Application Electron + bundle web statique qui génère des accessoires de bien-être
+Application Electron qui génère des accessoires de bien-être
 imprimables en 3D : **5 zones × 2 modes d'usage** (soi-même / partenaire), export
 `.STL` (pièce, archive `.ZIP` de pièces séparées) et `.3MF` multi-objets.
 Interface en français par défaut, traduite en anglais, espagnol et allemand.
@@ -14,8 +14,6 @@ Interface en français par défaut, traduite en anglais, espagnol et allemand.
 
 ```
 app/index.html        DOM de l'application (UI, modales, id contractuels)
-index.html            page de présentation statique servie à `/`
-src/landing/main.js   présentation : i18n, choix de langue partagé, liens exe
 src/bootstrap.js      démarrage : polices, styles, version, puis importe app.js
 src/app.js            état, thème, sécurité, scène Three.js, rebuild3DModel(),
                       aiguillage des 10 variantes, exports, modales
@@ -37,16 +35,16 @@ electron/main.cjs     fenêtre, navigation verrouillée, permissions, sauvegarde
 scripts/*.cjs         icône, codemap, release, nettoyage, audit
 ```
 
-La page de présentation est hébergée hors dépôt sur `hollowcompass.dev` ; GitHub publie
-le code et l'exécutable portable. Le build Vite a **deux entrées** : `index.html` (présentation, chunk `main-*`) et
-`app/index.html` (application, chunk `app-*` partageant `three-*`). L'exe Electron charge
-`dist/app/index.html` ; rien du bundle ne dépend de la racine.
+Le dépôt ne livre plus qu'une application Electron. Le build Vite a **une seule entrée**
+(`app/index.html` → `dist/app/index.html`, chunk `app-*` partageant `three-*`) et l'exe
+Electron charge ce fichier. Le bundle web statique et la page de présentation ont été
+retirés définitivement en 3.20.0 : le dépôt n'héberge plus aucun site.
 
 ### Découpage acquis et dette restante
 
 - **Déjà séparé** : `src/geometry/*` (pur, sans `state`/`document`/`window`, matériau
-  injecté), `src/export/*`, `src/data/zones.js`, `src/i18n/*`, `src/license/models.js`,
-  `src/landing/main.js`. `src/app.js` ne construit **aucune géométrie de pièce** : les
+  injecté), `src/export/*`, `src/data/zones.js`, `src/i18n/*`, `src/license/models.js`.
+  `src/app.js` ne construit **aucune géométrie de pièce** : les
   10 variantes (`src/geometry/variants.js`) appellent `src/geometry/*` et assemblent un
   `THREE.Group` ; seuls les objets de scène (caméra, lumières, plan d'ombre) sont créés
   localement.
@@ -59,7 +57,7 @@ le code et l'exécutable portable. Le build Vite a **deux entrées** : `index.ht
   des fonctions à paramètres explicites et une table de délégation `UI_ACTIONS` pour le DOM.
   Une fabrique ne se justifie que si elle supprime de l'état partagé (viewport :
   caméra/renderer/contrôles) ; la convertir en POO ailleurs serait du remaniement sans gain.
-- **Bundle** : rien à découper côté build, Vite sépare déjà `main-*`, `app-*` et `three-*`.
+- **Bundle** : rien à découper côté build, Vite sépare déjà `app-*` et `three-*`.
   La dette restante est donc **interne à `app.js`**, pas dans le chargement.
 
 ## Flux d'un export
@@ -126,7 +124,7 @@ le code et l'exécutable portable. Le build Vite a **deux entrées** : `index.ht
 3. Ajouter les textes dans `src/i18n/{en,es,de}.js` (clé = texte FR).
 4. Ajouter un test de géométrie (au moins : maillage fermé, volume > 0) et
    régénérer `codemap.md`.
-5. `node --test` puis `node scripts/release-check.cjs --web --i18n --strict`.
+5. `node --test` puis `node scripts/release-check.cjs --i18n --strict`.
 
 ## Vérifications
 
@@ -134,19 +132,20 @@ le code et l'exécutable portable. Le build Vite a **deux entrées** : `index.ht
 | --- | --- |
 | `node --test` | tests unitaires (136) : export et sa validation, auto-intersection, recette des 10 variantes, géométrie du kit lombaire, archives `.3MF`/`.ZIP` réelles, fiche d'usage, câblage UI, persistance desktop, parité i18n, alignement du changelog, i18n et langues, unités, slug, nuque, empreintes, licence |
 | `node node_modules/eslint/bin/eslint.js .` | linter minimal (`no-undef` / `no-unused-vars`) ; rejoué par la CI GitHub Actions avec les tests, le build et `release-check --no-smoke` |
-| `node scripts/release-check.cjs` | syntaxe, versions, codemap, tests, parité `CHANGELOG.md` ↔ `src/changelog.js` (CSP et bundle web avec `--web`) |
+| `node scripts/release-check.cjs` | syntaxe, versions, codemap, tests, parité `CHANGELOG.md` ↔ `src/changelog.js`, et contrôle « Bundle application » par défaut (CSP présente dans `dist/app/index.html`, aucun `on*=`, aucun `eval`/`new Function`, aucune URL externe hors liens de don/release/licence) |
 | `node scripts/release-check.cjs --release` | exe, documentation, notes |
-| `node scripts/release-check.cjs --i18n --strict` | chaque littéral `t()` présent dans les 3 dictionnaires + parité des dictionnaires de la présentation (`src/landing/main.js` ↔ `index.html`) |
+| `node scripts/release-check.cjs --i18n --strict` | chaque littéral `t()` présent dans les 3 dictionnaires |
 | `node scripts/release-check.cjs --deps` | veille dépendances : versions installées en retard et vulnérabilités de production (avertissements ; ignoré hors ligne) |
 | `node scripts/audit-final.cjs` | rapport d'audit (versions, liens, encodage, tags, bundle) |
 
 ## Construction
 
 ```
-vite build            → dist/ (main-*.js|css, app-*.js|css, three-*.js, fonts-*.css, polices)
+vite build            → dist/ (app-*.js|css, three-*.js, fonts-*.css, polices)
 electron-builder      → release/ErgoSculpt-3D-v<version>-Portable.exe
 clean-release.cjs     → documentation/, SHA256SUMS.txt, settings/ préservé
 ```
 
-Le bundle web est relatif (racine ou sous-dossier), sans requête réseau, avec CSP
-stricte et aucun `on*=` inline.
+Le bundle applicatif est chargé depuis `file://`, sans requête réseau, avec une CSP stricte
+dans `dist/app/index.html` (vérifiée par `release-check`, contrôle « Bundle application »)
+et aucun `on*=` inline.

@@ -291,41 +291,16 @@ import { buildSeparatedZipArchive } from './export/zip-pipeline.js';
 
     /**
      * ============================================================================
-     * RUNTIME TARGET (desktop Electron vs navigateur)
+     * CONSIGNE DE STOCKAGE (application Electron uniquement)
      * ============================================================================
-     * Une seule détection, un seul attribut : `data-runtime` sur <html>. Le préload
-     * Electron expose `window.ergoSculptStorage` ; son absence signifie « version web ».
+     * Le bundle web a été retiré en 3.20.0 : les réglages vivent toujours dans
+     * `settings/settings.json`, à côté de l'exécutable.
      */
-    const IS_DESKTOP_RUNTIME = typeof window !== 'undefined' && !!window.ergoSculptStorage;
-    const WEB_PILL_STORAGE_KEY = 'ergosculpt.webPillDismissed';
-
     function initRuntimeChrome() {
       if (typeof document === 'undefined') return;
-      document.documentElement.dataset.runtime = IS_DESKTOP_RUNTIME ? 'desktop' : 'web';
-
       const hint = document.getElementById('settings-storage-hint');
       if (hint) {
-        hint.textContent = IS_DESKTOP_RUNTIME
-          ? 'Vos réglages sont enregistrés dans le fichier settings/settings.json, à côté de l’application.'
-          : 'Version web : vos réglages sont conservés dans ce navigateur (stockage local) et ne quittent pas votre appareil.';
-      }
-
-      const pill = document.getElementById('web-pill');
-      if (pill) {
-        let dismissed = false;
-        try { dismissed = localStorage.getItem(WEB_PILL_STORAGE_KEY) === '1'; } catch { dismissed = false; }
-        const show = !IS_DESKTOP_RUNTIME && !dismissed;
-        pill.classList.toggle('hidden', !show);
-        pill.classList.toggle('flex', show);
-      }
-    }
-
-    function dismissWebPill() {
-      try { localStorage.setItem(WEB_PILL_STORAGE_KEY, '1'); } catch { /* stockage refusé : masquage visuel seul */ }
-      const pill = document.getElementById('web-pill');
-      if (pill) {
-        pill.classList.add('hidden');
-        pill.classList.remove('flex');
+        hint.textContent = t('Vos réglages sont enregistrés dans le fichier settings/settings.json, à côté de l’application.');
       }
     }
 
@@ -3155,7 +3130,6 @@ const UI_ACTIONS = {
   confirmStlExport,
   confirmStlZipExport,
   copyStlSettingsToClipboard,
-  dismissWebPill,
   handleExportClick,
   openChangelogModal,
   openDonateModal,
