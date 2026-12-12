@@ -4,6 +4,29 @@ export const APP_VERSION = pkg.version;
 
 export const CHANGELOG = [
   {
+    version: '3.19.2',
+    date: '12 décembre 2026',
+    title: 'Traductions : couverture complète de l’interface',
+    sections: [
+      {
+        heading: 'Corrigé',
+        items: [
+          '**Vingt libellés restaient en français** en anglais, espagnol et allemand : les chaînes composées par interpolation (`5 parois min.`, `4 périmètres et 35% Gyroïde`, `Jeu 0,25 mm`, `PETG • 4 parois • 0,16–0,20 mm`, `Kit multi-pièces`, `Coupe longitudinale 360° + N goupilles…`, « Les 2 moitiés reposent à plat… ») passent désormais par `t()` avec des paramètres `{n}`, `{infill}`, `{clear}` et `{mat}`.',
+          '**Modèles « kit » sans traduction** : titre, sous-titre, consigne, description de découpe et `supports` de *Jambes / auto-massage* et *Bas du dos / par un proche* rejoignent les dictionnaires ; le texte des supports fuyait jusque dans les métadonnées `.3MF`.',
+          '**Typographie** : badge de cotes traduit (`W × D × H`, `An × F × Al`, `B × T × H`), deux-points sans espace française dans `Current version:`, `Versión actual:` et `Aktuelle Version:`, guillemets espagnols resserrés, apostrophe typographique du conseil slicer alignée sur les dictionnaires.',
+          '**Dictionnaires** : clé `0,20 mm (buse 0,4 mm)` déclarée deux fois dans les trois fichiers — la seconde écrasait la première, et la variante espagnole « boquilla de 0,4 mm » était perdue.',
+        ],
+      },
+      {
+        heading: 'Vérifications',
+        items: [
+          'Sonde Electron sur `dist/app/index.html` : cinq zones × deux modes, matières de tambour, unités, `<details>` et modales, langue forcée en EN/ES/DE — aucune chaîne française restante hors historique (laissé en français par décision).',
+          '**136 tests** dont deux nouveaux (clé déclarée deux fois, couverture des libellés de `src/data/zones.js`), `eslint .`, `release-check --web --i18n --strict`, build Vite rejoué.',
+        ],
+      },
+    ],
+  },
+  {
     version: '3.19.1',
     date: '11 décembre 2026',
     title: 'Bouton de don activé (Ko-fi)',

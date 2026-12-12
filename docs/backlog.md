@@ -44,6 +44,7 @@ Ce fichier est la file d'attente opérationnelle. La feuille de route
 | B33 | **Garde-fou de fumée sur les actions UI** | deux régressions du même type ont été livrées (3.5.7 sur un minuteur déplacé, 3.6.2 sur des constantes de plateau) : un identifiant libre passe `node --test` et la fumée de chargement | ✅ | `scripts/smoke-bundle.cjs` clique le thème, change de zone et de mode, ouvre puis ferme les modales changelog et licence ; échec si le titre ne suit pas, si le thème ne bascule pas ou si une exception survient | S |
 | B35 | **CI GitHub Actions** | aucun contrôle automatique à la publication ; le dépôt est public | ✅ | `.github/workflows/ci.yml` : Node 26.13.1, `npm ci`, lint, `node --test`, build, `release-check --web --i18n --strict --no-smoke` | S |
 | B36 | **Linter minimal** | la régression 3.5.7 (`plateFitTimer` non déclaré) serait tombée à l'édition | ✅ | `eslint.config.js` : `no-undef` + `no-unused-vars` ; 8 imports morts et 4 variables inutilisées retirés, aucun changement de comportement | S |
+| B38 | **Couverture des traductions de l'application** | `translateTree` ne traduit qu'un texte exact : une chaîne composée par interpolation restait en français sans qu'aucun contrôle ne le voie | ✅ | sonde Electron EN/ES/DE sur les 10 combinaisons zone × mode : 20 libellés français trouvés, 19 clés ajoutées, chaînes passées par `t()` avec paramètres ; gardes dans `tests/i18n-parity.test.js` (clé dupliquée, couverture de `zones.js`) | M |
 
 ## P2 — Produit
 

@@ -4,6 +4,21 @@ Toutes les évolutions notables d'**ErgoSculpt 3D** sont documentées dans ce fi
 
 ---
 
+## [3.19.2] — 2026-12-12 — Traductions : couverture complète de l'interface
+
+### Corrigé
+- **Vingt libellés restaient en français** en anglais, espagnol et allemand. Les chaînes composées par interpolation n'étaient jamais traduites : `5 parois min.`, `4 périmètres et 35% Gyroïde`, `Jeu 0,25 mm`, `PETG • 4 parois • 0,16–0,20 mm`, `Kit multi-pièces`, `Kit multi-pièces imprimé à plat :`, `Coupe longitudinale 360° + N goupilles…` et les deux paragraphes « Les 2 moitiés reposent à plat… ». Elles passent désormais par `t()` avec les paramètres `{n}`, `{infill}`, `{clear}`, `{mat}`.
+- **Modèles « kit » sans traduction** : titre, sous-titre, consigne d'usage, `kitSplitDesc` et `supports` de *Jambes / auto-massage* et *Bas du dos / par un proche* n'avaient jamais été ajoutés aux dictionnaires — le `supports` fuyait jusque dans les métadonnées `.3MF` et la fiche d'usage. Les 19 clés manquantes sont ajoutées en EN, ES et DE.
+- **Badge de cotes** : `L × P × H : …` était codé en dur ; il est traduit (EN `W × D × H`, ES `An × F × Al`, DE `B × T × H`) et perd l'espace française avant le deux-points.
+- **Libellé de version** : `Current version :`, `Versión actual :` et `Aktuelle Version :` conservaient l'espace française avant le deux-points (`Version actuelle : {version}`).
+- **Conseil slicer** : l'apostrophe droite de `app/index.html` ne correspondait pas à l'apostrophe typographique des dictionnaires ; le paragraphe « Le fichier transporte… » n'était donc jamais traduit.
+- **Espagnol** : deux guillemets espacés à la française (`« por otra persona »`, `« Amplio y suave »`) remis à la typographie espagnole.
+- **Dictionnaires** : `0,20 mm (buse 0,4 mm)` était déclarée deux fois dans les trois fichiers ; la seconde ligne écrasait la première et, en espagnol, la variante « boquilla de 0,4 mm » était perdue.
+
+### Vérifications
+- Sonde Electron sur `dist/app/index.html` : cinq zones × deux modes, deux matières de tambour, unités, `<details>` et modales parcourus, langue forcée en EN/ES/DE — **aucune chaîne française restante** hors historique des versions (laissé en français par décision).
+- **136 tests** (deux nouveaux : détection d'une clé déclarée deux fois, couverture de chaque libellé de `src/data/zones.js`), `eslint .`, `release-check --web --i18n --strict`, build Vite reconstruit.
+
 ## [3.19.1] — 2026-12-11 — Bouton de don activé (Ko-fi)
 
 ### Nouveau

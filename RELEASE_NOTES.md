@@ -7,6 +7,12 @@ antérieures à la version 1.8.1 n'ont pas de notes séparées : voir le
 Ce fichier est mis à jour à chaque version : la nouvelle section est ajoutée en tête,
 juste après ce préambule.
 
+## v3.19.2 — 12 décembre 2026
+
+**Distribution :** application Windows portable x64.
+
+Traductions complétées. Vingt libellés restaient en français en anglais, espagnol et allemand : cotes, pastille de jeu, conseils d'impression, badge `L × P × H`, libellé de version, et toute la fiche des deux modèles « kit » (titre, sous-titre, consigne, description de découpe, supports — ce dernier fuyait jusque dans les métadonnées `.3MF`). Les chaînes composées passent désormais par le mécanisme de traduction avec paramètres ; la typographie suit la langue (deux-points, guillemets espagnols). Deux tests verrouillent les clés dupliquées et la couverture des libellés des données.
+
 ## v3.19.1 — 11 décembre 2026
 
 **Distribution :** application Windows portable x64.

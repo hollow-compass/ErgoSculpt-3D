@@ -1,9 +1,8 @@
 # État de session et reprise — ErgoSculpt 3D
 
-**Dernière mise à jour :** 11 décembre 2026 — **version 3.19.1 livrée et publiée** : bouton de
-don actif (Ko-fi), traçabilité du backlog (B5 clos, B6/B9/B10 retirés). La 3.19.0 reste la
-version qui a livré le rouleau lombaire partenaire et son contact TPU/rigide ; exe, tag et
-release GitHub posés pour les deux.
+**Dernière mise à jour :** 12 décembre 2026 — **version 3.19.2 préparée (traductions complétées)** :
+exe reconstruite et vérifiée localement, tag et release GitHub non posés. La 3.19.1 reste la
+dernière version publiée ; la 3.19.0 a livré le rouleau lombaire partenaire et son contact TPU/rigide.
 
 Ce fichier est le point de reprise : il résume l'état livré, les décisions prises et ce
 qui reste ouvert. Pour le détail historique, voir [`roadmap.md`](./roadmap.md) ; pour la
@@ -16,14 +15,14 @@ incidents et le retour arrière, [`runbook.md`](./runbook.md).
 
 | Élément | Valeur |
 | --- | --- |
-| Version | **3.19.1** (lockstep : package.json, lock, changelog.js, CHANGELOG, app/index.html, README, notes) — publiée |
+| Version | **3.19.2** (lockstep : package.json, lock, changelog.js, CHANGELOG, app/index.html, README, notes) — **préparée, tag non posé** |
 | Licence du code | **MIT** (`LICENSE`, titulaire « Hollow Compass ») — consignée dans les notes en 3.10.1 |
 | Licence des modèles | **CC BY 4.0** (`LICENSE-MODELS.md`, 4 langues) — attribution obligatoire, usage commercial autorisé |
-| Exe | `release/ErgoSculpt-3D-v3.19.1-Portable.exe` — **construite** le 11 décembre 2026, 110,0 Mo |
-| SHA-256 | `42173af1524bd025201cc16f8bf70a5c8feda927f324c49083bb8a8f8d837c41` (`release/SHA256SUMS.txt`) |
-| Tag | `v3.19.1` **posé** sur le commit de release — toutes les versions ≥ `2.6.0` couvertes (`v3.18.0` et `v3.19.0` inclus) |
-| Tests | `node --test` - **134/134** (dont 3 sur l'écart axe / capuchon en vue éclatée et 2 sur la géométrie du kit lombaire) |
-| Contrôles | `release-check --web --i18n --strict` vert (**26/26**) ; `--release` vert (**27/27** : exe, `release/documentation/`, liens du README livré) ; `audit-final` **11 conforme(s), 1 avertissement** (taille du chunk `three`, informatif) |
+| Exe | `release/ErgoSculpt-3D-v3.19.2-Portable.exe` — **construite** le 12 décembre 2026, 110,0 Mo |
+| SHA-256 | `8ddc009e045453b31d7c4dd50340ff4e419eb8f2b2d14ec309728590f00a791e` (`release/SHA256SUMS.txt`) |
+| Tag | `v3.19.2` **non posé** — dernier tag publié `v3.19.1` |
+| Tests | `node --test` - **136/136** (dont 2 gardes i18n : clé déclarée deux fois, couverture de `src/data/zones.js`) |
+| Contrôles | `release-check --web --i18n --strict` vert ; `--release` vert (exe, `release/documentation/`, liens du README livré) ; `audit-final` attend le tag `v3.19.2` |
 | Audit | rapport généré à la demande par `node scripts/audit-final.cjs` (écrit `docs/audit-final-<version>.md`, non versionné) |
 | Bundle web | `dist/` 1,28 Mo, 17 fichiers : `/` présentation, `/app/` application ; CSP stricte validée |
 | Dépôt | `origin` → `git@github.com:hollow-compass/ErgoSculpt-3D.git` (public), branche `main` à jour — arbre propre ; 59 tags poussés, toutes les versions ≥ `2.6.0` couvertes |
@@ -33,6 +32,30 @@ incidents et le retour arrière, [`runbook.md`](./runbook.md).
 ---
 
 ## 2. Ce qui a été fait récemment
+
+### 12 décembre 2026 — traductions complétées (3.19.2)
+- **Défaut trouvé par sonde** : `dist/app/index.html` chargé dans Electron, langue forcée en
+  EN/ES/DE, cinq zones × deux modes, matières de tambour, unités, `<details>` et modales
+  parcourus. Vingt libellés restaient en français en anglais, espagnol et allemand, tous
+  construits par interpolation — `5 parois min.`, `Jeu 0,25 mm`, `4 périmètres et 35% Gyroïde`,
+  `PETG • 4 parois • 0,16–0,20 mm`, `Kit multi-pièces`, `Kit multi-pièces imprimé à plat :`,
+  `Coupe longitudinale 360° + N goupilles…`, « Les 2 moitiés reposent à plat… », badge
+  `L × P × H`, libellé de version.
+- **Correction** : ces chaînes passent par `t()` avec `{n}`, `{infill}`, `{clear}`, `{mat}`,
+  `{dims}`, `{version}`. **19 clés ajoutées** en EN/ES/DE, dont les six libellés des deux
+  modèles « kit » (`src/data/zones.js`) : `supports` fuyait jusque dans les métadonnées `.3MF`
+  et la fiche d'usage.
+- **Typographie** : badge de cotes traduit (`W × D × H`, `An × F × Al`, `B × T × H`),
+  `Current version:` / `Versión actual:` / `Aktuelle Version:` sans espace avant le deux-points,
+  guillemets espagnols resserrés, apostrophe typographique du conseil slicer alignée sur les
+  dictionnaires (le paragraphe n'était jamais traduit).
+- **Hygiène** : `0,20 mm (buse 0,4 mm)` était déclarée deux fois dans les trois dictionnaires ;
+  la seconde écrasait la première et la variante espagnole « boquilla de 0,4 mm » était perdue.
+- **Gardes** : deux tests ajoutés à `tests/i18n-parity.test.js` — clé déclarée deux fois, et
+  chaque libellé de `src/data/zones.js` présent dans les trois dictionnaires. **136/136**.
+- **Livraison** : `release-check --web --i18n --strict` et `--release` verts, exe
+  `ErgoSculpt-3D-v3.19.2-Portable.exe` (110,0 Mo, SHA-256 `8ddc009e…f00a791e`).
+  **Reste** : tag `v3.19.2`, push et release GitHub (11 assets).
 
 ### 11 décembre 2026 — nouveau modèle : rouleau Peanut à cadre bi-poignée (3.18.0 → 3.19.0)
 - **Bas du dos / par un proche** : `lumbarPartner` (`src/geometry/variants.js`) n'est plus une lame

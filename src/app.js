@@ -1552,7 +1552,7 @@ import { buildSeparatedZipArchive } from './export/zip-pipeline.js';
         const mmY = Math.round(size.y * 18);
         const mmZ = Math.round(size.z * 18);
         if (!headlessBuild) {
-          document.getElementById('dim-badge').textContent = `L × P × H : ${fmtPlateDims({ width: mmX, depth: mmZ, height: mmY })}`;
+          document.getElementById('dim-badge').textContent = t('L × P × H : {dims}', { dims: fmtPlateDims({ width: mmX, depth: mmZ, height: mmY }) });
         }
       }
       toolGroup.rotation.copy(savedRotation);
@@ -1881,11 +1881,11 @@ import { buildSeparatedZipArchive } from './export/zip-pipeline.js';
       const perimeters = profile.perimeters || 4;
 
       document.getElementById('spec-infill').textContent = profile.infill;
-      document.getElementById('spec-perimeters').textContent = `${perimeters} parois min.`;
+      document.getElementById('spec-perimeters').textContent = t('{n} parois min.', { n: perimeters });
       document.getElementById('spec-estimate').textContent = `~${grams}g • ${h}h${m}`;
       const inlineHintEl = document.getElementById('stl-inline-hint');
       if (inlineHintEl) {
-        inlineHintEl.textContent = `${perimeters} périmètres et ${profile.infill}`;
+        inlineHintEl.textContent = t('{n} périmètres et {infill}', { n: perimeters, infill: t(profile.infill) });
       }
 
       syncAllStepSlidersUI();
@@ -2110,7 +2110,7 @@ import { buildSeparatedZipArchive } from './export/zip-pipeline.js';
 
       const modeBadge = document.getElementById('assembly-mode-badge');
       if (modeBadge) {
-        modeBadge.textContent = kit ? 'Kit multi-pièces' : (isScrewed ? 'Corps dur + TPU vissé' : '1 pièce unique');
+        modeBadge.textContent = kit ? t('Kit multi-pièces') : t(isScrewed ? 'Corps dur + TPU vissé' : '1 pièce unique');
         modeBadge.className = (isScrewed || kit)
           ? 'text-[10px] font-semibold px-2 py-0.5 rounded-full bg-clay-400/15 text-clay-600 dark:text-clay-400'
           : 'text-[10px] font-semibold px-2 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300';
@@ -2124,11 +2124,11 @@ import { buildSeparatedZipArchive } from './export/zip-pipeline.js';
         if (kit) {
           const zone = ZONES.find((z) => z.id === state.zoneId) || ZONES[0];
           const kitDesc = (zone[state.mode] && zone[state.mode].kitSplitDesc) || 'tambour libre + axe.';
-          splitDesc.innerHTML = `<strong class="text-brand-800 dark:text-brand-200">Kit multi-pièces imprimé à plat :</strong> ${kitDesc}`;
+          splitDesc.innerHTML = `<strong class="text-brand-800 dark:text-brand-200">${t('Kit multi-pièces imprimé à plat :')}</strong> ${t(kitDesc)}`;
           if (splitGlue) splitGlue.classList.add('hidden');
         } else if (splitKind === 'longitudinal') {
           const dowelCount = getLongitudinalDowelCount();
-          splitDesc.innerHTML = `<strong class="text-brand-800 dark:text-brand-200">Coupe longitudinale 360° + ${dowelCount} goupilles d’alignement Ø 6 mm :</strong> Les 2 moitiés reposent à plat sur leur plan de coupe (0 support) et retrouvent une forme parfaitement arrondie des deux côtés après collage. Chaque moitié est percée de ${dowelCount} logements cylindriques répartis sur toute la longueur (base, milieu et extrémités), traversés par une goupille Ø 6 mm : un cylindre n’a aucun sens de montage, impossible de se tromper.`;
+          splitDesc.innerHTML = `<strong class="text-brand-800 dark:text-brand-200">${t('Coupe longitudinale 360° + {n} goupilles d’alignement Ø 6 mm :', { n: dowelCount })}</strong> ${t('Les 2 moitiés reposent à plat sur leur plan de coupe (0 support) et retrouvent une forme parfaitement arrondie des deux côtés après collage. Chaque moitié est percée de {n} logements cylindriques répartis sur toute la longueur (base, milieu et extrémités), traversés par une goupille Ø 6 mm : un cylindre n’a aucun sens de montage, impossible de se tromper.', { n: dowelCount })}`;
           if (splitGlue) splitGlue.classList.remove('hidden');
         } else if (splitKind === 'transverse') {
           splitDesc.innerHTML = '<strong class="text-brand-800 dark:text-brand-200">Coupe transversale + goupille centrale à clé anti-rotation :</strong> 2 moitiés posées sur leur grande section centrale plate (extrémités 100 % sphériques, 0 support) centrées par une goupille cannelée. La goupille et le logement portent un plat (section en D) : les 2 moitiés ne peuvent plus être collées de travers, le vrillage est impossible.';
@@ -2155,14 +2155,14 @@ import { buildSeparatedZipArchive } from './export/zip-pipeline.js';
       const valClear = document.getElementById('val-clearance');
       if (valClear) valClear.textContent = clearText;
       const pillClear = document.getElementById('bimaterial-clearance-pill');
-      if (pillClear) pillClear.textContent = `Jeu ${clearText}`;
+      if (pillClear) pillClear.textContent = t('Jeu {clear}', { clear: clearText });
 
       const zone = ZONES.find((z) => z.id === state.zoneId) || ZONES[0];
       const profile = zone[state.mode];
       const rigidMat = profile.materials.find((m) => m !== 'TPU 95A') || 'PETG';
       const rigidSpecEl = document.getElementById('bimaterial-rigid-spec');
       if (rigidSpecEl) {
-        rigidSpecEl.textContent = `${rigidMat} • ${profile.perimeters || 4} parois • 0,16–0,20 mm`;
+        rigidSpecEl.textContent = t('{mat} • {n} parois • 0,16–0,20 mm', { mat: rigidMat, n: profile.perimeters || 4 });
       }
 
       const expActive = 'inline-flex items-center gap-1 px-2.5 py-1 rounded-md text-xs font-semibold transition-all bg-white dark:bg-slate-700 text-slate-900 dark:text-white shadow-xs cursor-pointer';
@@ -2981,7 +2981,7 @@ import { buildSeparatedZipArchive } from './export/zip-pipeline.js';
       const subtitle = document.getElementById('changelog-current-version');
 
       if (badge) badge.textContent = `v${version}`;
-      if (subtitle) subtitle.textContent = `${t('Version actuelle')} : v${version}`;
+      if (subtitle) subtitle.textContent = t('Version actuelle : {version}', { version: `v${version}` });
       document.title = `ErgoSculpt 3D v${version} — ${t("Générateur d'Accessoires de Bien-être & Massage 3D")}`;
 
       if (!container) return;
