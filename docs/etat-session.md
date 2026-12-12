@@ -16,18 +16,18 @@ incidents et le retour arrière, [`runbook.md`](./runbook.md).
 
 | Élément | Valeur |
 | --- | --- |
-| Version | **3.20.0** (lockstep : package.json, lock, changelog.js, CHANGELOG, app/index.html, README, notes) — **préparée, tag non posé** |
+| Version | **3.20.0** (lockstep : package.json, lock, changelog.js, CHANGELOG, app/index.html, README, notes) — publiée |
 | Licence du code | **MIT** (`LICENSE`, titulaire « Hollow Compass ») — consignée dans les notes en 3.10.1 |
 | Licence des modèles | **CC BY 4.0** (`LICENSE-MODELS.md`, 4 langues) — attribution obligatoire, usage commercial autorisé |
 | Exe | `release/ErgoSculpt-3D-v3.20.0-Portable.exe` — **construite** le 12 décembre 2026, 110,0 Mo |
 | SHA-256 | `2f141d6b540666186e80e81e639982972d80cd28173ae52073513f90a8d123c3` (`release/SHA256SUMS.txt`) |
-| Tag | `v3.20.0` **non posé** — dernier tag publié `v3.19.2` |
+| Tag | `v3.20.0` **posé** (`7389fc4`) et poussé — toutes les versions ≥ `2.6.0` couvertes |
 | Tests | `node --test` - **136/136** (dont 2 gardes i18n : clé déclarée deux fois, couverture de `src/data/zones.js`) |
-| Contrôles | `release-check --i18n --strict` vert (contrôle « Bundle application » inclus) ; `--release` vert (exe, `release/documentation/`, liens du README livré) ; `audit-final` attend le tag `v3.20.0` |
+| Contrôles | `release-check --i18n --strict` vert ; `--release` vert (exe, `release/documentation/`, liens du README livré) ; `audit-final` **12 conformes, 0 avertissement** |
 | Audit | rapport généré à la demande par `node scripts/audit-final.cjs` (écrit `docs/audit-final-<version>.md`, non versionné) |
 | Bundle | `dist/` application seule : `dist/app/index.html` + `app-*.js|css`, `three-*.js`, polices ; CSP vérifiée par le contrôle « Bundle application » |
-| Dépôt | `origin` → `git@github.com:hollow-compass/ErgoSculpt-3D.git` (public), branche `main` à jour — arbre propre ; 61 tags poussés, toutes les versions ≥ `2.6.0` couvertes |
-| Release GitHub | [`v3.19.2`](https://github.com/hollow-compass/ErgoSculpt-3D/releases/tag/v3.19.2) publiée le 12 décembre 2026, marquée *latest*, 11 assets (exe 110,0 Mo + `SHA256SUMS.txt`, README, app-preview, CHANGELOG, RELEASE_NOTES, licences) et empreinte vérifiée côté GitHub ; [`v3.19.1`](https://github.com/hollow-compass/ErgoSculpt-3D/releases/tag/v3.19.1) publiée la veille |
+| Dépôt | `origin` → `git@github.com:hollow-compass/ErgoSculpt-3D.git` (public), branche `main` à jour — arbre propre ; 62 tags poussés, toutes les versions ≥ `2.6.0` couvertes |
+| Release GitHub | [`v3.20.0`](https://github.com/hollow-compass/ErgoSculpt-3D/releases/tag/v3.20.0) publiée le 12 décembre 2026, marquée *latest*, 11 assets (exe 110,0 Mo + `SHA256SUMS.txt`, README, app-preview, CHANGELOG, RELEASE_NOTES, licences) et empreinte vérifiée côté GitHub ; [`v3.19.2`](https://github.com/hollow-compass/ErgoSculpt-3D/releases/tag/v3.19.2) publiée le même jour |
 | About GitHub | description produit + homepage `https://hollowcompass.dev/projets/ergosculpt-3d/` (site public publié ; le dépôt pointe vers la page projet) |
 
 ---
@@ -53,6 +53,9 @@ incidents et le retour arrière, [`runbook.md`](./runbook.md).
   réalignés ; `codemap.config.json` nettoyé des entrées de présentation.
 - **Vérifications** : **136 tests** (le test de clé de langue partagée devient un test de
   stabilité), `eslint .`, `release-check --i18n --strict`, build Vite, fumée Electron.
+- **Livraison** : exe `ErgoSculpt-3D-v3.20.0-Portable.exe` (110,0 Mo, SHA-256
+  `2f141d6b…d123c3`), tag `v3.20.0` posé sur `7389fc4` et poussé, release GitHub *latest*
+  avec 11 assets — empreinte vérifiée côté GitHub.
 
 ### 12 décembre 2026 — traductions complétées (3.19.2)
 - **Défaut trouvé par sonde** : `dist/app/index.html` chargé dans Electron, langue forcée en
