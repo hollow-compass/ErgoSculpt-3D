@@ -8,7 +8,6 @@ import {
   Group,
   HemisphereLight,
   MathUtils,
-  Matrix4,
   Mesh,
   MeshStandardMaterial,
   PerspectiveCamera,
@@ -21,12 +20,12 @@ import {
   Vector3,
   WebGLRenderer,
 } from 'three';
-import { initLocale, translateTree, retranslateTree, watchTranslations, collectTranslatableStrings, findMissingTranslations, getLocale, isSupportedLocale, isLocalePersisted, LOCALES, setLocale, t, fmtNum } from './i18n/index.js';
-import { initUnitSystem, setUnitSystem, getUnitSystem, isSupportedUnitSystem, fmtLength, fmtPlateDims } from './i18n/units.js';
+import { initLocale, translateTree, watchTranslations, collectTranslatableStrings, findMissingTranslations, getLocale, LOCALES, t, fmtNum } from './i18n/index.js';
+import { initUnitSystem, fmtLength, fmtPlateDims } from './i18n/units.js';
 import { ZONES, isScrewOnlyModel, isKitModel, getPrintValidation } from './data/zones.js';
 import { buildBinaryStl } from './export/stl.js';
 import { build3mfObjectXml as build3mfMeshObjectXml } from './export/three-mf.js';
-import { attributionLine, licenseFileName, licenseLegalUrl, licenseMetadata, modelLicenseText, stlHeader } from './license/models.js';
+import { attributionLine, licenseFileName, licenseMetadata, modelLicenseText, stlHeader } from './license/models.js';
 import { getThreadSpecs as buildThreadSpecs } from './geometry/threads.js';
 import { createSculptedRevolutionGeometry, createThreadedCapGeometry, createRigidThreadedBossGeometry } from './geometry/shells.js';
 import { VARIANTS } from './geometry/variants.js';
@@ -35,15 +34,19 @@ import { flatKeyProfileFn, createAlignmentDowelMesh, appendSocketRings, rayHitsS
 import { DOWEL_DIAMETER_MM, DOWEL_BORE_DEPTH_MM, DOWEL_CLEARANCE_MM, TRANSVERSE_KEY_FLAT_FRAC, KEY_AZIMUTH_HALF_A, KEY_AZIMUTH_HALF_B } from './geometry/dowel-specs.js';
 import { setGeometryMaterial } from './geometry/material.js';
 import { collectExportUnits as collectNamedUnits } from './export/units.js';
-import { findInvalidUnits } from './export/validation.js';
 import { build3mfArchive } from './export/pipeline.js';
 import { buildSeparatedZipArchive } from './export/zip-pipeline.js';
 import { STEP_CONFIG, nearestStepIndex, state, viewState } from './state/store.js';
-import { flushSaveSettings, scheduleSaveSettings, loadPersistedSettings, getPersistedLocale, setSettingsAppliedHook, markSettingsLoaded } from './state/persistence.js';
+import { scheduleSaveSettings, loadPersistedSettings, getPersistedLocale, setSettingsAppliedHook, markSettingsLoaded } from './state/persistence.js';
 import { initTheme, toggleTheme, setThreeThemeHandler } from './ui/theme.js';
 import { isSafetyValid, validateSafetyCheckboxes, scrollToSafetySection, setSafetyHooks } from './ui/safety.js';
-import { showToast, setActivityStatus, nextPaint } from './ui/toast.js';
-import { fileSlug, escapeXml, buildZipArchive, formatUnitSize, getZoneSlug, zoneNameSlug } from './export/names.js';
+import { showToast } from './ui/toast.js';
+import { fileSlug, escapeXml, zoneNameSlug } from './export/names.js';
+import { validateExportUnits as validateUnitsWithToolGroup } from './export/assembly.js';
+import { export3MF, exportSeparatedStlZip, exportSingleUnitSTL, exportSTL, setDownloadHooks } from './export/downloads.js';
+import { initDonation, openDonateModal, closeDonateModal, openLicenseModal, closeLicenseModal, changeLocale, changeUnitSystem, updateUnitSelector, updateLocaleSelector, openStlParamsModal, closeStlParamsModal, copyStlSettingsToClipboard, renderChangelog, openChangelogModal, closeChangelogModal, setDialogHooks } from './ui/dialogs.js';
+import { SLICERS, openSlicerModal, closeSlicerModal, selectSlicer, setSlicerHooks } from './ui/slicer.js';
+import { getTpuDisplayColor, getEffectiveSplitKind, getLongitudinalDowelCount, getGeneratedPieceMaterials } from './state/selectors.js';
 
     /** Filetage : le module de géométrie reçoit le jeu choisi dans l'interface. */
     function getThreadSpecs(baseRadius, scaleFactor) {
@@ -65,196 +68,6 @@ import { fileSlug, escapeXml, buildZipArchive, formatUnitSize, getZoneSlug, zone
       }
     }
 
-    /**
-     * ============================================================================
-     * SOUTIEN DU PROJET (lien statique, aucun SDK, aucun cookie)
-     * ============================================================================
-     * Renseigner ici l'URL de don (Ko-fi, Stripe Payment Link ou PayPal) pour afficher
-     * le bouton d'en-tête, la carte « Soutenir le projet » et la modal associée.
-     * Laissée vide : aucune interface de don n'apparaît (aucun bouton mort).
-     * Seules les URL `https://` sont acceptées — la valeur est une constante du bundle,
-     * jamais lue depuis l'URL de la page (aucune injection possible).
-     */
-    const DONATION_URL = 'https://ko-fi.com/hollowcompassdev';
-
-    function initDonation() {
-      if (typeof document === 'undefined') return;
-      const url = DONATION_URL.trim();
-      if (!url) return;
-      if (!/^https:\/\/[^\s"'<>]+$/i.test(url)) {
-        console.warn('[Don] URL ignorée : seules les URL https:// sont acceptées.');
-        return;
-      }
-      const btn = document.getElementById('btn-donate');
-      if (btn) {
-        btn.href = url;
-        btn.classList.remove('hidden');
-        btn.classList.add('inline-flex');
-      }
-      const modalLink = document.getElementById('donate-modal-link');
-      if (modalLink) modalLink.href = url;
-      const section = document.getElementById('donate-section');
-      if (section) {
-        section.classList.remove('hidden');
-        section.classList.add('flex');
-      }
-    }
-
-    function openDonateModal() {
-      if (!DONATION_URL.trim()) return;
-      openDialogById('donate-modal');
-    }
-
-    function closeDonateModal() {
-      const modal = document.getElementById('donate-modal');
-      if (modal) {
-        modal.classList.add('hidden');
-        onDialogClose(modal);
-      }
-    }
-
-    /**
-     * Licence des modèles exportés (CC BY-SA 4.0). Le texte vient de
-     * `src/license/models.js`, seule source de vérité — jamais dupliqué en HTML.
-     */
-    function renderLicenseModalText() {
-      const el = document.getElementById('license-modal-text');
-      if (el) {
-        const zone = ZONES.find((z) => z.id === state.zoneId) || ZONES[0];
-        const profile = zone[state.mode];
-        el.textContent = modelLicenseText(getLocale(), { title: t(profile.title) });
-      }
-      const link = document.getElementById('license-modal-link');
-      if (link) link.href = licenseLegalUrl(getLocale());
-    }
-
-    function openLicenseModal() {
-      renderLicenseModalText();
-      openDialogById('license-modal');
-    }
-
-    function closeLicenseModal() {
-      const modal = document.getElementById('license-modal');
-      if (modal) {
-        modal.classList.add('hidden');
-        onDialogClose(modal);
-      }
-    }
-
-    /**
-     * Accessibilité des modales : focus déplacé à l'ouverture, piège de tabulation,
-     * retour du focus sur l'élément déclencheur à la fermeture.
-     */
-    const DIALOG_IDS = ['slicer-modal', 'stl-params-modal', 'changelog-modal', 'donate-modal', 'license-modal'];
-    let dialogReturnFocus = null;
-
-    function dialogFocusables(modal) {
-      return Array.from(modal.querySelectorAll(
-        'button:not([disabled]), [href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'
-      )).filter((el) => el.offsetParent !== null || el === document.activeElement);
-    }
-
-    function openDialogById(id) {
-      const modal = document.getElementById(id);
-      if (!modal) return null;
-      const anotherOpen = DIALOG_IDS.some((other) => {
-        const el = document.getElementById(other);
-        return el && el !== modal && !el.classList.contains('hidden');
-      });
-      if (!anotherOpen) dialogReturnFocus = document.activeElement;
-      modal.classList.remove('hidden');
-      const focusables = dialogFocusables(modal);
-      if (focusables.length) {
-        const target = focusables[0];
-        target.focus({ preventScroll: true });
-        // Repli si le navigateur n'a pas encore recalculé la mise en page (ou si
-        // requestAnimationFrame est suspendu dans un onglet en arrière-plan).
-        if (document.activeElement !== target) {
-          requestAnimationFrame(() => target.focus({ preventScroll: true }));
-        }
-      }
-      return modal;
-    }
-
-    function onDialogClose(modal) {
-      if (!modal) return;
-      const anotherOpen = DIALOG_IDS.some((other) => {
-        const el = document.getElementById(other);
-        return el && el !== modal && !el.classList.contains('hidden');
-      });
-      if (anotherOpen) return;
-      const target = dialogReturnFocus;
-      dialogReturnFocus = null;
-      if (target && typeof target.focus === 'function' && document.contains(target)) {
-        target.focus({ preventScroll: true });
-      }
-    }
-
-    /**
-     * Changement de langue manuel : on persiste le choix, puis on recharge seulement
-     * s'il survivra au rechargement (sonde de lecture de `localStorage`). Si le stockage
-     * refuse l'écriture, la langue est appliquée dans la session courante (le DOM est
-     * retraduit depuis le français source) : aucun retour silencieux à l'ancienne langue.
-     */
-    function changeLocale(locale) {
-      const next = isSupportedLocale(locale) ? locale : 'fr';
-      const previous = getLocale();
-      setLocale(next, { persist: true });
-      state.locale = next;
-      try { flushSaveSettings(); } catch { /* pas encore chargé : localStorage suffit */ }
-      if (isLocalePersisted(next)) {
-        if (typeof location !== 'undefined' && typeof location.reload === 'function') {
-          location.reload();
-        }
-        return;
-      }
-      retranslateTree(document.body, previous);
-      syncUI();
-      updateLocaleSelector();
-      translateTree(document.body);
-    }
-
-    /**
-     * Changement d'unités d'affichage (mm / in) : persistance puis rechargement, comme
-     * la langue — les cotes sont ensuite rendues dans la nouvelle unité.
-     * Les fichiers exportés restent en millimètres.
-     */
-    function changeUnitSystem(unitSystem) {
-      const next = isSupportedUnitSystem(unitSystem) ? unitSystem : 'metric';
-      setUnitSystem(next, { persist: true });
-      state.unitSystem = next;
-      try { flushSaveSettings(); } catch { /* pas encore chargé */ }
-      if (typeof location !== 'undefined' && typeof location.reload === 'function') {
-        location.reload();
-      }
-    }
-
-    function updateUnitSelector() {
-      const select = document.getElementById('unit-select');
-      if (!select) return;
-      // Les libellés (`mm` / `in`) et les valeurs (`metric` / `imperial`) sont déjà
-      // posés dans le DOM : ne pas les réécrire, sous peine de perdre l'association.
-      select.value = getUnitSystem();
-    }
-
-    /**
-     * Le sélecteur n'apparaît qu'à partir de DEUX langues réellement disponibles.
-     * Ajouter un dictionnaire (en/es/de) l'affiche sans autre modification.
-     */
-    function updateLocaleSelector() {
-      const select = document.getElementById('locale-select');
-      if (!select) return;
-      const available = Object.entries(LOCALES)
-        .filter(([code, meta]) => code === 'fr' || (meta.dict && Object.keys(meta.dict).length > 0))
-        .map(([code]) => code);
-      select.value = getLocale();
-      select.classList.toggle('hidden', available.length < 2);
-      select.classList.toggle('inline-flex', available.length >= 2);
-      for (const option of select.options) {
-        option.hidden = !available.includes(option.value);
-      }
-    }
-
     function handleExportClick(format = 'stl') {
       validateSafetyCheckboxes();
       if (!isSafetyValid()) {
@@ -270,106 +83,6 @@ import { fileSlug, escapeXml, buildZipArchive, formatUnitSize, getZoneSlug, zone
         openSlicerModal();
       } else {
         openStlParamsModal();
-      }
-    }
-
-    /**
-     * ============================================================================
-     * STL RECOMMENDED PRINT PARAMETERS MODAL
-     * ============================================================================
-     */
-    function openStlParamsModal() {
-      const zone = ZONES.find((z) => z.id === state.zoneId) || ZONES[0];
-      const profile = zone[state.mode];
-      const isScrewed = state.assemblyMode === 'screw';
-      const splitKind = state.splitMode === 'split' ? getEffectiveSplitKind() : 'none';
-      const isSplitActive = splitKind !== 'none';
-      const materials = getGeneratedPieceMaterials();
-      const hasMultipleMaterials = materials.length > 1;
-      const formattedRecommended = materials.join(' + ');
-      const activeMat = formattedRecommended;
-
-      const perimeters = profile.perimeters || 4;
-      const wallThickness = fmtNum(perimeters * 0.4, 1);
-      const clearText = `${fmtNum(state.threadClearance, 2)} mm`;
-      const alignLabel = splitKind === 'transverse' ? t('goupille centrale à clé') : t('3 goupilles Ø6 mm');
-
-      document.getElementById('stl-param-infill').textContent = isScrewed
-        ? t('{infill} (corps) • 15–20% Gyroïde (TPU)', { infill: t(profile.infill) })
-        : t(profile.infill);
-      document.getElementById('stl-param-perimeters').textContent = isScrewed
-        ? t('{n} parois corps (≈ {wall} mm) • 3 parois TPU', { n: perimeters, wall: wallThickness })
-        : t('{n} périmètres min. (≈ {wall} mm)', { n: perimeters, wall: wallThickness });
-      document.getElementById('stl-param-layer').textContent = isScrewed
-        ? t('0,16–0,20 mm (filetage 45°, jeu {clear})', { clear: clearText })
-        : isSplitActive
-          ? t('0,16–0,20 mm (2 moitiés + collage cyano/époxy)')
-          : t('0,20 mm (buse 0,4 mm)');
-      document.getElementById('stl-param-supports-val').textContent = isSplitActive
-        ? (isScrewed
-          ? t('Aucun support — 2 moitiés à plat + {align} • Appuis TPU à plat', { align: alignLabel })
-          : t('Aucun support — 2 moitiés à plat + {align}', { align: alignLabel }))
-        : isScrewed
-          ? t('{supports} • Appuis TPU à plat (sans support)', { supports: t(profile.supports || 'Aucun support') })
-          : t(profile.supports || 'Aucun support requis');
-      document.getElementById('stl-param-material-label').textContent = hasMultipleMaterials
-        ? t('Matériaux recommandés')
-        : t('Matériau recommandé');
-      document.getElementById('stl-param-material').textContent = activeMat;
-
-      const units = collectExportUnits('all');
-      const isMultiObject = units.length > 1;
-      const rigidMatLabel = materials[0] || 'PETG';
-
-      const partsBox = document.getElementById('stl-parts-list-box');
-      const partsCountEl = document.getElementById('stl-parts-count-label');
-      const partsListEl = document.getElementById('stl-parts-list');
-      const btnMono = document.getElementById('stl-btn-monobloc');
-      const btnZip = document.getElementById('stl-btn-zip-separated');
-      const btnZipLabel = document.getElementById('stl-btn-zip-label');
-
-      if (partsBox) partsBox.classList.toggle('hidden', !isMultiObject);
-      if (btnMono) btnMono.classList.toggle('hidden', isMultiObject);
-      if (btnZip) btnZip.classList.toggle('hidden', !isMultiObject);
-
-      if (isMultiObject && partsListEl) {
-        if (partsCountEl) {
-          partsCountEl.textContent = t('{n} objets séparés — à organiser dans le slicer', { n: units.length });
-        }
-        if (btnZipLabel) {
-          btnZipLabel.textContent = t('Télécharger les {n} .STL séparés (.ZIP)', { n: units.length });
-        }
-        partsListEl.innerHTML = units.map((u, idx) => {
-          const isTpu = u.materialRole === 'tpu';
-          const dims = formatUnitSize(u);
-          const matTag = isTpu
-            ? '<span class="px-1.5 py-0.5 rounded-sm text-[10px] font-bold bg-clay-400/20 text-clay-600 dark:text-clay-400 shrink-0">TPU 95A</span>'
-            : `<span class="px-1.5 py-0.5 rounded-sm text-[10px] font-bold bg-slate-200/80 dark:bg-slate-700 text-slate-700 dark:text-slate-200 shrink-0">${escapeXml(rigidMatLabel)}</span>`;
-          return `
-            <button type="button" data-action="confirmSingleUnitStlExport" data-value="${idx}" class="flex items-center justify-between gap-2 px-3 py-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-700 hover:border-brand-400 dark:hover:border-brand-500 text-left transition-colors cursor-pointer group">
-              <div class="min-w-0">
-                <div class="text-xs font-bold text-slate-900 dark:text-white truncate group-hover:text-brand-700 dark:group-hover:text-brand-300">${escapeXml(u.label)}</div>
-                <div class="text-[10px] font-mono text-slate-500 dark:text-slate-400">${dims}</div>
-              </div>
-              <div class="flex items-center gap-1.5 shrink-0">
-                ${matTag}
-                <svg class="w-3.5 h-3.5 text-slate-400 group-hover:text-brand-600 dark:group-hover:text-brand-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
-                </svg>
-              </div>
-            </button>
-          `;
-        }).join('');
-      }
-
-      openDialogById('stl-params-modal');
-    }
-
-    function closeStlParamsModal() {
-      const modal = document.getElementById('stl-params-modal');
-      if (modal) {
-        modal.classList.add('hidden');
-        onDialogClose(modal);
       }
     }
 
@@ -400,76 +113,6 @@ import { fileSlug, escapeXml, buildZipArchive, formatUnitSize, getZoneSlug, zone
         return;
       }
       exportSingleUnitSTL(unitIndex);
-    }
-
-    function copyStlSettingsToClipboard() {
-      const zone = ZONES.find((z) => z.id === state.zoneId) || ZONES[0];
-      const profile = zone[state.mode];
-      const isScrewed = state.assemblyMode === 'screw';
-      const splitKind = state.splitMode === 'split' ? getEffectiveSplitKind() : 'none';
-      const isSplitActive = splitKind !== 'none';
-      const materials = getGeneratedPieceMaterials().join(' + ');
-      const perimeters = profile.perimeters || 4;
-      const clearText = `${fmtNum(state.threadClearance, 2)} mm`;
-      const splitLine = isSplitActive
-        ? t('Impression : 2 moitiés à coller ({kind}, cyanoacrylate gel ou époxy 2K)', {
-          kind: splitKind === 'transverse'
-            ? t('coupe transversale + goupille à clé anti-rotation')
-            : t('coupe longitudinale 360° + 3 goupilles d’alignement Ø 6 mm'),
-        })
-        : t('Impression : 1 pièce directe (sans collage)');
-
-      const summaryText = [
-        t('ErgoSculpt 3D — Paramètres d’impression (.STL)'),
-        t('Pièce : {title} ({zone})', { title: t(profile.title), zone: t(zone.name) }),
-        t('Assemblage : {mode}', {
-          mode: isScrewed
-            ? t('Embouts vissés TPU (vis mâle rigide, jeu {clear})', { clear: clearText })
-            : t('Monobloc'),
-        }),
-        splitLine,
-        t('Remplissage : {value}', {
-          value: isScrewed
-            ? t('{infill} (corps) / 15-20% Gyroïde (TPU)', { infill: t(profile.infill) })
-            : t(profile.infill),
-        }),
-        t('Périmètres / Parois : {value}', {
-          value: isScrewed
-            ? t('{n} parois (corps) / 3 parois (TPU)', { n: perimeters })
-            : t('{n} minimum', { n: perimeters }),
-        }),
-        t('Hauteur de couche : {value}', {
-          value: isScrewed || isSplitActive ? t('0,16-0,20 mm') : t('0,20 mm'),
-        }),
-        t('Supports : {value}', {
-          value: isSplitActive ? t('Aucun (plan de coupe à plat sur Z = 0)') : t(profile.supports || 'Aucun'),
-        }),
-        t('Matériau(x) recommandé(s) : {materials}', { materials })
-      ].join('\n');
-
-      const tempArea = document.createElement('textarea');
-      tempArea.value = summaryText;
-      tempArea.setAttribute('readonly', '');
-      tempArea.style.position = 'fixed';
-      tempArea.style.opacity = '0';
-      document.body.appendChild(tempArea);
-      tempArea.select();
-      try {
-        document.execCommand('copy');
-        showToast(
-          t('Réglages copiés !'),
-          t('Remplissage ({infill}) et {n} périmètres copiés dans le presse-papiers.', {
-            infill: t(profile.infill),
-            n: perimeters,
-          })
-        );
-      } catch (err) {
-        showToast(
-          t('Copie impossible'),
-          t('Veuillez relever manuellement les paramètres affichés ci-dessus.')
-        );
-      }
-      document.body.removeChild(tempArea);
     }
 
     /**
@@ -888,34 +531,7 @@ import { fileSlug, escapeXml, buildZipArchive, formatUnitSize, getZoneSlug, zone
     }
 
 
-    function getTpuDisplayColor(bodyHex) {
-      const hex = String(bodyHex || '').toLowerCase();
-      // Contraste toujours l'embout souple TPU avec le corps rigide
-      if (hex === '#d16042') return '#475569'; // Corps terracotta -> TPU anthracite doux
-      return '#e07a5f'; // Corps graphite / cobalt / anthracite -> TPU terracotta doux
-    }
 
-
-    function getEffectiveSplitKind(zoneId = state.zoneId, mode = state.mode, assemblyMode = state.assemblyMode) {      if (zoneId === 'neck' && mode === 'self') return 'none';
-      // Kits multi-pièces (cadre + tambour libre + axe) : aucune découpe en 2 moitiés,
-      // ni en longueur ni en travers. Un cylindre monté sur axe n'a rien à coller.
-      if (isKitModel(zoneId, mode)) return 'none';
-      if (zoneId === 'lumbar' && mode === 'self') return assemblyMode === 'monobloc' ? 'transverse' : 'none';
-      if (zoneId === 'foot' && mode === 'self') return assemblyMode === 'monobloc' ? 'transverse' : 'none';
-      if (zoneId === 'shoulders' && mode === 'partner') return 'transverse';
-      if (zoneId === 'legs') return 'longitudinal';
-      return 'longitudinal';
-    }
-
-    /**
-     * Nombre de goupilles d'alignement des outils coupés en longueur. La Canne J-Hook
-     * en porte une 4ᵉ dans la base (le manche y est long et libre) pour parfaire
-     * l'alignement des 2 moitiés ; les autres outils coplanaires en ont 3.
-     */
-    function getLongitudinalDowelCount(zoneId = state.zoneId, mode = state.mode) {
-      if (zoneId === 'shoulders' && mode === 'self') return 4;
-      return 3;
-    }
 
     function createScrewedTpuCapMesh(anchor, studSpecs, capOptions = {}) {
       const capRadius = capOptions.outerRadius || Math.max(anchor.radius * 1.04, studSpecs.studMajor + studSpecs.clearance + 0.22);
@@ -1258,32 +874,6 @@ import { fileSlug, escapeXml, buildZipArchive, formatUnitSize, getZoneSlug, zone
       }
     }
 
-    function getGeneratedPieceMaterials() {
-      const zone = ZONES.find((z) => z.id === state.zoneId) || ZONES[0];
-      const profile = zone[state.mode];
-
-      // Jambes / auto-massage : le tambour est le seul élément souple.
-      if (state.zoneId === 'legs' && state.mode === 'self') {
-        return state.legsContact === 'rigid' ? ['PETG'] : ['PETG', 'TPU 95A'];
-      }
-      // Lombaire / par un proche : même choix de contact sur le tambour du kit.
-      if (state.zoneId === 'lumbar' && state.mode === 'partner') {
-        return state.lumbarContact === 'rigid' ? ['PETG'] : ['PETG', 'TPU 95A'];
-      }
-
-      if (state.assemblyMode === 'screw') {
-        const rigidMat = profile.materials.find((m) => m !== 'TPU 95A') || 'PETG';
-        return [rigidMat, 'TPU 95A'];
-      }
-
-      const mats = [...profile.materials];
-      // Si l'utilisateur demande un contact très doux (<= 30%) sur une pièce rigide monobloc,
-      // la recommandation suggère un embout souple TPU 95A
-      if (mats.length === 1 && mats[0] !== 'TPU 95A' && state.intensity <= 30) {
-        mats.push('TPU 95A');
-      }
-      return mats;
-    }
 
     function updateRecommendedMaterialDisplay() {
       const materials = getGeneratedPieceMaterials();
@@ -1952,148 +1542,6 @@ import { fileSlug, escapeXml, buildZipArchive, formatUnitSize, getZoneSlug, zone
       }
     }
 
-    /** Une seule génération d'export à la fois : un second clic pendant le rendu ne
-     * doit pas déclencher un téléchargement en double. */
-    let exportInFlight = false;
-
-    /**
-     * ============================================================================
-     * 3MF SLICER MODAL & STANDARD 3MF ARCHIVE GENERATOR
-     * ============================================================================
-     */
-    const SLICERS = [
-      {
-        id: 'bambu',
-        name: 'Bambu Studio',
-        fileTag: 'BambuStudio',
-        printers: 'Bambu Lab X1, P1, A1',
-        badge: 'Populaire',
-        accent: 'bg-emerald-600',
-        shortCode: 'BS',
-        note: 'Modèle 3D en millimètres. Les réglages d’impression sont à saisir dans le slicer.'
-      },
-      {
-        id: 'orca',
-        name: 'OrcaSlicer',
-        fileTag: 'OrcaSlicer',
-        printers: 'Multi-marques & Klipper',
-        badge: 'Open Source',
-        accent: 'bg-sky-600',
-        shortCode: 'OS',
-        note: 'Modèle 3D en millimètres. Les réglages d’impression sont à saisir dans le slicer.'
-      },
-      {
-        id: 'prusa',
-        name: 'PrusaSlicer',
-        fileTag: 'PrusaSlicer',
-        printers: 'Prusa MK4, XL, Mini',
-        badge: 'Natif 3MF',
-        accent: 'bg-orange-600',
-        shortCode: 'PS',
-        note: 'Modèle 3D en millimètres. Les réglages d’impression sont à saisir dans le slicer.'
-      },
-      {
-        id: 'cura',
-        name: 'UltiMaker Cura',
-        fileTag: 'Cura',
-        printers: 'UltiMaker, Creality, Anycubic',
-        badge: 'Cura 5+',
-        accent: 'bg-blue-600',
-        shortCode: 'CU',
-        note: 'Modèle 3D standard en millimètres. Vérifiez les réglages après import.'
-      },
-      {
-        id: 'creality',
-        name: 'Creality Print',
-        fileTag: 'CrealityPrint',
-        printers: 'Série K1, Ender-3 V3',
-        badge: 'Creality',
-        accent: 'bg-teal-600',
-        shortCode: 'CP',
-        note: 'Modèle 3D standard en millimètres. Vérifiez les réglages après import.'
-      },
-      {
-        id: 'generic',
-        name: '3MF Universel',
-        fileTag: 'Standard',
-        printers: 'Tout logiciel compatible 3MF',
-        badge: 'Standard ISO',
-        accent: 'bg-slate-700',
-        shortCode: '3MF',
-        note: 'Modèle 3D en millimètres; la prise en charge dépend du logiciel utilisé.'
-      }
-    ];
-
-    function openSlicerModal() {
-      const zone = ZONES.find((z) => z.id === state.zoneId) || ZONES[0];
-      const profile = zone[state.mode];
-      const perimeters = profile.perimeters || 4;
-      const specsEl = document.getElementById('slicer-embedded-specs');
-      const units = collectExportUnits('all');
-      if (specsEl) {
-        if (units.length > 1) {
-          specsEl.textContent = t('{n} objets séparés (à organiser dans le slicer) • {p} parois • mm', {
-            n: units.length,
-            p: perimeters,
-          });
-        } else {
-          specsEl.textContent = t('{p} parois • {infill} • mm', { p: perimeters, infill: t(profile.infill) });
-        }
-      }
-      renderSlicerGrid();
-      openDialogById('slicer-modal');
-    }
-
-    function closeSlicerModal() {
-      const modal = document.getElementById('slicer-modal');
-      if (!modal) return;
-      modal.classList.add('hidden');
-      onDialogClose(modal);
-    }
-
-    function selectSlicer(slicerId) {
-      state.selectedSlicer = slicerId;
-      renderSlicerGrid();
-      scheduleSaveSettings();
-    }
-
-    function renderSlicerGrid() {
-      const grid = document.getElementById('slicer-grid');
-      if (!grid) return;
-
-      grid.innerHTML = SLICERS.map((s) => {
-        const active = s.id === state.selectedSlicer;
-        return `
-          <button type="button" data-action="selectSlicer" data-value="${s.id}" class="flex items-center gap-3 p-3 rounded-2xl border text-left transition-all cursor-pointer ${
-            active
-              ? 'bg-brand-50/90 dark:bg-brand-900/40 border-brand-500 ring-1 ring-brand-500/30 shadow-xs'
-              : 'bg-white dark:bg-slate-800/80 border-slate-200/90 dark:border-slate-700 hover:border-slate-300 dark:hover:border-slate-600 hover:bg-slate-50 dark:hover:bg-slate-800'
-          }">
-            <div class="w-10 h-10 rounded-xl ${s.accent} text-white font-extrabold text-xs flex items-center justify-center shrink-0 shadow-xs">
-              ${s.shortCode}
-            </div>
-            <div class="min-w-0 flex-1">
-              <div class="flex items-center justify-between gap-1.5">
-                <span class="text-xs sm:text-sm font-bold text-slate-900 dark:text-white truncate">${t(s.name)}</span>
-                <span class="text-[10px] font-semibold px-1.5 py-0.5 rounded-sm bg-slate-100 dark:bg-slate-700 text-slate-600 dark:text-slate-200 shrink-0">${t(s.badge)}</span>
-              </div>
-              <p class="text-[11px] text-slate-500 dark:text-slate-400 truncate mt-0.5">${t(s.printers)}</p>
-            </div>
-          </button>
-        `;
-      }).join('');
-
-      const currentSlicer = SLICERS.find((s) => s.id === state.selectedSlicer) || SLICERS[0];
-      const btnLabel = document.getElementById('btn-download-3mf-label');
-      if (btnLabel) {
-        btnLabel.textContent = t('Télécharger pour {slicer}', { slicer: t(currentSlicer.name) });
-      }
-      const hintEl = document.getElementById('slicer-hint');
-      if (hintEl) {
-        hintEl.textContent = t(currentSlicer.note);
-      }
-    }
-
     function confirmSlicerExport() {
       if (!isSafetyValid()) {
         closeSlicerModal();
@@ -2128,23 +1576,6 @@ import { fileSlug, escapeXml, buildZipArchive, formatUnitSize, getZoneSlug, zone
         fileSlug
       });
     }
-    /**
-     * Triangles d'un rôle, pour un STL simple. Pas de rangement : un STL simple n'a
-     * de sens que pour une seule pièce. Plusieurs pièces => ZIP des STL ou 3MF.
-     */
-    function collectRoleTriangles(roleFilter = 'all', mmScale = 18) {
-      const units = collectExportUnits(roleFilter, mmScale);
-      if (units.length !== 1) {
-        return {
-          triangles: [],
-          bounds: { minX: 0, maxX: 0, minY: 0, maxY: 0, minZ: 0, maxZ: 0 },
-          multiple: units.length > 1
-        };
-      }
-      const unit = units[0];
-      return { triangles: unit.triangles, bounds: unit.bounds, multiple: false };
-    }
-
     function build3mfObjectXml(objectId, objectName, triangles) {
       return build3mfMeshObjectXml(objectId, objectName, triangles);
     }
@@ -2227,128 +1658,14 @@ import { fileSlug, escapeXml, buildZipArchive, formatUnitSize, getZoneSlug, zone
       }
     }
 
-    async function export3MF(slicer) {
-      if (!toolGroup || exportInFlight) return;
-      exportInFlight = true;
-      setActivityStatus(t('Export en cours…'));
-      try {
-        await nextPaint();
-        const data = build3MFArchiveData(slicer);
-        if (!data) return;
-        const blob = buildZipArchive(data.zipEntries);
-        const url = URL.createObjectURL(blob);
-        const link = document.createElement('a');
-        link.href = url;
-        link.download = data.fileName;
-        document.body.appendChild(link);
-        link.click();
-        document.body.removeChild(link);
-        // Libération différée : Safari abandonne un téléchargement dont l'URL blob
-        // est révoquée dans le même tick que le clic (fichiers .3MF / .ZIP volumineux).
-        setTimeout(() => URL.revokeObjectURL(url), 4000);
-
-        const multiNote = data.partMeta.length > 1
-          ? t('{n} objets indépendants, à organiser dans le slicer', { n: data.partMeta.length })
-          : t('{p} parois, {infill}', { p: data.perimeters, infill: t(data.profile.infill) });
-        showToast(
-          t('Export .3MF ({slicer}) prêt !', { slicer: t(slicer.name) }),
-          t('Fichier « {file} » généré ({details}, matériau : {material}).', {
-            file: data.fileName,
-            details: multiNote,
-            material: data.activeMat,
-          })
-        );
-      } finally {
-        setActivityStatus(null);
-        exportInFlight = false;
-      }
-    }
 
     function buildStlExport(solidName, triangles) {
       return buildBinaryStl(stlHeader(solidName), triangles);
     }
 
 
-    /**
-     * Contrôle « goupille bloquée » : une goupille d'alignement ne doit pas traverser la
-     * matière d'une AUTRE pièce (embout de fourche, capuchon de manche...). On échantillonne
-     * l'axe de chaque goupille et, pour chaque autre pièce, on compte les croisements d'un
-     * rayon avec sa surface : un nombre impair signifie que le point est DANS la matière de
-     * cette pièce, donc que la goupille est bloquée au collage.
-     * Les poses d'usage (assemblage) sont utilisées, pas la vue éclatée.
-     */
-    function collectAssemblyPieces() {
-      const pieces = [];
-      if (!toolGroup) return pieces;
-      toolGroup.children.forEach((child) => {
-        if (!child.isMesh || !child.geometry || !child.geometry.attributes.position) return;
-        const group = child.userData && child.userData.partGroup;
-        if (!group) return;
-        const pos = child.geometry.attributes.position;
-        const index = child.geometry.index;
-        const count = index ? index.count : pos.count;
-        const uPos = child.userData.usagePosition || child.position;
-        const uQuat = child.userData.usageQuaternion || child.quaternion;
-        const matrix = new Matrix4().compose(uPos, uQuat, new Vector3(1, 1, 1));
-        let halfLen = 0;
-        let radius = 0;
-        for (let i = 0; i < pos.count; i++) {
-          const lx = pos.getX(i), ly = pos.getY(i), lz = pos.getZ(i);
-          halfLen = Math.max(halfLen, Math.abs(ly));
-          radius = Math.max(radius, Math.hypot(lx, lz));
-        }
-        const verts = [];
-        for (let i = 0; i < pos.count; i++) {
-          verts.push(new Vector3().fromBufferAttribute(pos, i).applyMatrix4(matrix));
-        }
-        const triangles = [];
-        for (let i = 0; i < count; i += 3) {
-          const a = index ? index.getX(i) : i;
-          const b = index ? index.getX(i + 1) : i + 1;
-          const c = index ? index.getX(i + 2) : i + 2;
-          triangles.push([verts[a], verts[b], verts[c]]);
-        }
-        pieces.push({
-          group,
-          triangles,
-          origin: uPos.clone(),
-          axis: new Vector3(0, 1, 0).applyQuaternion(uQuat),
-          side: new Vector3(1, 0, 0).applyQuaternion(uQuat),
-          halfLen,
-          radius
-        });
-      });
-      return pieces;
-    }
-
-
-    function findBlockedDowels() {
-      return findBlockedDowelsInPieces(collectAssemblyPieces());
-    }
-
     function validateExportUnits(units) {
-      const failures = findInvalidUnits(units);
-      if (failures.length) {
-        const summary = failures.slice(0, 3).map(({ label, result }) =>
-          t('{label} : {open} arêtes ouvertes, {nonManifold} arêtes non-manifold, {degenerate} triangles dégénérés', {
-            label,
-            open: result.boundaryEdges,
-            nonManifold: result.nonManifoldEdges,
-            degenerate: result.degenerateTriangles,
-          })
-        ).join(' ; ');
-        showToast(t('Export interrompu — maillage à vérifier'), t('{details}. Aucun fichier n’a été produit.', { details: summary }));
-        return false;
-      }
-      const blocked = findBlockedDowels();
-      if (blocked.length) {
-        showToast(
-          t('Export interrompu — goupille bloquée'),
-          t('Une goupille d’alignement traverse la matière d’une autre pièce : elle ne peut pas être mise en place. {n} goupille(s) concernée(s). Aucun fichier n’a été produit.', { n: blocked.length })
-        );
-        return false;
-      }
-      return true;
+      return validateUnitsWithToolGroup(units, toolGroup);
     }
 
     function buildSeparatedStlZipData() {
@@ -2385,227 +1702,8 @@ import { fileSlug, escapeXml, buildZipArchive, formatUnitSize, getZoneSlug, zone
       });
     }
 
-    async function exportSeparatedStlZip() {
-      if (!toolGroup || exportInFlight) return;
-      exportInFlight = true;
-      setActivityStatus(t('Export en cours…'));
-      try {
-        await nextPaint();
-        const data = buildSeparatedStlZipData();
-        if (!data) return;
-        if (!data.unitCount) return;
-        const blob = buildZipArchive(data.zipEntries, 'application/zip');
-        const url = URL.createObjectURL(blob);
-        const link = document.createElement('a');
-        link.href = url;
-        link.download = data.fileName;
-        document.body.appendChild(link);
-        link.click();
-        document.body.removeChild(link);
-        // Libération différée : Safari abandonne un téléchargement dont l'URL blob
-        // est révoquée dans le même tick que le clic (fichiers .3MF / .ZIP volumineux).
-        setTimeout(() => URL.revokeObjectURL(url), 4000);
 
-        showToast(
-          t('{n} fichiers .STL séparés prêts !', { n: data.unitCount }),
-          t('Archive « {file} » téléchargée : chaque pièce est indépendante à Z = 0 mm, à organiser dans votre slicer.', {
-            file: data.fileName,
-          })
-        );
-      } finally {
-        setActivityStatus(null);
-        exportInFlight = false;
-      }
-    }
 
-    async function exportSingleUnitSTL(unitIndex) {
-      if (!toolGroup || exportInFlight) return;
-      exportInFlight = true;
-      setActivityStatus(t('Export en cours…'));
-      try {
-        await nextPaint();
-        const units = collectExportUnits('all');
-        const unit = units[unitIndex];
-        if (!unit) return;
-        if (!validateExportUnits([unit])) return;
-        const solidName = `ErgoSculpt_3D_${getZoneSlug()}${unit.nameSuffix}`;
-        const stlContent = buildStlExport(solidName, unit.triangles);
-        const blob = new Blob([stlContent], { type: 'model/stl' });
-        const url = URL.createObjectURL(blob);
-        const link = document.createElement('a');
-        const fileName = `${solidName}.stl`;
-        link.href = url;
-        link.download = fileName;
-        document.body.appendChild(link);
-        link.click();
-        document.body.removeChild(link);
-        // Libération différée : Safari abandonne un téléchargement dont l'URL blob
-        // est révoquée dans le même tick que le clic (fichiers .3MF / .ZIP volumineux).
-        setTimeout(() => URL.revokeObjectURL(url), 4000);
-
-        const matTip = unit.materialRole === 'tpu'
-          ? t('Pièce souple TPU 95A/85A posée à plat sur Z = 0 mm (3 parois, 15–20 % Gyroïde).')
-          : t('Pièce rigide ({material}) exportée à plat sur Z = 0 mm — à organiser dans le slicer.', {
-            material: getGeneratedPieceMaterials()[0],
-          });
-        showToast(t('Fichier {file} téléchargé', { file: fileName }), matTip);
-      } finally {
-        setActivityStatus(null);
-        exportInFlight = false;
-      }
-    }
-
-    async function exportSTL(roleFilter = 'all') {
-      if (!toolGroup || exportInFlight) return;
-      exportInFlight = true;
-      setActivityStatus(t('Export en cours…'));
-      try {
-        await nextPaint();
-        const zone = ZONES.find((z) => z.id === state.zoneId) || ZONES[0];
-        const profile = zone[state.mode];
-        const perimeters = profile.perimeters || 4;
-        const activeMat = getGeneratedPieceMaterials().join(' + ');
-        const splitKind = (toolGroup.userData && toolGroup.userData.splitKind) || 'none';
-        const isSplitActive = splitKind !== 'none';
-        const zoneSlug = getZoneSlug();
-
-        const splitSuffix = (isSplitActive && roleFilter !== 'pad') ? `_${fileSlug('2 moitiés')}` : '';
-        const suffix = roleFilter === 'body'
-          ? `${splitSuffix}_${fileSlug('Corps rigide')}`
-          : roleFilter === 'pad'
-            ? `_${fileSlug('Appuis TPU')}`
-            : splitSuffix;
-        const solidName = `ErgoSculpt_3D_${zoneSlug}${suffix}`;
-        const { triangles, multiple } = collectRoleTriangles(roleFilter);
-        if (multiple) {
-          showToast(
-            t('Plusieurs pièces'),
-            t('Utilisez le ZIP des .STL séparés ou le .3MF : le slicer organise les objets.')
-          );
-          return;
-        }
-        if (triangles.length === 0) return;
-        if (!validateExportUnits([{ label: profile.title, triangles }])) return;
-
-        const blob = new Blob([buildStlExport(solidName, triangles)], { type: 'model/stl' });
-        const url = URL.createObjectURL(blob);
-        const link = document.createElement('a');
-        const fileName = `${solidName}.stl`;
-        link.href = url;
-        link.download = fileName;
-        document.body.appendChild(link);
-        link.click();
-        document.body.removeChild(link);
-        // Libération différée : Safari abandonne un téléchargement dont l'URL blob
-        // est révoquée dans le même tick que le clic (fichiers .3MF / .ZIP volumineux).
-        setTimeout(() => URL.revokeObjectURL(url), 4000);
-
-        showToast(
-          t('Fichier {file} téléchargé', { file: fileName }),
-          t('Pensez à régler votre slicer : {p} périmètres, remplissage {infill}, couches 0,20 mm ({material}).', {
-            p: perimeters,
-            infill: t(profile.infill),
-            material: activeMat,
-          })
-        );
-      } finally {
-        setActivityStatus(null);
-        exportInFlight = false;
-      }
-    }
-
-    /**
-     * ============================================================================
-     * CHANGELOG / RELEASE NOTES MODAL
-     * ============================================================================
-     */
-    function renderChangelog() {
-      const container = document.getElementById('changelog-content');
-      const version = window.ERGO_APP_VERSION || '1.1.0';
-      const badge = document.getElementById('btn-version-badge');
-      const subtitle = document.getElementById('changelog-current-version');
-
-      if (badge) badge.textContent = `v${version}`;
-      if (subtitle) subtitle.textContent = t('Version actuelle : {version}', { version: `v${version}` });
-      document.title = `ErgoSculpt 3D v${version} — ${t("Générateur d'Accessoires de Bien-être & Massage 3D")}`;
-
-      if (!container) return;
-      const entries = Array.isArray(window.ERGO_CHANGELOG) ? window.ERGO_CHANGELOG : [];
-
-      container.innerHTML = entries.map((entry, idx) => {
-        const isCurrent = idx === 0;
-        const sectionsHtml = (entry.sections || []).map((sec) => `
-          <div class="mt-3">
-            <h5 class="text-[11px] font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500 mb-1.5">${escapeXml(sec.heading)}</h5>
-            <ul class="list-disc pl-4 space-y-1 text-xs text-slate-700 dark:text-slate-300 leading-relaxed">
-              ${(sec.items || []).map((item) => `<li>${escapeXml(item)}</li>`).join('')}
-            </ul>
-          </div>
-        `).join('');
-
-        return `
-          <article class="p-4 rounded-2xl border ${isCurrent ? 'bg-brand-50/40 dark:bg-brand-900/30 border-brand-200/90 dark:border-brand-700/70' : 'bg-slate-50/70 dark:bg-slate-800/70 border-slate-200/80 dark:border-slate-700'}">
-            <div class="flex flex-wrap items-center justify-between gap-2">
-              <div class="flex items-center gap-2">
-                <span class="px-2 py-0.5 rounded-lg font-mono text-xs font-bold ${isCurrent ? 'bg-brand-600 text-white' : 'bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-200'}">v${escapeXml(entry.version)}</span>
-                <h4 class="font-bold text-slate-900 dark:text-white text-xs sm:text-sm">${escapeXml(entry.title)}</h4>
-              </div>
-              <span class="text-[11px] text-slate-500 dark:text-slate-400">${escapeXml(entry.date)}</span>
-            </div>
-            ${sectionsHtml}
-          </article>
-        `;
-      }).join('');
-    }
-
-    function openChangelogModal() {
-      renderChangelog();
-      openDialogById('changelog-modal');
-    }
-
-    function closeChangelogModal() {
-      const modal = document.getElementById('changelog-modal');
-      if (modal) {
-        modal.classList.add('hidden');
-        onDialogClose(modal);
-      }
-    }
-
-    if (typeof window !== 'undefined') {
-      window.addEventListener('keydown', (e) => {
-        if (e.key !== 'Escape') return;
-        closeChangelogModal();
-        closeSlicerModal();
-        closeStlParamsModal();
-        closeDonateModal();
-        closeLicenseModal();
-      });
-
-      // Piège de tabulation : le focus reste dans la modale ouverte.
-      window.addEventListener('keydown', (event) => {
-        if (event.key !== 'Tab') return;
-        const modal = DIALOG_IDS
-          .map((id) => document.getElementById(id))
-          .find((el) => el && !el.classList.contains('hidden'));
-        if (!modal) return;
-        const focusables = dialogFocusables(modal);
-        if (!focusables.length) return;
-        const first = focusables[0];
-        const last = focusables[focusables.length - 1];
-        if (!modal.contains(document.activeElement)) {
-          event.preventDefault();
-          first.focus({ preventScroll: true });
-          return;
-        }
-        if (event.shiftKey && document.activeElement === first) {
-          event.preventDefault();
-          last.focus({ preventScroll: true });
-        } else if (!event.shiftKey && document.activeElement === last) {
-          event.preventDefault();
-          first.focus({ preventScroll: true });
-        }
-      });
-    }
 
     /**
      * ============================================================================
@@ -2782,6 +1880,9 @@ setSafetyHooks({
   },
   switchTab
 });
+setDialogHooks({ syncUI, collectExportUnits, closeSlicerModal });
+setSlicerHooks({ collectExportUnits });
+setDownloadHooks({ getToolGroup: () => toolGroup, build3MFArchiveData, buildSeparatedStlZipData, collectExportUnits, buildStlExport, validateExportUnits });
 
 if (typeof document !== 'undefined') {
   installUiActions();
