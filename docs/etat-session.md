@@ -1,6 +1,7 @@
 # État de session et reprise — ErgoSculpt 3D
 
-**Dernière mise à jour :** 12 décembre 2026 — **version 3.20.0 publiée** : le bundle web est
+**Dernière mise à jour :** 15 décembre 2026 — **version 3.20.0 publiée** (inchangée) :
+refactorisation interne du code sans changement de comportement (voir §2). Le bundle web est
 retiré définitivement (page de présentation, seconde entrée Vite, `check-lan`, mode `--web`).
 Le dépôt ne livre plus que l'application Electron. La 3.19.2 avait complété les traductions
 EN/ES/DE ; la 3.19.0 avait livré le rouleau lombaire partenaire et son contact TPU/rigide.
@@ -34,7 +35,28 @@ incidents et le retour arrière, [`runbook.md`](./runbook.md).
 
 ## 2. Ce qui a été fait récemment
 
-### 12 décembre 2026 — retrait définitif du bundle web (3.20.0)
+### 15 décembre 2026 — découpage des gros fichiers (sans changement de version)
+- **Découpage de `src/app.js`** : 3 224 → **333 lignes** d'orchestration (points d'entrée,
+  `UI_ACTIONS`, verrou d'assemblage, démarrage, ré-exports pour les tests).
+- **Nouveaux modules** : `src/state/{store,persistence,selectors}.js`,
+  `src/ui/{theme,safety,toast,dialogs,slicer,sync}.js`,
+  `src/scene/{context,viewport,model-graph}.js`,
+  `src/export/{names,assembly,downloads,archive-data,triangle-triangle}.js`.
+- **Variantes** : `src/geometry/variants.js` réparti en `src/geometry/variants/{neck,shoulders,lumbar,foot,legs,leg-parts}.js`
+  (agrégateur `variants.js` conservé pour `VARIANTS` et les ré-exports).
+- **Géométrie, CSS, scripts, tests** : `shells.js` → `threaded-shells.js`,
+  `tube.js` → `tube-sections.js`, `style.css` → `styles/{base,tokens,components,layout,scale}.css`
+  (CSS produit identique au hash près), `release-check.cjs` → `scripts/checks/*.cjs`,
+  `tests/export.test.js` → `export.test.js` + `geometry-split.test.js` + `export-encoding.test.js`.
+- **Validation** : `node --test` **136/136** (empreintes des variantes inchangées),
+  `eslint .`, `vite build`, `node scripts/release-check.cjs --no-smoke` (18 vérifications)
+  et `codemap.md` à jour. Modifications commitées et poussées sur `main` (branche à jour,
+  arbre propre).
+- **Décision** : `scripts/generate-codemap.cjs` reste un fichier unique (copie du moteur
+  partagé `..\.codemap` du dossier parent ; le découper sans synchroniser la source parente
+  ferait diverger la carte).
+
+### 12 décembre 2026 - retrait définitif du bundle web (3.20.0)
 - **Décision** : le bundle web est supprimé pour de bon. Un seul canal de distribution reste,
   l'exécutable portable ; le site `hollowcompass.dev` n'est plus produit ni alimenté par ce
   dépôt (son bundle existant reste en ligne jusqu'à sa mise à jour, hors dépôt).
@@ -772,7 +794,10 @@ incidents et le retour arrière, [`runbook.md`](./runbook.md).
   la synchro UI (contrôles, vues, modales) autour de l'état unique. Aucune classe dans
   `src/` et aucune à ajouter : `state` unique + `UI_ACTIONS` conviennent. Le **prérequis
   est levé** en 3.5.3 (recette des 12 combinaisons, empreintes figées) : le découpage peut
-  avancer sans filet manquant.
+  avancer sans filet manquant. **Complément du 15 décembre 2026** : `app.js` réduit à
+  333 lignes ; scène/modèle/synchro UI/état/exports/styles/scripts/tests découpés en modules
+  dédiés (voir §2 et `architecture.md`) ; seuls `generate-codemap.cjs` (moteur partagé
+  parent) et les données pures restent volontairement d'un seul tenant.
 
 ### Produit (P2/P3)
 Body map, assistant 3 questions, gravure, lestage/thermo, PWA,
@@ -838,11 +863,16 @@ node scripts/audit-final.cjs
 
 | Fichier | Rôle |
 | --- | --- |
-| `src/app.js` | état, UI, modales, aiguillage des 10 variantes, exports, verrou nuque |
+| `src/app.js` | orchestration : points d'entrée, `UI_ACTIONS`, verrou nuque, `DOMContentLoaded` |
+| `src/scene/{context,viewport,model-graph}.js` | état Three.js partagé, scène/viewport, reconstruction des 10 variantes |
+| `src/ui/{sync,theme,safety,toast,dialogs,slicer}.js` | synchro UI, thème, sécurité, toasts, modales, slicer |
+| `src/state/{store,persistence,selectors}.js` | `state`, sélecteurs, persistance portable |
+| `src/styles/*` | base, tokens, composants, responsive, échelle UI |
+| `scripts/checks/*.cjs` | contrôles de `release-check` (versions, fichiers, i18n, licence, release, deps, tests) |
 | `src/data/zones.js` | 5 zones × 2 modes, instructions (2 variantes nuque), `isScrewOnlyModel()` |
 | `src/license/models.js` | licence CC BY 4.0, attribution, métadonnées 3MF, en-tête STL |
-| `src/geometry/*` | géométrie pure (aucun `state`/`document`) |
-| `src/export/*` | validation, STL, 3MF (objets à l'origine), ZIP |
+| `src/geometry/*` | géométrie pure (aucun `state`/`document`), variantes par zone, sections du tube |
+| `src/export/*` | validation, STL, 3MF (objets à l'origine), ZIP, assembly, downloads, archive-data, self-intersection |
 | `src/i18n/{en,es,de}.js` | dictionnaires (clé = texte français exact) |
 | `tests/license.test.js`, `tests/neck.test.js`, `tests/texture-removed.test.js` | garde-fous licence, nuque et texture |
 | `docs/archive/truenas/` | archive de l'hébergement TrueNAS abandonné |

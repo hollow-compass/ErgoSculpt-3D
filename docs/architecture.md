@@ -57,14 +57,18 @@ retirés définitivement en 3.20.0 : le dépôt n'héberge plus aucun site.
   `src/state/selectors.js`, la persistance dans `src/state/persistence.js`, le thème /
   la sécurité / les toasts / les modales dans `src/ui/`. Le pipeline d'export est réparti
   dans `src/export/*` (`units`, `validation`, `assembly`, `pipeline`, `zip-pipeline`,
-  `stl`, `three-mf`, `names`, `downloads`, `archive-data`) ; les profils d'anneaux des
-  demi-pièces sont dans `src/geometry/profiles.js`.
+  `stl`, `three-mf`, `names`, `downloads`, `archive-data`, `triangle-triangle`) ; les profils
+  d'anneaux des demi-pièces sont dans `src/geometry/profiles.js`, les profils de section du
+  tube dans `src/geometry/tube-sections.js` et les pièces filetées dans
+  `src/geometry/threaded-shells.js`.
 - **Instanciation** : aucune classe, et c'est volontaire — un objet `state` muté en place,
   des fonctions à paramètres explicites et une table de délégation `UI_ACTIONS` pour le DOM.
   L'état mutable de la scène Three.js est regroupé dans `src/scene/context.js`
   (`sceneState`) ; le convertir en POO serait du remaniement sans gain.
 - **Bundle** : rien à découper côté build, Vite sépare déjà `app-*` et `three-*`.
-  La dette restante est le CSS, les scripts et les données (`changelog`), pas le chargement.
+  Les styles (`src/styles/*`), scripts de vérification (`scripts/checks/*`) et tests sont
+  découpés ; seuls `scripts/generate-codemap.cjs` (moteur partagé parent) et les données
+  pures (`changelog`, dictionnaires i18n) restent volontairement d'un seul tenant.
 
 ## Flux d'un export
 
@@ -96,7 +100,7 @@ retirés définitivement en 3.20.0 : le dépôt n'héberge plus aucun site.
   (`#viewport-fallback`) mais laisse le réglage et l'export fonctionner.
 - **Face de joint** : les sommets rabattus sur le plan de collage d'une demi-pièce qui
   se confondent (filetage modulant le rayon) sont écartés de 1e-4 unité **dans le plan**
-  (`separateJointFacePoints`, `src/geometry/tube.js`) : le plan reste exact et le
+  (`separateJointFacePoints`, `src/geometry/tube-sections.js`) : le plan reste exact et le
   maillage fermé.
 - **Sécurité** : trois cases (`chk-medical`, `chk-anatomy`, `chk-print`) et
   `isSafetyValid()` conditionnent tout téléchargement. Pas d'`alert()` ni de
