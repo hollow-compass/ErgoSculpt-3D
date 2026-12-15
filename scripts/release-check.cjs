@@ -466,7 +466,7 @@ if (wantI18n) {
       if (!licenseDoc.includes(`deed.${locale}`)) problems.push(`section ${locale} absente de LICENSE-MODELS.md`);
     }
     if (!/data-action="openLicenseModal"/.test(read('app/index.html'))) problems.push('aucun déclencheur dans index.html');
-    const exportSources = read('src/app.js') + read('src/export/pipeline.js') + read('src/export/zip-pipeline.js');
+    const exportSources = read('src/app.js') + read('src/export/archive-data.js') + read('src/export/pipeline.js') + read('src/export/zip-pipeline.js');
     if (!/licenseFileName\(|licenseFileName,/.test(exportSources)) problems.push('les exports ne joignent pas la licence');
     if (problems.length) fail('Licence des modèles', problems.join(' ; '));
     else pass('Licence des modèles', 'CC BY 4.0 — module, documentation, exports, interface');

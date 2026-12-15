@@ -82,14 +82,15 @@ test('licence des modèles : câblage UI, exports et documentation', () => {
   assert.ok(!/usage personnel/i.test(html), 'l’ancienne mention « usage personnel » doit disparaître');
 
   const app = read('src/app.js');
-  assert.match(app, /from '\.\/license\/models\.js'/, 'app.js importe le module de licence');
+  const archives = read('src/export/archive-data.js');
+  assert.match(archives, /from '\.\.\/license\/models\.js'/, 'archive-data.js importe le module de licence');
   assert.match(app, /openLicenseModal,/, 'action openLicenseModal déclarée dans UI_ACTIONS');
   assert.match(app, /closeLicenseModal,/, 'action closeLicenseModal déclarée dans UI_ACTIONS');
-  assert.match(app, /licenseFileName,/, 'app.js injecte le nom de licence dans l’assembleur .ZIP');
+  assert.match(archives, /licenseFileName,/, 'archive-data.js injecte le nom de licence dans l’assembleur .ZIP');
   assert.match(read('src/export/zip-pipeline.js'), /licenseFileName\(/, 'archive .ZIP : fichier de licence');
-  assert.match(app, /licenseMetadata,/, 'app.js injecte les métadonnées de licence dans l’assembleur .3MF');
+  assert.match(archives, /licenseMetadata,/, 'archive-data.js injecte les métadonnées de licence dans l’assembleur .3MF');
   assert.match(read('src/export/pipeline.js'), /licenseMetadata\(\)/, '.3MF : métadonnées de licence');
-  assert.match(app, /stlHeader\(/, '.STL : en-tête d’attribution');
+  assert.match(archives, /stlHeader\(/, '.STL : en-tête d’attribution');
 
   assert.match(read('LICENSE-MODELS.md'), /CC BY 4\.0/);
   assert.match(read('LICENSE'), /MIT License/);

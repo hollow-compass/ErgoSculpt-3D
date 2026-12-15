@@ -45,26 +45,26 @@ retirés définitivement en 3.20.0 : le dépôt n'héberge plus aucun site.
 - **Déjà séparé** : `src/geometry/*` (pur, sans `state`/`document`/`window`, matériau
   injecté), `src/export/*`, `src/data/zones.js`, `src/i18n/*`, `src/license/models.js`,
   `src/state/*` (état partagé, sélecteurs, persistance), `src/ui/*` (thème, sécurité,
-  toasts, modales, slicers).
-  `src/app.js` ne construit **aucune géométrie de pièce** : les
+  toasts, modales, slicers, synchro UI), `src/scene/*` (contexte partagé, viewport Three.js,
+  graphe modèle). `src/app.js` ne construit **aucune géométrie de pièce** : les
   10 variantes (`src/geometry/variants/<zone>.js`, table `VARIANTS` dans `variants.js`) appellent `src/geometry/*` et assemblent un
-  `THREE.Group` ; seuls les objets de scène (caméra, lumières, plan d'ombre) sont créés
-  localement.
-- **Encore dans `src/app.js`** : la scène Three (`initThree`), `rebuild3DModel()`
-  (aiguillage `VARIANTS['zone/mode']` + épilogue), la synchro UI (contrôles, vues) et
-  les constructeurs d'archive STL/3MF + points d'entrée d'export ; l'état unique vit
-  dans `src/state/store.js`, les sélecteurs dans `src/state/selectors.js`, la
-  persistance dans `src/state/persistence.js`, le thème / la sécurité / les toasts /
-  les modales dans `src/ui/`. Le pipeline d'export est réparti dans `src/export/*`
-  (`units`, `validation`, `assembly`, `pipeline`, `zip-pipeline`, `stl`, `three-mf`,
-  `names`, `downloads`) ; les profils d'anneaux des demi-pièces sont dans
-  `src/geometry/profiles.js`.
+  `THREE.Group` ; les objets de scène (caméra, lumières, plan d'ombre) sont créés dans
+  `src/scene/viewport.js`.
+- **Dans `src/app.js`** : l'orchestration seulement — points d'entrée (`handleExportClick`,
+  `confirm*`), verrou d'assemblage (`enforceAssemblyMode`, `setAssemblyMode`), table
+  `UI_ACTIONS` + dispatcher `data-action`, démarrage `DOMContentLoaded` et ré-exports
+  pour les tests. L'état unique vit dans `src/state/store.js`, les sélecteurs dans
+  `src/state/selectors.js`, la persistance dans `src/state/persistence.js`, le thème /
+  la sécurité / les toasts / les modales dans `src/ui/`. Le pipeline d'export est réparti
+  dans `src/export/*` (`units`, `validation`, `assembly`, `pipeline`, `zip-pipeline`,
+  `stl`, `three-mf`, `names`, `downloads`, `archive-data`) ; les profils d'anneaux des
+  demi-pièces sont dans `src/geometry/profiles.js`.
 - **Instanciation** : aucune classe, et c'est volontaire — un objet `state` muté en place,
   des fonctions à paramètres explicites et une table de délégation `UI_ACTIONS` pour le DOM.
-  Une fabrique ne se justifie que si elle supprime de l'état partagé (viewport :
-  caméra/renderer/contrôles) ; la convertir en POO ailleurs serait du remaniement sans gain.
+  L'état mutable de la scène Three.js est regroupé dans `src/scene/context.js`
+  (`sceneState`) ; le convertir en POO serait du remaniement sans gain.
 - **Bundle** : rien à découper côté build, Vite sépare déjà `app-*` et `three-*`.
-  La dette restante est donc **interne à `app.js`**, pas dans le chargement.
+  La dette restante est le CSS, les scripts et les données (`changelog`), pas le chargement.
 
 ## Flux d'un export
 
