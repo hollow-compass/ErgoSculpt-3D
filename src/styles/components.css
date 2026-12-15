@@ -1,0 +1,339 @@
+/* Coches des trois engagements : boîte arrondie dessinée par l'application
+   (un input natif ignore border-radius), coche blanche sur brand-600. */
+#safety-section input[type="checkbox"] {
+  appearance: none;
+  -webkit-appearance: none;
+  display: inline-grid;
+  place-content: center;
+  width: 16px;
+  height: 16px;
+  border: 1.5px solid var(--studio-border);
+  border-radius: 5px;
+  background-color: var(--studio-surface);
+  transition: background-color 140ms ease, border-color 140ms ease;
+}
+
+#safety-section input[type="checkbox"]::after {
+  content: "";
+  width: 8px;
+  height: 4px;
+  border-left: 2px solid #fff;
+  border-bottom: 2px solid #fff;
+  transform: rotate(-45deg) translate(0.5px, -1px);
+  opacity: 0;
+  transition: opacity 120ms ease;
+}
+
+#safety-section input[type="checkbox"]:hover {
+  border-color: var(--color-brand-500);
+}
+
+#safety-section input[type="checkbox"]:checked {
+  background-color: var(--color-brand-600);
+  border-color: var(--color-brand-600);
+}
+
+#safety-section input[type="checkbox"]:checked::after {
+  opacity: 1;
+}
+
+.dark #safety-section input[type="checkbox"]:checked {
+  background-color: var(--color-brand-500);
+  border-color: var(--color-brand-500);
+}
+
+#safety-section > p {
+  color: var(--color-safety-ink);
+  font-size: 11.5px;
+  line-height: 1.38;
+}
+
+#safety-section > div.space-y-2 {
+  display: grid;
+  gap: 5px;
+}
+
+#safety-section > div.space-y-2 > label {
+  margin-top: 0;
+  padding: 7px;
+  gap: 8px;
+  border-color: #e4d3ad;
+  background-color: #fffaf0;
+}
+
+#safety-section > div.space-y-2 > label span {
+  color: #5d4d34;
+  font-size: 11.5px;
+  line-height: 1.3;
+}
+
+#safety-section > div.space-y-2 > label strong {
+  color: #493a25;
+}
+
+#safety-section input[type="checkbox"] {
+  width: 16px;
+  height: 16px;
+  flex: 0 0 16px;
+  accent-color: var(--studio-slate);
+}
+
+.dark #safety-section > div.space-y-2 > label {
+  border-color: #66573e;
+  background-color: #3b3327;
+}
+
+.dark #safety-section > div.space-y-2 > label span {
+  color: #e5dac6;
+}
+
+.dark #safety-section > div.space-y-2 > label strong,
+.dark #safety-section h2 {
+  color: #fff0d2;
+}
+
+#settings-storage-hint:empty {
+  display: none;
+}
+
+.studio-confirm-col .studio-confirm-stack > section:last-child {
+  padding: 12px;
+  background-color: var(--color-export-surface);
+  border-color: #4b535b;
+  color: var(--color-export-ink);
+  box-shadow: 0 9px 22px rgba(16, 21, 26, 0.17);
+}
+
+.studio-confirm-col .studio-confirm-stack > section:last-child .grid.grid-cols-2 > div {
+  padding: 8px;
+  background-color: var(--color-export-panel);
+  border-color: #59636c;
+}
+
+.studio-confirm-col .studio-confirm-stack > section:last-child .text-slate-400 {
+  color: #c3cbd1;
+}
+
+.studio-confirm-col #export-lock-banner {
+  padding: 8px 9px;
+  background-color: rgba(217, 173, 96, 0.14);
+  border-color: rgba(217, 173, 96, 0.42);
+  color: #f1d293;
+}
+
+#btn-export-stl,
+#btn-export-3mf {
+  min-height: 54px;
+  opacity: 1;
+  background-color: #535e67;
+  border-color: #69747d;
+  color: #f3f5f6;
+}
+
+.export-button-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.export-action-dock {
+  flex: 0 0 auto;
+  padding: 8px;
+  border: 1px solid #4b535b;
+  border-radius: 12px;
+  background-color: var(--color-export-surface);
+  box-shadow: 0 8px 18px rgba(16, 21, 26, 0.18);
+}
+
+/* Récapitulatif de sortie : ce que le fichier va contenir, dans le bloc toujours visible.
+   La taille vient des classes `text-xs` (rem) pour suivre l'échelle de fenêtre. */
+#export-recap {
+  display: grid;
+  gap: 1px;
+  margin-top: 8px;
+  padding-top: 6px;
+  border-top: 1px solid #4b535b;
+}
+
+#export-recap.hidden {
+  display: none;
+}
+
+.export-recap-line {
+  line-height: 1.3;
+  color: var(--color-export-ink);
+}
+
+.export-recap-estimate {
+  line-height: 1.3;
+  color: #c3cbd1;
+  font-variant-numeric: tabular-nums;
+}
+
+.dark .studio-confirm-col .studio-confirm-stack > section:last-child {
+  background-color: var(--color-export-surface);
+  border-color: #4b535b;
+  color: var(--color-export-ink);
+}
+
+.dark .studio-confirm-col .studio-confirm-stack > section:last-child .grid.grid-cols-2 > div {
+  background-color: var(--color-export-panel);
+  border-color: #4a535c;
+}
+
+.dark #btn-export-stl,
+.dark #btn-export-3mf {
+  background-color: #3b444c;
+  border-color: #5f6972;
+  color: #cbd2d7;
+}
+
+#btn-export-stl:disabled,
+#btn-export-3mf:disabled {
+  background-color: #414b54 !important;
+  background-image: none !important;
+  border: 1px solid #59636c !important;
+  color: #cbd2d7 !important;
+  opacity: 1 !important;
+  box-shadow: none !important;
+  cursor: not-allowed !important;
+}
+
+#btn-export-stl:not(:disabled),
+#btn-export-3mf:not(:disabled) {
+  background-color: #59646e !important;
+  background-image: none !important;
+  border: 1px solid #84909a !important;
+  color: #f4f6f7 !important;
+  opacity: 1 !important;
+  box-shadow: 0 3px 8px rgba(20, 26, 31, 0.22) !important;
+  cursor: pointer !important;
+}
+
+.studio-safety-notice {
+  grid-column: 1 / -1;
+  position: fixed;
+  inset: auto clamp(12px, 1.67vw, 24px) 8px;
+  z-index: 28;
+  max-height: min(48vh, 460px);
+  overflow: hidden;
+}
+
+.studio-safety-notice[open] {
+  display: flex;
+  flex-direction: column;
+}
+
+.studio-safety-notice[open] > summary {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  flex: 0 0 auto;
+}
+
+.studio-safety-notice > summary {
+  list-style: none;
+  cursor: pointer;
+  padding: 9px 12px;
+  border: 1px solid var(--color-safety-border);
+  border-radius: 12px;
+  background: var(--color-safety-surface);
+  color: var(--color-warning-ink);
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.studio-safety-notice > summary::-webkit-details-marker,
+.studio-config-col details > summary::-webkit-details-marker,
+.studio-confirm-stack details > summary::-webkit-details-marker {
+  display: none;
+}
+
+.studio-safety-notice > summary::after,
+.studio-config-col details > summary::after,
+.studio-confirm-stack details > summary::after {
+  content: "+";
+  float: right;
+  margin-left: 8px;
+  font-weight: 800;
+}
+
+.studio-safety-notice[open] > summary::after,
+.studio-config-col details[open] > summary::after,
+.studio-confirm-stack details[open] > summary::after {
+  content: "−";
+}
+
+.studio-safety-notice > div {
+  background-color: var(--color-safety-surface);
+  border-color: var(--color-safety-border);
+  color: var(--color-safety-ink);
+  margin-top: 6px;
+}
+
+.studio-safety-notice[open] > div {
+  min-height: 0;
+  max-height: min(calc(48vh - 52px), 404px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.studio-safety-notice h4,
+.studio-safety-notice ul {
+  color: var(--color-warning-ink);
+}
+
+#usage-guide > summary {
+  min-height: 36px;
+  color: #46515b;
+}
+
+.dark #usage-guide > summary {
+  color: #c1c8ce;
+}
+
+#usage-guide > p {
+  margin: 0;
+  padding: 0 10px 10px;
+}
+
+.studio-fabrication-details,
+.studio-print-details,
+.studio-storage-details {
+  border-top: 1px solid var(--studio-border);
+}
+
+.studio-fabrication-details > summary,
+.studio-print-details > summary,
+.studio-storage-details > summary {
+  list-style: none;
+  cursor: pointer;
+  padding: 7px 2px;
+  color: var(--studio-muted);
+  font-size: 10px;
+  font-weight: 700;
+}
+
+/* Carte d'export : fond sombre dans les deux thèmes, donc libellés clairs. */
+.studio-confirm-stack .studio-print-details > summary,
+.studio-confirm-stack .studio-storage-details > summary {
+  color: #c7cfd5;
+}
+
+html:not(.dark) .studio-confirm-stack #settings-storage-hint {
+  color: #c7cfd5;
+}
+
+.studio-print-details-body {
+  display: grid;
+  gap: 6px;
+  padding-bottom: 4px;
+}
+
+.studio-storage-details > p {
+  margin: 0;
+  padding: 0 2px 7px;
+  color: var(--studio-muted);
+  font-size: 10px;
+  line-height: 1.3;
+}

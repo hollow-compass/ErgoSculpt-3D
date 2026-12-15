@@ -1,0 +1,458 @@
+/* Graphite / slate workspace, with amber reserved for safety and terracotta for TPU. */
+:root {
+  --studio-page: #f0efec;
+  --studio-ink: #252a2f;
+  --studio-muted: #626c75;
+  --studio-surface: #fbfaf8;
+  --studio-border: #d8dadd;
+  --studio-slate: #3b4650;
+}
+
+.dark {
+  --studio-page: #1b2025;
+  --studio-ink: #e4e8eb;
+  --studio-muted: #aab2b9;
+  --studio-surface: #272d33;
+  --studio-border: #424a52;
+  --studio-slate: #59646e;
+
+  --color-warning-surface: #30291f;
+  --color-warning-border: #59492f;
+  --color-warning-ink: #f0d7a8;
+  --color-safety-surface: #352d21;
+  --color-safety-border: #645036;
+  --color-safety-ink: #ded2bc;
+  --color-export-surface: #283038;
+  --color-export-panel: #323a42;
+  --color-export-ink: #e4e8eb;
+}
+
+body.bg-slate-50 {
+  background-color: var(--studio-page);
+  color: var(--studio-ink);
+}
+
+details:not([open]) > :not(summary) {
+  display: none !important;
+}
+
+.studio-main {
+  padding-top: 0.75rem;
+}
+
+/* Recolor base brand utilities without swallowing hover-only variants.
+   En thème jour, les variantes `dark:bg-brand-*` sont inactives : les inclure
+   repeignait en clair tout élément dont le fond jour est autre (boutons
+   `bg-slate-900 dark:bg-brand-600` du modal .STL → blanc sur blanc, 1,2:1).
+   Elles ne sont donc prises en compte que par la règle `html.dark` ci-dessous. */
+html:not(.dark) :is([class^="bg-brand-"], [class*=" bg-brand-"]) {
+  background-color: #e8ebed;
+}
+html.dark :is([class^="bg-brand-"], [class*=" bg-brand-"], [class^="dark:bg-brand-"], [class*=" dark:bg-brand-"]) {
+  background-color: #363e46;
+}
+html:not(.dark) :is([class^="text-brand-"], [class*=" text-brand-"], [class^="dark:text-brand-"], [class*=" dark:text-brand-"]) {
+  color: #46515b;
+}
+
+/* Surfaces volontairement sombres dans les deux thèmes (fiche .STL séparée,
+   dock d'export) : leurs libellés `text-brand-*` restent clairs au thème jour,
+   sinon le remap ci-dessus les repeint en graphite sur fond graphite. */
+html:not(.dark) :is(#bimaterial-specs-box, .export-action-dock) :is([class^="text-brand-"], [class*=" text-brand-"]) {
+  color: #c7d8ce;
+}
+
+/* Remplissages qui portent du texte clair : ils restent sombres dans les deux thèmes. */
+html:not(.dark) :is([class^="bg-brand-600"], [class*=" bg-brand-600"]) {
+  background-color: #4d5862;
+}
+
+html:not(.dark) :is([class^="bg-brand-900"], [class*=" bg-brand-900"]) {
+  background-color: #2f373d;
+}
+
+html.dark :is([class^="bg-brand-600"], [class*=" bg-brand-600"]) {
+  background-color: #5a6570;
+}
+
+html:not(.dark) :is([class^="hover:bg-brand-500"], [class*=" hover:bg-brand-500"]):hover {
+  background-color: #5a6570;
+}
+html.dark :is([class^="text-brand-"], [class*=" text-brand-"], [class^="dark:text-brand-"], [class*=" dark:text-brand-"]) {
+  color: #c1c8ce;
+}
+html:not(.dark) :is([class^="border-brand-"], [class*=" border-brand-"], [class^="dark:border-brand-"], [class*=" dark:border-brand-"]) {
+  border-color: #bdc4c9;
+}
+html.dark :is([class^="border-brand-"], [class*=" border-brand-"], [class^="dark:border-brand-"], [class*=" dark:border-brand-"]) {
+  border-color: #59626a;
+}
+html:not(.dark) [class*="hover:text-brand-"]:hover { color: #252a2f; }
+html.dark [class*="hover:text-brand-"]:hover { color: #f1f3f5; }
+html:not(.dark) :is([class^="from-brand-"], [class*=" from-brand-"], [class^="dark:from-brand-"], [class*=" dark:from-brand-"]) {
+  background-image: linear-gradient(135deg, #46515b, #303a43);
+}
+html.dark :is([class^="from-brand-"], [class*=" from-brand-"], [class^="dark:from-brand-"], [class*=" dark:from-brand-"]) {
+  background-image: linear-gradient(135deg, #68737d, #414a53);
+}
+html:not(.dark) :is([class^="hover:bg-brand-"], [class*=" hover:bg-brand-"]):hover { background-color: #e5e8ea; }
+html.dark :is([class^="hover:bg-brand-"], [class*=" hover:bg-brand-"], [class^="dark:hover:bg-brand-"], [class*=" dark:hover:bg-brand-"]):hover {
+  background-color: #414a53;
+}
+html:not(.dark) :is([class^="hover:border-brand-"], [class*=" hover:border-brand-"]):hover { border-color: #7d8992; }
+html.dark :is([class^="hover:border-brand-"], [class*=" hover:border-brand-"], [class^="dark:hover:border-brand-"], [class*=" dark:hover:border-brand-"]):hover {
+  border-color: #89939b;
+}
+html:not(.dark) :is([class^="hover:from-brand-"], [class*=" hover:from-brand-"]):hover {
+  background-image: linear-gradient(135deg, #52606b, #3d4852);
+}
+html.dark :is([class^="dark:hover:from-brand-"], [class*=" dark:hover:from-brand-"]):hover {
+  background-image: linear-gradient(135deg, #75818b, #4d5862);
+}
+
+header {
+  background-color: var(--studio-surface);
+  border-color: var(--studio-border);
+}
+
+header .brand-description {
+  color: var(--studio-muted);
+}
+
+header > div:nth-child(2) {
+  background-color: var(--color-warning-surface);
+  border-color: var(--color-warning-border);
+}
+
+header > div:nth-child(2) > div {
+  color: var(--color-warning-ink);
+}
+
+header .bg-linear-to-br.from-brand-600 {
+  background-image: linear-gradient(135deg, #46515b, #303a43);
+}
+
+.studio-workspace {
+  width: 100%;
+  margin-inline: auto;
+  display: grid;
+  grid-template-columns: minmax(235px, 0.8fr) minmax(0, 1.35fr) minmax(290px, 0.95fr);
+  gap: 16px;
+  align-items: start;
+}
+
+.studio-config-col,
+.studio-preview-col,
+.studio-confirm-col {
+  min-width: 0;
+}
+
+.studio-config-col {
+  position: sticky;
+  top: 5.5rem;
+  height: calc(100vh - 11.5rem);
+  overflow: auto;
+  overscroll-behavior: contain;
+  scrollbar-gutter: stable;
+  padding-right: 2px;
+}
+
+.studio-config-col::-webkit-scrollbar,
+.studio-confirm-stack::-webkit-scrollbar {
+  width: 8px;
+}
+
+.studio-config-col::-webkit-scrollbar-thumb,
+.studio-confirm-stack::-webkit-scrollbar-thumb {
+  background: rgba(91, 103, 113, 0.6);
+  border: 2px solid transparent;
+  background-clip: padding-box;
+}
+
+.dark .studio-config-col::-webkit-scrollbar-thumb,
+.dark .studio-confirm-stack::-webkit-scrollbar-thumb {
+  background: rgba(170, 178, 185, 0.55);
+  border: 2px solid transparent;
+  background-clip: padding-box;
+}
+
+.studio-config-stack,
+.studio-confirm-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.studio-confirm-stack {
+  min-height: 0;
+  flex: 1 1 auto;
+  overflow: auto;
+  overscroll-behavior: contain;
+  scrollbar-gutter: stable;
+  padding-right: 2px;
+}
+
+.studio-config-col > .studio-config-stack > section,
+.studio-confirm-col #safety-section,
+.studio-confirm-col .studio-confirm-stack > section:last-child,
+#viewport-card {
+  border-color: var(--studio-border);
+  border-radius: 14px;
+  transition: background-color 160ms ease, border-color 160ms ease;
+}
+
+.studio-config-col > .studio-config-stack > section {
+  padding: 14px;
+  background-color: var(--studio-surface);
+}
+
+.studio-config-col h2,
+.studio-preview-col h3 {
+  color: var(--studio-ink);
+}
+
+.studio-step-number {
+  background-color: #f2e3dd;
+  /* #a94f3b ne donnait que 4,34:1 sur #f2e3dd ; AA exige 4,5:1 (12 px gras). */
+  color: #a34a36;
+}
+
+.studio-step-number-dark {
+  background-color: #f2e3dd;
+  color: #a34a36;
+}
+
+.dark .studio-step-number,
+.dark .studio-step-number-dark {
+  background-color: #392d2a;
+  color: #d58a70;
+}
+
+#zone-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 7px;
+}
+
+#zone-grid > button[data-action="selectZone"] {
+  min-width: 0;
+  min-height: 42px;
+  padding: 7px;
+  border-color: var(--studio-border);
+  border-radius: 10px;
+  background-color: var(--studio-surface);
+  color: var(--studio-ink);
+}
+
+#zone-grid > button[data-action="selectZone"]:nth-child(5):last-child {
+  grid-column: 1 / -1;
+  width: calc(50% - 3.5px);
+  justify-self: center;
+}
+
+html:not(.dark) #zone-grid > button[data-action="selectZone"][class~="bg-brand-50"],
+html.dark #zone-grid > button[data-action="selectZone"][class~="dark:bg-brand-900/50"] {
+  background-color: var(--studio-slate) !important;
+  border-color: var(--studio-slate) !important;
+  color: #f7f8f9 !important;
+  box-shadow: 0 2px 6px rgba(20, 26, 31, 0.16);
+}
+
+#zone-grid > button[data-action="selectZone"] > div {
+  width: 28px;
+  height: 28px;
+  background-color: #eceeef;
+  color: #59636c;
+}
+
+.studio-config-col button[class~="bg-brand-600"] {
+  background-color: #59646e;
+}
+
+html:not(.dark) #zone-grid > button[data-action="selectZone"][class~="bg-brand-50"] > div,
+html.dark #zone-grid > button[data-action="selectZone"][class~="dark:bg-brand-900/50"] > div {
+  background-color: #59646e !important;
+  color: #f0f2f4 !important;
+}
+
+.dark #zone-grid > button[data-action="selectZone"] {
+  background-color: #30363d;
+  color: #dce1e5;
+}
+
+#mode-self[class~="bg-white"],
+#mode-partner[class~="bg-white"] {
+  background-color: var(--studio-slate) !important;
+  color: #f7f8f9 !important;
+  border-color: var(--studio-slate) !important;
+}
+
+#mode-self[class~="bg-white"] span,
+#mode-partner[class~="bg-white"] span {
+  color: #e0e4e7 !important;
+}
+
+.studio-config-col #usage-guide {
+  background-color: #eceff1;
+  border-color: #d7dce0;
+  color: #515c65;
+}
+
+html:not(.dark) .studio-config-col #usage-guide p:first-child {
+  color: #59636c;
+}
+
+html:not(.dark) .studio-confirm-stack [class*="bg-slate-900"] .text-brand-300,
+html:not(.dark) .studio-confirm-stack [class*="bg-slate-900"] .text-brand-400 {
+  color: #c7cfd5;
+}
+
+.dark .studio-config-col #usage-guide {
+  background-color: #30373d;
+  border-color: #454d54;
+  color: #d0d5d9;
+}
+
+.studio-config-col .studio-step-number + h2 {
+  color: var(--studio-ink);
+}
+
+.studio-config-col .text-brand-700,
+.studio-config-col .text-brand-800,
+.studio-config-col .text-brand-900 {
+  color: #46515b;
+}
+
+.dark .studio-config-col .text-brand-700,
+.dark .studio-config-col .text-brand-800,
+.dark .studio-config-col .text-brand-900 {
+  color: #c1c8ce;
+}
+
+.studio-config-col .step-slider-track {
+  background-color: #d7dbde;
+}
+
+.dark .studio-config-col .step-slider-track {
+  background-color: #515a62;
+}
+
+.studio-config-col .step-slider-dot {
+  background-color: #cbd1d5;
+  border-color: #89929a;
+}
+
+.dark .studio-config-col .step-slider-dot {
+  background-color: #59636c;
+  border-color: #858e96;
+}
+
+.studio-config-col input[type="range"]:not(.step-range-clay)::-webkit-slider-thumb {
+  background-color: #59646e;
+}
+
+.dark .studio-config-col input[type="range"]:not(.step-range-clay)::-webkit-slider-thumb {
+  background-color: #aab2b9;
+  border-color: #252b31;
+}
+
+.studio-preview-col {
+  position: sticky;
+  top: 5.5rem;
+  height: calc(100vh - 11.5rem);
+  min-height: 475px;
+}
+
+#viewport-card {
+  height: 100%;
+  background-color: var(--studio-surface);
+}
+
+#viewport-card > div:first-child {
+  background-color: #f4f5f5;
+  border-color: var(--studio-border);
+}
+
+.dark #viewport-card > div:first-child {
+  background-color: #272d33;
+}
+
+#viewport-container {
+  min-height: 0 !important;
+  background: linear-gradient(180deg, #e6e8e9, #f3f4f3 50%, #dfe2e4);
+}
+
+#viewport-container > div.absolute.top-3.left-3 {
+  right: 92px;
+  min-width: 0;
+  max-width: calc(100% - 104px);
+}
+
+#dim-badge,
+#mode-pill-canvas {
+  flex: 0 0 auto;
+  white-space: nowrap;
+}
+
+#material-legend-pill:not(.hidden) ~ .absolute.bottom-3.right-3 {
+  display: none;
+}
+
+.dark #viewport-container {
+  background: linear-gradient(180deg, #30363c, #292f35 55%, #252b31);
+}
+
+#mode-pill-canvas {
+  background-color: #59646e;
+  color: #fff;
+}
+
+.dark #mode-pill-canvas {
+  background-color: #68737d;
+}
+
+#btn-autorotate {
+  background-color: #e9ecee;
+  border-color: #cbd1d5;
+  color: #46515b;
+}
+
+.dark #btn-autorotate {
+  background-color: #3a4249;
+  border-color: #59626a;
+  color: #dce1e5;
+}
+
+.studio-confirm-col {
+  position: sticky;
+  top: 5.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  height: calc(100vh - 11.5rem);
+  overflow: auto;
+  overscroll-behavior: contain;
+  scrollbar-gutter: stable;
+  padding-right: 2px;
+}
+
+.studio-confirm-col #safety-section {
+  padding: 12px;
+  background-color: var(--color-safety-surface);
+  border-color: var(--color-safety-border);
+  color: var(--color-safety-ink);
+  gap: 8px;
+}
+
+.studio-confirm-col #safety-progress-badge {
+  background-color: #f5e5c4;
+  color: #765016;
+}
+
+.dark .studio-confirm-col #safety-progress-badge {
+  background-color: #4b3b24;
+  color: #f0d7a8;
+}
+
+#safety-section h2 {
+  color: var(--studio-ink);
+}

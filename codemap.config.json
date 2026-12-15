@@ -44,7 +44,21 @@
     "src/geometry/variants/legs.js": "Variantes legs / self et legs / partner.",
     "src/geometry/mesh-builders.js": "Briques de maillage fermé : winding extérieur, anneaux de révolution, tore.",
     "src/geometry/threads.js": "Filetage hélicoïdal imprimable : profil, enveloppe, jeu réglable.",
-    "src/geometry/shells.js": "Enveloppes de révolution : plaques de base, capuchons vissés, boss mâles, manchons taraudés.",
+    "src/geometry/shells.js": "Enveloppes de révolution : plaques de base et ré-export des pièces filetées.",
+    "src/geometry/threaded-shells.js": "Capuchons vissés, boss mâles et manchons taraudés (filetage hélicoïdal).",
+    "src/styles/base.css": "Base : scrollbars, focus visible, bandeau d’activité, curseurs, overlay dimensions.",
+    "src/styles/tokens.css": "Tokens jour/nuit (:root/.dark) et overrides des utilitaires brand.",
+    "src/styles/components.css": "Composants : coches de sécurité, récapitulatif de sortie, carte d’export, guide d’usage.",
+    "src/styles/layout.css": "Media queries principales et contrastes jour/nuit.",
+    "src/styles/scale.css": "Échelle UI partagée et règles grand écran / hauteur réduite.",
+    "scripts/checks/context.cjs": "Contexte partagé de release-check (chemins, helpers, résultats).",
+    "scripts/checks/versions.cjs": "release-check : versions en lockstep, notes, changelog, suite des versions.",
+    "scripts/checks/files.cjs": "release-check : syntaxe, codemap, fichiers temporaires, fraîcheur de dist/, bundle.",
+    "scripts/checks/i18n.cjs": "release-check : dictionnaires i18n, --strict, langue du document.",
+    "scripts/checks/license.cjs": "release-check : présence et cohérence de la licence des modèles.",
+    "scripts/checks/release.cjs": "release-check : dossier release/ (exe, documentation, liens README).",
+    "scripts/checks/deps.cjs": "release-check : veille dépendances (npm outdated / audit).",
+    "scripts/checks/tests-smoke.cjs": "release-check : suite node --test et fumée Electron du bundle.",
     "src/geometry/tube.js": "Tube sculpté balayé : corps principal des outils.",
     "src/geometry/dowels.js": "Goupilles Ø6, logements percés, clé anti-rotation en D, contrôle « goupille bloquée ».",
     "src/geometry/dowel-specs.js": "Cotes physiques des goupilles et de la clé anti-rotation (mm réels).",
@@ -77,8 +91,8 @@
     { "task": "Moteur géométrique : base vissée rigide", "file": "src/geometry/shells.js", "token": "export function createSculptedBasePlate(" },
     { "task": "Maillage fermé : anneaux de révolution / tore", "file": "src/geometry/mesh-builders.js", "token": "export function buildClosedRingMeshGeometry(" },
     { "task": "Filetage : dents, enveloppe, jeu réglable", "file": "src/geometry/threads.js", "token": "export function getThreadSpecs(" },
-    { "task": "Filetage : boss taraudé mâle rigide", "file": "src/geometry/shells.js", "token": "export function createRigidThreadedBossGeometry(" },
-    { "task": "Filetage : embout taraudé femelle", "file": "src/geometry/shells.js", "token": "export function createThreadedSleeveGeometry(" },
+    { "task": "Filetage : boss taraudé mâle rigide", "file": "src/geometry/threaded-shells.js", "token": "export function createRigidThreadedBossGeometry(" },
+    { "task": "Filetage : embout taraudé femelle", "file": "src/geometry/threaded-shells.js", "token": "export function createThreadedSleeveGeometry(" },
     { "task": "Goupilles d’alignement Ø6 + plat anti-rotation", "file": "src/geometry/dowels.js", "token": "export function createAlignmentDowelMesh(" },
     { "task": "Cotes des goupilles (longueur, profondeur, jeu)", "file": "src/geometry/dowel-specs.js", "token": "DOWEL_DIAMETER_MM" },
     { "task": "Noyaux rigides des rouleaux (peanut / foot)", "file": "src/geometry/cores.js", "token": "export function createPeanutRigidCoreGeometry(" },
@@ -103,7 +117,7 @@
     { "task": "Historique des versions (changelog in-app)", "file": "src/changelog.js", "token": "export const CHANGELOG = [" },
     { "task": "Fenêtre Electron / menu / dialogues", "file": "electron/main.cjs", "token": "function createMainWindow(" },
     { "task": "Sauvegarde portable des réglages (côté Node)", "file": "electron/main.cjs", "token": "function setupSettingsHandlers(" },
-    { "task": "Vérifier doc + scripts + fichiers temp avant / après build", "file": "scripts/release-check.cjs", "token": "const TEMP_FILE = " },
+    { "task": "Vérifier doc + scripts + fichiers temp avant / après build", "file": "scripts/checks/files.cjs", "token": "const TEMP_FILE = " },
     { "task": "Tests (node:test)", "file": "tests/export.test.js", "token": "import test from 'node:test'" }
   ],
   "symbols": {
@@ -152,12 +166,14 @@
       "buildClosedTorusMeshGeometry"
     ],
     "src/geometry/threads.js": ["getThreadSpecs", "threadWave", "threadEnvelope"],
-    "src/geometry/shells.js": [
-      "createSculptedRevolutionGeometry",
-      "createSculptedBasePlate",
+        "src/geometry/threaded-shells.js": [
       "createThreadedCapGeometry",
       "createRigidThreadedBossGeometry",
       "createThreadedSleeveGeometry"
+    ],
+"src/geometry/shells.js": [
+      "createSculptedRevolutionGeometry",
+      "createSculptedBasePlate"
     ],
     "src/geometry/tube.js": ["createSculptedTube"],
     "src/geometry/dowels.js": [
@@ -237,12 +253,14 @@
       "legsSelf": "Rouleau de jambe (manche + têtes arrondies).",
       "legsPartner": "Outil à double tête arrondie pour un proche."
     },
-    "src/geometry/shells.js": {
-      "createSculptedRevolutionGeometry": "Révolution générique (point polaire → anneaux).",
-      "createSculptedBasePlate": "Plateau / semelle plate (Z = 0 mm).",
+        "src/geometry/threaded-shells.js": {
       "createThreadedCapGeometry": "Capuchon vissé avec taraudage femelle.",
       "createRigidThreadedBossGeometry": "Boss mâle vissé dans un corps rigide PLA+/PETG.",
       "createThreadedSleeveGeometry": "Manchon taraudé pour embout TPU."
+    },
+"src/geometry/shells.js": {
+      "createSculptedRevolutionGeometry": "Révolution générique (point polaire → anneaux).",
+      "createSculptedBasePlate": "Plateau / semelle plate (Z = 0 mm)."
     },
     "src/geometry/tube.js": {
       "createSculptedTube": "Tube sculpté : corps principal, goupilles, sockets, caps."
