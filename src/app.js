@@ -23,14 +23,9 @@ import {
 } from 'three';
 import { initLocale, translateTree, retranslateTree, watchTranslations, collectTranslatableStrings, findMissingTranslations, getLocale, isSupportedLocale, isLocalePersisted, LOCALES, setLocale, t, fmtNum } from './i18n/index.js';
 import { initUnitSystem, setUnitSystem, getUnitSystem, isSupportedUnitSystem, fmtLength, fmtPlateDims } from './i18n/units.js';
-import { slug } from './i18n/slug.js';
-
-/** Nom de fichier exporté : libellé localisé puis translittéré en ASCII. */
-const fileSlug = (frText) => slug(t(frText));
 import { ZONES, isScrewOnlyModel, isKitModel, getPrintValidation } from './data/zones.js';
 import { buildBinaryStl } from './export/stl.js';
-import { buildZip } from './export/zip.js';
-import { build3mfObjectXml as build3mfMeshObjectXml, escapeXml as escapeXmlValue } from './export/three-mf.js';
+import { build3mfObjectXml as build3mfMeshObjectXml } from './export/three-mf.js';
 import { attributionLine, licenseFileName, licenseLegalUrl, licenseMetadata, modelLicenseText, stlHeader } from './license/models.js';
 import { getThreadSpecs as buildThreadSpecs } from './geometry/threads.js';
 import { createSculptedRevolutionGeometry, createThreadedCapGeometry, createRigidThreadedBossGeometry } from './geometry/shells.js';
@@ -43,250 +38,16 @@ import { collectExportUnits as collectNamedUnits } from './export/units.js';
 import { findInvalidUnits } from './export/validation.js';
 import { build3mfArchive } from './export/pipeline.js';
 import { buildSeparatedZipArchive } from './export/zip-pipeline.js';
-
-    /**
-     * ============================================================================
-     * DATA & BIOMECHANICAL RULESET (WELLNESS & RELAXATION POSITIONING)
-     * ============================================================================
-     */
-
-
-    /**
-     * ============================================================================
-     * APPLICATION STATE & 3-STEP DISCRETE SLIDER CONFIGURATION
-     * ============================================================================
-     */
-    const STEP_CONFIG = {
-      intensity: {
-        stateKey: 'intensity',
-        values: [15, 55, 95],
-        displayLabels: ['Large & Doux', 'Équilibré', 'Ciblé & Ferme'],
-        sliderId: 'slider-intensity',
-        labelsId: 'labels-intensity',
-        activeClass: 'py-1.5 font-semibold text-brand-700 dark:text-brand-300',
-        inactiveClass: 'py-1.5 text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200'
-      },
-      scale: {
-        stateKey: 'scale',
-        values: [80, 100, 120],
-        displayLabels: ['Compact (S)', 'Standard (M)', 'Large (L)'],
-        sliderId: 'slider-scale',
-        labelsId: 'labels-scale',
-        activeClass: 'py-1.5 font-semibold text-brand-700 dark:text-brand-300',
-        inactiveClass: 'py-1.5 text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200'
-      },
-      clearance: {
-        stateKey: 'threadClearance',
-        values: [0.15, 0.25, 0.40],
-        displayLabels: ['0,15 mm', '0,25 mm', '0,40 mm'],
-        sliderId: 'slider-clearance',
-        valId: 'val-clearance',
-        labelsId: 'labels-clearance',
-        activeClass: 'py-1.5 font-semibold text-clay-600 dark:text-clay-400',
-        inactiveClass: 'py-1.5 text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white'
-      }
-    };
-
-    function nearestStepIndex(values, raw) {
-      const num = Number(raw);
-      if (!Number.isFinite(num)) return 1;
-      let bestIdx = 0;
-      let bestDist = Infinity;
-      for (let i = 0; i < values.length; i++) {
-        const d = Math.abs(values[i] - num);
-        if (d < bestDist) {
-          bestDist = d;
-          bestIdx = i;
-        }
-      }
-      return bestIdx;
-    }
-
-    // Locale réellement enregistrée (réglages ou fichier) : `null` tant que rien
-    // n'a été choisi, pour laisser `initLocale` suivre `navigator.languages`.
-    let persistedLocale = null;
-
-    const state = {
-      zoneId: 'neck',
-      mode: 'self', // 'self' | 'partner'
-      legsContact: 'rigid', // 'tpu' | 'rigid' — matière du tambour des jambes
-      legsBearings: false, // roulements 6901 dans le tambour rigide
-      lumbarContact: 'rigid', // 'tpu' | 'rigid' — matière du tambour lombaire partenaire
-      locale: 'fr', // langue de l'interface (fr | en | es | de)
-      unitSystem: 'metric', // unités d'affichage (metric | imperial)
-      intensity: 55, // 15 | 55 | 95 (3 crans)
-      scale: 100,    // 80 | 100 | 120 (3 crans)
-      assemblyMode: 'monobloc', // 'monobloc' | 'screw'
-      splitMode: 'split',      // toujours 2 moitiés à coller (l'option 1 pièce a été retirée)
-      threadClearance: 0.25,    // 0.15 | 0.25 | 0.40 mm (3 crans)
-      padPockets: false,        // empreintes antidérapantes (berceau sous-occipital uniquement)
-      explodedView: false,
-      color: '#3b4650',
-      wireframe: false,
-      autoRotate: true,
-      safetyAccepted: false,
-      selectedSlicer: 'bambu',
-      theme: 'light' // 'light' | 'dark'
-    };
+import { STEP_CONFIG, nearestStepIndex, state, viewState } from './state/store.js';
+import { flushSaveSettings, scheduleSaveSettings, loadPersistedSettings, getPersistedLocale, setSettingsAppliedHook, markSettingsLoaded } from './state/persistence.js';
+import { initTheme, toggleTheme, setThreeThemeHandler } from './ui/theme.js';
+import { isSafetyValid, validateSafetyCheckboxes, scrollToSafetySection, setSafetyHooks } from './ui/safety.js';
+import { showToast, setActivityStatus, nextPaint } from './ui/toast.js';
+import { fileSlug, escapeXml, buildZipArchive, formatUnitSize, getZoneSlug, zoneNameSlug } from './export/names.js';
 
     /** Filetage : le module de géométrie reçoit le jeu choisi dans l'interface. */
     function getThreadSpecs(baseRadius, scaleFactor) {
       return buildThreadSpecs(baseRadius, scaleFactor, state.threadClearance || 0.25);
-    }
-
-    /**
-     * ============================================================================
-     * PORTABLE SETTINGS PERSISTENCE (settings/settings.json + localStorage fallback)
-     * ============================================================================
-     */
-    const SETTINGS_STORAGE_KEY = 'ergosculpt-settings-v1';
-    const THEME_STORAGE_KEY = 'ergosculpt-theme';
-    let settingsLoaded = false;
-    let saveSettingsTimer = null;
-
-    function getSerializableSettings() {
-      return {
-        theme: state.theme,
-        locale: state.locale,
-        unitSystem: state.unitSystem,
-        zoneId: state.zoneId,
-        mode: state.mode,
-        legsContact: state.legsContact,
-        legsBearings: state.legsBearings,
-        lumbarContact: state.lumbarContact,
-        intensity: state.intensity,
-        scale: state.scale,
-        assemblyMode: state.assemblyMode,
-        threadClearance: state.threadClearance,
-        padPockets: state.padPockets,
-        dimensionsVisible,
-        explodedView: state.explodedView,
-        color: state.color,
-        wireframe: state.wireframe,
-        autoRotate: state.autoRotate,
-        selectedSlicer: state.selectedSlicer
-      };
-    }
-
-    function applyLoadedSettings(raw) {
-      if (!raw || typeof raw !== 'object') return;
-      if (raw.theme === 'dark' || raw.theme === 'light') {
-        state.theme = raw.theme;
-      }
-      if (isSupportedLocale(raw.locale)) {
-        state.locale = raw.locale;
-        persistedLocale = raw.locale;
-      }
-      if (isSupportedUnitSystem(raw.unitSystem)) {
-        state.unitSystem = raw.unitSystem;
-      }
-      if (typeof raw.zoneId === 'string' && ZONES.some((z) => z.id === raw.zoneId)) {
-        state.zoneId = raw.zoneId;
-      }
-      if (raw.mode === 'self' || raw.mode === 'partner') {
-        state.mode = raw.mode;
-      }
-      if (raw.legsContact === 'tpu' || raw.legsContact === 'rigid') {
-        state.legsContact = raw.legsContact;
-      }
-      if (typeof raw.legsBearings === 'boolean') {
-        state.legsBearings = raw.legsBearings;
-      }
-      if (raw.lumbarContact === 'tpu' || raw.lumbarContact === 'rigid') {
-        state.lumbarContact = raw.lumbarContact;
-      }
-      if (state.legsContact !== 'rigid') {
-        state.legsBearings = false;
-      }
-      if (raw.intensity !== undefined) {
-        const idx = nearestStepIndex(STEP_CONFIG.intensity.values, raw.intensity);
-        state.intensity = STEP_CONFIG.intensity.values[idx];
-      }
-      if (raw.scale !== undefined) {
-        const idx = nearestStepIndex(STEP_CONFIG.scale.values, raw.scale);
-        state.scale = STEP_CONFIG.scale.values[idx];
-      }
-      if (raw.assemblyMode === 'monobloc' || raw.assemblyMode === 'screw') {
-        state.assemblyMode = raw.assemblyMode;
-      }
-      // Le mode 1 pièce n'existe plus : on restaure toujours la découpe en 2 moitiés
-      // (les modèles qui ne peuvent pas être coupés restent en 1 pièce d'eux-mêmes).
-      state.splitMode = 'split';
-      if (typeof raw.threadClearance !== 'undefined') {
-        const idx = nearestStepIndex(STEP_CONFIG.clearance.values, raw.threadClearance);
-        state.threadClearance = STEP_CONFIG.clearance.values[idx];
-      }
-      if (typeof raw.padPockets === 'boolean') {
-        state.padPockets = raw.padPockets;
-      }
-      if (typeof raw.dimensionsVisible === 'boolean') {
-        dimensionsVisible = raw.dimensionsVisible;
-      }
-      if (typeof raw.explodedView === 'boolean') {
-        state.explodedView = raw.explodedView;
-      }
-      enforceAssemblyMode();
-      if (typeof raw.color === 'string' && /^#[0-9a-fA-F]{6}$/.test(raw.color)) {
-        state.color = raw.color.toLowerCase() === '#517c6a' ? '#3b4650' : raw.color;
-      }
-      if (typeof raw.wireframe === 'boolean') {
-        state.wireframe = raw.wireframe;
-      }
-      if (typeof raw.autoRotate === 'boolean') {
-        state.autoRotate = raw.autoRotate;
-      }
-      if (typeof raw.selectedSlicer === 'string' && ['bambu', 'orca', 'prusa', 'cura', 'creality', 'generic'].includes(raw.selectedSlicer)) {
-        state.selectedSlicer = raw.selectedSlicer;
-      }
-      // Mentions & Sécurité ne sont jamais persistées (validation explicite requise à chaque session)
-      state.safetyAccepted = false;
-    }
-
-    function flushSaveSettings() {
-      if (!settingsLoaded) return;
-      const payload = getSerializableSettings();
-      try {
-        localStorage.setItem(SETTINGS_STORAGE_KEY, JSON.stringify(payload));
-        localStorage.setItem(THEME_STORAGE_KEY, payload.theme);
-      } catch (_) {}
-      if (window.ergoSculptStorage && typeof window.ergoSculptStorage.saveSettings === 'function') {
-        window.ergoSculptStorage.saveSettings(payload).catch(() => {});
-      }
-    }
-
-    function scheduleSaveSettings() {
-      if (!settingsLoaded) return;
-      if (saveSettingsTimer) clearTimeout(saveSettingsTimer);
-      saveSettingsTimer = setTimeout(() => {
-        saveSettingsTimer = null;
-        flushSaveSettings();
-      }, 200);
-    }
-
-    async function loadPersistedSettings() {
-      let loaded = null;
-      if (window.ergoSculptStorage && typeof window.ergoSculptStorage.loadSettings === 'function') {
-        try {
-          loaded = await window.ergoSculptStorage.loadSettings();
-        } catch (_) {}
-      }
-      if (!loaded) {
-        try {
-          const rawJson = localStorage.getItem(SETTINGS_STORAGE_KEY);
-          if (rawJson) loaded = JSON.parse(rawJson);
-        } catch (_) {}
-      }
-      if (!loaded) {
-        try {
-          const storedTheme = localStorage.getItem(THEME_STORAGE_KEY);
-          if (storedTheme === 'dark' || storedTheme === 'light') {
-            loaded = { theme: storedTheme };
-          }
-        } catch (_) {}
-      }
-      if (loaded) {
-        applyLoadedSettings(loaded);
-      }
     }
 
     /**
@@ -492,110 +253,6 @@ import { buildSeparatedZipArchive } from './export/zip-pipeline.js';
       for (const option of select.options) {
         option.hidden = !available.includes(option.value);
       }
-    }
-
-    /**
-     * ============================================================================
-     * DAY / NIGHT THEME CONTROLLER
-     * ============================================================================
-     */
-    function initTheme() {
-      applyTheme(state.theme, false);
-    }
-
-    function applyTheme(theme, persist = true) {
-      const isDark = theme === 'dark';
-      state.theme = isDark ? 'dark' : 'light';
-      document.documentElement.classList.toggle('dark', isDark);
-
-      const moonIcon = document.getElementById('theme-icon-moon');
-      const sunIcon = document.getElementById('theme-icon-sun');
-      const label = document.getElementById('theme-label');
-      const btn = document.getElementById('btn-theme-toggle');
-
-      if (moonIcon) moonIcon.classList.toggle('hidden', isDark);
-      if (sunIcon) sunIcon.classList.toggle('hidden', !isDark);
-      if (label) label.textContent = isDark ? 'Mode jour' : 'Mode nuit';
-      if (btn) btn.setAttribute('aria-pressed', isDark ? 'true' : 'false');
-
-      if (persist) {
-        scheduleSaveSettings();
-      }
-
-      applyThreeTheme(isDark);
-    }
-
-    function toggleTheme() {
-      applyTheme(state.theme === 'dark' ? 'light' : 'dark', true);
-    }
-
-    /**
-     * ============================================================================
-     * INLINE SAFETY & RESPONSIBILITY LOCK LOGIC
-     * ============================================================================
-     */
-    function isSafetyValid() {
-      const c1 = Boolean(document.getElementById('chk-medical')?.checked);
-      const c2 = Boolean(document.getElementById('chk-anatomy')?.checked);
-      const c3 = Boolean(document.getElementById('chk-print')?.checked);
-      return c1 && c2 && c3;
-    }
-
-    function validateSafetyCheckboxes() {
-      const c1 = Boolean(document.getElementById('chk-medical')?.checked);
-      const c2 = Boolean(document.getElementById('chk-anatomy')?.checked);
-      const c3 = Boolean(document.getElementById('chk-print')?.checked);
-      const count = (c1 ? 1 : 0) + (c2 ? 1 : 0) + (c3 ? 1 : 0);
-      const allValid = count === 3;
-
-      state.safetyAccepted = allValid;
-
-      const badge = document.getElementById('safety-progress-badge');
-      if (badge) {
-        badge.textContent = allValid ? '3 / 3 validés ✓' : `${count} / 3 validés`;
-        badge.className = allValid
-          ? 'inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-100 dark:bg-emerald-900/60 text-emerald-800 dark:text-emerald-200'
-          : 'inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-amber-200/80 dark:bg-amber-900/70 text-amber-900 dark:text-amber-200';
-      }
-
-      const lockBanner = document.getElementById('export-lock-banner');
-      if (lockBanner) {
-        lockBanner.classList.toggle('hidden', allValid);
-      }
-
-      const btnStl = document.getElementById('btn-export-stl');
-      const btn3mf = document.getElementById('btn-export-3mf');
-
-      if (btnStl) {
-        btnStl.disabled = !allValid;
-        btnStl.className = allValid
-          ? 'py-3 px-3.5 rounded-xl bg-slate-800 hover:bg-slate-700 active:scale-[0.99] text-white border border-slate-600/90 transition-all flex items-center justify-center gap-2.5 text-left cursor-pointer'
-          : 'py-3 px-3.5 rounded-xl bg-slate-800/60 text-slate-400 border border-slate-700/80 opacity-60 cursor-not-allowed transition-all flex items-center justify-center gap-2.5 text-left';
-      }
-
-      if (btn3mf) {
-        btn3mf.disabled = !allValid;
-        btn3mf.className = allValid
-          ? 'py-3 px-3.5 rounded-xl bg-linear-to-r from-brand-500 to-brand-600 hover:from-brand-400 hover:to-brand-500 active:scale-[0.99] text-white shadow-lg shadow-brand-900/40 transition-all flex items-center justify-center gap-2.5 text-left cursor-pointer'
-          : 'py-3 px-3.5 rounded-xl bg-slate-800/60 text-slate-400 border border-slate-700/80 opacity-60 cursor-not-allowed transition-all flex items-center justify-center gap-2.5 text-left';
-      }
-
-      // Si une case vient d'être décochée, ferme aussi toute modale d'export ouverte
-      if (!allValid) {
-        closeSlicerModal();
-        closeStlParamsModal();
-      }
-    }
-
-    function scrollToSafetySection() {
-      switchTab('studio');
-      const section = document.getElementById('safety-section');
-      if (!section) return;
-      section.scrollIntoView({ behavior: 'smooth', block: 'center' });
-      section.classList.add('ring-2', 'ring-amber-400', 'ring-offset-2', 'dark:ring-offset-slate-950');
-      setTimeout(() => {
-        section.classList.remove('ring-2', 'ring-amber-400', 'ring-offset-2', 'dark:ring-offset-slate-950');
-      }, 1500);
     }
 
     function handleExportClick(format = 'stl') {
@@ -825,7 +482,6 @@ import { buildSeparatedZipArchive } from './export/zip-pipeline.js';
     let viewportUnavailable = false;
     let viewportResizeObserver = null;
     let dimensionBoundsLocal = null;
-    let dimensionsVisible = true;
     let isViewportExpanded = false;
     let isDragging = false;
     let prevPointer = { x: 0, y: 0 };
@@ -1131,13 +787,13 @@ import { buildSeparatedZipArchive } from './export/zip-pipeline.js';
     function syncDimensionsButton() {
       const button = document.getElementById('btn-dimensions');
       if (!button) return;
-      button.textContent = dimensionsVisible ? 'Cotes ✓' : 'Cotes';
-      button.setAttribute('aria-pressed', String(dimensionsVisible));
+      button.textContent = viewState.dimensionsVisible ? 'Cotes ✓' : 'Cotes';
+      button.setAttribute('aria-pressed', String(viewState.dimensionsVisible));
     }
 
     function toggleDimensions() {
       if (viewportUnavailable) return;
-      dimensionsVisible = !dimensionsVisible;
+      viewState.dimensionsVisible = !viewState.dimensionsVisible;
       syncDimensionsButton();
       updateDimensionsOverlay();
       scheduleSaveSettings();
@@ -1150,7 +806,7 @@ import { buildSeparatedZipArchive } from './export/zip-pipeline.js';
       if (!svg || !container || !camera || !toolGroup || !dimensionBoundsLocal) return;
       const width = container.clientWidth;
       const height = container.clientHeight;
-      const hidden = !dimensionsVisible || state.explodedView || width < 420 || height < 300;
+      const hidden = !viewState.dimensionsVisible || state.explodedView || width < 420 || height < 300;
       svg.classList.toggle('hidden', hidden);
       if (hidden) return;
       svg.setAttribute('viewBox', `0 0 ${width} ${height}`);
@@ -2296,64 +1952,9 @@ import { buildSeparatedZipArchive } from './export/zip-pipeline.js';
       }
     }
 
-    function showToast(title, message) {
-      // Les textes passent par le dictionnaire : aucun appelant à modifier.
-      const toastTitle = t(title);
-      const toastMessage = message ? t(message) : '';
-      const container = document.getElementById('toast-container');
-      const toast = document.createElement('div');
-      toast.className = 'pointer-events-auto bg-slate-900 text-white rounded-2xl p-4 shadow-xl border border-slate-700/80 flex items-start gap-3 transition-all duration-300 transform translate-y-2 opacity-0';
-      toast.innerHTML = `
-        <div class="w-8 h-8 rounded-xl bg-brand-500/20 text-brand-400 flex items-center justify-center shrink-0 mt-0.5">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
-          </svg>
-        </div>
-        <div class="flex-1 min-w-0">
-          <p class="text-sm font-bold text-white">${toastTitle}</p>
-          <p class="text-xs text-slate-300 mt-0.5 leading-relaxed">${toastMessage}</p>
-        </div>
-      `;
-      container.appendChild(toast);
-
-      requestAnimationFrame(() => {
-        toast.classList.remove('translate-y-2', 'opacity-0');
-      });
-
-      setTimeout(() => {
-        toast.classList.add('translate-y-2', 'opacity-0');
-        setTimeout(() => toast.remove(), 300);
-      }, 4500);
-    }
-
-    /**
-     * Bandeau d'activité (`#activity-status`) : annoncé par les lecteurs d'écran pendant
-     * un export. Le style masque la région quand elle est vide (`.activity-status:empty`)
-     * tout en la gardant dans l'arbre d'accessibilité : on n'écrit que `textContent`.
-     * Absent du DOM (autre build) → aucune erreur, aucune trace.
-     */
-    function setActivityStatus(text) {
-      if (typeof document === 'undefined') return;
-      const el = document.getElementById('activity-status');
-      if (!el) return;
-      el.textContent = text == null ? '' : text;
-    }
-
     /** Une seule génération d'export à la fois : un second clic pendant le rendu ne
      * doit pas déclencher un téléchargement en double. */
     let exportInFlight = false;
-
-    /**
-     * Cède la main au navigateur jusqu'au prochain repaint : sans cette pause, le
-     * bandeau d'export et le travail synchrone partagent la même tâche et le statut
-     * n'est jamais peint avant d'être effacé. Repli neutre hors navigateur (Node).
-     */
-    function nextPaint() {
-      if (typeof requestAnimationFrame !== 'function') return Promise.resolve();
-      return new Promise((resolve) => {
-        requestAnimationFrame(() => requestAnimationFrame(resolve));
-      });
-    }
 
     /**
      * ============================================================================
@@ -2504,14 +2105,6 @@ import { buildSeparatedZipArchive } from './export/zip-pipeline.js';
       export3MF(slicer);
     }
 
-    function escapeXml(str) {
-      return escapeXmlValue(str);
-    }
-
-    function buildZipArchive(entries, mimeType = 'application/zip') {
-      return buildZip(entries, mimeType);
-    }
-
     /**
      * Collects atomic independent build-plate export units for a role filter ('all' | 'body' | 'pad').
      * Every single physical piece is returned as its OWN independent unit centered locally at (0, 0, minZ = 0 mm)
@@ -2535,10 +2128,6 @@ import { buildSeparatedZipArchive } from './export/zip-pipeline.js';
         fileSlug
       });
     }
-    function formatUnitSize(dims) {
-      return fmtPlateDims(dims);
-    }
-
     /**
      * Triangles d'un rôle, pour un STL simple. Pas de rangement : un STL simple n'a
      * de sens que pour une seule pièce. Plusieurs pièces => ZIP des STL ou 3MF.
@@ -2760,25 +2349,6 @@ import { buildSeparatedZipArchive } from './export/zip-pipeline.js';
         return false;
       }
       return true;
-    }
-
-    function getZoneSlug() {
-      const zone = ZONES.find((z) => z.id === state.zoneId) || ZONES[0];
-      return fileSlug(zone.name);
-    }
-
-    /**
-     * Slug ASCII du nom **français** de la zone, sans localisation ni plafond de longueur :
-     * base des noms d'objets `.3MF` et des entrées `.ZIP`. Volontairement distinct de
-     * `getZoneSlug()` (qui traduit via `fileSlug`) — ne pas les fusionner, cela renommerait
-     * les fichiers exportés.
-     */
-    function zoneNameSlug(zone) {
-      return zone.name
-        .normalize('NFD')
-        .replace(/[\u0300-\u036f]/g, '')
-        .replace(/[^a-zA-Z0-9-]+/g, '_')
-        .replace(/^_+|_+$/g, '');
     }
 
     function buildSeparatedStlZipData() {
@@ -3060,7 +2630,7 @@ import { buildSeparatedZipArchive } from './export/zip-pipeline.js';
         // Aucune préférence enregistrée → `navigator.languages` décide (le français
         // reste le repli). Le choix effectif est ensuite recopié dans l'état pour
         // que la prochaine sauvegarde des réglages le conserve.
-        initLocale(persistedLocale);
+        initLocale(getPersistedLocale());
         state.locale = getLocale();
         initUnitSystem(state.unitSystem);
         watchTranslations();
@@ -3074,7 +2644,7 @@ import { buildSeparatedZipArchive } from './export/zip-pipeline.js';
         setWireframe(state.wireframe);
         syncAutoRotateUI();
         syncUI();
-        settingsLoaded = true;
+        markSettingsLoaded();
         // Restaure l'état des cotes et recale la vue éclatée avec le même verrou que
         // le setter (zone/mode/assemblage), avant l'unique reconstruction du démarrage.
         syncDimensionsButton();
@@ -3201,6 +2771,17 @@ function installUiActions() {
     }, true);
   }
 }
+
+// Branchements des modules déplacés (état, thème, sécurité) vers leurs hooks locaux.
+setSettingsAppliedHook(enforceAssemblyMode);
+setThreeThemeHandler(applyThreeTheme);
+setSafetyHooks({
+  closeExportModals: () => {
+    closeSlicerModal();
+    closeStlParamsModal();
+  },
+  switchTab
+});
 
 if (typeof document !== 'undefined') {
   installUiActions();
