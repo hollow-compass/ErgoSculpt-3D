@@ -31,7 +31,7 @@ export default [
     rules,
   },
   {
-    files: ['src/geometry/variants.js'],
+    files: ['src/geometry/variants.js', 'src/geometry/variants/**/*.js'],
     rules: {
       // Chaque builder déstructure le même `ctx` : les champs inutilisés par une
       // variante donnée sont volontaires (contrat uniforme, pas du code mort).

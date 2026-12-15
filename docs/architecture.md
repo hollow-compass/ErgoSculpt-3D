@@ -45,7 +45,7 @@ retirés définitivement en 3.20.0 : le dépôt n'héberge plus aucun site.
 - **Déjà séparé** : `src/geometry/*` (pur, sans `state`/`document`/`window`, matériau
   injecté), `src/export/*`, `src/data/zones.js`, `src/i18n/*`, `src/license/models.js`.
   `src/app.js` ne construit **aucune géométrie de pièce** : les
-  10 variantes (`src/geometry/variants.js`) appellent `src/geometry/*` et assemblent un
+  10 variantes (`src/geometry/variants/<zone>.js`, table `VARIANTS` dans `variants.js`) appellent `src/geometry/*` et assemblent un
   `THREE.Group` ; seuls les objets de scène (caméra, lumières, plan d'ombre) sont créés
   localement.
 - **Encore dans `src/app.js`** : l'état unique (`const state`), la scène Three (`initThree`),
@@ -118,8 +118,8 @@ retirés définitivement en 3.20.0 : le dépôt n'héberge plus aucun site.
 
 1. Ajouter l'entrée dans `src/data/zones.js` (2 modes : titres, instructions,
    supports, réglages d'impression).
-2. Ajouter le builder de géométrie dans `src/geometry/variants.js` et l'entrée
-   `'zone/mode'` dans `VARIANTS` ; `rebuild3DModel()` (`src/app.js`) n'aiguille que ;
+2. Ajouter le builder de géométrie dans `src/geometry/variants/<zone>.js` et l'entrée
+   `'zone/mode'` dans `VARIANTS` (`src/geometry/variants.js`) ; `rebuild3DModel()` (`src/app.js`) n'aiguille que ;
    prévoir le rendu de vignette de la carte de zone si nécessaire.
 3. Ajouter les textes dans `src/i18n/{en,es,de}.js` (clé = texte FR).
 4. Ajouter un test de géométrie (au moins : maillage fermé, volume > 0) et

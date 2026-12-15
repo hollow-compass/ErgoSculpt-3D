@@ -16,7 +16,13 @@
   ],
   "roles": {
     "src/app.js": "Application : état, thème, sécurité, scène Three.js, aiguillage des 10 variantes via `VARIANTS`, exports STL/3MF.",
-    "src/geometry/variants.js": "10 builders zone × mode (un par combinaison), exposés dans `VARIANTS` et branchés sur la scène par `src/app.js`.",
+    "src/geometry/variants.js": "Agrégateur : table `VARIANTS` zone/mode et ré-export des 10 builders répartis par zone dans `src/geometry/variants/`.",
+    "src/geometry/variants/neck.js": "Variantes neck / self et neck / partner.",
+    "src/geometry/variants/shoulders.js": "Variantes shoulders / self et shoulders / partner.",
+    "src/geometry/variants/lumbar.js": "Variantes lumbar / self et lumbar / partner (cadre, tambour, axe, paliers).",
+    "src/geometry/variants/foot.js": "Variantes foot / self et foot / partner.",
+    "src/geometry/variants/leg-parts.js": "Briques partagées des variantes legs (tambour, poignée, palier, axe) et du cadre lumbar / partner.",
+    "src/geometry/variants/legs.js": "Variantes legs / self et legs / partner.",
     "src/geometry/mesh-builders.js": "Briques de maillage fermé : winding extérieur, anneaux de révolution, tore.",
     "src/geometry/threads.js": "Filetage hélicoïdal imprimable : profil, enveloppe, jeu réglable.",
     "src/geometry/shells.js": "Enveloppes de révolution : plaques de base, capuchons vissés, boss mâles, manchons taraudés.",
@@ -103,6 +109,10 @@
       "appendDomeCollarRings",
       "appendDomeTipRings"
     ],
+    "src/geometry/variants/lumbar.js": [
+      "lumbarSelf",
+      "lumbarPartner"
+    ],
     "src/geometry/variants.js": [
       "neckSelf",
       "neckPartner",
@@ -178,15 +188,25 @@
       "appendDomeTipRings": "Extrémité : tige filetée vissée ou cône de pointe imprimable."
     },
     "src/geometry/variants.js": {
-      "VARIANTS": "Table zone/mode → builder ; remplit le groupe d’outils via ctx.addPart/addMesh.",
+      "VARIANTS": "Table zone/mode → builder ; remplit le groupe d’outils via ctx.addPart/addMesh."
+    },
+    "src/geometry/variants/neck.js": {
       "neckSelf": "Berceau sous-occipital autonome (semelle plate, empreintes optionnelles, TPU obligatoire).",
-      "neckPartner": "Coussin cervical pour un proche (fourche, 2 moitiés).",
+      "neckPartner": "Coussin cervical pour un proche (fourche, 2 moitiés)."
+    },
+    "src/geometry/variants/shoulders.js": {
       "shouldersSelf": "Canne de levier scapulaire J-Hook (arc, pointe, 2 moitiés).",
-      "shouldersPartner": "Dôme thumb-saver tri-lobe (moitié sphérique + couronne, ou pièce inversée).",
+      "shouldersPartner": "Dôme thumb-saver tri-lobe (moitié sphérique + couronne, ou pièce inversée)."
+    },
+    "src/geometry/variants/lumbar.js": {
       "lumbarSelf": "Double rouleau peanut déchargé (noyau rigide + lobes TPU).",
-      "lumbarPartner": "Rouleau lombaire à manche (2 moitiés, goupilles).",
+      "lumbarPartner": "Rouleau lombaire à manche (2 moitiés, goupilles)."
+    },
+    "src/geometry/variants/foot.js": {
       "footSelf": "Double rouleau plantaire (noyau + manchon TPU taraudé).",
-      "footPartner": "Rouleau plantaire à poignée (2 moitiés ou outil à manche).",
+      "footPartner": "Rouleau plantaire à poignée (2 moitiés ou outil à manche)."
+    },
+    "src/geometry/variants/legs.js": {
       "legsSelf": "Rouleau de jambe (manche + têtes arrondies).",
       "legsPartner": "Outil à double tête arrondie pour un proche."
     },
@@ -259,7 +279,7 @@
     "Chaîne géométrique : `rebuild3DModel()` (`src/app.js`) → `src/geometry/*` → `buildClosedRingMeshGeometry()` ; aucun module de `src/geometry/` ne lit l’état ni le DOM (matériau injecté via `setGeometryMaterial()`).",
     "Chaîne d’export réelle : `exportSTL()` → `buildStlExport()` → `buildBinaryStl()` · `exportSeparatedStlZip()` → `buildZipArchive()` → `buildZip()` · `export3MF()` → `build3MFArchiveData()` → `buildZipArchive()` → `buildZip()`.",
     "Garde-fou sécurité : `handleExportClick()` appelle **2 fonctions sœurs** — `validateSafetyCheckboxes()` (erreur + scroll) et `isSafetyValid()` (test des 3 cases) — avant toute écriture de fichier. `validateSafetyCheckboxes()` ne rappelle pas `isSafetyValid()`.",
-    "`rebuild3DModel()` aiguille vers `VARIANTS['zone/mode']` — un builder par combinaison dans `src/geometry/variants.js` — voir §5 de cette carte pour les plages de lignes exactes."
+    "`rebuild3DModel()` aiguille vers `VARIANTS['zone/mode']` — un builder par combinaison dans `src/geometry/variants/<zone>.js` (table `VARIANTS` dans `src/geometry/variants.js`) — voir §5 de cette carte pour les plages de lignes exactes."
   ],
   "notes": [
     "Les 10 titres produits (5 zones × 2 modes) sont lus dans `src/data/zones.js` (source unique) : ne pas les recopier dans la config."
