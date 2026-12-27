@@ -10,5 +10,4 @@ if [ $? -ne 0 ]; then
   echo "codemap.md is out of date; commit aborted."
   exit 1
 fi
-git add codemap.md
 exit 0

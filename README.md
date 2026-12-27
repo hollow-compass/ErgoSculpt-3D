@@ -152,8 +152,9 @@ Le dépôt ne produit plus de bundle web : la page de présentation et la second
 Vite ont été retirées en **3.20.0**. Le build génère uniquement `dist/app/index.html`, que
 l'exécutable Electron ouvre directement.
 
-Le bouton de don de l'application reste masqué tant qu'aucune URL de don n'est configurée.
-Ce point est suivi dans le [`backlog`](./docs/backlog.md).
+Le bouton de don est actif : le bouton d'en-tête, la carte « Soutenir le projet » et la modal
+pointent vers **Ko-fi** (`https://ko-fi.com/hollowcompassdev`), l'URL câblée dans `DONATION_URL`
+(`src/ui/dialogs.js`). Le paiement se fait chez Ko-fi, hors application, sans SDK ni cookie.
 
 ## Développement & compilation
 

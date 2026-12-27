@@ -1,6 +1,9 @@
 # Roadmap Produit & Cadre Réglementaire — ErgoSculpt 3D
 
-Ce document suit les évolutions d'**ErgoSculpt 3D** jusqu'à la version **v3.17.2**, dans le respect du positionnement bien-être et des précautions de fabrication.
+Ce document suit les évolutions d'**ErgoSculpt 3D** jusqu'à la version **v3.17.2**
+(les versions **v3.18.0 à v3.20.0** sont résumées au §15 ; détail dans
+[`CHANGELOG.md`](../CHANGELOG.md) et [`RELEASE_NOTES.md`](../RELEASE_NOTES.md)), dans le
+respect du positionnement bien-être et des précautions de fabrication.
 
 > File d'attente opérationnelle, priorités et conditions de démarrage :
 > [`docs/backlog.md`](./backlog.md).
@@ -568,3 +571,16 @@ fragment (titre et phrase), ce qui conserve gras, couleurs et `<code>`.
   traqueur déclaré.
 - [ ] **Côté hébergeur** : HSTS et `/.well-known/security.txt` (404 aujourd'hui), en-têtes
   CSP complets.
+
+---
+
+## 15. Rouleau lombaire partenaire, don actif, traductions et fin du bundle web (v3.18.0 → v3.20.0)
+
+> Détail par version : [`CHANGELOG.md`](../CHANGELOG.md) et [`RELEASE_NOTES.md`](../RELEASE_NOTES.md) ;
+> état courant : [`etat-session.md`](./etat-session.md) et [`backlog.md`](./backlog.md).
+
+- [x] **v3.18.0 — Bas du dos / par un proche** : la lame ailée bi-manuelle devient un **rouleau Peanut à cadre bi-poignée**, kit de 4 pièces en PETG sans support (cadre, tambour, axe, capuchon) ; impression rigide validée, confort en binôme à valider (B37).
+- [x] **v3.19.0 — Contact TPU ou rigide** sur ce rouleau lombaire partenaire : même forme, même axe, toujours 4 pièces ; réglage mémorisé et export en 4 unités dans les deux cas.
+- [x] **v3.19.1 — Bouton de don activé** : Ko-fi (`https://ko-fi.com/hollowcompassdev`) câblé dans `DONATION_URL` (`src/ui/dialogs.js`) → bouton d'en-tête, carte et modal actifs ; B5 clos.
+- [x] **v3.19.2 — Traductions complétées** : 20 libellés interpolés passés par `t()`, 19 clés ajoutées en EN/ES/DE, typographie et guillemets alignés ; gardes clé dupliquée et couverture des libellés de `zones.js` ; **136 tests**.
+- [x] **v3.20.0 — Retrait définitif du bundle web** : seul l'exe portable est livré ; page de présentation, seconde entrée Vite, `check-lan`, mode `--web` et pastille « Version web » supprimés ; contrôle « Bundle application » par défaut ; **136 tests**.

@@ -76,6 +76,6 @@ pixels sociaux, tag manager. Ces éléments ne sont pas « en attente » : ils s
 
 1. **B37** (recette d'usage du rouleau lombaire partenaire) — immédiat : le kit est imprimé. Pression, écart des poignées 166 mm, jeux tambour/axe après quelques séances.
 2. **B27** (retest nuque TPU/lisse) — **bloqué faute de filament TPU** ; dès qu'un échantillon est disponible, quelques sessions de 1–2 min, arrêt au moindre vertige. Si la gêne persiste, arrêter ce modèle.
-3. **B5** (don Ko-fi) — livré : `https://ko-fi.com/hollowcompassdev`, bouton, carte et modal actifs ; reste à publier la version qui l'inclut.
+3. ~~**B5** (don Ko-fi)~~ — livré et publié dans la **v3.19.1** (11/12) : `https://ko-fi.com/hollowcompassdev`, bouton, carte et modal actifs.
 4. **B16/B17** (body map, assistant) si l'usage grand public devient l'objectif.
 5. Le **build Linux** reste ouvert (pas d'identifiant dédié) ; HSTS, `security.txt` et la recette Firefox/Safari ne sont plus suivis au backlog.

@@ -27,7 +27,7 @@ incidents et le retour arrière, [`runbook.md`](./runbook.md).
 | Contrôles | `release-check --i18n --strict` vert ; `--release` vert (exe, `release/documentation/`, liens du README livré) ; `audit-final` **12 conformes, 0 avertissement** |
 | Audit | rapport généré à la demande par `node scripts/audit-final.cjs` (écrit `docs/audit-final-<version>.md`, non versionné) |
 | Bundle | `dist/` application seule : `dist/app/index.html` + `app-*.js|css`, `three-*.js`, polices ; CSP vérifiée par le contrôle « Bundle application » |
-| Dépôt | `origin` → `git@github.com:hollow-compass/ErgoSculpt-3D.git` (public), branche `main` à jour — arbre propre ; 62 tags poussés, toutes les versions ≥ `2.6.0` couvertes |
+| Dépôt | `origin` → `git@github.com:hollow-compass/ErgoSculpt-3D.git` (public), branche `main` en avance locale sur `origin` (commits non poussés) — arbre propre ; 62 tags poussés, toutes les versions ≥ `2.6.0` couvertes |
 | Release GitHub | [`v3.20.0`](https://github.com/hollow-compass/ErgoSculpt-3D/releases/tag/v3.20.0) publiée le 12 décembre 2026, marquée *latest*, 11 assets (exe 110,0 Mo + `SHA256SUMS.txt`, README, app-preview, CHANGELOG, RELEASE_NOTES, licences) et empreinte vérifiée côté GitHub ; [`v3.19.2`](https://github.com/hollow-compass/ErgoSculpt-3D/releases/tag/v3.19.2) publiée le même jour |
 | About GitHub | description produit + homepage `https://hollowcompass.dev/projets/ergosculpt-3d/` (site public publié ; le dépôt pointe vers la page projet) |
 
@@ -50,8 +50,8 @@ incidents et le retour arrière, [`runbook.md`](./runbook.md).
   `tests/export.test.js` → `export.test.js` + `geometry-split.test.js` + `export-encoding.test.js`.
 - **Validation** : `node --test` **136/136** (empreintes des variantes inchangées),
   `eslint .`, `vite build`, `node scripts/release-check.cjs --no-smoke` (18 vérifications)
-  et `codemap.md` à jour. Modifications commitées et poussées sur `main` (branche à jour,
-  arbre propre).
+  et `codemap.md` à jour. Modifications commitées sur `main` (commits non poussés vers
+  `origin` ; arbre propre).
 - **Décision** : `scripts/generate-codemap.cjs` reste un fichier unique (copie du moteur
   partagé `..\.codemap` du dossier parent ; le découper sans synchroniser la source parente
   ferait diverger la carte).
