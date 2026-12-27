@@ -13,7 +13,7 @@ les modèles exportés sont couverts par [LICENSE-MODELS.md](./LICENSE-MODELS.md
 | Tailwind CSS (CSS compilé) | 4.3 | MIT | Tailwind Labs, Inc. | https://tailwindcss.com |
 
 Outils de construction non redistribués : Vite (MIT), PostCSS (MIT),
-`@tailwindcss/postcss` (MIT), `electron-builder` (MIT), `globals` 17.15.0 (MIT).
+`@tailwindcss/postcss` (MIT), `electron-builder` (MIT), `globals` 17.15.1 (MIT).
 
 ## Police
 

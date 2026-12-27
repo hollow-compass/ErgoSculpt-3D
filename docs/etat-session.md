@@ -21,8 +21,8 @@ incidents et le retour arrière, [`runbook.md`](./runbook.md).
 | Version | **3.20.0** (lockstep : package.json, lock, changelog.js, CHANGELOG, app/index.html, README, notes) — publiée |
 | Licence du code | **MIT** (`LICENSE`, titulaire « Hollow Compass ») — consignée dans les notes en 3.10.1 |
 | Licence des modèles | **CC BY 4.0** (`LICENSE-MODELS.md`, 4 langues) — attribution obligatoire, usage commercial autorisé |
-| Exe | `release/ErgoSculpt-3D-v3.20.0-Portable.exe` — **construite** le 27 décembre 2026 (recompilation du 15/12 incluse), Electron 45.5.0 conforme au lock, 110,1 Mo (115 446 849 octets), notices Chromium embarquées (`resources/LICENSES.chromium.html`) |
-| SHA-256 | `ceacda7ab6fda86ddaa3f2ec0ce8ed09e58cbe5616a72cf604ba06166bb32a56` (`release/SHA256SUMS.txt`) |
+| Exe | `release/ErgoSculpt-3D-v3.20.0-Portable.exe` — **construite** le 27 décembre 2026 (recompilation du 15/12 et passe sûre des dépendances incluses), Electron 45.5.0 conforme au lock, Vite 8.4.6, 110,1 Mo (115 443 886 octets), notices Chromium embarquées (`resources/LICENSES.chromium.html`) |
+| SHA-256 | `8bd4ccc4304413c44ff3bb75c2bfcc85c775e85fe80949e832e3524eb254a577` (`release/SHA256SUMS.txt`) |
 | Tag | `v3.20.0` **posé** (`7389fc4`) et poussé — toutes les versions ≥ `2.6.0` couvertes |
 | Tests | `node --test` - **136/136** (dont 2 gardes i18n : clé déclarée deux fois, couverture de `src/data/zones.js`) |
 | Contrôles | `release-check --i18n --strict` vert ; `--release --i18n --no-tests` vert (25 vérifications OK : exe, `release/documentation/`, liens du README livré, i18n) ; `audit-final` **12 conformes, 0 avertissement** (avant reconstruction du 27/12) |
@@ -36,11 +36,24 @@ incidents et le retour arrière, [`runbook.md`](./runbook.md).
 
 ## 2. Ce qui a été fait récemment
 
+### 27 décembre 2026 — passe sûre des dépendances
+- **Outils de build** : `vite` 8.4.0 → **8.4.6**, `eslint` 10.16.0 → **10.17.0**,
+  `postcss` 8.5.34 → **8.5.35**, `globals` 17.15.0 → **17.15.1** (`package.json` +
+  `package-lock.json`) ; `audit --omit=dev` : 0 vulnérabilité de production ; Electron
+  reste 45.5.0. Aucun changement fonctionnel.
+- **Rebuild** : le `dist/` produit par Vite 8.4.6 (`app-C-xBT9ML.js`, `three-BsKLpRzf.js`)
+  n'était plus celui de l'exe publié (Vite 8.4.0) → exe 3.20.0 reconstruit par
+  `npm.cmd run build:exe` : 110,1 Mo (115 443 886 octets), SHA-256
+  `8bd4ccc4304413c44ff3bb75c2bfcc85c775e85fe80949e832e3524eb254a577` (Electron 45.5.0,
+  VersionInfo 3.20.0, `resources/LICENSES.chromium.html` et bundle `app-C-xBT9ML.js` /
+  `three-BsKLpRzf.js` vérifiés dans l'exe) ; release GitHub v3.20.0 ré-uploadée, empreinte
+  vérifiée côté GitHub.
+
 ### 27 décembre 2026 — reconstruction de l'exe 3.20.0
 - **Exe reconstruit** par le pipeline officiel `npm.cmd run build:exe` : l'exécutable publié
   le 12/12 ne contenait pas le refactor interne du 15/12. Livré :
-  `release/ErgoSculpt-3D-v3.20.0-Portable.exe`, 110,1 Mo (115 446 849 octets), SHA-256
-  `ceacda7ab6fda86ddaa3f2ec0ce8ed09e58cbe5616a72cf604ba06166bb32a56` ; VersionInfo 3.20.0 ;
+  `release/ErgoSculpt-3D-v3.20.0-Portable.exe`, 110,1 Mo (115 443 886 octets), SHA-256
+  `8bd4ccc4304413c44ff3bb75c2bfcc85c775e85fe80949e832e3524eb254a577` ; VersionInfo 3.20.0 ;
   numéro de version inchangé (lockstep).
 - **Electron aligné sur le lock** : le premier build du 27/12 avait embarqué Electron
   45.6.1 (dépendance installée hors lock) ; `npm.cmd ci` puis `node node_modules/electron/install.js`
@@ -50,7 +63,8 @@ incidents et le retour arrière, [`runbook.md`](./runbook.md).
 - **Notices Chromium** : `build.extraResources` embarque
   `node_modules/electron/dist/LICENSES.chromium.html` → `resources/LICENSES.chromium.html`
   dans l'application (5 705 935 octets, présent dans l'exe portable) ; `THIRD_PARTY.md`
-  documente le fichier et ajoute `globals` 17.15.0 (MIT) aux outils de construction.
+  documente le fichier et ajoute `globals` 17.15.1 (MIT) aux outils de construction
+  (version portée à 17.15.1 par la passe sûre des dépendances du 27/12, voir ci-dessus).
 - **Notes et docs** : `RELEASE_NOTES.md` (section v3.20.0) et `app-preview.png` (v3.20.0)
   actualisées ; `docs/etat-session.md` corrige la mention `DONATION_URL`
   (`src/ui/dialogs.js`, plus `src/app.js`).

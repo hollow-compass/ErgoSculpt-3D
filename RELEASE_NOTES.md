@@ -15,6 +15,8 @@ Le bundle web est retiré définitivement. Le dépôt ne produit plus que l'appl
 
 L'exécutable a été recompilé le 27/12/2026 depuis le refactor interne du 15/12 (sans changement de comportement) ; `app-preview.png` est actualisée (v3.20.0) et les notices de licences Chromium et composants tiers accompagnent désormais l'application (`resources/LICENSES.chromium.html`).
 
+Maintenance des outils de construction (aucun changement fonctionnel) : Vite 8.4.6, ESLint 10.17.0, PostCSS 8.5.35, globals 17.15.1 ; l'exécutable 3.20.0 a été reconstruit en conséquence avec ces versions.
+
 ## v3.19.2 — 12 décembre 2026
 
 **Distribution :** application Windows portable x64.
