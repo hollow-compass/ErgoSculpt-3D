@@ -13,7 +13,7 @@ les modèles exportés sont couverts par [LICENSE-MODELS.md](./LICENSE-MODELS.md
 | Tailwind CSS (CSS compilé) | 4.3 | MIT | Tailwind Labs, Inc. | https://tailwindcss.com |
 
 Outils de construction non redistribués : Vite (MIT), PostCSS (MIT),
-`@tailwindcss/postcss` (MIT), `electron-builder` (MIT).
+`@tailwindcss/postcss` (MIT), `electron-builder` (MIT), `globals` 17.15.0 (MIT).
 
 ## Police
 
@@ -45,6 +45,7 @@ Notices des composants MIT embarqués dans l'application ou utilisés au build :
 | PostCSS (build) | Copyright 2013 Andrey Sitnik <andrey@sitnik.es> |
 | `@tailwindcss/postcss` (build) | Copyright (c) Tailwind Labs, Inc. |
 | electron-builder (build) | Copyright (c) 2015 Loopline Systems |
+| `globals` (build) | Copyright (c) Sindre Sorhus <sindresorhus@gmail.com> (https://sindresorhus.com) |
 
 Le texte de permission commun est reproduit ci-dessous ; chaque notice ci-dessus doit
 être conservée avec lui.
@@ -74,3 +75,9 @@ SOFTWARE.
 La police Inter est livrée avec son texte complet dans
 [`public/fonts/OFL.txt`](./public/fonts/OFL.txt). Ce texte accompagne aussi la police dans
 les ressources de l'application et à la racine du dossier `release/`.
+
+### Electron — licences Chromium et composants tiers
+
+Electron intègre le moteur Chromium et ses composants tiers. Le texte complet de leurs
+licences et avis est livré avec l'application dans `resources/LICENSES.chromium.html`
+(fichier embarqué dans l'exécutable portable, issu de `node_modules/electron/dist/`).

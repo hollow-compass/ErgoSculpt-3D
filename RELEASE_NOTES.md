@@ -13,6 +13,8 @@ juste après ce préambule.
 
 Le bundle web est retiré définitivement. Le dépôt ne produit plus que l'application Electron : la page de présentation, la seconde entrée du build Vite, la recette HTTP (`check-lan`), le mode `--web` de `release-check` et la pastille « Version web » disparaissent. Les gardes de sécurité du livrable — CSP présente, aucun attribut `on*=`, aucun `eval`, aucune URL externe — restent vérifiées par défaut sur `dist/app/index.html`. Un seul canal de distribution demeure : l'exécutable portable, publié ici.
 
+L'exécutable a été recompilé le 27/12/2026 depuis le refactor interne du 15/12 (sans changement de comportement) ; `app-preview.png` est actualisée (v3.20.0) et les notices de licences Chromium et composants tiers accompagnent désormais l'application (`resources/LICENSES.chromium.html`).
+
 ## v3.19.2 — 12 décembre 2026
 
 **Distribution :** application Windows portable x64.

@@ -43,6 +43,10 @@
       {
         "from": "public/fonts/OFL.txt",
         "to": "OFL.txt"
+      },
+      {
+        "from": "node_modules/electron/dist/LICENSES.chromium.html",
+        "to": "LICENSES.chromium.html"
       }
     ],
     "win": {

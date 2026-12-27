@@ -1,7 +1,8 @@
 # État de session et reprise — ErgoSculpt 3D
 
-**Dernière mise à jour :** 15 décembre 2026 — **version 3.20.0 publiée** (inchangée) :
-refactorisation interne du code sans changement de comportement (voir §2). Le bundle web est
+**Dernière mise à jour :** 27 décembre 2026 — **version 3.20.0 publiée** (inchangée) :
+exécutable recompilé le 27/12/2026 depuis le refactor interne du 15/12 (sans changement de
+comportement, voir §2). Le bundle web est
 retiré définitivement (page de présentation, seconde entrée Vite, `check-lan`, mode `--web`).
 Le dépôt ne livre plus que l'application Electron. La 3.19.2 avait complété les traductions
 EN/ES/DE ; la 3.19.0 avait livré le rouleau lombaire partenaire et son contact TPU/rigide.
@@ -20,20 +21,38 @@ incidents et le retour arrière, [`runbook.md`](./runbook.md).
 | Version | **3.20.0** (lockstep : package.json, lock, changelog.js, CHANGELOG, app/index.html, README, notes) — publiée |
 | Licence du code | **MIT** (`LICENSE`, titulaire « Hollow Compass ») — consignée dans les notes en 3.10.1 |
 | Licence des modèles | **CC BY 4.0** (`LICENSE-MODELS.md`, 4 langues) — attribution obligatoire, usage commercial autorisé |
-| Exe | `release/ErgoSculpt-3D-v3.20.0-Portable.exe` — **construite** le 12 décembre 2026, 110,0 Mo |
-| SHA-256 | `2f141d6b540666186e80e81e639982972d80cd28173ae52073513f90a8d123c3` (`release/SHA256SUMS.txt`) |
+| Exe | `release/ErgoSculpt-3D-v3.20.0-Portable.exe` — **construite** le 27 décembre 2026 (recompilation du 15/12 incluse), 110,2 Mo (115 531 078 octets), notices Chromium embarquées (`resources/LICENSES.chromium.html`) |
+| SHA-256 | `ca78d42a8dfe454d90daa5e6515aa99536f75058b35a7735305511e73176d4bc` (`release/SHA256SUMS.txt`) |
 | Tag | `v3.20.0` **posé** (`7389fc4`) et poussé — toutes les versions ≥ `2.6.0` couvertes |
 | Tests | `node --test` - **136/136** (dont 2 gardes i18n : clé déclarée deux fois, couverture de `src/data/zones.js`) |
-| Contrôles | `release-check --i18n --strict` vert ; `--release` vert (exe, `release/documentation/`, liens du README livré) ; `audit-final` **12 conformes, 0 avertissement** |
+| Contrôles | `release-check --i18n --strict` vert ; `--release --i18n --no-tests` vert (25 vérifications OK : exe, `release/documentation/`, liens du README livré, i18n) ; `audit-final` **12 conformes, 0 avertissement** (avant reconstruction du 27/12) |
 | Audit | rapport généré à la demande par `node scripts/audit-final.cjs` (écrit `docs/audit-final-<version>.md`, non versionné) |
 | Bundle | `dist/` application seule : `dist/app/index.html` + `app-*.js|css`, `three-*.js`, polices ; CSP vérifiée par le contrôle « Bundle application » |
 | Dépôt | `origin` → `git@github.com:hollow-compass/ErgoSculpt-3D.git` (public), branche `main` en avance locale sur `origin` (commits non poussés) — arbre propre ; 62 tags poussés, toutes les versions ≥ `2.6.0` couvertes |
-| Release GitHub | [`v3.20.0`](https://github.com/hollow-compass/ErgoSculpt-3D/releases/tag/v3.20.0) publiée le 12 décembre 2026, marquée *latest*, 11 assets (exe 110,0 Mo + `SHA256SUMS.txt`, README, app-preview, CHANGELOG, RELEASE_NOTES, licences) et empreinte vérifiée côté GitHub ; [`v3.19.2`](https://github.com/hollow-compass/ErgoSculpt-3D/releases/tag/v3.19.2) publiée le même jour |
+| Release GitHub | [`v3.20.0`](https://github.com/hollow-compass/ErgoSculpt-3D/releases/tag/v3.20.0) publiée le 12 décembre 2026, marquée *latest*, assets actualisés le 27 décembre 2026 (exe 110,2 Mo + `SHA256SUMS.txt`, README, app-preview, CHANGELOG, RELEASE_NOTES, licences, notices Chromium dans l'exe) et empreinte vérifiée côté GitHub ; [`v3.19.2`](https://github.com/hollow-compass/ErgoSculpt-3D/releases/tag/v3.19.2) publiée le même jour |
 | About GitHub | description produit + homepage `https://hollowcompass.dev/projets/ergosculpt-3d/` (site public publié ; le dépôt pointe vers la page projet) |
 
 ---
 
 ## 2. Ce qui a été fait récemment
+
+### 27 décembre 2026 — reconstruction de l'exe 3.20.0
+- **Exe reconstruit** par le pipeline officiel `npm.cmd run build:exe` : l'exécutable publié
+  le 12/12 ne contenait pas le refactor interne du 15/12. Livré :
+  `release/ErgoSculpt-3D-v3.20.0-Portable.exe`, 110,2 Mo (115 531 078 octets), SHA-256
+  `ca78d42a8dfe454d90daa5e6515aa99536f75058b35a7735305511e73176d4bc` ; VersionInfo 3.20.0 ;
+  numéro de version inchangé (lockstep).
+- **Notices Chromium** : `build.extraResources` embarque
+  `node_modules/electron/dist/LICENSES.chromium.html` → `resources/LICENSES.chromium.html`
+  dans l'application (5 705 935 octets, présent dans l'exe portable) ; `THIRD_PARTY.md`
+  documente le fichier et ajoute `globals` 17.15.0 (MIT) aux outils de construction.
+- **Notes et docs** : `RELEASE_NOTES.md` (section v3.20.0) et `app-preview.png` (v3.20.0)
+  actualisées ; `docs/etat-session.md` corrige la mention `DONATION_URL`
+  (`src/ui/dialogs.js`, plus `src/app.js`).
+- **Validation** : `release-check --release --i18n --no-tests` vert (25 vérifications OK),
+  136/136 tests, eslint, build Vite, fumée du bundle.
+- **Release GitHub v3.20.0** : corps et assets (exe, `SHA256SUMS.txt`, docs, licences)
+  mis à jour ; empreinte vérifiée côté GitHub.
 
 ### 15 décembre 2026 — découpage des gros fichiers (sans changement de version)
 - **Découpage de `src/app.js`** : 3 224 → **333 lignes** d'orchestration (points d'entrée,
@@ -764,7 +783,7 @@ incidents et le retour arrière, [`runbook.md`](./runbook.md).
 - **Retest nuque 3.5.3** (TPU + surface lisse) : **bloqué**, aucun filament TPU en stock ; prévoir un échantillon avant toute session de 1–2 min.
 - **Recette manuelle** : [`docs/archive/recette-manuelle-3.5.4.md`](./archive/recette-manuelle-3.5.4.md) — navigateur vérifié le 29/11 (12 variantes, verrou nuque, pose plateau 220 mm, exports vissés) ; restent le repli WebGL en navigateur de bureau, l'impression, le slicer, le LAN et Lighthouse hébergé.
 - **Hébergement** : page publiée sur `hollowcompass.dev` ; HSTS et `security.txt` ne sont plus suivis (retirés du backlog le 11/12).
-- **URL de don** → `DONATION_URL` dans `src/app.js` active le bouton de don ; le libellé « Soutenir via Ko-fi » et le texte de la modal suivent dans la même livraison. Lien fourni : `https://ko-fi.com/hollowcompassdev` (11/12).
+- **URL de don** → `DONATION_URL` dans `src/ui/dialogs.js` active le bouton de don ; le libellé « Soutenir via Ko-fi » et le texte de la modal suivent dans la même livraison. Lien fourni : `https://ko-fi.com/hollowcompassdev` (11/12).
 
 ### P1 — publication
 - Hébergeur : HSTS + `security.txt` (TLS, 301, mentions légales et absence de traqueur déjà vérifiés sur `hollowcompass.dev`).
