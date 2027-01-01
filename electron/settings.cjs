@@ -46,16 +46,23 @@ function getDefaultSettings() {
     padPockets: false,
     dimensionsVisible: true,
     explodedView: false,
-    color: '#517c6a',
+    color: '#3b4650',
     wireframe: false,
     autoRotate: true,
     selectedSlicer: 'bambu',
+    // Les trois engagements de sécurité ne sont jamais restaurés : validation explicite
+    // requise à chaque session (même règle que src/state/persistence.js).
+    safetyAccepted: false,
   };
 }
 
 function sanitizeSettings(raw) {
   const defaults = getDefaultSettings();
   if (!raw || typeof raw !== 'object') return defaults;
+  const legsContact = raw.legsContact === 'tpu' ? 'tpu' : defaults.legsContact;
+  const color = typeof raw.color === 'string' && /^#[0-9a-fA-F]{6}$/.test(raw.color)
+    ? (raw.color.toLowerCase() === '#517c6a' ? '#3b4650' : raw.color)
+    : defaults.color;
   return {
     version: pkg.version || defaults.version,
     theme: raw.theme === 'dark' ? 'dark' : 'light',
@@ -63,8 +70,9 @@ function sanitizeSettings(raw) {
     unitSystem: typeof raw.unitSystem === 'string' && VALID_UNIT_SYSTEMS.has(raw.unitSystem) ? raw.unitSystem : defaults.unitSystem,
     zoneId: typeof raw.zoneId === 'string' && VALID_ZONES.has(raw.zoneId) ? raw.zoneId : defaults.zoneId,
     mode: raw.mode === 'partner' ? 'partner' : 'self',
-    legsContact: raw.legsContact === 'tpu' ? 'tpu' : defaults.legsContact,
-    legsBearings: raw.legsBearings === true ? true : defaults.legsBearings,
+    legsContact,
+    // Roulements 6901 réservés au tambour rigide : contact TPU ⇒ roulements désactivés.
+    legsBearings: legsContact === 'rigid' && raw.legsBearings === true ? true : defaults.legsBearings,
     lumbarContact: raw.lumbarContact === 'tpu' ? 'tpu' : defaults.lumbarContact,
     intensity: snapStep(INTENSITY_STEPS, raw.intensity, defaults.intensity),
     scale: snapStep(SCALE_STEPS, raw.scale, defaults.scale),
@@ -73,12 +81,13 @@ function sanitizeSettings(raw) {
     padPockets: raw.padPockets === true ? true : defaults.padPockets,
     dimensionsVisible: typeof raw.dimensionsVisible === 'boolean' ? raw.dimensionsVisible : defaults.dimensionsVisible,
     explodedView: typeof raw.explodedView === 'boolean' ? raw.explodedView : defaults.explodedView,
-    color: typeof raw.color === 'string' && /^#[0-9a-fA-F]{6}$/.test(raw.color) ? raw.color : defaults.color,
-    wireframe: Boolean(raw.wireframe),
-    autoRotate: raw.autoRotate === undefined ? defaults.autoRotate : Boolean(raw.autoRotate),
+    color,
+    wireframe: typeof raw.wireframe === 'boolean' ? raw.wireframe : defaults.wireframe,
+    autoRotate: typeof raw.autoRotate === 'boolean' ? raw.autoRotate : defaults.autoRotate,
     selectedSlicer: typeof raw.selectedSlicer === 'string' && VALID_SLICERS.has(raw.selectedSlicer)
       ? raw.selectedSlicer
       : defaults.selectedSlicer,
+    safetyAccepted: false,
   };
 }
 

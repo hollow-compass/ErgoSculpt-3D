@@ -140,8 +140,8 @@ import { updateRecommendedMaterialDisplay, scheduleExportRecapUpdate, selectZone
     }
 
 
-    function validateExportUnits(units) {
-      return validateUnitsWithToolGroup(units, sceneState.toolGroup);
+    function validateExportUnits(units, toolGroup = sceneState.toolGroup) {
+      return validateUnitsWithToolGroup(units, toolGroup);
     }
 
     if (typeof window !== 'undefined') {

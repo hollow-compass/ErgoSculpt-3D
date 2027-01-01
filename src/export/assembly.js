@@ -69,6 +69,15 @@ export function validateExportUnits(units, toolGroup) {
     showToast(t('Export interrompu — maillage à vérifier'), t('{details}. Aucun fichier n’a été produit.', { details: summary }));
     return false;
   }
+  // Échec fermé : sans groupe d'outils, le contrôle des goupilles ne peut pas tourner.
+  // Refuser plutôt que laisser passer un export non vérifié.
+  if (!toolGroup) {
+    showToast(
+      t('Export interrompu — modèle 3D indisponible'),
+      t('Le contrôle des goupilles n’a pas pu être effectué. Aucun fichier n’a été produit.')
+    );
+    return false;
+  }
   const blocked = findBlockedDowels(toolGroup);
   if (blocked.length) {
     showToast(

@@ -84,9 +84,13 @@ test('validation d’export : une goupille bloquée interrompt l’export', () =
     // Sans pièce autour de la goupille : aucun blocage, export autorisé.
     assert.equal(validateExportUnits(units, blockedDowelToolGroup({ withPiece: false })), true);
 
-    // Anomalie figée : `toolGroup` oublié (undefined) désactive le contrôle des
-    // goupilles — `findBlockedDowels(undefined)` ne voit aucune pièce et laisse passer.
-    assert.equal(validateExportUnits(units), true, 'toolGroup oublié : le verrou goupille est inactif');
+    // Échec fermé : `toolGroup` oublié ou nul refuse l'export (le verrou goupille
+    // ne peut pas être évalué, donc aucun fichier n'est produit).
+    assert.equal(validateExportUnits(units), false, 'toolGroup oublié → export refusé');
+    assert.equal(validateExportUnits(units, null), false, 'toolGroup nul → export refusé');
+    assert.equal(toasts.length, 3);
+    assert.match(toasts[1].innerHTML, /modèle 3D indisponible/);
+    assert.match(toasts[2].innerHTML, /modèle 3D indisponible/);
   } finally {
     globalThis.setTimeout = previousTimeout;
     if (previousRaf === undefined) delete globalThis.requestAnimationFrame;

@@ -369,6 +369,8 @@ export default {
   "{details}. Aucun fichier n’a été produit.": "{details}. Es wurde keine Datei erzeugt.",
   "Export interrompu — goupille bloquée": "Export abgebrochen — Stift blockiert",
   "Une goupille d’alignement traverse la matière d’une autre pièce : elle ne peut pas être mise en place. {n} goupille(s) concernée(s). Aucun fichier n’a été produit.": "Ein Ausrichtungsstift durchdringt das Material eines anderen Teils: Er lässt sich nicht einsetzen. {n} Stift(e) betroffen. Es wurde keine Datei erzeugt.",
+  "Export interrompu — modèle 3D indisponible": "Export abgebrochen — 3D-Modell nicht verfügbar",
+  "Le contrôle des goupilles n’a pas pu être effectué. Aucun fichier n’a été produit.": "Die Stiftprüfung konnte nicht durchgeführt werden. Es wurde keine Datei erzeugt.",
   "ErgoSculpt 3D — Fichiers .STL séparés ({n} objets indépendants)": "ErgoSculpt 3D — Einzelne .STL-Dateien ({n} unabhängige Objekte)",
   "Chaque fichier .STL est orienté selon la pose suggérée (Z = 0 mm). Vérifiez la position, les supports et le maillage dans votre slicer avant impression.": "Jede .STL-Datei ist in der vorgeschlagenen Lage ausgerichtet (Z = 0 mm). Prüfen Sie Position, Stützen und Netz in Ihrem Slicer vor dem Druck.",
   "Réglages d’impression recommandés :": "Empfohlene Druckeinstellungen:",

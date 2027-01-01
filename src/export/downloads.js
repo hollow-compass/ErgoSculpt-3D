@@ -123,7 +123,7 @@ export async function exportSingleUnitSTL(unitIndex) {
     const units = hooks.collectExportUnits('all');
     const unit = units[unitIndex];
     if (!unit) return;
-    if (!hooks.validateExportUnits([unit])) return;
+    if (!hooks.validateExportUnits([unit], toolGroup)) return;
     const solidName = `ErgoSculpt_3D_${getZoneSlug()}${unit.nameSuffix}`;
     const stlContent = hooks.buildStlExport(solidName, unit.triangles);
     const blob = new Blob([stlContent], { type: 'model/stl' });
@@ -182,7 +182,7 @@ export async function exportSTL(roleFilter = 'all') {
       return;
     }
     if (triangles.length === 0) return;
-    if (!hooks.validateExportUnits([{ label: profile.title, triangles }])) return;
+    if (!hooks.validateExportUnits([{ label: profile.title, triangles }], toolGroup)) return;
 
     const blob = new Blob([hooks.buildStlExport(solidName, triangles)], { type: 'model/stl' });
     const url = URL.createObjectURL(blob);

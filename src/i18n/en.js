@@ -412,6 +412,8 @@ export default {
   "{details}. Aucun fichier n’a été produit.": "{details}. No file was produced.",
   "Export interrompu — goupille bloquée": "Export stopped — blocked pin",
   "Une goupille d’alignement traverse la matière d’une autre pièce : elle ne peut pas être mise en place. {n} goupille(s) concernée(s). Aucun fichier n’a été produit.": "An alignment pin passes through another part: it cannot be fitted. {n} pin(s) affected. No file was produced.",
+  "Export interrompu — modèle 3D indisponible": "Export stopped — 3D model unavailable",
+  "Le contrôle des goupilles n’a pas pu être effectué. Aucun fichier n’a été produit.": "The pin check could not be performed. No file was produced.",
   "ErgoSculpt 3D — Fichiers .STL séparés ({n} objets indépendants)": "ErgoSculpt 3D — Separate .STL files ({n} independent objects)",
   "Chaque fichier .STL est orienté selon la pose suggérée (Z = 0 mm). Vérifiez la position, les supports et le maillage dans votre slicer avant impression.": "Each .STL file is oriented in the suggested pose (Z = 0 mm). Check position, supports and mesh in your slicer before printing.",
   "Réglages d’impression recommandés :": "Recommended print settings:",

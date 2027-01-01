@@ -18,8 +18,8 @@ import { build3mfObjectXml as build3mfMeshObjectXml } from './three-mf.js';
 import { collectExportUnits as collectNamedUnits } from './units.js';
 import { buildSeparatedZipArchive } from './zip-pipeline.js';
 
-function validateUnitsForToolGroup(units) {
-  return validateUnitsWithToolGroup(units, sceneState.toolGroup);
+function validateUnitsForToolGroup(units, toolGroup = sceneState.toolGroup) {
+  return validateUnitsWithToolGroup(units, toolGroup);
 }
 
 /**

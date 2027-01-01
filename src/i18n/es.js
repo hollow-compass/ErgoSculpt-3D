@@ -369,6 +369,8 @@ export default {
   "{details}. Aucun fichier n’a été produit.": "{details}. No se generó ningún archivo.",
   "Export interrompu — goupille bloquée": "Exportación interrumpida — pasador bloqueado",
   "Une goupille d’alignement traverse la matière d’une autre pièce : elle ne peut pas être mise en place. {n} goupille(s) concernée(s). Aucun fichier n’a été produit.": "Un pasador de alineación atraviesa la materia de otra pieza: no se puede montar. {n} pasador(es) afectado(s). No se generó ningún archivo.",
+  "Export interrompu — modèle 3D indisponible": "Exportación interrumpida — modelo 3D no disponible",
+  "Le contrôle des goupilles n’a pas pu être effectué. Aucun fichier n’a été produit.": "No se pudo comprobar los pasadores. No se generó ningún archivo.",
   "ErgoSculpt 3D — Fichiers .STL séparés ({n} objets indépendants)": "ErgoSculpt 3D — Archivos .STL separados ({n} objetos independientes)",
   "Chaque fichier .STL est orienté selon la pose suggérée (Z = 0 mm). Vérifiez la position, les supports et le maillage dans votre slicer avant impression.": "Cada archivo .STL está orientado según la pose sugerida (Z = 0 mm). Comprueba la posición, los soportes y la malla en tu slicer antes de imprimir.",
   "Réglages d’impression recommandés :": "Ajustes de impresión recomendados:",

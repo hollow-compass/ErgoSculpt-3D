@@ -15,15 +15,20 @@ test('les réglages par défaut portent les options jambes et les empreintes', (
 
 test('sanitizeSettings conserve legsContact, legsBearings et padPockets enregistrés', () => {
   const settings = sanitizeSettings({
-    legsContact: 'tpu',
+    legsContact: 'rigid',
     legsBearings: true,
     lumbarContact: 'tpu',
     padPockets: true,
   });
-  assert.equal(settings.legsContact, 'tpu');
+  assert.equal(settings.legsContact, 'rigid');
   assert.equal(settings.legsBearings, true);
   assert.equal(settings.lumbarContact, 'tpu');
   assert.equal(settings.padPockets, true);
+
+  // Contact TPU : les roulements 6901 sont réservés au tambour rigide.
+  assert.equal(sanitizeSettings({ legsContact: 'tpu', legsBearings: true }).legsBearings, false);
+  // Ancienne couleur sauge migrée vers le graphite.
+  assert.equal(sanitizeSettings({ color: '#517c6a' }).color, '#3b4650');
 });
 
 test('sanitizeSettings retombe sur les défauts pour les valeurs invalides', () => {
