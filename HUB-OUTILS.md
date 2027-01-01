@@ -8,7 +8,9 @@ La politique d'usage et l'inventaire des outils sont dans :
 
     ..\OUTILS-PARTAGES.md     (I:\IA Apps\OUTILS-PARTAGES.md)
 
-Règles rappelées : **privilégier l'open source** ; si plusieurs outils existent pour un
+Règles rappelées : **ne pas réinventer la roue** (chercher d'abord dans le dossier
+partagé, les dépendances du projet puis un paquet open source avant d'écrire un outil ou
+un script) ; **privilégier l'open source** ; si plusieurs outils existent pour un
 même besoin, **proposer le choix à l'utilisateur avec avantages et inconvénients** avant
 d'installer ou d'adopter un outil ; **ne rien télécharger sans l'accord explicite de
 l'utilisateur au préalable** ; appeler les outils par leur chemin absolu, jamais copiés
