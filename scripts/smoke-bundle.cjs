@@ -54,6 +54,8 @@ if (!fs.existsSync(APP_HTML)) {
 
 app.setPath('userData', path.join(os.tmpdir(), `ergosculpt-smoke-${process.pid}`));
 app.commandLine.appendSwitch('disable-background-timer-throttling');
+// Règle commune (..\REGLES-PARTAGEES.md) : test muet, aucune sortie audio.
+app.commandLine.appendSwitch('mute-audio');
 
 const messages = [];
 const watchdog = setTimeout(() => finish('FAIL', { reason: 'délai dépassé' }), TIMEOUT_MS);

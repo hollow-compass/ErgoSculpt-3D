@@ -16,7 +16,7 @@ politique d'exécution PowerShell. Les commandes ci-dessous appellent `node` dir
 équivalente, portable) ; `scripts/checks/deps.cjs:11` appelle déjà `npm.cmd`.
 
 Les outils de l'atelier (Node, npm, Git/MinGit, GitHub CLI `gh`) sont hors dépôt : inventaire
-et politique dans `HUB-OUTILS.md` → `I:\IA Apps\OUTILS-PARTAGES.md` (dossier partagé
+et politique dans `..\HUB-OUTILS.md` → `I:\IA Apps\REGLES-PARTAGEES.md` (dossier partagé
 `I:\IA Apps Tools\`). Règle : **aucun téléchargement sans accord préalable de l'utilisateur**.
 
 ```bash
@@ -61,7 +61,7 @@ node scripts/release-check.cjs --release --i18n --no-tests
    `SHA256SUMS.txt`, `README.md`, `app-preview.png`, `CHANGELOG.md`, `RELEASE_NOTES.md`,
    `LICENSE`, `NOTICE.md`, `LICENSE-MODELS.md`, `THIRD_PARTY.md`, `OFL.txt`.
    GitHub CLI (`gh` **2.106.1**) est installé hors dépôt :
-   `"C:\Program Files\GitHub CLI\gh.exe"` (voir `I:\IA Apps\OUTILS-PARTAGES.md`, section
+   `"C:\Program Files\GitHub CLI\gh.exe"` (voir `I:\IA Apps\REGLES-PARTAGEES.md`, section
    « Outils système (hors dossier partagé) » ; `gh` n'est pas garanti dans le `PATH` d'un
    shell déjà ouvert). Avec `gh` authentifié :
    `"C:\Program Files\GitHub CLI\gh.exe" release upload v<version> README.md app-preview.png

@@ -167,7 +167,7 @@ appellent Node directement (`node node_modules/...`), ce qui reste la voie la pl
 `tests/variant-smoke.test.js` (V8 recalcule `Math.sin` / `Math.cos`).
 
 Les outils de l'atelier (Node, npm, Git/MinGit, GitHub CLI `gh`) sont hors dépôt : inventaire
-et politique dans `HUB-OUTILS.md` → `I:\IA Apps\OUTILS-PARTAGES.md` (dossier partagé
+et politique dans `HUB-OUTILS.md` → `I:\IA Apps\REGLES-PARTAGEES.md` (dossier partagé
 `I:\IA Apps Tools\`).
 Règle : **aucun téléchargement sans accord préalable de l'utilisateur**.
 

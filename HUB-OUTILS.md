@@ -6,7 +6,7 @@ Tous les outils nécessaires aux projets de l'atelier sont dans le dossier parta
 
 La politique d'usage et l'inventaire des outils sont dans :
 
-    ..\OUTILS-PARTAGES.md     (I:\IA Apps\OUTILS-PARTAGES.md)
+    ..\REGLES-PARTAGEES.md     (I:\IA Apps\REGLES-PARTAGEES.md)
 
 Règles rappelées : **ne pas réinventer la roue** (chercher d'abord dans le dossier
 partagé, les dépendances du projet puis un paquet open source avant d'écrire un outil ou
@@ -16,6 +16,6 @@ d'installer ou d'adopter un outil ; **ne rien télécharger sans l'accord explic
 l'utilisateur au préalable** ; appeler les outils par leur chemin absolu, jamais copiés
 dans un dépôt.
 
-Le dossier partagé et `OUTILS-PARTAGES.md` se trouvent hors du dépôt : les outils
+Le dossier partagé et `REGLES-PARTAGEES.md` se trouvent hors du dépôt : les outils
 confinés à la racine (`glob`, `grep`) ne les atteignent pas. **Les ouvrir par leur
 chemin absolu ou depuis le dossier parent (`..`).**

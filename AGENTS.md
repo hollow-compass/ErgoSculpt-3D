@@ -4,7 +4,9 @@
 `codemap.md` is the navigation index for audits: task → `file:line` anchors, `src/app.js` section map, the 10 zone×mode variant builders (`src/geometry/variants/<zone>.js`, table `VARIANTS` dans `src/geometry/variants.js`), the DOM id contract and the export validation chain. **Read it instead of grepping/exploring the repo.** Regenerate it after any change to code or docs (the map counts files and lines):
 - `node scripts/generate-codemap.cjs` — rewrites `codemap.md` from the sources (fast, deterministic, no dependency). Line numbers and anchors are re-located on every run, so the map cannot silently drift.
 
-**Tools**: all tools needed by the projects live in `I:\IA Apps Tools\` — see `HUB-OUTILS.md` (pointer to `..\OUTILS-PARTAGES.md`). Prefer open source; when several tools exist for one need, propose the choice to the user with pros and cons; **never download anything without the user's prior approval**.
+**Tools**: all tools needed by the projects live in `I:\IA Apps Tools\` — see `HUB-OUTILS.md` (pointer to `..\REGLES-PARTAGEES.md`). Prefer open source; when several tools exist for one need, propose the choice to the user with pros and cons; **never download anything without the user's prior approval**.
+
+**Shared rules**: read `HUB-REGLES.md` (pointer to `..\REGLES-PARTAGEES.md`) — tests run **muted and headless when possible** (audio off, no visible window: Godot `--headless`, Electron `show: false` + `mute-audio`, browser headless + `--mute-audio`), quiet output, and at the project's **highest quality preset by default** (except performance measurements or a test that explicitly sets its own preset).
 
 ## Git
 
