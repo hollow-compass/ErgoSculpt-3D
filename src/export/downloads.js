@@ -45,8 +45,8 @@ export async function export3MF(slicer) {
   const toolGroup = hooks.getToolGroup();
   if (!toolGroup || exportInFlight) return;
   exportInFlight = true;
-  setActivityStatus(t('Export en cours…'));
   try {
+    setActivityStatus(t('Export en cours…'));
     await nextPaint();
     const data = hooks.build3MFArchiveData(slicer);
     if (!data) return;
@@ -74,8 +74,10 @@ export async function export3MF(slicer) {
       })
     );
   } finally {
-    setActivityStatus(null);
+    // Le verrou est relâché avant tout accès DOM : même si le bandeau lève, un
+    // export suivant doit pouvoir repartir (pas de blocage permanent).
     exportInFlight = false;
+    setActivityStatus(null);
   }
 }
 
@@ -83,8 +85,8 @@ export async function exportSeparatedStlZip() {
   const toolGroup = hooks.getToolGroup();
   if (!toolGroup || exportInFlight) return;
   exportInFlight = true;
-  setActivityStatus(t('Export en cours…'));
   try {
+    setActivityStatus(t('Export en cours…'));
     await nextPaint();
     const data = hooks.buildSeparatedStlZipData();
     if (!data) return;
@@ -108,8 +110,10 @@ export async function exportSeparatedStlZip() {
       })
     );
   } finally {
-    setActivityStatus(null);
+    // Le verrou est relâché avant tout accès DOM : même si le bandeau lève, un
+    // export suivant doit pouvoir repartir (pas de blocage permanent).
     exportInFlight = false;
+    setActivityStatus(null);
   }
 }
 
@@ -117,8 +121,8 @@ export async function exportSingleUnitSTL(unitIndex) {
   const toolGroup = hooks.getToolGroup();
   if (!toolGroup || exportInFlight) return;
   exportInFlight = true;
-  setActivityStatus(t('Export en cours…'));
   try {
+    setActivityStatus(t('Export en cours…'));
     await nextPaint();
     const units = hooks.collectExportUnits('all');
     const unit = units[unitIndex];
@@ -146,8 +150,10 @@ export async function exportSingleUnitSTL(unitIndex) {
       });
     showToast(t('Fichier {file} téléchargé', { file: fileName }), matTip);
   } finally {
-    setActivityStatus(null);
+    // Le verrou est relâché avant tout accès DOM : même si le bandeau lève, un
+    // export suivant doit pouvoir repartir (pas de blocage permanent).
     exportInFlight = false;
+    setActivityStatus(null);
   }
 }
 
@@ -155,8 +161,8 @@ export async function exportSTL(roleFilter = 'all') {
   const toolGroup = hooks.getToolGroup();
   if (!toolGroup || exportInFlight) return;
   exportInFlight = true;
-  setActivityStatus(t('Export en cours…'));
   try {
+    setActivityStatus(t('Export en cours…'));
     await nextPaint();
     const zone = ZONES.find((z) => z.id === state.zoneId) || ZONES[0];
     const profile = zone[state.mode];
@@ -206,7 +212,9 @@ export async function exportSTL(roleFilter = 'all') {
       })
     );
   } finally {
-    setActivityStatus(null);
+    // Le verrou est relâché avant tout accès DOM : même si le bandeau lève, un
+    // export suivant doit pouvoir repartir (pas de blocage permanent).
     exportInFlight = false;
+    setActivityStatus(null);
   }
 }

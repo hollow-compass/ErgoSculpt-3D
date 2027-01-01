@@ -49,7 +49,9 @@ export function validateTriangleMesh(triangles, tolerance = DEFAULT_TOLERANCE_MM
   }
 
   return {
-    ok: invalidTriangles === 0 && degenerateTriangles === 0 && boundaryEdges === 0 && nonManifoldEdges === 0 && inconsistentEdges === 0,
+    // Un maillage sans aucune facette n'est pas un solide : le refuser fermé
+    // (sinon une pièce vide passerait le contrôle et produirait un objet 3MF / STL vide).
+    ok: triangles.length > 0 && invalidTriangles === 0 && degenerateTriangles === 0 && boundaryEdges === 0 && nonManifoldEdges === 0 && inconsistentEdges === 0,
     triangleCount: triangles.length,
     invalidTriangles,
     degenerateTriangles,

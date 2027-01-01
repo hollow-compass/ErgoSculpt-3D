@@ -25,6 +25,10 @@ export function build3mfArchive(ctx) {
 
       // Every single physical piece is its own independent centered <object> positioned via 3MF <item transform="...">
       const units = collectUnits();
+      // Entrée malformée (liste non-tableau, pièce nulle ou sans facette) : refus
+      // contrôlé plutôt qu'une archive vide ou un TypeError au milieu de l'XML.
+      if (!Array.isArray(units)) return null;
+      if (units.some((unit) => !unit || typeof unit !== 'object' || !Array.isArray(unit.triangles) || unit.triangles.length === 0 || !unit.bounds)) return null;
       if (!validate(units)) return null;
       // Pas de rangement : chaque objet reste à l'origine, le slicer l'arrange.
       const placements = units.map((unit) => ({ unit, tx: 0, ty: 0, placedBounds: unit.bounds }));

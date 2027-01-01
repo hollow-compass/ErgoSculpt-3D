@@ -18,12 +18,21 @@
       const perimeters = profile.perimeters || 4;
       const baseName = `ErgoSculpt_3D_${zoneSlug}`;
       const units = collectUnits();
+      // Même refus fermé que l'assembleur 3MF : liste non-tableau, pièce nulle ou
+      // sans facette ne doit pas produire un .STL vide dans l'archive.
+      if (!Array.isArray(units)) return null;
+      if (units.some((unit) => !unit || typeof unit !== 'object' || !Array.isArray(unit.triangles) || unit.triangles.length === 0 || !unit.bounds)) return null;
       if (!validate(units)) return null;
       const zipEntries = [];
 
       units.forEach((unit, idx) => {
         const prefix = String(idx + 1).padStart(2, '0');
-        const solidName = `${baseName}${unit.nameSuffix}`;
+        // Suffixe de pièce assaini pour le chemin d'archive : un nom malformé
+        // (séparateur, `..`, caractères réservés) ne doit pas créer de chemin hors
+        // du dossier ni un nom de fichier invalide. Les suffixes réels (slugs ASCII)
+        // sont inchangés.
+        const safeSuffix = String(unit.nameSuffix == null ? '' : unit.nameSuffix).replace(/[^A-Za-z0-9_-]+/g, '_');
+        const solidName = `${baseName}${safeSuffix}`;
         const stlPath = `${prefix}_${solidName}.stl`;
         zipEntries.push({
           path: stlPath,

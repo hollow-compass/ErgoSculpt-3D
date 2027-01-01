@@ -30,14 +30,17 @@ export function getLongitudinalDowelCount(zoneId = state.zoneId, mode = state.mo
 
 export function getGeneratedPieceMaterials() {
   const zone = ZONES.find((z) => z.id === state.zoneId) || ZONES[0];
-  const profile = zone[state.mode];
+  // Même repli que les sanitizers : tout mode inconnu vaut « self » (jamais de profil
+  // indéfini qui ferait planter la lecture des matières).
+  const mode = state.mode === 'partner' ? 'partner' : 'self';
+  const profile = zone[mode] || zone.self;
 
   // Jambes / auto-massage : le tambour est le seul élément souple.
-  if (state.zoneId === 'legs' && state.mode === 'self') {
+  if (state.zoneId === 'legs' && mode === 'self') {
     return state.legsContact === 'rigid' ? ['PETG'] : ['PETG', 'TPU 95A'];
   }
   // Lombaire / par un proche : même choix de contact sur le tambour du kit.
-  if (state.zoneId === 'lumbar' && state.mode === 'partner') {
+  if (state.zoneId === 'lumbar' && mode === 'partner') {
     return state.lumbarContact === 'rigid' ? ['PETG'] : ['PETG', 'TPU 95A'];
   }
 
