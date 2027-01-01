@@ -60,7 +60,7 @@ node scripts/release-check.cjs --release --i18n --no-tests
    de la ligne d'empreinte, assets = `ErgoSculpt-3D-v<version>-Portable.exe`,
    `SHA256SUMS.txt`, `README.md`, `app-preview.png`, `CHANGELOG.md`, `RELEASE_NOTES.md`,
    `LICENSE`, `NOTICE.md`, `LICENSE-MODELS.md`, `THIRD_PARTY.md`, `OFL.txt`.
-   GitHub CLI (`gh` **2.106.1**) est installé hors dépôt :
+   GitHub CLI (`gh` **2.108.0**) est installé hors dépôt :
    `"C:\Program Files\GitHub CLI\gh.exe"` (voir `I:\IA Apps\REGLES-PARTAGEES.md`, section
    « Outils système (hors dossier partagé) » ; `gh` n'est pas garanti dans le `PATH` d'un
    shell déjà ouvert). Avec `gh` authentifié :
