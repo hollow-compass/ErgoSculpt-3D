@@ -10,10 +10,17 @@ livraison à la main, on reconstruit depuis une source identifiée.
 
 ## 1. Commandes de référence
 
-`npm` est bloqué par la politique PowerShell de la machine : appeler `node` directement.
+Convention d'atelier sous Windows : `npm.cmd` fonctionne (npm 12.2.3) — `npm.cmd run <script>`
+(`test`, `lint`, `build`, `verify`, `audit`, `build:exe`) ; **jamais `npm.ps1`**, bloqué par la
+politique d'exécution PowerShell. Les commandes ci-dessous appellent `node` directement (voie
+équivalente, portable) ; `scripts/checks/deps.cjs:11` appelle déjà `npm.cmd`.
+
+Les outils de l'atelier (Node, npm, Git/MinGit, GitHub CLI `gh`) sont hors dépôt : inventaire
+et politique dans `HUB-OUTILS.md` → `I:\IA Apps\OUTILS-PARTAGES.md` (dossier partagé
+`I:\IA Apps Tools\`). Règle : **aucun téléchargement sans accord préalable de l'utilisateur**.
 
 ```bash
-node --test                                    # suite de tests (136)
+node --test                                    # suite de tests (183)
 node scripts/release-check.cjs                 # contrôles avant build (docs, scripts, dist, tests)
 node node_modules/vite/bin/vite.js build       # bundle application dans dist/
 node scripts/generate-codemap.cjs              # régénère codemap.md (jamais commité)
@@ -53,9 +60,13 @@ node scripts/release-check.cjs --release --i18n --no-tests
    de la ligne d'empreinte, assets = `ErgoSculpt-3D-v<version>-Portable.exe`,
    `SHA256SUMS.txt`, `README.md`, `app-preview.png`, `CHANGELOG.md`, `RELEASE_NOTES.md`,
    `LICENSE`, `NOTICE.md`, `LICENSE-MODELS.md`, `THIRD_PARTY.md`, `OFL.txt`.
-   Avec `gh` authentifié : `gh release upload v<version> README.md app-preview.png
+   GitHub CLI (`gh` **2.106.1**) est installé hors dépôt :
+   `"C:\Program Files\GitHub CLI\gh.exe"` (voir `I:\IA Apps\OUTILS-PARTAGES.md`, section
+   « Outils système (hors dossier partagé) » ; `gh` n'est pas garanti dans le `PATH` d'un
+   shell déjà ouvert). Avec `gh` authentifié :
+   `"C:\Program Files\GitHub CLI\gh.exe" release upload v<version> README.md app-preview.png
    CHANGELOG.md RELEASE_NOTES.md --clobber` complète une release existante.
-   Sans `gh` installé : `POST /repos/hollow-compass/ErgoSculpt-3D/releases`, puis
+   Repli sans `gh` : `POST /repos/hollow-compass/ErgoSculpt-3D/releases`, puis
    `POST https://uploads.github.com/repos/hollow-compass/ErgoSculpt-3D/releases/<id>/assets?name=<fichier>`
    avec un jeton *fine-grained* **Contents: Read and write**. L'empreinte SHA-256 renvoyée par
    GitHub doit être celle de `release/SHA256SUMS.txt`.

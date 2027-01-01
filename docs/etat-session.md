@@ -24,7 +24,7 @@ incidents et le retour arrière, [`runbook.md`](./runbook.md).
 | Exe | `release/ErgoSculpt-3D-v3.20.0-Portable.exe` — **construite** le 27 décembre 2026 (recompilation du 15/12 et passe sûre des dépendances incluses), Electron 45.5.0 conforme au lock, Vite 8.4.6, 110,1 Mo (115 443 886 octets), notices Chromium embarquées (`resources/LICENSES.chromium.html`) |
 | SHA-256 | `8bd4ccc4304413c44ff3bb75c2bfcc85c775e85fe80949e832e3524eb254a577` (`release/SHA256SUMS.txt`) |
 | Tag | `v3.20.0` **posé** (`7389fc4`) et poussé — toutes les versions ≥ `2.6.0` couvertes |
-| Tests | `node --test` - **136/136** (dont 2 gardes i18n : clé déclarée deux fois, couverture de `src/data/zones.js`) |
+| Tests | `node --test` - **183/183** au 1er janvier 2027 (dont 2 gardes i18n : clé déclarée deux fois, couverture de `src/data/zones.js`) |
 | Contrôles | `release-check --i18n --strict` vert ; `--release --i18n --no-tests` vert (25 vérifications OK : exe, `release/documentation/`, liens du README livré, i18n) ; `audit-final` **12 conformes, 0 avertissement** (avant reconstruction du 27/12) |
 | Audit | rapport généré à la demande par `node scripts/audit-final.cjs` (écrit `docs/audit-final-<version>.md`, non versionné) |
 | Bundle | `dist/` application seule : `dist/app/index.html` + `app-*.js|css`, `three-*.js`, polices ; CSP vérifiée par le contrôle « Bundle application » |
@@ -175,7 +175,7 @@ incidents et le retour arrière, [`runbook.md`](./runbook.md).
   comme livrable à chaque version.
 
 ### 7 décembre 2026 — outillage : CI, linter, fumée des actions
-- **CI** : `.github/workflows/ci.yml` rejoue sous Node 26.13.1 le linter, `node --test`, le build Vite et `release-check --web --i18n --strict --no-smoke` ; le binaire Electron n'est pas téléchargé (smoke local seulement).
+- **CI** : `.github/workflows/ci.yml` rejoue sous Node 26.13.1 le linter, `node --test`, le build Vite et `release-check --web --i18n --strict --no-smoke` ; le binaire Electron n'est pas téléchargé (smoke local seulement). *(Trace datée : le mode `--web` a été retiré en 3.20.0 ; les options réelles de `scripts/release-check.cjs` sont `--release`, `--i18n`, `--strict`, `--deps`, `--no-tests`, `--no-smoke`, `--fix`, et la CI rejoue aujourd'hui `release-check --i18n --strict --no-smoke --no-tests`.)*
 - **Linter** : `eslint.config.js` (config plate) limite le contrôle à `no-undef` et `no-unused-vars`. Huit imports morts de `src/app.js` et quatre variables inutilisées (dont `w0` dans `tube.js`) sont retirés ; `src/geometry/variants.js` désactive `no-unused-vars` car chaque builder déstructure le même `ctx`.
 - **Fumée** : `scripts/smoke-bundle.cjs` clique le thème, change de zone et de mode, ouvre puis ferme les modales changelog et licence ; il échoue si le titre ne suit pas, si le thème ne bascule pas ou si une exception apparaît. Les actions sont jouées même sans WebGL.
 - **Vérifications** : `node --test` **131/131**, `eslint .` **0 problème**, `release-check --web --i18n --strict` **26/26** (fumée avec actions), build Vite vert.

@@ -16,5 +16,6 @@ d'installer ou d'adopter un outil ; **ne rien télécharger sans l'accord explic
 l'utilisateur au préalable** ; appeler les outils par leur chemin absolu, jamais copiés
 dans un dépôt.
 
-Ce fichier se trouve hors du dépôt : les outils confinés à la racine (`glob`, `grep`)
-ne l'atteignent pas. **L'ouvrir par son chemin absolu ou depuis le dossier parent (`..`).**
+Le dossier partagé et `OUTILS-PARTAGES.md` se trouvent hors du dépôt : les outils
+confinés à la racine (`glob`, `grep`) ne les atteignent pas. **Les ouvrir par leur
+chemin absolu ou depuis le dossier parent (`..`).**

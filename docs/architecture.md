@@ -140,8 +140,8 @@ retirés définitivement en 3.20.0 : le dépôt n'héberge plus aucun site.
 
 | Commande | Rôle |
 | --- | --- |
-| `node --test` | tests unitaires (136) : export et sa validation, auto-intersection, recette des 10 variantes, géométrie du kit lombaire, archives `.3MF`/`.ZIP` réelles, fiche d'usage, câblage UI, persistance desktop, parité i18n, alignement du changelog, i18n et langues, unités, slug, nuque, empreintes, licence |
-| `node node_modules/eslint/bin/eslint.js .` | linter minimal (`no-undef` / `no-unused-vars`) ; rejoué par la CI GitHub Actions avec les tests, le build et `release-check --no-smoke` |
+| `node --test` | tests unitaires (183) : export et sa validation, auto-intersection, recette des 10 variantes, géométrie du kit lombaire, archives `.3MF`/`.ZIP` réelles, fiche d'usage, câblage UI, persistance desktop, parité i18n, alignement du changelog, i18n et langues, unités, slug, nuque, empreintes, licence |
+| `node node_modules/eslint/bin/eslint.js .` | linter minimal (`no-undef` / `no-unused-vars`) ; rejoué par la CI GitHub Actions avec les tests, le build et `release-check --i18n --strict --no-smoke --no-tests` |
 | `node scripts/release-check.cjs` | syntaxe, versions, codemap, tests, parité `CHANGELOG.md` ↔ `src/changelog.js`, et contrôle « Bundle application » par défaut (CSP présente dans `dist/app/index.html`, aucun `on*=`, aucun `eval`/`new Function`, aucune URL externe hors liens de don/release/licence) |
 | `node scripts/release-check.cjs --release` | exe, documentation, notes |
 | `node scripts/release-check.cjs --i18n --strict` | chaque littéral `t()` présent dans les 3 dictionnaires |

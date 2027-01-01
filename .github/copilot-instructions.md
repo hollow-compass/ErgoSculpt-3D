@@ -7,3 +7,4 @@ invariants métier. Ne parcourez pas le projet à l'aveugle.
 - Régénérer la carte après toute modification structurelle : `node scripts/generate-codemap.cjs`
 - Surcharges curées (rôles, table d'ancrage, invariants) : `codemap.config.json`
 - Consignes complètes (commandes, pièges, règles métier) : `AGENTS.md`
+- Outils partagés de l'atelier (hors dépôt) : `HUB-OUTILS.md`

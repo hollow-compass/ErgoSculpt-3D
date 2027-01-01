@@ -158,15 +158,23 @@ pointent vers **Ko-fi** (`https://ko-fi.com/hollowcompassdev`), l'URL câblée d
 
 ## Développement & compilation
 
-`npm` peut être bloqué par la politique d'exécution PowerShell : les commandes ci-dessous
-appellent Node directement. Node **26** est requis (`engines.node` : `>=26 <27`) : une
-montée majeure décale les empreintes figées de `tests/variant-smoke.test.js` (V8 recalcule
-`Math.sin` / `Math.cos`).
+Convention d'atelier sous Windows : `npm.cmd` fonctionne (npm 12.2.3) pour les scripts de
+`package.json` (`npm.cmd run test`, `npm.cmd run build`, `npm.cmd run verify` …) ; ne jamais
+appeler `npm.ps1` (bloqué par la politique d'exécution PowerShell). Les commandes ci-dessous
+appellent Node directement (`node node_modules/...`), ce qui reste la voie la plus portable —
+`scripts/checks/deps.cjs` appelle déjà `npm.cmd`. Node **26** est requis
+(`engines.node` : `>=26 <27`) : une montée majeure décale les empreintes figées de
+`tests/variant-smoke.test.js` (V8 recalcule `Math.sin` / `Math.cos`).
+
+Les outils de l'atelier (Node, npm, Git/MinGit, GitHub CLI `gh`) sont hors dépôt : inventaire
+et politique dans `HUB-OUTILS.md` → `I:\IA Apps\OUTILS-PARTAGES.md` (dossier partagé
+`I:\IA Apps Tools\`).
+Règle : **aucun téléchargement sans accord préalable de l'utilisateur**.
 
 ```bash
 node node_modules/vite/bin/vite.js              # Serveur de développement Vite
 node node_modules/vite/bin/vite.js build        # Build de production hors-ligne (dist/)
-node --test                                      # Tests unitaires (136)
+node --test                                      # Tests unitaires (183)
 node node_modules/eslint/bin/eslint.js .         # Linter minimal (no-undef / no-unused-vars)
 node node_modules/electron-builder/out/cli/cli.js --win portable  # exe portable
 node scripts/clean-release.cjs                   # Prépare release/ (docs, SHA-256, settings/)
@@ -176,8 +184,12 @@ node scripts/audit-final.cjs                     # Rapport d'audit (docs/audit-f
 node scripts/generate-codemap.cjs                # Régénère codemap.md
 ```
 
+Les mêmes étapes existent en scripts : `npm.cmd run test`, `npm.cmd run lint`,
+`npm.cmd run build`, `npm.cmd run verify`, `npm.cmd run audit`, `npm.cmd run build:exe`.
+
 La CI GitHub Actions (`.github/workflows/ci.yml`) rejoue le linter, `node --test`, le build
-et `release-check --i18n --strict --no-smoke` sous Node 26.13.1.
+et `release-check --i18n --strict --no-smoke --no-tests` (les tests sont lancés par l'étape
+précédente) sous Node 26.13.1.
 
 Structure du dépôt :
 
