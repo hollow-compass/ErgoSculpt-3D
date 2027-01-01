@@ -189,7 +189,7 @@ Les mêmes étapes existent en scripts : `npm.cmd run test`, `npm.cmd run lint`,
 
 La CI GitHub Actions (`.github/workflows/ci.yml`) rejoue le linter, `node --test`, le build
 et `release-check --i18n --strict --no-smoke --no-tests` (les tests sont lancés par l'étape
-précédente) sous Node 26.13.1.
+précédente) sous Node 26.15.1.
 
 Structure du dépôt :
 

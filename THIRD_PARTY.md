@@ -9,7 +9,7 @@ les modèles exportés sont couverts par [LICENSE-MODELS.md](./LICENSE-MODELS.md
 | Composant | Version | Licence | Titulaire | Source |
 | --- | --- | --- | --- | --- |
 | three.js | 0.187 | MIT | three.js authors | https://threejs.org |
-| Electron | 45.5 | MIT | Electron contributors, GitHub Inc. | https://www.electronjs.org |
+| Electron | 45.8 | MIT | Electron contributors, GitHub Inc. | https://www.electronjs.org |
 | Tailwind CSS (CSS compilé) | 4.3 | MIT | Tailwind Labs, Inc. | https://tailwindcss.com |
 
 Outils de construction non redistribués : Vite (MIT), PostCSS (MIT),
