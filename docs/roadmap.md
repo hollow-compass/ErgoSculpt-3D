@@ -155,7 +155,7 @@ Aucune méthode fiable ni cadre de confidentialité : abandonné, conservé ici 
 - [ ] En-têtes HTTP : HSTS, CSP côté serveur, `nosniff`, `no-referrer`, `Permissions-Policy`, `frame-ancestors 'none'`.
 - [ ] TLS : Let's Encrypt (ou TLS managé), redirection 301 http → https, renouvellement surveillé, objectif A+ SSL Labs.
 - [x] v3.4.0 — dépendances : `three` 0.187 (exposition recalibrée 1,08 → 4, captures avant/après), Vite 8, Tailwind 4 ; veille trimestrielle via `release-check --deps`.
-- [ ] Publication : `npm ci` (ou `node …/npm-cli.js ci`, `npm` bloqué par la politique PowerShell), SHA-256 de l’exe, tag Git par version, monitoring disponibilité + certificat.
+- [ ] Publication : `npm.cmd ci` (jamais `npm.ps1`), SHA-256 de l’exe, tag Git par version, monitoring disponibilité + certificat.
 
 ### 5.4 Légal
 - [ ] Mentions légales, politique de confidentialité (seuls cookies : mesure d’audience après consentement), CGU courte, page « Soutenir le projet ».

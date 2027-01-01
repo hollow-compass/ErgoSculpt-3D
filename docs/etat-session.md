@@ -849,11 +849,12 @@ dans [`backlog.md`](./backlog.md).
 1. Lire **`AGENTS.md`** (règles du dépôt), puis **ce fichier** et **`docs/backlog.md`**.
 2. Pour le code, ouvrir **`codemap.md`** (ancres `fichier:ligne`) — le régénérer après
    toute modification structurelle : `node scripts/generate-codemap.cjs`.
-3. Commandes (Node direct, `npm` bloqué par la politique PowerShell) :
+3. Commandes (`npm.cmd run <script>` ou équivalent Node direct — npm 12.2.3 ; jamais `npm.ps1`, bloqué par la politique PowerShell) :
 
 ```bash
-node --test
-node node_modules/vite/bin/vite.js build
+npm.cmd run test        # = node --test
+npm.cmd run build       # = node node_modules/vite/bin/vite.js build
+npm.cmd run lint
 node scripts/release-check.cjs --i18n --strict
 node node_modules/electron-builder/out/cli/cli.js --win portable
 node scripts/clean-release.cjs
