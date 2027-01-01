@@ -1,5 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { readFileSync, readdirSync } from 'node:fs';
 import { UI_ACTIONS, runUiAction, coerceUiArg, isSafetyValid } from '../src/app.js';
 
 // Le dispatcher `data-action` vit dans src/app.js. Les quatre symboles testés sont
@@ -55,6 +56,55 @@ test('dispatcher : les arguments data-value sont typés avant l’appel', () => 
   assert.equal(coerceUiArg('-1.5'), -1.5);
   assert.equal(coerceUiArg('self'), 'self');
   assert.equal(coerceUiArg(''), '');
+});
+
+/**
+ * Contrat complet `data-action` : tout attribut littéral du HTML statique et des
+ * gabarits rendus par `src/` désigne une entrée de `UI_ACTIONS`, et réciproquement
+ * aucune action déclarée n'est orpheline (sans appelant).
+ */
+function actionCallers() {
+  const root = new URL('../', import.meta.url);
+  const files = ['app/index.html'];
+  const walk = (dir) => {
+    for (const entry of readdirSync(new URL(dir, root), { withFileTypes: true })) {
+      const relative = `${dir}${entry.name}`;
+      if (entry.isDirectory()) walk(`${relative}/`);
+      else if (entry.name.endsWith('.js')) files.push(relative);
+    }
+  };
+  walk('src/');
+  const callers = new Map();
+  for (const file of files) {
+    const source = readFileSync(new URL(file, root), 'utf8');
+    for (const match of source.matchAll(/data-action="([A-Za-z0-9_]+)"/g)) {
+      if (!callers.has(match[1])) callers.set(match[1], new Set());
+      callers.get(match[1]).add(file);
+    }
+  }
+  return callers;
+}
+
+test('contrat data-action : chaque attribut des gabarits est une action de UI_ACTIONS', () => {
+  const callers = actionCallers();
+  assert.ok(callers.size >= 30, `inventaire trop petit (${callers.size})`);
+  for (const [name, files] of callers) {
+    assert.equal(
+      typeof UI_ACTIONS[name],
+      'function',
+      `data-action="${name}" (${[...files].join(', ')}) absent de UI_ACTIONS`
+    );
+  }
+  // Les gabarits rendus (hors HTML statique) sont bien couverts.
+  for (const name of ['selectZone', 'selectSlicer', 'confirmSingleUnitStlExport']) {
+    assert.ok(callers.has(name), `data-action="${name}" introuvable dans les gabarits`);
+  }
+});
+
+test('contrat data-action : aucune entrée de UI_ACTIONS n’est sans appelant', () => {
+  const callers = actionCallers();
+  const orphans = Object.keys(UI_ACTIONS).filter((name) => !callers.has(name));
+  assert.deepEqual(orphans, [], `actions sans data-action : ${orphans.join(', ')}`);
 });
 
 test('dispatcher : l’export est bloqué tant que les trois engagements manquent', () => {

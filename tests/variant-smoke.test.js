@@ -1,10 +1,12 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
-import { Vector3 } from 'three';
-import { buildVariantScene } from '../src/app.js';
+import { Box3, Vector3 } from 'three';
+import { buildVariantScene, build3mfArchiveForTest } from '../src/app.js';
 import { validateTriangleMesh } from '../src/export/mesh-validation.js';
+import { findSelfIntersections } from '../src/export/self-intersection.js';
 import { ZONES } from '../src/data/zones.js';
+import { getEffectiveSplitKind } from '../src/state/selectors.js';
 
 /**
  * Recette des 10 combinaisons (5 zones × 2 modes) : Jambes / Auto-massage compte trois
@@ -83,6 +85,84 @@ function build(overrides) {
   return buildVariantScene({ intensity: 55, scale: 100, splitMode: 'split', ...overrides });
 }
 
+/**
+ * Volume signé d'un maillage fermé : positif quand toutes les facettes sont orientées
+ * vers l'extérieur (théorème de la divergence). Un signe négatif signale des normales
+ * rentrantes, donc un maillage inutilisable même si sa topologie est fermée.
+ */
+function signedVolume(triangles) {
+  let volume = 0;
+  for (const [a, b, c] of triangles) {
+    volume += a.dot(new Vector3().crossVectors(b, c)) / 6;
+  }
+  return volume;
+}
+
+const round = (value) => Number(value.toFixed(4));
+
+/**
+ * Invariants sémantiques d'une variante, à côté de l'empreinte SHA-256 : volume signé
+ * par rôle (normales sortantes), boîte englobante posée, et symétrie d'épaisseur
+ * (miroir par rapport au plan médian Z : les modèles coupés en deux moitiés sont
+ * symétriques par construction ; les modèles sans découpe — berceau vissé, kits
+ * modulaires — en sont dispensés).
+ */
+function variantInvariants(meshes) {
+  const box = new Box3();
+  const posed = [];
+  const point = new Vector3();
+  const meshVolumes = {};
+  let volume = 0;
+  for (const mesh of meshes) {
+    const meshVolume = signedVolume(trianglesOf(mesh.geometry));
+    const role = `${mesh.userData.role || 'piece'}${mesh.userData.partGroup ? `/${mesh.userData.partGroup}` : ''}`;
+    meshVolumes[role] = round((meshVolumes[role] || 0) + meshVolume);
+    volume += meshVolume;
+    const position = mesh.geometry.attributes.position;
+    for (let i = 0; i < position.count; i++) {
+      point.fromBufferAttribute(position, i).applyQuaternion(mesh.quaternion).add(mesh.position);
+      box.expandByPoint(point);
+      posed.push([point.x, point.y, point.z]);
+    }
+  }
+  const cell = (value) => Math.round(value / 1e-4);
+  const keys = new Set(posed.map(([x, y, z]) => `${cell(x)},${cell(y)},${cell(z)}`));
+  // Symétrie par rapport au plan médian de l'épaisseur (Z) : le maillage est son
+  // propre miroir (une épaisseur z se reflète en 2 × zMid − z).
+  const zMid = (box.min.z + box.max.z) / 2;
+  let mirrorMisses = 0;
+  for (const [x, y, z] of posed) {
+    if (!keys.has(`${cell(x)},${cell(y)},${cell(2 * zMid - z)}`)) mirrorMisses++;
+  }
+  const size = box.getSize(new Vector3());
+  return {
+    volume: round(volume),
+    meshVolumes,
+    bbox: [round(size.x), round(size.y), round(size.z)],
+    mirrorMisses,
+  };
+}
+
+function assertInvariants(zoneId, mode, key, invariants) {
+  assert.ok(
+    invariants.volume > 0,
+    `${key} : volume signé total non positif (${invariants.volume}) — normales rentrantes`
+  );
+  for (const [role, volume] of Object.entries(invariants.meshVolumes)) {
+    assert.ok(volume > 0, `${key} : volume non positif pour ${role} (${volume})`);
+  }
+  for (const extent of invariants.bbox) {
+    assert.ok(Number.isFinite(extent) && extent > 0, `${key} : boîte englobante dégénérée (${invariants.bbox})`);
+  }
+  if (getEffectiveSplitKind(zoneId, mode, 'monobloc') !== 'none') {
+    assert.equal(
+      invariants.mirrorMisses,
+      0,
+      `${key} : modèle non symétrique par rapport au plan médian Z (${invariants.mirrorMisses} sommets sans miroir)`
+    );
+  }
+}
+
 function assertClosed(zoneId, mode, assemblyMode, meshes) {
   assert.ok(meshes.length > 0, `${zoneId}/${mode} (${assemblyMode}) doit produire des pièces`);
   assert.ok(
@@ -122,11 +202,13 @@ for (const { zoneId, mode } of COMBOS) {
     test(`variante ${key} — maillages fermés et empreinte stable`, () => {
       const meshes = build({ zoneId, mode, assemblyMode: 'monobloc', ...extra });
       assertClosed(zoneId, mode, 'monobloc', meshes);
+      const invariants = variantInvariants(meshes);
+      assertInvariants(zoneId, mode, key, invariants);
       const fingerprint = variantFingerprint(meshes);
       assert.equal(
         fingerprint,
         EXPECTED[key],
-        `empreinte ${key} : attendu ${EXPECTED[key] || '(vide)'}, obtenu ${fingerprint}`
+        `empreinte ${key} : attendu ${EXPECTED[key] || '(vide)'}, obtenu ${fingerprint} — invariants ${JSON.stringify(invariants)}`
       );
     });
 
@@ -136,6 +218,33 @@ for (const { zoneId, mode } of COMBOS) {
       assert.ok(
         meshes.length >= 3,
         `${key} vissé doit produire corps, embouts et filetages (${meshes.length})`
+      );
+
+      // Chaque pièce vissée : surface propre (aucune facette qui en traverse une autre)
+      // et volume signé positif (normales sortantes).
+      for (const mesh of meshes) {
+        const triangles = trianglesOf(mesh.geometry);
+        const label = `${key} vissé ${mesh.userData.role || 'pièce'}${mesh.userData.partGroup ? `/${mesh.userData.partGroup}` : ''}`;
+        const self = findSelfIntersections(triangles);
+        assert.equal(
+          self.intersectingPairs,
+          0,
+          `${label} : ${self.intersectingPairs} paire(s) en auto-intersection ${JSON.stringify(self.pairs.slice(0, 2))}`
+        );
+        assert.equal(self.ok, true, `${label} : auto-intersection signalée`);
+        const volume = signedVolume(triangles);
+        assert.ok(volume > 0, `${label} : volume signé non positif (${volume}) — normales rentrantes`);
+      }
+
+      // Archive réelle : un `<object>` par pièce exportée, dans le même ordre.
+      const archive = build3mfArchiveForTest({ zoneId, mode, assemblyMode: 'screw', splitMode: 'split', ...extra });
+      assert.ok(archive, `${key} vissé : archive 3MF non produite`);
+      assert.ok(archive.partMeta.length >= 1, `${key} vissé : aucune pièce dans l’archive 3MF`);
+      const objectCount = (archive.modelXml.match(/<object\b/g) || []).length;
+      assert.equal(
+        objectCount,
+        archive.partMeta.length,
+        `${key} vissé : ${objectCount} <object> pour ${archive.partMeta.length} pièces`
       );
     });
   }
