@@ -1,8 +1,8 @@
 # État de session et reprise — ErgoSculpt 3D
 
-**Dernière mise à jour :** 27 décembre 2026 — **version 3.20.0 publiée** (inchangée) :
-exécutable recompilé le 27/12/2026 depuis le refactor interne du 15/12 (sans changement de
-comportement, voir §2). Le bundle web est
+**Dernière mise à jour :** 1er janvier 2027 — **version 3.20.0 publiée** (inchangée) :
+exécutable recompilé le 1er janvier 2027 avec Electron 45.8.3 (recompilation du 15/12 et
+passe sûre des dépendances incluses, sans changement de comportement, voir §2). Le bundle web est
 retiré définitivement (page de présentation, seconde entrée Vite, `check-lan`, mode `--web`).
 Le dépôt ne livre plus que l'application Electron. La 3.19.2 avait complété les traductions
 EN/ES/DE ; la 3.19.0 avait livré le rouleau lombaire partenaire et son contact TPU/rigide.
@@ -21,20 +21,37 @@ incidents et le retour arrière, [`runbook.md`](./runbook.md).
 | Version | **3.20.0** (lockstep : package.json, lock, changelog.js, CHANGELOG, app/index.html, README, notes) — publiée |
 | Licence du code | **MIT** (`LICENSE`, titulaire « Hollow Compass ») — consignée dans les notes en 3.10.1 |
 | Licence des modèles | **CC BY 4.0** (`LICENSE-MODELS.md`, 4 langues) — attribution obligatoire, usage commercial autorisé |
-| Exe | `release/ErgoSculpt-3D-v3.20.0-Portable.exe` — **construite** le 27 décembre 2026 (recompilation du 15/12 et passe sûre des dépendances incluses), Electron 45.5.0 (lock passé à 45.8.3 le 1er janvier 2027 — exe non reconstruit), Vite 8.4.6, 110,1 Mo (115 443 886 octets), notices Chromium embarquées (`resources/LICENSES.chromium.html`) |
-| SHA-256 | `8bd4ccc4304413c44ff3bb75c2bfcc85c775e85fe80949e832e3524eb254a577` (`release/SHA256SUMS.txt`) |
+| Exe | `release/ErgoSculpt-3D-v3.20.0-Portable.exe` — **construite** le 1er janvier 2027 (Electron 45.8.3 du lock, recompilation du 15/12 et passe sûre des dépendances incluses), Vite 8.4.6, 110,1 Mo (115 488 888 octets), notices Chromium embarquées (`resources/LICENSES.chromium.html`) |
+| SHA-256 | `426b82769a159552e181e03e509d6b3c52ad214401dff71211143b87d6f82955` (`release/SHA256SUMS.txt`) |
 | Tag | `v3.20.0` **posé** (`7389fc4`) et poussé — toutes les versions ≥ `2.6.0` couvertes |
 | Tests | `node --test` - **183/183** au 1er janvier 2027 (dont 2 gardes i18n : clé déclarée deux fois, couverture de `src/data/zones.js`) |
 | Contrôles | `release-check --i18n --strict` vert ; `--release --i18n --no-tests` vert (25 vérifications OK : exe, `release/documentation/`, liens du README livré, i18n) ; `audit-final` **12 conformes, 0 avertissement** (avant reconstruction du 27/12) |
 | Audit | rapport généré à la demande par `node scripts/audit-final.cjs` (écrit `docs/audit-final-<version>.md`, non versionné) |
 | Bundle | `dist/` application seule : `dist/app/index.html` + `app-*.js|css`, `three-*.js`, polices ; CSP vérifiée par le contrôle « Bundle application » |
-| Dépôt | `origin` → `git@github.com:hollow-compass/ErgoSculpt-3D.git` (public), branche `main` en avance locale sur `origin` (commits non poussés) — arbre propre ; 62 tags poussés, toutes les versions ≥ `2.6.0` couvertes |
+| Dépôt | `origin` → `git@github.com:hollow-compass/ErgoSculpt-3D.git` (public), branche `main` synchronisée avec `origin` — arbre propre ; 62 tags poussés, toutes les versions ≥ `2.6.0` couvertes |
 | Release GitHub | [`v3.20.0`](https://github.com/hollow-compass/ErgoSculpt-3D/releases/tag/v3.20.0) publiée le 12 décembre 2026, marquée *latest*, assets actualisés le 27 décembre 2026 (exe 110,1 Mo + `SHA256SUMS.txt`, README, app-preview, CHANGELOG, RELEASE_NOTES, licences, notices Chromium dans l'exe) et empreinte vérifiée côté GitHub ; [`v3.19.2`](https://github.com/hollow-compass/ErgoSculpt-3D/releases/tag/v3.19.2) publiée le même jour |
 | About GitHub | description produit + homepage `https://hollowcompass.dev/projets/ergosculpt-3d/` (site public publié ; le dépôt pointe vers la page projet) |
 
 ---
 
 ## 2. Ce qui a été fait récemment
+
+### 1er janvier 2027 — exe reconstruit avec Electron 45.8.3
+- **Electron aligné sur le lock** : le lock est passé à Electron 45.8.3 sans que l'exe
+  suive ; l'exe 3.20.0 est reconstruit par la même chaîne que `build:exe`
+  (`generate-icon`, `release-check`, `eslint .`, `vite build`, `electron-builder --win
+  portable` avec `-c.electronDist=<zip officiel 45.8.3 du cache Tools>`,
+  `clean-release`, `release-check --release --i18n --no-tests`), sans téléchargement.
+  Livré : `release/ErgoSculpt-3D-v3.20.0-Portable.exe`, 110,1 Mo (115 488 888 octets),
+  SHA-256 `426b82769a159552e181e03e509d6b3c52ad214401dff71211143b87d6f82955` ; version
+  3.20.0 et comportement inchangés (lockstep).
+- **Preuve de version** : log de packaging « packaging platform=win32 arch=x64
+  electron=45.8.3 » et « using custom electronDist zip file » ; fichier `version` extrait
+  de l'exe = `45.8.3` (l'ancien exe contenait `45.5.0`) ; notices Chromium embarquées
+  (`resources/LICENSES.chromium.html`).
+- **Validation** : `eslint .`, `vite build`, 183/183 tests, `release-check --release
+  --i18n --no-tests` vert (25 vérifications OK) ; `release/SHA256SUMS.txt` régénéré et
+  identique à l'empreinte du fichier.
 
 ### 27 décembre 2026 — passe sûre des dépendances
 - **Outils de build** : `vite` 8.4.0 → **8.4.6**, `eslint` 10.16.0 → **10.17.0**,
