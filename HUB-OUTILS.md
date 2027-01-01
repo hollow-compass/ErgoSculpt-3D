@@ -1,0 +1,18 @@
+# Outils partagés (hors projet)
+
+Tous les outils nécessaires aux projets de l'atelier sont dans le dossier partagé :
+
+    ..\..\IA Apps Tools\     (I:\IA Apps Tools\)
+
+La politique d'usage et l'inventaire des outils sont dans :
+
+    ..\OUTILS-PARTAGES.md     (I:\IA Apps\OUTILS-PARTAGES.md)
+
+Règles rappelées : **privilégier l'open source** ; si plusieurs outils existent pour un
+même besoin, **proposer le choix à l'utilisateur avec avantages et inconvénients** avant
+d'installer ou d'adopter un outil ; **ne rien télécharger sans l'accord explicite de
+l'utilisateur au préalable** ; appeler les outils par leur chemin absolu, jamais copiés
+dans un dépôt.
+
+Ce fichier se trouve hors du dépôt : les outils confinés à la racine (`glob`, `grep`)
+ne l'atteignent pas. **L'ouvrir par son chemin absolu ou depuis le dossier parent (`..`).**

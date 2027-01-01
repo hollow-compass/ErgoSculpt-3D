@@ -4,6 +4,8 @@
 `codemap.md` is the navigation index for audits: task → `file:line` anchors, `src/app.js` section map, the 10 zone×mode variant builders (`src/geometry/variants/<zone>.js`, table `VARIANTS` dans `src/geometry/variants.js`), the DOM id contract and the export validation chain. **Read it instead of grepping/exploring the repo.** Regenerate it after any change to code or docs (the map counts files and lines):
 - `node scripts/generate-codemap.cjs` — rewrites `codemap.md` from the sources (fast, deterministic, no dependency). Line numbers and anchors are re-located on every run, so the map cannot silently drift.
 
+**Tools**: all tools needed by the projects live in `I:\IA Apps Tools\` — see `HUB-OUTILS.md` (pointer to `..\OUTILS-PARTAGES.md`). Prefer open source; when several tools exist for one need, propose the choice to the user with pros and cons; **never download anything without the user's prior approval**.
+
 ## Git
 
 - **Remote** `origin` → `git@github.com:hollow-compass/ErgoSculpt-3D.git` (public). Branch `main` tracks `origin/main`; version tags `v*` are pushed, and the current version is published as a GitHub Release carrying the portable `.exe` (`release/` stays git-ignored). Identity is set in the repo's **local** config (`git config user.name` / `user.email`); the machine also carries a global identity with the same values.
