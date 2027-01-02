@@ -4,6 +4,18 @@ Toutes les évolutions notables d'**ErgoSculpt 3D** sont documentées dans ce fi
 
 ---
 
+## [3.20.1] — 2027-01-02 — Finitions i18n et documentation
+
+### Corrigé
+- **Derniers libellés restés en français en anglais, espagnol et allemand** : bouton de vue (`Réduire`), badge de sécurité (`1 / 3 validés`, `2 / 3 validés`, `3 / 3 validés ✓`), note des roulements (`+ 2 roulements 6901 (non imprimés)`) et noms de cadre (`Cadre`, `Cadre pistolet`, `Cadre bi-poignée`). `safety.js`, `viewport.js` et `sync.js` passent par `t()`.
+- **Valeurs par défaut de `app/index.html`** : titre, sous-titre et instructions d'usage réalignés sur `src/data/zones.js` (plus de français périmé avant hydratation).
+
+### Documentation
+- `docs/architecture.md` ne présente plus l'historique des versions comme traduit (il reste en français, hors dictionnaires) ; commentaire de `src/i18n/en.js` corrigé ; compteurs de tests portés à 184.
+
+### Vérifications
+- **184 tests** (nouvelle garde : libellés dynamiques et alignement de `index.html` sur `zones.js`), `eslint .`, `vite build`, `release-check --i18n --strict`, `build:exe`, `release-check --release --i18n --no-tests`.
+
 ## [3.20.0] — 2026-12-12 — Retrait définitif du bundle web
 
 ### Retiré

@@ -7,13 +7,21 @@ antérieures à la version 1.8.1 n'ont pas de notes séparées : voir le
 Ce fichier est mis à jour à chaque version : la nouvelle section est ajoutée en tête,
 juste après ce préambule.
 
+## v3.20.1 — 2 janvier 2027
+
+**Distribution :** application Windows portable x64.
+
+Finitions i18n et documentation. Les derniers libellés restés en français en anglais, espagnol et allemand sont traduits : bouton de vue (« Réduire »), badge de sécurité (« 1 / 3 validés », « 2 / 3 validés », « 3 / 3 validés ✓ »), note des roulements 6901 et noms de cadre. Les valeurs par défaut d'`app/index.html` sont réalignées sur `src/data/zones.js` (plus de français périmé avant hydratation). Documentation corrigée (historique des versions laissé en français, compteurs de tests à 184) et nouvelle garde de test sur les libellés dynamiques.
+
+L'exécutable a été reconstruit le 2 janvier 2027 avec ces corrections (Electron 45.8.3, Vite 8.4.6), sans autre changement de comportement.
+
 ## v3.20.0 — 12 décembre 2026
 
 **Distribution :** application Windows portable x64.
 
 Le bundle web est retiré définitivement. Le dépôt ne produit plus que l'application Electron : la page de présentation, la seconde entrée du build Vite, la recette HTTP (`check-lan`), le mode `--web` de `release-check` et la pastille « Version web » disparaissent. Les gardes de sécurité du livrable — CSP présente, aucun attribut `on*=`, aucun `eval`, aucune URL externe — restent vérifiées par défaut sur `dist/app/index.html`. Un seul canal de distribution demeure : l'exécutable portable, publié ici.
 
-L'exécutable a été recompilé le 27/12/2026 depuis le refactor interne du 15/12 (sans changement de comportement) ; `app-preview.png` est actualisée (v3.20.0) et les notices de licences Chromium et composants tiers accompagnent désormais l'application (`resources/LICENSES.chromium.html`). L'exécutable a été reconstruit le 1er janvier 2027 avec Electron 45.8.3 (alignement sur le lock, aucun changement fonctionnel), puis le 2 janvier 2027 avec les finitions i18n (chaînes restantes traduites en EN/ES/DE, valeurs par défaut de `index.html` réalignées sur `zones.js`) et la documentation corrigée, sans changement de version.
+L'exécutable a été recompilé le 27/12/2026 depuis le refactor interne du 15/12 (sans changement de comportement) ; `app-preview.png` est actualisée (v3.20.0) et les notices de licences Chromium et composants tiers accompagnent désormais l'application (`resources/LICENSES.chromium.html`). L'exécutable a été reconstruit le 1er janvier 2027 avec Electron 45.8.3 (alignement sur le lock, aucun changement fonctionnel).
 
 Maintenance des outils de construction (aucun changement fonctionnel) : Vite 8.4.6, ESLint 10.17.0, PostCSS 8.5.35, globals 17.15.1 ; l'exécutable 3.20.0 a été reconstruit en conséquence avec ces versions.
 

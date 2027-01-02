@@ -1,11 +1,11 @@
-# État de session et reprise — ErgoSculpt 3D
+﻿# État de session et reprise — ErgoSculpt 3D
 
-**Dernière mise à jour :** 1er janvier 2027 — **version 3.20.0 publiée** (inchangée) :
-exécutable recompilé le 1er janvier 2027 avec Electron 45.8.3 (recompilation du 15/12 et
-passe sûre des dépendances incluses, sans changement de comportement, voir §2). Le bundle web est
-retiré définitivement (page de présentation, seconde entrée Vite, `check-lan`, mode `--web`).
-Le dépôt ne livre plus que l'application Electron. La 3.19.2 avait complété les traductions
-EN/ES/DE ; la 3.19.0 avait livré le rouleau lombaire partenaire et son contact TPU/rigide.
+**Dernière mise à jour :** 2 janvier 2027 — **version 3.20.1 publiée** : finitions i18n
+(derniers libellés EN/ES/DE, valeurs par défaut de `index.html` réalignées) et documentation
+corrigée, exécutable portable reconstruit (voir §2). La 3.20.0 reste la version qui a retiré
+définitivement le bundle web (`check-lan`, mode `--web`) ; la 3.19.2 avait complété les
+traductions EN/ES/DE et la 3.19.0 livré le rouleau lombaire partenaire et son contact
+TPU/rigide.
 
 Ce fichier est le point de reprise : il résume l'état livré, les décisions prises et ce
 qui reste ouvert. Pour le détail historique, voir [`roadmap.md`](./roadmap.md) ; pour la
@@ -18,25 +18,25 @@ incidents et le retour arrière, [`runbook.md`](./runbook.md).
 
 | Élément | Valeur |
 | --- | --- |
-| Version | **3.20.0** (lockstep : package.json, lock, changelog.js, CHANGELOG, app/index.html, README, notes) — publiée |
+| Version | **3.20.1** (lockstep : package.json, lock, changelog.js, CHANGELOG, app/index.html, README, notes) — publiée |
 | Licence du code | **MIT** (`LICENSE`, titulaire « Hollow Compass ») — consignée dans les notes en 3.10.1 |
 | Licence des modèles | **CC BY 4.0** (`LICENSE-MODELS.md`, 4 langues) — attribution obligatoire, usage commercial autorisé |
-| Exe | `release/ErgoSculpt-3D-v3.20.0-Portable.exe` — **construite** le 2 janvier 2027 (finitions i18n et doc ; Electron 45.8.3 du lock, Vite 8.4.6, notices Chromium embarquées), 110,1 Mo (115 417 461 octets) |
-| SHA-256 | `9a505f74fe1647a48a6b488836790fd14d064f6b993f34746ddb26a6251f8590` (`release/SHA256SUMS.txt`) |
-| Tag | `v3.20.0` **posé** (`7389fc4`) et poussé — toutes les versions ≥ `2.6.0` couvertes |
+| Exe | `release/ErgoSculpt-3D-v3.20.1-Portable.exe` — **construite** le 2 janvier 2027 (Electron 45.8.3 du lock, Vite 8.4.6, notices Chromium embarquées), 110,1 Mo (115 416 895 octets) |
+| SHA-256 | `17717f86ed6324a628766339bb879f2dce5d0a53c65c6ae96393261b7a97f5df` (`release/SHA256SUMS.txt`) |
+| Tag | `v3.20.1` **posé** (tag annoté) et poussé — toutes les versions ≥ `2.6.0` couvertes |
 | Tests | `node --test` - **184/184** au 2 janvier 2027 (dont 3 gardes i18n : clé déclarée deux fois, couverture de `src/data/zones.js`, libellés dynamiques et valeurs par défaut de `index.html`) |
 | Contrôles | `release-check --i18n --strict` vert ; `--release --i18n --no-tests` vert (25 vérifications OK : exe, `release/documentation/`, liens du README livré, i18n) ; `audit-final` **12 conformes, 0 avertissement** (avant reconstruction du 27/12) |
 | Audit | rapport généré à la demande par `node scripts/audit-final.cjs` (écrit `docs/audit-final-<version>.md`, non versionné) |
 | Bundle | `dist/` application seule : `dist/app/index.html` + `app-*.js|css`, `three-*.js`, polices ; CSP vérifiée par le contrôle « Bundle application » |
-| Dépôt | `origin` → `git@github.com:hollow-compass/ErgoSculpt-3D.git` (public), branche `main` synchronisée avec `origin` — arbre propre ; 62 tags poussés, toutes les versions ≥ `2.6.0` couvertes |
-| Release GitHub | [`v3.20.0`](https://github.com/hollow-compass/ErgoSculpt-3D/releases/tag/v3.20.0) publiée le 12 décembre 2026, marquée *latest*, assets actualisés le 2 janvier 2027 (exe 110,1 Mo + `SHA256SUMS.txt`, README, app-preview, CHANGELOG, RELEASE_NOTES, licences, notices Chromium dans l'exe) et empreinte vérifiée côté GitHub, corps de la release réécrit en UTF-8 ; [`v3.19.2`](https://github.com/hollow-compass/ErgoSculpt-3D/releases/tag/v3.19.2) publiée le même jour |
+| Dépôt | `origin` → `git@github.com:hollow-compass/ErgoSculpt-3D.git` (public), branche `main` synchronisée avec `origin` — arbre propre ; 63 tags poussés, toutes les versions ≥ `2.6.0` couvertes |
+| Release GitHub | [`v3.20.1`](https://github.com/hollow-compass/ErgoSculpt-3D/releases/tag/v3.20.1) publiée le 2 janvier 2027, marquée *latest* (exe, `SHA256SUMS.txt`, README, app-preview, CHANGELOG, RELEASE_NOTES, licences) ; [`v3.20.0`](https://github.com/hollow-compass/ErgoSculpt-3D/releases/tag/v3.20.0) publiée le 12 décembre 2026, assets ré-uploadés le 2 janvier 2027 et corps réécrit en UTF-8 ; [`v3.19.2`](https://github.com/hollow-compass/ErgoSculpt-3D/releases/tag/v3.19.2) publiée le 12 décembre 2026 |
 | About GitHub | description produit + homepage `https://hollowcompass.dev/projets/ergosculpt-3d/` (site public publié ; le dépôt pointe vers la page projet) |
 
 ---
 
 ## 2. Ce qui a été fait récemment
 
-### 2 janvier 2027 — finitions i18n et documentation
+### 2 janvier 2027 — version 3.20.1 : finitions i18n, documentation et rebuild
 
 - **Chaînes restées en français en EN/ES/DE** : clés ajoutées aux trois dictionnaires pour
   le bouton de vue (`Réduire`), le badge de sécurité (`1 / 3 validés`, `2 / 3 validés`,
@@ -52,11 +52,12 @@ incidents et le retour arrière, [`runbook.md`](./runbook.md).
   l'alignement des valeurs par défaut de `index.html` sur `zones.js`.
 - **Validation** : `node --test` 184/184, `eslint .`, `vite build`,
   `release-check --i18n --strict --no-tests` vert (23 vérifications), `codemap.md` régénéré.
-- **Exe et release GitHub** : exe portable 3.20.0 reconstruit par `npm.cmd run build:exe`
+- **Exe et release GitHub** : exe portable **3.20.1** construit par `npm.cmd run build:exe`
   (`release-check --release --i18n --no-tests` vert, 25 vérifications), 110,1 Mo
-  (115 417 461 octets), SHA-256 `9a505f74fe1647a48a6b488836790fd14d064f6b993f34746ddb26a6251f8590` ;
-  assets GitHub v3.20.0 ré-uploadés (exe, `SHA256SUMS.txt`, docs) et corps de release
-  réécrit en UTF-8 (il affichait une double corruption d'accents et l'ancienne empreinte).
+  (115 416 895 octets), SHA-256 `17717f86ed6324a628766339bb879f2dce5d0a53c65c6ae96393261b7a97f5df` ; release GitHub `v3.20.1` créée avec le corps
+  UTF-8 (section des notes + empreinte) et les assets (exe, `SHA256SUMS.txt`, README,
+  app-preview, CHANGELOG, RELEASE_NOTES, licences). La release `v3.20.0` avait été corrigée
+  plus tôt dans la journée (corps UTF-8 et assets ré-uploadés, ancienne empreinte `8bd4ccc4`).
 
 ### 1er janvier 2027 — exe reconstruit avec Electron 45.8.3
 - **Electron aligné sur le lock** : le lock est passé à Electron 45.8.3 sans que l'exe
