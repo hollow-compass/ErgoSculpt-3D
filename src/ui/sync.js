@@ -32,7 +32,7 @@ export function updateRecommendedMaterialDisplay() {
   }
   if (valueEl) {
     const bearingsNote = state.zoneId === 'legs' && state.mode === 'self' && state.legsBearings && state.legsContact === 'rigid'
-      ? ' + 2 roulements 6901 (non imprimés)'
+      ? ` ${t('+ 2 roulements 6901 (non imprimés)')}`
       : '';
     valueEl.textContent = `${formattedMaterials}${bearingsNote}`;
   }

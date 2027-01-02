@@ -20,7 +20,7 @@ et politique dans `..\HUB-OUTILS.md` → `I:\IA Apps\REGLES-PARTAGEES.md` (dossi
 `I:\IA Apps Tools\`). Règle : **aucun téléchargement sans accord préalable de l'utilisateur**.
 
 ```bash
-node --test                                    # suite de tests (183)
+node --test                                    # suite de tests (184)
 node scripts/release-check.cjs                 # contrôles avant build (docs, scripts, dist, tests)
 node node_modules/vite/bin/vite.js build       # bundle application dans dist/
 node scripts/generate-codemap.cjs              # régénère codemap.md (jamais commité)

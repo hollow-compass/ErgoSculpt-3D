@@ -2,6 +2,7 @@
  * Verrou de sécurité et responsabilité : les trois engagements obligatoires.
  */
 import { state } from '../state/store.js';
+import { t } from '../i18n/index.js';
 
 const hooks = {
   closeExportModals: () => {},
@@ -31,7 +32,8 @@ export function validateSafetyCheckboxes() {
 
   const badge = document.getElementById('safety-progress-badge');
   if (badge) {
-    badge.textContent = allValid ? '3 / 3 validés ✓' : `${count} / 3 validés`;
+    const label = allValid ? '3 / 3 validés ✓' : `${count} / 3 validés`;
+    badge.textContent = t(label);
     badge.className = allValid
       ? 'inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-100 dark:bg-emerald-900/60 text-emerald-800 dark:text-emerald-200'
       : 'inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-amber-200/80 dark:bg-amber-900/70 text-amber-900 dark:text-amber-200';

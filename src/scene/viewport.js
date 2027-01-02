@@ -430,7 +430,7 @@ export function toggleViewportExpand(forceState) {
   if (btn) btn.setAttribute('aria-pressed', sceneState.isViewportExpanded ? 'true' : 'false');
   if (iconExp) iconExp.classList.toggle('hidden', sceneState.isViewportExpanded);
   if (iconComp) iconComp.classList.toggle('hidden', !sceneState.isViewportExpanded);
-  if (label) label.textContent = sceneState.isViewportExpanded ? 'Réduire' : 'Agrandir';
+  if (label) label.textContent = t(sceneState.isViewportExpanded ? 'Réduire' : 'Agrandir');
   document.body.classList.toggle('overflow-hidden', sceneState.isViewportExpanded);
 
   requestAnimationFrame(() => {

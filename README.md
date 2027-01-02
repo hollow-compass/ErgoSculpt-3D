@@ -174,7 +174,7 @@ Règle : **aucun téléchargement sans accord préalable de l'utilisateur**.
 ```bash
 node node_modules/vite/bin/vite.js              # Serveur de développement Vite
 node node_modules/vite/bin/vite.js build        # Build de production hors-ligne (dist/)
-node --test                                      # Tests unitaires (183)
+node --test                                      # Tests unitaires (184)
 node node_modules/eslint/bin/eslint.js .         # Linter minimal (no-undef / no-unused-vars)
 node node_modules/electron-builder/out/cli/cli.js --win portable  # exe portable
 node scripts/clean-release.cjs                   # Prépare release/ (docs, SHA-256, settings/)

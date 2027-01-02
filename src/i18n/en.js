@@ -2,7 +2,7 @@
  * English dictionary — `"Texte français": "English text"`.
  *
  * Clés = texte français exact (espaces normalisées). Absence = repli français.
- * L'historique des versions (`#changelog-content`) est exclu (`data-i18n-ignore`).
+ * L'historique des versions (`#changelog-content`) reste en français, hors dictionnaires.
  */
 export default {
   // ── En-tête / navigation ────────────────────────────────────────────────
@@ -519,5 +519,13 @@ export default {
   "L × P × H : {dims}": "W × D × H: {dims}",
   "Version actuelle : {version}": "Current version: {version}",
   "Matière du tambour du rouleau lombaire": "Lumbar roller drum material",
-  "Objets séparés — à organiser dans le slicer": "Separate objects — arrange them in the slicer",
+  "Objets séparés - à organiser dans le slicer": "Separate objects - arrange them in the slicer",
+  "Réduire": "Shrink",
+  "1 / 3 validés": "1 / 3 accepted",
+  "2 / 3 validés": "2 / 3 accepted",
+  "3 / 3 validés ✓": "3 / 3 accepted ✓",
+  "+ 2 roulements 6901 (non imprimés)": "+ 2 6901 bearings (not printed)",
+  "Cadre": "Frame",
+  "Cadre pistolet": "Pistol frame",
+  "Cadre bi-poignée": "Two-hand frame",
 };

@@ -96,3 +96,29 @@ test('i18n : chaque libellé de src/data/zones.js existe dans les dictionnaires'
   for (const zone of ZONES) visit(zone, zone.id, null);
   assert.deepEqual(missing, [], 'libellé(s) de zone sans traduction');
 });
+
+// Chaînes assignées directement au DOM (badge de sécurité, bouton vue, cadre,
+// note roulements) : le contrôle --strict ne voit que les littéraux `t('…')`.
+// Les valeurs par défaut de `app/index.html` doivent aussi correspondre aux
+// libellés de `zones.js` pour que `translateTree` les reconnaisse.
+test('i18n : les libellés dynamiques et les valeurs par défaut de index.html existent dans les dictionnaires', () => {
+  const dynamicKeys = [
+    'Réduire', '1 / 3 validés', '2 / 3 validés', '3 / 3 validés ✓',
+    '+ 2 roulements 6901 (non imprimés)', 'Cadre', 'Cadre pistolet', 'Cadre bi-poignée'
+  ];
+  const missing = [];
+  for (const code of DICT_LOCALES) {
+    for (const key of dynamicKeys) {
+      if (!Object.prototype.hasOwnProperty.call(LOCALES[code].dict, normalizeKey(key))) {
+        missing.push(`${code}: ${key}`);
+      }
+    }
+  }
+  assert.deepEqual(missing, [], 'libellé(s) dynamique(s) sans traduction');
+
+  const html = readFileSync(new URL('../app/index.html', import.meta.url), 'utf8');
+  const neck = ZONES.find((zone) => zone.id === 'neck').self;
+  for (const field of ['title', 'subtitle', 'instructions']) {
+    assert.ok(html.includes(neck[field]), `app/index.html : valeur par défaut périmée (${field})`);
+  }
+});
